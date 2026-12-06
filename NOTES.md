@@ -1,0 +1,22 @@
+# socarxiv_metacheck: notes for continuing the work
+
+These are the working notes for the people who maintain this project. The description for readers is in `README.md`.
+
+This repository is a copy of [psyarxiv_metacheck](https://github.com/Lakens/psyarxiv_metacheck), made on 6 December 2026 (Daniel), without its reports and data. Its `NOTES.md` describes the pages, the scripts, the SURF server and the decisions; everything there holds here too, except what is listed below.
+
+## How this copy differs from psyarxiv_metacheck
+
+- Source: SocArXiv is on the OSF, so `scripts/update.py` lists its preprints with the OSF's API: `https://api.osf.io/v2/preprints/?filter[provider]=socarxiv` (`PROVIDER` in `update.py`). This is the code psyarxiv_metacheck used before PsyArXiv got its own website (before its commit 531c097c9, 4 December 2026). The preprint details in `data/papers/<id>.json.gz` are the OSF's (id, version, address, DOI, title, authors, date, file name), without the extra fields PsyArXiv's own website gives.
+- Only new preprints: `BACKFILL_LIMIT = 0` in `update.py` (Daniel, 6 December 2026). The first run notes the time and checks nothing; from then on, every preprint published after it is checked, the newest first. The OSF's list cannot be sorted by `date_published` (it ignores that sort), so the first run does not ask for the newest preprint. This repository started with `data/state.json` written by hand, with `newest` at 6 December 2026, 05:09 UTC, so its first report is on `f5m92_v1` (the test of 6 December 2026). To also check older preprints, raise `BACKFILL_LIMIT`; they are then checked one day at a time going back, from the first run's day, when no new preprint is waiting.
+- No posts on Mastodon or Bluesky: `mastodon_posts.py` is left out, and `watch.py` does not look for posts.
+- Left out: the browser extension (`extension/`) and `scripts/extract_files.py` (participants from the data files, run by hand on Daniel's computer). The participants section of the page of totals stays empty.
+- pCloud: off until the GitHub secrets `PCLOUD_TOKEN` and `PCLOUD_HOST` are set in this repository (see psyarxiv_metacheck's notes); the files then go to `/metacheck_downloads/socarxiv/`.
+- The site: https://lakens.github.io/socarxiv_metacheck/ (GitHub Pages, source "GitHub Actions").
+
+## Sharing the SURF server
+
+This site sends its jobs to the same SURF server as psyarxiv_metacheck, medrxiv_metacheck and the other copies. Each site runs on its own and has at most one job on the server; a site sends a job only while fewer than `SERVER_PLACES` (3) jobs run and none waits, so one of the server's 4 places stays free for other people. The sites take turns without a fixed order. When `SERVER_PLACES`, `REST_SECONDS` or `POLL_SECONDS` change in one site, change them in all.
+
+## Keys
+
+API keys are in `OneDrive\Documents\.Renviron`. Do not put keys in this repository.
