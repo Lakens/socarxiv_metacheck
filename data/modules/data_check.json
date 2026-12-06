@@ -20,8 +20,3693 @@
   "q5sy7_v1",
   "qb7je_v1",
   "sbrqa_v2",
+  "uv4bs_v7",
   "uw845_v2",
   "vpeuh_v1"
  ],
- "papers": []
+ "papers": [
+  {
+   "id": "uv4bs_v7",
+   "title": "When Relative and Absolute Disparities Disagree: Joint Bayesian Estimation of Racial Imprisonment Rates",
+   "url": "https://osf.io/preprints/socarxiv/uv4bs_v7/",
+   "published": "2026-12-05T00:15:22.277743",
+   "report_page": true,
+   "light": "red",
+   "summary": "-  We classified 236 files: 80 data, 74 code, 28 documentation, 52 materials, 2 output.\n-  We found 80 tabular data files and extracted 1378 columns from 76 of them.\n-  We grouped the files into 1 study group (ex1), plus 2 collection-level files (README/ro-crate metadata).\n-  4 files read as a table but are not a usable rectangular dataset (data/raw/ufl_turnout_doc.txt: 100% of columns are free text, not variables; submission/R1_work/results/r1_data_audit.csv: 100% of columns are free text, not variables; haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_doc.txt: 100% of columns are free text, not variables; haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/submission/R1_work/results/r1_data_audit.csv: 100% of columns are free text, not variables). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: data/raw/ufl_turnout_doc.txt, submission/R1_work/results/r1_data_audit.csv, haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_doc.txt, haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/submission/R1_work/results/r1_data_audit.csv. We ran automated data-quality checks on 1378 columns; 600 columns have at least one potential issue (572 columns with numeric values stored as text; 20 columns whose name contains file-illegal characters or is excessively long; 6 columns with leading/trailing whitespace; 2 columns with no observed values (entirely empty)). 12 of 12 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "data/raw/SDI_2.0_variables_list.csv",
+     "column": "collector",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"2002: https://as.nyu.edu/content/dam/nyu-as/sociology/documents/manza-publications/perspectives.pdf 2014: https://www.prisonpolicy.org/scans/sp/Felony-Disenfranchisement-Laws-in-the-US.pdf 2018: https://www.sentencingproject.org/app/uploads/2022/08/Expandi…"
+    },
+    {
+     "file": "data/raw/SDI_2.0_variables_list.csv",
+     "column": "years_complete",
+     "label": "Empty column",
+     "detail": "Column is empty: all 54 values are missing."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.csv",
+     "column": "2020 \nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.csv",
+     "column": "2020 \nRURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.csv",
+     "column": "2010 \nTOTAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.csv",
+     "column": "2010 \nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.csv",
+     "column": "2010\n RURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.xlsx",
+     "column": "2020 \r\nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.xlsx",
+     "column": "2020 \r\nRURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.xlsx",
+     "column": "2010 \r\nTOTAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.xlsx",
+     "column": "2010 \r\nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.xlsx",
+     "column": "2010\r\n RURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2016 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: November 2017\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2016 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: November 2017\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2017 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2018\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2017 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2018\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2018 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2019\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2018 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2019\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2019 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2020\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2019 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2020\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2020 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2021\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2020 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2021\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "data/raw/ufl_turnout_1980_2022.csv",
+     "column": "TOTAL_BALLOTS_COUNTED",
+     "label": "Numeric as text",
+     "detail": "Column is 86% numeric but 133 values cannot be parsed: \"112,030,874\", \"1,424,087\", \"2,592,313\", \"11,146,610\", \"2,540,666\", \"1,297,811\", \"7,796,916\", \"3,964,926\", \"4,144,125\", \"1,880,755\""
+    },
+    {
+     "file": "data/raw/ufl_turnout_1980_2022.csv",
+     "column": "VOTE_FOR_HIGHEST_OFFICE",
+     "label": "Numeric as text",
+     "detail": "Column is 86% numeric but 142 values cannot be parsed: \"https://www.eac.gov/sites/default/files/2023-06/2022_EAVS_Report_508c.pdf\", \"https://www.elections.alaska.gov/election-results/\", \"https://azsos.gov/elections\", \"https://results.enr.clarityelections.com/AR/115767/web.307039/#/summary\", \"https:…"
+    },
+    {
+     "file": "data/raw/ufl_turnout_1980_2022.csv",
+     "column": "VAP",
+     "label": "Numeric as text",
+     "detail": "Column is 85% numeric but 172 values cannot be parsed: \"260,725,069\", \"3,956,111\", \"5,796,801\", \"2,347,291\", \"30,478,289\", \"4,630,343\", \"2,884,795\", \"18,012,539\", \"8,412,085\", \"1,142,024\""
+    },
+    {
+     "file": "data/raw/ufl_turnout_1980_2022.csv",
+     "column": "INELIGIBLE_PRISON",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 12 values cannot be parsed: \"1,175,823\", \"1,356,822\", \"1,416,810\", \"1,493,706\", \"1,605,448\", \"1,566,526\", \"1,490,169\", \"1,456,927\", \"1,377,013\", \"1,285,469\""
+    },
+    {
+     "file": "data/raw/ufl_turnout_1980_2022.csv",
+     "column": "INELIGIBLE_PROBATION",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 17 values cannot be parsed: \"1,074,600\", \"1,188,516\", \"2,198,907\", \"2,298,993\", \"2,451,085\", \"2,418,574\", \"2,387,283\", \"2,451,708\", \"2,339,388\", \"2,236,975\""
+    },
+    {
+     "file": "data/raw/ufl_turnout_1980_2022.csv",
+     "column": "INELIGIBLE_FELONS_TOTAL",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 17 values cannot be parsed: \"2,663,018\", \"2,983,538\", \"3,176,484\", \"3,329,718\", \"3,144,831\", \"3,363,118\", \"3,158,443\", \"3,168,063\", \"3,082,746\", \"2,919,881\""
+    },
+    {
+     "file": "submission/R1_work/results/r1_model_formulas.csv",
+     "column": "formula",
+     "label": "Whitespace",
+     "detail": "5 values with leading/trailing whitespace: \"logB ~ demW + demM + yearc + (1 | p | state_abbr) + ar(time = year, gr = state_abbr) logW ~ demW + demM + yearc + (1 | p | state_abbr) + ar(time = year, gr = state_abbr) \", \"logB ~ demW + demM + yearc + (1 | p | state_abbr) logW ~ demW + demM + yearc + (1…"
+    },
+    {
+     "file": "submission/R1_work/results/r1_model_formulas.csv",
+     "column": "family",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"$logB Family: gaussian Link function: identity $logW Family: gaussian Link function: identity \", \"$Bc Family: negbinomial Link function: log $Wc Family: negbinomial Link function: log \""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/SDI_2.0_variables_list.csv",
+     "column": "collector",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"2002: https://as.nyu.edu/content/dam/nyu-as/sociology/documents/manza-publications/perspectives.pdf 2014: https://www.prisonpolicy.org/scans/sp/Felony-Disenfranchisement-Laws-in-the-US.pdf 2018: https://www.sentencingproject.org/app/uploads/2022/08/Expandi…"
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/SDI_2.0_variables_list.csv",
+     "column": "years_complete",
+     "label": "Empty column",
+     "detail": "Column is empty: all 54 values are missing."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.csv",
+     "column": "2020 \nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.csv",
+     "column": "2020 \nRURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.csv",
+     "column": "2010 \nTOTAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.csv",
+     "column": "2010 \nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.csv",
+     "column": "2010\n RURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 1 control character (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.xlsx",
+     "column": "2020 \r\nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.xlsx",
+     "column": "2020 \r\nRURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.xlsx",
+     "column": "2010 \r\nTOTAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.xlsx",
+     "column": "2010 \r\nURBAN POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.xlsx",
+     "column": "2010\r\n RURAL POP",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2016 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: November 2017\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2016 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: November 2017\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2017 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2018\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2017 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2018\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2018 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2019\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2018 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2019\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2019 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2020\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2019 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2020\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2020 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2021\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.csv",
+     "column": "V30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "Table with column headers in rows 3 and 4",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 3 values cannot be parsed: \"2020 Poverty and Median Household Income Estimates - States and National Source: U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program Release Date: December 2021\", \"Geographic Information\", \"State FIPS Code\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"All Ages\", \"Poverty Estimate, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, All Ages\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-17\", \"Poverty Estimate, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-17\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 5-17 in Families\", \"Poverty Estimate, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 5-17 in Families\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"Median Household Income\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"Age 0-4\", \"Poverty Estimate, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Poverty Percent, Age 0-4\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Lower Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"90% CI Upper Bound\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_1980_2022.csv",
+     "column": "TOTAL_BALLOTS_COUNTED",
+     "label": "Numeric as text",
+     "detail": "Column is 86% numeric but 133 values cannot be parsed: \"112,030,874\", \"1,424,087\", \"2,592,313\", \"11,146,610\", \"2,540,666\", \"1,297,811\", \"7,796,916\", \"3,964,926\", \"4,144,125\", \"1,880,755\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_1980_2022.csv",
+     "column": "VOTE_FOR_HIGHEST_OFFICE",
+     "label": "Numeric as text",
+     "detail": "Column is 86% numeric but 142 values cannot be parsed: \"https://www.eac.gov/sites/default/files/2023-06/2022_EAVS_Report_508c.pdf\", \"https://www.elections.alaska.gov/election-results/\", \"https://azsos.gov/elections\", \"https://results.enr.clarityelections.com/AR/115767/web.307039/#/summary\", \"https:…"
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_1980_2022.csv",
+     "column": "VAP",
+     "label": "Numeric as text",
+     "detail": "Column is 85% numeric but 172 values cannot be parsed: \"260,725,069\", \"3,956,111\", \"5,796,801\", \"2,347,291\", \"30,478,289\", \"4,630,343\", \"2,884,795\", \"18,012,539\", \"8,412,085\", \"1,142,024\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_1980_2022.csv",
+     "column": "INELIGIBLE_PRISON",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 12 values cannot be parsed: \"1,175,823\", \"1,356,822\", \"1,416,810\", \"1,493,706\", \"1,605,448\", \"1,566,526\", \"1,490,169\", \"1,456,927\", \"1,377,013\", \"1,285,469\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_1980_2022.csv",
+     "column": "INELIGIBLE_PROBATION",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 17 values cannot be parsed: \"1,074,600\", \"1,188,516\", \"2,198,907\", \"2,298,993\", \"2,451,085\", \"2,418,574\", \"2,387,283\", \"2,451,708\", \"2,339,388\", \"2,236,975\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/ufl_turnout_1980_2022.csv",
+     "column": "INELIGIBLE_FELONS_TOTAL",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 17 values cannot be parsed: \"2,663,018\", \"2,983,538\", \"3,176,484\", \"3,329,718\", \"3,144,831\", \"3,363,118\", \"3,158,443\", \"3,168,063\", \"3,082,746\", \"2,919,881\""
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/submission/R1_work/results/r1_model_formulas.csv",
+     "column": "formula",
+     "label": "Whitespace",
+     "detail": "5 values with leading/trailing whitespace: \"logB ~ demW + demM + yearc + (1 | p | state_abbr) + ar(time = year, gr = state_abbr) logW ~ demW + demM + yearc + (1 | p | state_abbr) + ar(time = year, gr = state_abbr) \", \"logB ~ demW + demM + yearc + (1 | p | state_abbr) logW ~ demW + demM + yearc + (1…"
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/submission/R1_work/results/r1_model_formulas.csv",
+     "column": "family",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"$logB Family: gaussian Link function: identity $logW Family: gaussian Link function: identity \", \"$Bc Family: negbinomial Link function: log $Wc Family: negbinomial Link function: log \""
+    },
+    {
+     "file": "data/raw/census_urban_rural_2020.xlsx",
+     "column": null,
+     "label": "States",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "data/raw/saipe_est16us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "data/raw/saipe_est17us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "data/raw/saipe_est18us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "data/raw/saipe_est19us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "data/raw/saipe_est20us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/census_urban_rural_2020.xlsx",
+     "column": null,
+     "label": "States",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est16us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est17us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est18us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est19us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "haomeng797-ship-it/dem-crime-equity-v1.2.0.zip/haomeng797-ship-it-dem-crime-equity-e219b85/data/raw/saipe_est20us.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    }
+   ]
+  }
+ ]
 }
