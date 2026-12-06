@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: A Matter of Identity: An Integrated Framework
+Analysis for Understanding Conflict over Otter Recovery in
+Bavaria</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+A Matter of Identity: An Integrated Framework Analysis for Understanding
+Conflict over Otter Recovery in Bavaria
+</p>
+<p class="meta">
+2026-12-06 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, but we found no ethics statement. Such data need one:
+approval by an ethics committee, or a reason why none was needed. We
+based this on the sentences below. A paper can describe someone else’s
+study in the same words; if these data are not the authors’ own, no
+statement is needed.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Data was collected via 22 semi-structured interviews conducted with
+26 individuals from key stakeholder groups between July and November
+2025.</p>
+</blockquote>
+<blockquote>
+<p>The interviews were analyzed using qualitative structuring content
+analysis (Kuckartz &amp; Rädiker, 2024).</p>
+</blockquote>
+<blockquote>
+<p>Data collection Data was collected through 22 semi-structured
+interviews with 26 participants 1 .</p>
+</blockquote>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 31 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 31 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 31 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>1. Introduction</h3>
+<p>Human-wildlife conflict as a highly critical threat for wildlife species has received considerable attention by conservation researchers and practitioners alike. Nonetheless, attempts for reconciliation are oftentimes not as successful as the invested efforts would suggest. At this point it remains hard to explain why some human-wildlife encounters with minor material losses lead to irreconcilable conflicts while others that are connected to detrimental material losses do not (Dickman, 2010; Hodgson et al., 2020). Researchers have pointed out that conflict mitigation efforts should not solely focus on material losses but pay closer attention to the local context shaping human attitudes which may affect the ways in which wildlife damage is perceived and tolerated (Dickman, 2010; Madden &amp; McQuinn, 2014; Zimmermann et al., 2020; Zimmermann &amp; McQuinn, 2026). While economic compensation, technical solutions or legal actions are essential, these measures are insufficient and might even aggravate the situation when the underlying reasons of social conflict are not addressed. The apparent humanwildlife conflict in this understanding is a proxy for struggles over fundamental non-material and psychological needs like status, recognition, freedom, or identity (Dickman, 2010; Madden &amp; McQuinn, 2014; Young et al., 2016). Against this background, the term human-wildlife conflict itself is misleading, as it masks the human-human dimension which is an important driver of the conflict. One prominent framework which emphasizes the importance of &quot;addressing the right problem&quot; (Zimmermann et al., 2020) has been introduced with the &quot;Levels of Conflict&quot; (LoC) framework (Madden &amp; McQuinn, 2014; Zimmermann et al., 2020; Zimmermann &amp; McQuinn, 2026). LoC suggests that it is essential for successful conflict resolution to categorize a given conflict according to its conflict level. While providing practitioners with important insights on how to conduct this analysis and choose an appropriate resolution strategy, LoC leaves room for improvement when it comes to understanding why conflicting positions come about and how dynamics between those involved in a conflict contribute to conflict escalation. To address this caveat, we combine core ideas of LoC with Social Identity Theory (SIT, Tajfel &amp; Turner, 1979 , 2004), and Societal Relations with Nature (SRN, Becker &amp; Jahn, 2006; Berghoefer et al., 2010; Berghöfer et al., 2022) and derive three research questions which can guide conflict analysis. First, in accordance with LoC, the escalation level of a conflict is determined.</p>
+<p>Second, drawing on SRN, the analysis examines what kinds of relationships with nature influence the respondents&#x27; positions in the conflict and where these relationships facilitate or hinder cooperation.</p>
+<p>Third, integrating SIT allows us to analyze how group relationships influence the conflict situation, with a special focus on the (lack of) recognition that stakeholders perceive to be given by others involved. This analytic framework is applied to the case study of the conflict surrounding the return of the Eurasian otter (Lutra lutra) to Germany. After nearly having gone extinct in the 20 th century, the otter population is slowly returning to all parts of Germany. While viewed as a great success of nature conservation by many, the return of the fish-eating vertebrate is also cause for conflict in some regions.</p>
+<p>The most intense of these conflicts is currently taking place in eastern Bavaria, in the traditional fish pond regions of Upper Franconia and the Upper Palatinate which are heavily affected by otter predation. For the year 2025, the Bavarian State Minstry of Food, Agriculture, Forestry and Tourism reports compensating losses due to confirmed otter predation with €2.25 million (StMELF 2025). In response to these losses, pond farming representatives are demanding permission for culling otters in fish farming areas which has set off a series of legal disputes between those in favor and those against otter culling. Starting in 2023, the Bavarian state government adopted exempting orders under species protection law and amended the hunting law to enable otter culling. Further, higher-level nature conservation authorities of Upper Franconia and the Upper Palatinate granted special permits for culling otters in 2023 and 2025. Environmental NGOs successfully sued against these permits and brought forward a motion for judicial review prohibiting the use of traps and night-vision technology in 2026, which was granted by the administrative court. For the time being and until a decision is reached in the main proceedings, hunting otters is prohibited. Over the years, the conflict has become highly politicized as a contentious issue in Bavarian state politics with regional stakeholders vocally criticizing the right of recognized NGO´s to bring legal action which is an important instrument of nongovernmental organizations to assert environmental protection. The debate has at this point attracted attention far beyond the region´s borders with stakeholders from other federal states demanding a &quot;Bavarian solution&quot; for otter conflicts in their respective region and questioning the high barriers for removing protected species from conflict areas. The situation has become a prime example of a human-wildlife conflict which is straining the relationships between environmental conservation and land users, many of whom contribute to nature conservation with their work as well. For this reason, this study aims to provide a differentiated understanding of the conflict, and to determine whether and where there is common ground among those involved that could facilitate conflict mitigation. Data was collected via 22 semi-structured interviews conducted with 26 individuals from key stakeholder groups between July and November 2025. The interviews were analyzed using qualitative structuring content analysis (Kuckartz &amp; Rädiker, 2024).</p>
+<h3>2. Study context</h3>
+<p>&gt;Study context</p>
+<h3>2.1. Eurasian otters in Germany</h3>
+<p>The Eurasian otter (Lutra lutra), a species native to Central Europe, was once a common habitant of the region that is now Germany. During the 20th century, hunting, poor water quality, and river fragmentation led to its extinction in most parts of Germany, with small populations remaining in the eastern regions of the country (Klenke et al., 2013; Roy et al., 2023). Since 1992 otters are included in the Habitat´s Directive of the European Union, which prohibits otter culling or disturbance (Habitats Directive 92/43/EEC, 1992). Because of the improved water quality and high protection status the German otter population is slowly recovering since the 1990s and spreading from east to west. This development is seen as a great success for river and otter conservation by nature conservationists who underline the importance of the apex predator for the health of the eco-system (Lee &amp; Luan, 2025).</p>
+<p>However, it has also caused concerns among those who fear damages due to predation from the mainly fish-eating otter. The emerging conflicts have so far been the subject of only a few research studies. For Saxony, Klenke et al. (2013) analyzed the successful resolution of this conflict, highlighting the unique conditions of the reunification period in Germany, the importance of early-on stakeholder engagement and the common ground across stakeholder groups which was an agreement upon the value of the pond landscapes. A more recent study on the perception of otters by professional pond owners in Upper Lusatia has revealed mixed opinions on the severity of otter damages (Rabe von Pappenheim, 2023). To our knowledge at this point there exists no socio-scientific case study analyzing the Bavarian conflict which could inform conflict resolution.</p>
+<h3>2.2. Study area</h3>
+<p>Small-scale pond landscapes began to emerge in Bavaria as early as the Middle Ages. Today, especially in the Upper Palatinate and Upper Franconia many east Bavarian regions are characterized by small, closely clustered ponds which are mainly used for recreational carp farming, with few pond owners engaging in semi-commercial and commercial pond farming. Carp ponds are man-made shallow, nutrient-rich water bodies that are cyclically filled and drained (Schwerdtner Máñez et al., 2025). The production of carp relies almost exclusively on natural food and the additional feeding of grains.</p>
+<p>Research finds that it has the least nutrient burdens to the environment compared to other food production sectors in Europe and that the environmental damage by pond farming is more than offset by the ecosystem services that ponds provide (Roy et al., 2020). Traditional Bavarian carp pond farming was included in the nationwide inventory on intangible cultural heritage in Germany in 2021. The report highlights the benefits of the traditional management practices for a biodiverse cultural landscape and sustainable development (Deutsche UNESCO-Kommission e.V., 2025). Oftentimes ponds are the last remaining near-natural standing bodies of water in the cultural landscape, which makes them invaluable habitats for amphibians, macrophytes and breeding birds (Schwerdtner Máñez et al., 2025). For this reason, a significant portion of carp pond farms have been designated as FFH, bird protection, or NATURA 2000 areas and are therefore often subject to specific management restrictions (Schmüdderich &amp; Lasner, 2017, p. 23).</p>
+<h3>3. Theory</h3>
+<p>&gt;Theory</p>
+<h3>3.1. Levels of Conflict (LoC)</h3>
+<p>The LoC approach builds on conflict theory and highlights the importance of acknowledging not only the context but also the underlying reasons of conflict (Madden &amp; McQuinn, 2014; Zimmermann et al., 2020; Zimmermann &amp; McQuinn, 2026). In line with the previously cited literature, LoC argues that conflicts seemingly revolving around material losses are often only symptoms of deep-rooted societal conflicts over non-negotiable social and psychological needs. The framework distinguishes three levels with increasing conflict intensity, which demand different strategies for conflict resolution, stating that conflict resolution is often not about what it seems: &quot;Conservation conflicts are usually not as much about seeking truth and justice as they are about reconciling deeply entrenched misunderstandings of each other and an us versus them mentality&quot; (Zimmermann &amp; McQuinn, 2026, p. 99). Conflicts on the first level &quot;dispute&quot; emerge between those who view the return of wildlife positively and those who fear material losses and have safety concerns. In cases where attempts to defuse disputes have proven unsuccessful, level one conflicts can turn into second level &quot;underlying conflicts&quot;, which additionally include frustrations over failed conflict resolution attempts. Similarly, unresolved level two conflicts can develop into &quot;identity-based&quot;, or third level conflicts. At this level, stakeholders perceive the conflict and those with opposing views as threatening to their values and identity. Conflicts on the third level can turn into real challenges for social cohesion because the feeling of being threatened by others involved can strengthen identification and cohesion with groups that share the same opinion and lead to a situation in which positions in a specific wildlife-related conflict are aligned with positions in other social conflicts. At this point, positions in the conflict and resistance to the position of &quot;others&quot; become an identity-forming element for the individual and the group that represents them in the conflict (Madden &amp; McQuinn, 2014; Zimmermann et al., 2020; Zimmermann &amp; McQuinn, 2026).</p>
+<p>Even though conflicts between different stakeholder groups on all levels involve the element of material loss, level two and three conflicts are not determined by them. Instead, they mainly revolve around the fear that others involved are threatening the above mentioned social and psychological needs. In order to correctly assess the level of conflict and adequate resolution strategy, Zimmermann et al. (2020; Zimmermann &amp; McQuinn, 2026) propose five key aspects that researchers should investigate: how interviewees describe the species, how they perceive the current situation with the species, how they perceive the history of conflict resolution, whether and how they are willing to contribute to conflict resolution and how they perceive other stakeholders involved.</p>
+<p>LoC highlights that the analysis and resolution of human wildlife conflict requires considering the relational dimension: Even though the eruption of conflict may be triggered by the (re)appearance of wildlife, it fundamentally revolves around disagreements between humans who hold opposing views on how to assess and handle the situation. A thorough analysis of a given conflict situation therefore requires the researcher to first look into the reasons why people hold different opinions in the conflict in the first place. Second, it requires an understanding of how people with differing viewpoints relate to each other. To this end, this study combines LoC with Societal Relations with Nature and Social Identity Theory.</p>
+<h3>3.2. Societal Relations with Nature (SRN)</h3>
+<p>The SRN framework proposes an understanding of nature as socially constructed, assuming that nature is not an objectively given entity but the result of relationships that exist between individuals, society and the physical world (Becker &amp; Jahn, 2006; Görg, 2004). This relational character is essential for understanding how people behave and develop their opinions towards the environment. Conflict resolution therefore needs to start from the proposition that there is not one version of nature that people live in or speak about. Berghöfer et al. (2010) operationalized SRN by analyzing three dimensions that determine people&#x27;s relationships to nature: Knowledgescapes, Interactions, and Identity. Knowledgescapes refers to the bodies of knowledge and modes of knowledge production that people refer to and trust, and the institutional arrangements that support or suppress these.</p>
+<p>Interactions describes the ways that people interact with the environment in material or non-material ways. Identity entails the emotional attachment that people have with the environment and the way in which nature is integrated into their self-image. Analyzing the three dimensions provides a &quot;comprehensive view of important factors underlying the different interests, opinions, attitudes and value attributions that stakeholders hold vis-à-vis the issue at stake&quot; (Berghöfer et al., 2022, p. 2). It can illuminate why some environmental conflicts seem irreconcilable but also where there is potential common ground to facilitate conflict resolution.</p>
+<h3>3.3. Social Identity Theory (SIT)</h3>
+<p>While both LoC and the SRN acknowledge the importance of identity, neither goes deeply into the question of how identity questions influence conflicts between actor groups and why identity conflicts are so difficult to reconcile. This perspective is added by Social Identity Theory. SIT states that one part of the self-image, the social identity, is determined by people´s belonging to social groups (Tajfel, 1974; Tajfel &amp; Turner, 1979 , 2004). A positive social identity develops when people perceive the groups they belong to (in-groups) to be recognized more highly than the groups that they are not a part of (outgroups). In opposite cases, in which people perceive their in-groups to be insufficiently recognized, they can experience identity threat (Babst et al., 2024; Jütersonke et al., 2026; Jütersonke &amp; Groß, 2023). As positive and stable social identities are one important base for self-esteem, the perception of identity threat is existential. It has been found to negatively influence social cohesion by weakening trust in others and in social institutions, to reduce solidarity and strengthen the feeling of being treated 6 unfairly (Babst et al., 2024; Jütersonke &amp; Groß, 2023). Empirical research on wildlife conflicts has integrated SIT and found group identification to be a powerful predictor of tolerance towards wildlife (Birdsong et al., 2024; Lute et al., 2014; Naughton-Treves et al., 2003), wildlife management and policy preferences (Bratton et al., 2024; Van Eeden et al., 2019) and highlighted the importance of acknowledging inter-group dynamics (Lute &amp; Gore, 2014 , 2018). The perception of not being treated as equals can consolidate distinctive group identities and lead stakeholders to defend their identities in ways which undermine cooperation and sustainable management decisions (Brown, 2000; Hornsey, 2008; Yeates et al., 2011): &quot;When a group perceives that its identity, values, or interests are not acknowledged, members may strengthen bonds within their group as a defensive response. Perceived lack of recognition can lead to negative perceptions of other groups […] Lack of recognition can drive groups to seek political or social change to assert their identity, potentially leading to fragmentations within society&quot; (Zimmermann &amp; McQuinn, 2026, p. 113).</p>
+<p>This section has outlined the advantage of blending the three approaches. LoC provides a clear analytical description, guiding questions for categorizing a human-wildlife conflict, and recommendations for conflict resolution. SRN explains why a particular human-wildlife conflict has reached a certain stage by highlighting how relationships with nature differ and where there might be common ground. Finally, SIT explicitly focusses on the relationships and dynamics between individuals and groups, highlighting the detrimental effects of a perceived lack of recognition. 4. Data and Method 4.1. Data collection Data was collected through 22 semi-structured interviews with 26 participants 1 . Participants included three scientists, six employees and volunteers of Bavarian and non-Bavarian nature conservation nongovernmental organizations (NGO), four representatives of Bavarian administrative bodies, one representative of a fishery association, ten either recreational or professional fish pond farmers from East Bavaria, and two politicians from the affected regions. Interviews lasted on average one hour.</p>
+<p>Four interviews were conducted in person in East Bavaria and 18 via Zoom. Prior to data collection, all participants were provided with detailed information about the study&#x27;s aims, voluntary participation, audio recording, and data processing procedures in accordance with the European Union General Data Protection Regulation (GDPR). Written informed consent was obtained from all interviewees prior to the interviews, including explicit permission to record, transcribe, anonymize, and analyze their interview data for scientific publication. All transcripts were pseudonymized immediately after transcription, and identifying details were removed to ensure participant confidentiality. The interview guide is available in the supplementary material (SM1a and SM1b). To maintain a natural 1 Four interviews were conducted as group interviews: two with two participants each, one with three and one with four participants. Three participants took part in two interviews.</p>
+<h3>Societal Relations with Nature</h3>
+<p>Where do different relationships with nature create common ground, where do they prevent cooperation?</p>
+<h3>Levels of Conflict</h3>
+<p>What is the conflict level?</p>
+<h3>Social Identity Theory</h3>
+<p>How do group relationships and lack of perceived recognition influence the situation?</p>
+<p>Why did the conflict reach this level?</p>
+<p>Why is the conflict so difficult to resolve?</p>
+<p>Knowledgescape -Interaction -Identity Ingroup -Outgroup -Recognition shape Bavarian otter conflict conversational flow questions were not asked in a strict order, but it was ensured that the core themes were addressed across all interviews.</p>
+<h3>4.2. Data Analysis</h3>
+<p>The interview material was analyzed using the structuring content analysis method described by Kuckartz and Rädiker (2024) and coded using Maxqda. The data material was structured through categories which were derived deductively from the conceptual frameworks or inductively from the material.</p>
+<p>Table 1: Overview of category system Main code Main code type Theory Attitudes towards otter Deductive LoC Perception of otter situation Deductive LoC Perception of social situation Inductive History of conflict resolution Deductive LoC Role in conflict resolution Deductive LoC Others Deductive LoC and SIT Interaction with nature Deductive SRN Knowledgescape Deductive SRN Identity Deductive SRN and SIT Recognition Deductive SIT</p>
+<p>In a second step, the material was categorized into more specific sub codes. These were either derived from the theories or from the interview material. LoC provides sub codes for assigning interview fragments to one of the three conflict levels. The SRN application of Berghöfer et al. differentiates the category interaction with nature in material and non-material interactions (2010; 2022). Material interactions refer to activities that involve direct, consumption-oriented contact with the natural environment (e.g. agriculture, fishery, hunting). Non-material or sensory interactions include observation, admiration, walking and many forms of scientific fieldwork (Berghöfer et al., 2022, p. 544). All other differentiations were derived from the interview material.</p>
+<h3>5. Results</h3>
+<p>The results are structured according to the themes of the three conceptual frameworks.</p>
+<p>One key finding cuts across categories: the incompatible attitudes towards otter culling. In particular fish pond owners and politicians, but also some representatives of the administration frame culling as an existential necessity and argue that without lethal management &quot;the otter will make this Tirschenreuth pond basin disappear&quot; (A001). In contrast, those who oppose otter culling consistently express that killing otters will not bring relief to the pond farmers due to new otters quickly moving into vacated territories unless a state of regional eradication would be reached: &quot;Then we would have the same problem which we had a hundred years ago, and we would wipe the population out again.&quot; (S001). The firmness with which respondents who oppose culling express their opinion indicates that otter culling for them presents a red line, or &quot;sacred value&quot; which is tied to their identity and deep seated values (Zimmermann &amp; McQuinn, 2026, p. 104).</p>
+<h3>5.1. Levels of Conflict (LoC)</h3>
+<p>The attitudes towards otters vary widely, ranging from strong dislike to sympathy, with some people holding a neutral stance. The most adverse descriptions of otters were found among fish pond owners.</p>
+<p>However, there is no clear pattern of dislike among them, with many of them expressing sympathy for otters, stating that their aim is not otter extinction but a way to keep otters away from ponds to continue pond farming. Neutral positions were most common among representatives of the administration. Most positive and partially adoring descriptions of otters were expressed from environmental NGO members and scientists who however also expressed more neutral positions referring to the ecological relevance of the species for the ecosystem.</p>
+<p>With respect to perception of the current situation, the different understanding of the questions between groups stands out. When asked about the current otter situation in Bavaria, fish pond owners, representatives of the administration, members of regional NGOs and politicians mostly refer to concrete material consequences of otter predation in the region. At the same time, non-regional NGO members and scientists mostly speak about otters in more abstract terms, referring to the state of the overall population in Germany, or in most cases referring to the legal dispute or the way that they perceive the social situation revolving around the conflict in Bavaria. As the responses do not refer to the same aspects, we differentiate perception of otter situation and perception of social situation. Most statements referring to the otter situation were made by representatives of the Bavarian administration and politics and by commercial and recreational pond owners. They describe the situation in dramatic terms, reporting economic losses due to otter predation that range between 60 to 90 percent in carp ponds. Further, they vividly describe the mental strain of seeing hurt and dying fish. The current situation leaves many of them with little hope for the future of both professional and recreational pond farming since the economic losses and psychological burden currently exceed the material gains and positive experiences connected to pond farming. As a result, many regional stakeholders fear that the pond landscape will eventually disappear. Especially fish pond owners, but also members of the administration and politicians express deep concern for the ecosystem that has evolved around the ponds, worried about the consequences of both otter predation as well as the abandonment of ponds. Some see otter predation not only as the main cause for fish loss but also for the decline in amphibians and water birds in the region.</p>
+<p>The severity of the economic consequences is not disputed by scientists and NGO members that are opposed to otter culling. However, stakeholders in this group doubt the effects of otter predation for amphibians and birds, stating that the decline of these species has other reasons. Further, this group highlights the overall poor conservation status of the otter in Germany which could easily go extinct again. This frame of reference regarding otter presence contrasts to that of regional stakeholders who refer to the widespread distribution of otters in the area.</p>
+<p>The perception of social situation entails participant´s perception of the societal context of the otter situation which includes information regarding the institutional arrangements. The institutional setting in Bavaria was mainly referred to by regional stakeholders. Many report that the shifting of responsibilities for otter management, now shared between the Bavarian Ministry of the Environment (StMUV) and the Bavarian Ministry for Agriculture (StMELF), has created additional tensions and, in some cases, inhibits constructive dialogue. Regarding the legal framework, several regional stakeholders strongly criticized the right of recognized environmental NGOs to bring representative actions. They argue that the lawsuits from NGOs from outside the region would prevent them from finding an adequate solution for the local otter situation. In contrast, those who oppose culling emphasize the urgency of legally preventing the implementation of otter culling anywhere to avoid spillover effects to other regions. All interview partners express some degree of frustration regarding the social situation, with many of them describing the situation as deadlocked.</p>
+<p>The history of conflict resolution is described by participants across stakeholder groups as a long, complicated and overall unsatisfactory process. Interestingly, the answers reveal a marked difference regarding the term &quot;conflict resolution&quot;. On the one hand, scientists and NGO members who oppose otter culling relate to finding ways to prevent culling and, in some cases, finding ways for fish pond owners and otters to coexist. Many of them describe their scientific work and engagement for otter protection and how it has influenced their past engagement with otters. On the other hand, conflict resolution for political representatives, representatives of the administration and pond owners in most cases refers to finding ways for enabling otter culling.</p>
+<p>The category one´s own role in conflict resolution includes whether conflict parties are willing to contribute to conflict resolution and change their behavior in a way that enables coexistence. Very few of the interviewees of any group express that they would be unwilling to work together or contribute to conflict resolution. Stakeholders from administration, science and NGOs highlight the importance of communication for conflict resolution. However, answers again reveal a partially different understanding of the question. For many of those in favor of otter culling, solving the conflict implies looking for ways to enable otter culling which includes putting in great efforts to set up a study looking into the effects of otter predation, fencing, non-lethal deterrence and otter culling, which has so far not come to fruition. Some explicitly stated that their motivation for engaging with those who are against culling is to convince them to refrain from lawsuits. Many opponents of otter culling reported a willingness to support conflict resolution but feared that they or their expertise would not be welcome in the affected regions because of their engagement in otter protection. While some NGO members that are against otter culling express their openness to think of solutions together with pond owners, others state that they do not see it as their role to provide solutions for the pond farming industry. Overall, true cooperation in the matter is critically challenged by the non-negotiability of otter culling from either side.</p>
+<p>Regarding the willingness to change behavior, three main options for co-existing with otters were brought forward by opponents of otter culling: Fencing, shifting to more extensive pond farming practices and compensating fish pond owners. While neither of these options were met with upright opposition by fish pond owners, also neither of them was seen as feasible and effective on a largescale. Though a seemingly simple solution, the interview material revealed the complexity of fencing when it comes to administrative hurdles, costs and potential side effects. Putting up and maintaining otter-proof fences is cost-and labor-intense which renders the measure economically unviable for commercial fish pond owners and almost impossible for recreational fish pond owners. Moreover, the visual impact of fencing was emphasized as well as the risks posed by fences for other species and the increased pressures of otter predation for the neighboring lakes and rivers. More extensive pond farming practices were not considered as an option either, since many of the affected ponds are already in nature conservation contract schemes which according to respondents´ reports does not prevent damages but even aggravates them. Finally, fish pond owners stated that the current compensation payments do not suffice to save traditional pond farming and the pond landscapes for several reasons. From a purely economic standpoint, compensation payments do not match the market price of full-grown carps and the unpredictable availability of fish turns away customers. In addition to that, the dependence on compensation payments makes the occupation unattractive to young professionals. This latter aspect also relates to the idea of fully compensating pond owners for their work, independent of their revenue from pond farming. This was met with mixed feelings, since respondents reported wanting to be paid for their work and not for putting fish in the ponds that otters might eat. This answer also taps into the aspect &quot;Identity&quot;, which is relevant for both SRN and SIT and will be discussed in the next Section.</p>
+<p>The description of others is structured according to the central line of conflict: the acceptability of otter culling. The frustration and emotional charge were palpable among representatives of politics and administration, but particularly high for fish pond owners among whom it was in some cases paired with bitterness. A common theme here is anger over the fact that people who are not from the region and who are not affected by otter predation have a say in the matter. The geographical distance of conservation activists was highlighted repeatedly and the wish was expressed that those from NGO´s that are leading the lawsuits should come visit the region and look at the ponds themselves to form a well-founded opinion. A common opinion expressed by pond owners was that conservation organizations know that otter predation will destroy the pond landscapes and overall be detrimental to nature conservation, but that they are acting on monetary interests. This anger spills over to the topic of nature conservation in general with some NGO members stating that the interest of pond owners in cooperating with nature conservation organizations was declining.</p>
+<p>All stakeholders in opposition to otter culling expressed sympathy with pond owners and many acknowledged that otter predation can pose a serious threat to the ponds. However, in a similar vein as the opposing group, some NGO members that are opposed to otter culling questioned the ecological contribution of pond farming, assuming that monetary interests are be the main reason for pond farmers to keep up their practice with ecological concerns being secondary.</p>
+<h3>Table 2: Levels of Conflict: Core aspects and patterns and illustrative quotes from interviews</h3>
+<p>Legend: Quotes were translated from German by the authors. Codes indicate stakeholder group of respondents: A = representative of administration, F = fish pond owner, N = NGO member, P = politician, S = scientist, R = representative of fishery association. Numbers are randomly assigned.</p>
+<p>[…] marks omissions.</p>
+<p>Core aspect and core pattern Quote Attitudes towards otters: Large variation, ranging from strong dislike to sympathy, with some neutral positions.</p>
+<p>P002: &quot;The only thing that comes to mind when I think of an otter is killer.&quot; A003: &quot;The otter deserves to live, just like all animals.&quot; N001: &quot;They remind you a bit of cheerful children, of cheeky little rascals.&quot; S001: &quot;Every member that is missing from this entire network makes the whole thing more unstable and that comes back to haunt us.&quot;</p>
+<p>Perception of current otter situation: Polarized views. Material and ecological losses and reports of regional widespread occurrence of otters versus reference to overall poor population status of otters in Germany and doubts about ecological damages due to otters.</p>
+<p>F001: &quot;We used to have what was by far the largest population of moor frogs in Bavaria […] Now you hardly ever see or hear any anymore, because young otters, in particular, love to eat amphibians.&quot;</p>
+<p>F002: &quot;Seeing injured fish that we cannot put out of their misery because we cannot get close enough. Seeing half-eaten fish -that is an extreme emotional burden.&quot; S002: &quot;I think we first need to start explaining to people that we don&#x27;t actually have that many otters.&quot;</p>
+<p>S003: &quot;Amphibians have plenty of other problems. I mean, the otter, it doesn&#x27;t eat that many amphibians.&quot;</p>
+<p>Perception of current social situation: Many respondents describe the social situation as deadlocked. Regional actors in favor of culling criticize changes in institutional responsibilities for otter management in Bavaria as well as right of recognized NGO´s to bring legal action. Those who are opposed to otter culling fear spillover effect and express grief over the tense situation.</p>
+<p>N005: &quot;I think the confusion over jurisdiction at the highest level was the main problem for a long time. […] another problem is, to some extent, the way politics works -where […] they quickly pass a regulation that everyone says -even if you don&#x27;t sue against it now -is impractical.&quot; P002: &quot;Either the right of recognized NGO´s to bring legal action is eliminated […] because it&#x27;s unacceptable that some otter conservation group from anywhere in Germany can file a lawsuit here […] or we lower this protection status so that the species can be managed appropriately […].&quot; S001: &quot;The reason I&#x27;m so strongly opposed to this is that I can see that, otherwise, this solution of culling will then spill over to all federal states.&quot; S003: &quot;I think it&#x27;s really bad that things are such a mess there, and I myself have no idea how to get things back on track.&quot; History of conflict resolution: Perceived as unsatisfactory by all respondents. Respondents differ strongly in their understanding of &quot;conflict resolution&quot;: attempts to enable otter culling versus attempts to prevent otter culling.</p>
+<p>F004: &quot;Well, an attempt at a solution would be to cull otters.&quot;</p>
+<p>F006: &quot;Solutions have always been sought, back and forth, but for me, it&#x27;s basically like this: someone comes, people talk, and nothing happens in this sector.&quot; S001: &quot;[…] I realize that if policymakers had pulled the right levers 15 or 20 years ago, a good solution could have been in place long ago. And I often find myself standing on the sidelines, shaking my head and thinking, &quot;Man, why are you guys just running after them like that?&quot; It&#x27;s not going to work, and you&#x27;re waiting and waiting and waiting to finally be allowed to shoot […] They&#x27;ll still be going around in circles 20 years from now, until all the pond owners have given up […] I just sit there and shake my head. And it&#x27;s really so unnecessary […].&quot;</p>
+<p>Own role in conflict resolution: Widespread reports of willingness to cooperate, however partially conditional on stance towards otter culling. None of the suggested options for adapting behavior are seen as feasible or effective by pond owners.</p>
+<p>A001: &quot;No lawsuits. In the end there needs to be the possibility for otter culling. That is the goal of everything.&quot;</p>
+<p>N003: &quot;I try to see problems from their perspective [the pond owners], of course, and try to find solutions, even though deep down I actually think, &quot;Why should it be my job to find solutions for you? It&#x27;s your job.&quot; And yet, I still try to think about it so I can contribute something.&quot;</p>
+<p>F001: &quot;It looks like crap. Because of the fence, birds can no longer get through either […] I find that a terrible thought. Before I fence in the ponds, we will give up the ponds.&quot;</p>
+<p>F006: &quot;We have many pond areas that are also part of our contract-based nature conservation program. We manage them extensively; we&#x27;ve created reed beds; we&#x27;ve done a lot of things there, working closely with nature conservation organizations for years […] But my goal is to get out of this program […] I&#x27;ll need to stock it with more fish so I can survive. I can&#x27;t manage it extensively anymore; we&#x27;ll switch to other methods and also try to control the reeds again.&quot;</p>
+<p>F002: &quot;And the problem is also... if my K2s [two-year-old carp] get eaten […] then I can throw as many bills into the pond as I want, but they just won&#x27;t turn into 3-year-olds. And if, in the third or fourth year, I tell my fishing associations, ´I can&#x27;t deliver´, well, then they might look for another supplier or switch to other species […] The compensation is nice, but it mostly just delays the industry&#x27;s demise. And it&#x27;s not an incentive for a young person to go into the fishing industry. It&#x27;s an incentive for a 60-year-old to hang on for a few more years.&quot; P002: &quot;If we talk for 3 hours and at the end I tell you: ´Listen, you&#x27;re not allowed to use any part of the conversation we just had, but don´t worry, […] you&#x27;ll be compensated for those 3 hours […] Would you be happy and satisfied then? That&#x27;s the question you just asked me […] at the end of the day, everyone wants to look back and be satisfied with their work. I&#x27;m not, and neither would you be.&quot;</p>
+<h3>Perception of others:</h3>
+<p>Depending on stakeholder groups ranging from hostility to empathy.</p>
+<p>F005: &quot;that&#x27;s exactly what I often find myself criticizing -the narrow-minded thinking of some specialists. I can&#x27;t put it any other way… that narrow-mindedness of fixating on one area and ignoring everything else. And I think that often happens in large organizations -like Environmental Action Germany […] and so on -when I show an otter, such a beautiful animal, and suggest that it might be hunted; that&#x27;s how I can generate donations.&quot; R001: &quot;How can a nature conservation organization still look at itself in the mirror with a clear conscience when it accepts that Red List species, the blue moor frog, protected duck species, and so on are all going to disappear, just because we&#x27;re only protecting the otter -as if they were wearing blinders, focusing exclusively on the otter.&quot; S003: &quot;I understand that. I&#x27;d love to help them, because I, too, love these pond landscapes. I&#x27;d love to help them, but I always have to tell them, &quot;Your approach probably won&#x27;t work.&quot; But I don&#x27;t have any other solution either.&quot; N001: &quot;I do not in the least deny the great cultural achievement of fish pond farming -not in the least. It is very important to me, and the people involved have expertise, skill, diligence, and a strong work ethic.&quot;</p>
+<h3>5.2. Societal Relationships with Nature (SRN)</h3>
+<p>The Interactions with nature category reveals that the vast majority of participants across stakeholder groups are engaged in non-material interactions, expressing their love for nature and their wish to preserve it. Material interactions with nature and specifically with otters are less common and mainly reported by pond owners, especially among those who live in the respective region with increased otter presence and those who engage in farming activities. For many of them the motivation to engage in material interactions with nature is deeply connected with non-material interactions, as it is their love for the pond landscapes and for being in nature which motivates them to keep up fish pond farming. Similarly, the admiration for nature and specifically otters is also motivating NGO members and scientists who oppose otter culling to put in efforts for otter protection.</p>
+<p>In both groups, the kind of interactions with nature of other stakeholder group are grounds for questioning their respective position in the conflict: While those who are in material interaction with nature question the opinions towards otter culling of those who are not; for some who are opposed to otter culling the material, consumption-oriented interactions of pond owners are cause to doubt their intentions and contributions regarding nature conservation.</p>
+<p>Analyzing the SRN category Knowledgescapes implied first, to look into the different modes of knowledge production that participants referred to. Here, three main patterns emerge which are knowledge through experience, scientific knowledge and knowledge through networking.</p>
+<p>Interviewees from politics, regional NGOs as well as pond owners highlight the need for acknowledging the experiential knowledge of those working in the area regarding otters and ponds for finding a solution in the conflict. Especially pond-owners criticize the high costs and long time periods necessary for producing scientific results while questioning the results of the studies, contrasting them with the knowledge they gather in their day to day doing. On the other side, the main focus of the interviewed researchers and those working in NGO´s that are opposed to otter culling lies on academic knowledge on otters. Still, many respondents in this group also rely strongly on experiential knowledge gathered through fieldwork or the direct observation of the species. However, knowledge on pond landscapes is scarce in this group. Representatives of the administration take a middle position, highlighting the need to include regional, experiential knowledge as well as relying on scientific data for formulating recommendations. Knowledge through networking was commonly referred to by respondents across stakeholder groups who emphasized the importance of their networks for staying informed.</p>
+<p>This highlights the importance of the personal dimension of Knowledgescapes, in particularly when it comes to whether stakeholders perceive the knowledge held by others to be trusted. This legitimacy of knowledge is an important point of contention between respondents since both main groups question the knowledge of the other group while expressing frustration over their own knowledge not 16 being respected. Partially, gaps in perception regarding aspects that are essential for the conflict can also be attributed to the fact that almost all interviewees state a need for better data, for example regarding the number of otters in Bavaria. While those in favor of culling argue that a favorable conservation status has been achieved in the region, those who are opposed to otter culling question this claim. Several interviewees, in particular strong proponents of otter culling, express frustration over a lack of data regarding the consequences of otter culling. Whether vacant territories would be filled immediately by new otters can at this point only be derived from the behavior of other species.</p>
+<p>Those in favor of otter culling express disbelief regarding the argument that otter culling would either not bring relief or lead to extinction, comparing the otter case to that of beavers, cormorants and other wild animals all of which are hunted in the region. This is answered by those who oppose otter culling with the differing population dynamics of the species as well as the overall small number of otters in Germany. This is one further example of a discrepant view between those who base their knowledge on direct interactions with the regional environment and otters, and those who are conducting fieldwork and are mainly relying on scientific data. Because of this lack of data more neutral interviewees also and even some of those who oppose otter culling would be open to conducting a closely monitored study on the effects of otter removal to have a data base as an argument for discussion.</p>
+<p>A further fundamental divergence concerns how the ecological nature and value of traditional carp ponds are assessed. Many of the interviewed fish pond owners, politicians and members of regional NGO´s and administration highlighted the species-appropriate husbandry of carps and further ecosystem services of the traditional ponds, speaking of the plants, insects, amphibians and water birds that live around and inside the ponds, including otters. The description of the ecological values of carp ponds went hand in hand with discussing the consequences of their abandonment which would according to this group in many cases imply the loss of waterbodies and their functions as habitats and for water retention. Some stakeholders reported cases in which ponds were actively converted to other types of agricultural land, like corn fields or woodlands. This trend was in conversations framed as being mainly due to the current otter predation and seen as more or less inevitable if the permission for otter culling was not granted. When this topic was brought up in interviews with scientists and NGO members who are opposed to otter culling, several counter arguments emerged. First, the ecological value of fish ponds was repeatedly called into question, with some stakeholders describing pond farming as factory farming. Second, it was pointed out that ponds as artificial water bodies are merely replacement habitats in lieu of riparian floodplains and the question was raised whether conservation efforts should not rather be put into restoring streams and rivers. Further, the argument was brought forward that nature would reclaim the abandoned areas and that something new would emerge from it.</p>
+<h3>Table 3: Societal Relations with Nature: Core aspects and patterns and illustrative quotes from interviews</h3>
+<p>Legend: Quotes were translated from German by the authors. Codes indicate stakeholder group of respondents: A = representative of administration, F = fish pond owner, N = NGO member, P = politician, S = scientist, R = representative of fishery association. Numbers are randomly assigned. […] marks omissions.</p>
+<h3>Core aspect and core pattern</h3>
+<p>Quote Interaction with nature: All respondents engage in non-material interactions with nature; material interactions are less common and include mainly pond farming, but also hunting. Material interactions with nature are grounds for (de)legitimizing positions of the respective other group in the conflict.</p>
+<p>A003: &quot;I actually think what unites us all is a deep love of nature, a deep love of being outdoors. The pond owner who wants to spend his evenings there shares this, as does the conservationist -they all simply love being outdoors and are deeply connected to nature. They may have different approaches, but this is truly something very significant that unites us all, and I think it holds a great deal of potential.&quot;</p>
+<p>F006: &quot;Try doing something like that yourself first: You drive out to a pond every day, take care of it all year round, put in the effort, spend your own money -and then in the fall, you go there and your money is gone…after two or three years, you&#x27;ll be saying exactly what I&#x27;m saying.&quot; N003: &quot;So my understanding is that the pond owners say they&#x27;re actively engaged in nature conservation […] But in the intensive pond areas I&#x27;ve seen, I haven&#x27;t seen any of the species they&#x27;re talking about. The only species I saw there were commercial fish.&quot; Knowledgescapes Modes of knowledge production: Main bodies of knowledge are experiential knowledge, scientific knowledge and knowledge through networking. Widespread feeling of not being recognized for the knowledge one holds as well as skepticism towards the knowledge of others.</p>
+<p>F001:&quot;[…] academic conservation and government conservation completely disregard the empirical, hands-on knowledge of people who are out at the pond every day -not just since yesterday, but for decades -and that then some […] young women who have just earned a college degree come along and tell a veteran fisherman who&#x27;s been at the pond every day for 50 years, &#x27;What you&#x27;re saying is irrelevant because it hasn&#x27;t been scientifically proven.&#x27;&quot; F005: &quot;[Scientists] had determined, I think, that there were five individuals in that area; they identified them genetically, and out of those five identified individuals, seven were killed on the road […] and that thing cost, I don&#x27;t know how much, 100,000.&quot; F004: &quot;And then the fish get nothing […] Then the politicians come along and say, &quot;Let&#x27;s just do another study &quot; […] it takes another year, it takes another two years. And we&#x27;re not getting any closer to solving the problem at all.&quot; S001: &quot;[…] and people act as if you&#x27;re just talking nonsense, or they simply don&#x27;t believe you. That really upsets me every single time.&quot; S003: &quot;I hear that all the time, too. There´s just more and more [otters]. […] I&#x27;ve said this before, to pond owners […] there probably won´t be more coming. The territories are full. [Pond owner answering]: &quot;I think it&#x27;s really bad that you are saying something like that. That&#x27;s not true at all.&quot; So I just said, &quot;Have you looked into this, or have I?&quot; I mean, how do you even know that? That&#x27;s just a gut feeling, this knowledge. And that&#x27;s dangerous.&quot;</p>
+<p>Need for further knowledge: Common theme across stakeholder groups, with focus on different aspects.</p>
+<p>A002: &quot;I think one problem from recent years is that for many aspects, we could not give concrete answers. Things like: how many otters are there in Bavaria, how many are there per administrative district, what are the population dynamics. These are precisely the issues that also led to an injunction stopping everything in court.&quot;</p>
+<p>A003: &quot;I think a differentiated approach is absolutely essential. There are pond systems that really cannot be fenced off, and they&#x27;re a true treasure as ecosystems. And if they&#x27;re abandoned and converted into a cornfield […] well, that would be truly regrettable. I&#x27;d like everyone to really take a nuanced look at each pond system on a case-by-case basis and consider what the best solution is here.&quot; Knowledge on otter culling: Fundamentally divergent views between stakeholder groups.</p>
+<p>A001: &quot;It&#x27;s the same with beavers, cormorants, and gray herons. There are culls everywhere. The animals are still around. They&#x27;re thriving.&quot; A003: &quot;[…] we cull deer to promote a forest adapted to climate change. Why should we cull deer but not otters, which are truly everywhere in this region -you find their excrements under every bridge, by every pond -in other words, they&#x27;re simply everywhere? Why should we be allowed to cull one species but not another?&quot; S002: &quot;Cormorants have a different population structure. They arrive in flocks of thousands. If I shoot a hundred of them, […] it doesn´t really affect the population. That means it&#x27;s much easier to get a culling permit for a species that has a much, much higher carrying capacity than for a species that&#x27;s very territorial -one that, with exception of the pond farming areas of course, has a very wide distribution, i.e. home range.&quot; S001: &quot;And I see a major risk: suppose 2 or 3 otters are shot here now -it won&#x27;t accomplish anything. Then I&#x27;ll just have to shoot 5, but that won&#x27;t help either. Then I&#x27;d have to shoot 10. Then next time I&#x27;d have to shoot 20, but I&#x27;d still have some left therethough eventually none would remain in the surrounding area. That&#x27;s when I&#x27;d actually be weakening the population. And I still wouldn&#x27;t have protected the fish in the actual pond area.&quot;</p>
+<p>Knowledge on ponds: Strongly polarized views on the ecological value of pond farming with some middle positions.</p>
+<p>F001: &quot;Nature is not being exploited here -rather, an aquatic habitat is provided for nature, as a side benefit, carp are also raised.</p>
+<p>[…] We use very, very traditional methods; all our ponds are part of the Bavarian Cultural Landscape Program. For a fish that&#x27;s marketed … we provide a minimum of 25 square meters of living space. We feed them exclusively local grains and legumes, no commercial feed. We don&#x27;t use any medications. We also tolerate a certain degree of silting up […] and these areas where water meets land are of vital importance for nature, for biodiversity, and for many aquatic organisms, including plants, amphibians, and birds.&quot; F002: &quot;Well, it has to be said that once the ponds are taken out of use, they can&#x27;t be restored very quickly. […] it was found that the ponds that were no longer being managed had seen a total decline in biodiversity. And then, using taxpayer money -specifically nature conservation funds -they were reactivated with scientific monitoring, and the populations of mammals, waterfowl, and amphibians have risen dramatically again after they were returned to traditional management practices.&quot; A002: &quot;Because these ecosystems are, of course, valuable to many species groups, but this is, of course, an extremely extensive pond, and then there&#x27;s this continuum leading to very intensive ponds -so we need to conduct a study or review existing studies that show how many valuable species, for example, are still present in an intensive pond. But fundamentally, I&#x27;m convinced that these are important elements of our cultural landscape.&quot; S002: &quot;So the first thing that really comes to mind is those ponds over there. I thought they were ridiculous -I mean, that&#x27;s not really a pond; it&#x27;s just a hole filled with water with fish swimming in it. That&#x27;s factory farming.&quot; N002: &quot;[…] when nature reclaims these ponds, that is a natural process, and new habitats will emerge.&quot;</p>
+<h3>5.3 Social Identity Theory</h3>
+<p>Characteristic for identity with relation to nature is the admiration for nature which inspires the work and engagement of interviewees across stakeholder groups. Fish pond owners, politicians, NGO workers, most representatives of the administration and scientists alike share personal insights into how nature influences them and has influenced them for many years, in some cases since childhood.</p>
+<p>Fish pond owners share a deep emotional attachment to the ponds, describe the connection between family and pond farming and the admiration of the beauty of the pond landscape. This strong affectedness by nature and emotional attachment is shared with those who want to prevent otter culling, many of whom express their decade-long fascination and gratefulness for the recovery of the otter population.</p>
+<p>The perception of a lack of recognition appeared many times throughout the interviews. Especially pond owners, the representative of a fishery associations and NGO members who are at the center of the conflict expressed feeling misunderstood and disrespected. This in particular related to the knowledge regarding otter predation and otter culling as well as for their contributions to environmental protection. Scientists in opposition of otter culling expressed frustration over the fact that their knowledge on the subject matter was not heard and the validity of their data was called into question. At the same time, fish pond owners felt disrespected that their knowledge is not considered because it does not satisfy scientific standards. Regarding the contribution to nature conservation, pond owners do not feel recognized for the positive ecological impact of their work and for the ecosystem services that pond farming provides. The perception that non-regional NGOs have the right to interfere in the matter aggravates the feeling of being disrespected. At the same time, members involved in the lawsuits against otter culling feel attacked and misunderstood.</p>
+<p>People across stakeholder groups report that they receive the blame for the actions of others, because people do not differentiate between individual positions but perceive them as representatives of larger groups. For example, NGO members who are not explicitly opposed to otter culling experience a lack in recognition from those in favor of otter culling because these do not perceive them as individuals but as representatives of nature conservation and therefore otter conservation. They report that this blame puts a strain on the relationships between them and the pond owners and also the general public in the region, which complicates their work for environmental protection. In a similar vein a scientist shares that because of their educational background and research focus they are quickly put in a specific &quot;drawer&quot; which discredits their opinion from the beginning.</p>
+<h3>Table 3: Social Identity Theory: Core aspects and patterns and illustrative quotes from interviews</h3>
+<p>Legend: Quotes were translated from German by the authors. Codes indicate stakeholder group of respondents: A = representative of administration, F = fish pond owner, N = NGO member, P = politician, S = scientist, R = representative of fishery association. Numbers are randomly assigned. […] marks omissions.</p>
+<p>Identity: Position in the conflict and assumed consequences otter culling are intertwined with identities across stakeholder groups.</p>
+<p>F009: &quot;I am now over 50 years old […] as a seven year old child I always went with them to harvest the fish and that was the greatest thing for me […] and it was always mine and my father´s dream to have ponds and we dug out the ponds 30 years ago and that means a lot for me, because on the day that we first dammed the pond, my goddaughter was born, and well, that is also a sign for me, that I am attached to the ponds.&quot; R001: &quot;Well, at that point you can no longer make sense of the world […] not as a lobbyist for the pond owners or as a pond owner yourself, but as a person who hopes that their descendants will find a natural environment similar to the one I have been able to experience.&quot; S001: &quot;I have children, I have grandchildren. I´d really rather not have to tell them: back in the day, when there were still otters, have a look at this picture.&quot; N001: &quot;I would describe myself as involved [in the otter situation], these seven years now, in which I first with great joy, with truly the greatest joy, this otter pair […] Seven years ago, so at 65, I said to my wife: now at my age, such a gift has been bestowed upon me -that right on my doorstep there is an otter mother with 2 young ones.&quot;</p>
+<p>Recognition: Perceived lack of recognition is widespread among respondents.</p>
+<p>F001: &quot;[…] they [the NGOs] are suing, [stating] that the poor otter, which has finally settled back in, is now suddenly being hounded by the evil pond owners and stupid country folks -that is a portrayal, that is obviously nonsense and completely degrading for us.&quot;</p>
+<p>F009: &quot;I want to give something back, too, but people overlook the fact that a pond owner is also part of nature conservation, and that a pond owner has his own problems and then voices them.&quot; S001: &quot;I notice the scientists who are always waving from the sidelines, as if to say, &quot;Hey, look -we have our data and the arguments that stem from it&quot; but nobody wants to listen to us.&quot; N006: &quot;I would hope that the pond owners, too, would understand that we didn&#x27;t set out to destroy carp pond farming -because that&#x27;s how it&#x27;s sometimes perceived or portrayed -[…] but that there are these findings in behavioral biology and population ecology that guide our actions, and of course a few legal frameworks that we&#x27;ve fought hard to secure for nature conservation.&quot;</p>
+<h3>6. Discussion</h3>
+<p>The discussion of the results is structured along the conceptual frameworks and related research questions.</p>
+<h3>6.1. Levels of Conflict</h3>
+<p>Overall, the conflict revolving around the recovery of the otter population in Bavaria has all signs of a level three conflict, or identity conflict, in which positions in the conflict are deeply connected to the self-image of respondents as well as their fundamental needs and values, which makes it particularly difficult to resolve. First, even though attitudes towards otters are not unanimously hostile among those in favor of otter culling, many stakeholders in this group prefer the removal of otters because they describe the species as detrimental for the pond landscape and nature in general. At the same time, those who are against otter culling are just as firm in their opinions, highlighting the positive impact of otters for the ecosystem as well as the protection status of the species. Even though very few participants express clear hostility towards the species, as LoC would predict for a level three conflict, the diametrically opposed positions on the ecological role of otters and the acceptability of culling them point to a deeply entrenched conflict.</p>
+<p>Second, the way in which stakeholder describe the current situation shows that both main groups differ strongly in their focus and perception. While those in favor of otter culling describe concrete, material consequences of the otter situation in the region, those in opposition of otter culling rather refer to the social situation shaping the conflict. However, in both understandings the situation is perceived as very difficult and burdensome, with emotions ranging from anger to grief. The threat of both otter predation as well as otter culling is perceived as existentially dangerous: Interviewees from both main groups fear that it could cause either the destruction of the pond landscape or the eradication of the otter population. For satisfying the criteria of a level three conflict, the danger posed by the species would have to be perceived as a threat to the participants´ way of life. While this perception of existential threat certainly applies to pond owners, and as such is confirmed by representatives of politics and the administration, when understood literally, this does not apply to those who are against otter culling. However, the possibility of otter culling for them poses a serious threat to the values and convictions underlying both their voluntary and professional work. Against this background, the description of the current situation fits the characterization of a level three conflict.</p>
+<p>The category history of conflict resolution similarly reveals fundamental differences between the two main groups. While those who favor otter culling in many cases understand conflict resolution as synonymous to the attempts of getting legal permissions for removing otters, many of those who are against it describe the attempts of trying to stop permissions and to find ways for solving the conflict which exclude culling. These different interpretations notwithstanding, almost all interviewees agree in describing the process as unsatisfactory and, in some cases, completely useless. Combined with the perception that others are standing in the way of successful conflict resolution, this is one further indicator that the situation has reached the state of a level three conflict.</p>
+<p>The role in conflict also indicates a level three conflict. While the reported willingness to cooperate and work on finding a resolution for the conflict is high, the non-negotiability of otter culling as a necessary condition for both sides makes dialogue difficult. Regarding the willingness to adapt their behavior, fish pond owners, representatives of politics and administration do not express outright opposition towards fencing or more extensive pond farming practices. Nonetheless, they do not see large-scale fencing as feasible or desirable and report that more extensive pond farming practices are also no remedy to the situation. The potential of compensation payments is also perceived to be limited.</p>
+<p>Among those who oppose otter culling, there is willingness to contribute their expertise for finding a solution that excludes culling. However, most of them express not feeling welcome in the region and several state that they do not see it as their role in the conflict to find a solution for the pond farmers.</p>
+<p>Overall, the current reluctance to change the either pro-or con-stance on otter culling is most likely to hinder coordinated efforts to conflict resolution.</p>
+<p>The description of others reveals a mixed picture, ranging from open hostility over neutrality to empathy, and does not fit neatly into one conflict level. The most negative characterizations are voiced among pond owners describing NGOs that sued against otter culling as lacking knowledge and acting out of self-interest, either for financial or status reasons. This assumption of dishonest intentions is also voiced by some representatives of the administration and politics. Within this group, there is also criticism directed at scientists who oppose culling, calling the legitimacy of their results into question.</p>
+<p>The opinions that are voiced in this group carry all the signs of a level three conflict in which interviewees show hostility towards the intention of others and feel that their identity is not sufficiently recognized. Scientists and NGO members who oppose culling however, in all cases express sympathy with pond owners (which, however, varies in extent) and refrain from personal attacks. The description of others therefore overall remains ambiguous, and does not fit into one conflict category.</p>
+<h3>6.2. Societal Relations with Nature (SRN)</h3>
+<p>Regarding Knowledgescapes, what stands out is the wish for further data. This lack of reliable data is likely to contribute strongly to the conflict, since many basic questions regarding the otter distribution in Bavaria, the effects of otter predation and the effects of ponds and their abandonment remain unresolved. However, stakeholders across groups also express doubt about the validity of some of the methods with which either scientific or experiential data was gathered and the information that was shared so far. This finding highlights the importance of personal networks and points in the direction that Knowledgescape cannot be separated from the relationships between stakeholders which will be addressed by SIT. Fish pond owners, NGO members and scientists feel challenged for their knowledge, while simultaneously doubting the information that is presented by other groups. In particular, there is a marked dichotomy between experiential knowledge and scientific knowledge. It reflects the differences regarding the interactions that people have with nature: While those who engage in material interactions rely mainly on experiential knowledge, those who exclusively engage in nonmaterial interactions are more likely to refer to scientific knowledge. The fact that neither of the groups feel that their knowledge is wanted or trusted makes constructive dialogue difficult which contributes significantly to the escalation of the conflict. A further aspect is the different understanding of nature and one´s place in it. For those who favor otter culling, nature in its current state needs to be shaped through human activities and wildlife needs to be managed in order not to destroy the eco-system.</p>
+<p>For those who oppose otter culling, humans should rather reduce their interference with nature regarding wildlife and direct their efforts on restoring nature to the state it was in before land was cultivated.</p>
+<p>Regarding interaction with nature, what stands out is that interviewees across stakeholder groups engage in non-material interactions and share an admiration for nature, want to be outdoors and have a keen interest in preserving nature. All participants understand their engagement in the conflict revolving around the otter as part of nature conservation, either through trying to preserve the pond landscapes or supporting the recovery of the otter population. Non-material interactions are intertwined with the material interactions of the pond owners&#x27; production-oriented activities, as they are an important motivation for continuing them. The shared importance of engaging in non-material interactions with nature could be the foundation for cooperation in the matter. However, the different perceptions on what counts as nature conservation practices also makes solving the conflict more challenging. If one were simply speaking about a loss in income, conflict resolution would be relatively easy. In this case, however, both main parties feel that a deeply meaningful part of their interaction with nature is threatened by the other group.</p>
+<p>These observations provide a good starting point for discussing the third aspect of SRN, which is identity in relation to nature. This intersects with the results based on Social Identity Theory (SIT).</p>
+<h3>6.3. Societal Relations with Nature and Social Identity Theory</h3>
+<p>The answers that relate to the identity aspect are the most intense segments of the interview material, revealing the deep emotional attachment that especially fish pond owners, NGO members and scientists have with nature. In many cases, the connection to either the pond landscape or the otter goes back a long time and the descriptions are often intertwined with personal family anecdotes. The palpable sense of significance is directly connected to the personal and professional involvement in the conflict which some stakeholders understand to be their contribution for a future worth living. The fact that those who are most strongly in favor as well as those who are against otter culling feel that this meaningful and identity-forming aspect is under threat by the actions of the other group is what ultimately makes the conflict an identity, or level three conflict.</p>
+<p>Following SIT, the conflict intensity is increased by group identification, which oftentimes comes with a distinction to the outgroup. One finding that stands out in this regard is the frustration of many of those who are in favor of otter culling and especially fish pond owners regarding the fact that people who are not from the region have a say in the matter. This sentiment is perceived by the non-regional actors and causes them to keep their distance from the local situation, apart from engaging in lawsuits.</p>
+<p>Secondly, the interview material reveals that the perception of having one´s social identity threatened contributes to the general perception of nature conservation organizations being hostile. This complicates cooperation also regarding matters beyond the otter topic. Again, this is perceived by scientists and NGO members who oppose culling and halts conversation across stakeholder groups.</p>
+<p>Among those who oppose otter culling, there is in some cases a uniform and partially critical portrayal of pond owners. However, there is no consistent pattern of depreciation as some pond owners assume. Taken together, the findings of this paragraph show that in-group identification and out-group distinction are asymmetrically strong across stakeholder groups. This corresponds to the earlier result that feelings of animosity are more prevalent among those who want otter culling than those who oppose it.</p>
+<p>Further group categorizations from the interviews reveal how the positions in the conflict connect to other societal dividing lines. Respondents from the pond regions repeatedly refer to &quot;those in the city&quot;, who are allegedly disconnected from nature, which point to a rural-urban divide within society. Also, as discussed earlier, the answers show a tension between groups engaged in academic and nonacademic knowledge production. Finally, the frustration of those who are in favor of otter culling leads to the demand to abolish the right of recognized NGO´s to bring legal action. This connection between the conflict position and wider societal topics points to the potentially explosive power of a conflict that at first glance looks limited in scope and region-specific.</p>
+<p>Another indicator supporting the categorization and shedding light on the conflict dynamics is the perceived lack of recognition. According to SIT, this perception of the group one belongs to as not being recognized has negative consequences for the self-image which is likely to provoke negative reactions and can ultimately weaken social cohesion. Those in favor of otter removal feel that their grievances are not taken seriously and that their expertise is not trusted. What further adds to the perception of not being respected is the fact that they feel that people who are not from the region and are not affected by the situation are telling them what to do. On the other hand, those who are against otter culling feel that they are put in a specific category and as such misunderstood and neither welcomed nor trusted. 6.4. Discussion on the integrated framework for conflict analysis Taken together, the results of the analysis show why a synthesis of the three frameworks can help understand the conflict better. Varying descriptions of otters as well as the perception of the current situation (LoC) cannot be understood without looking into the differing interactions that people have with nature (SRN). The importance of non-material interactions with nature explain the active participation of the interviewees in the conflict and the strength with which they defend their position.</p>
+<p>Further, the interactions that people have with nature (SRN) and the relationships they have with other groups (SIT) help explain which knowledge they trust (SRN): Material interactions with the natural environment increase the reliance on experiential knowledge and the perception of being respected by others influences which networks are trusted. Furthermore, the difficulty of solving a level three conflict (LoC) can only be understood when taking the deep emotional attachment to nature and the important role it plays for the respondents´ self-image into account (SRN). The negative description of others (LoC) is closely related to the perception of identity threat (SIT) through other groups´ interactions with nature (SRN) and the perception of being disrespected (SIT). This perception of disrespect is common, especially with regards to the knowledge about and interactions with nature (SRN). In addition, the differentiation to the outgroup (SIT) is connected to the negative descriptions of others (LoC). In cases in which the perception of being under threat by a unified outgroup is less strong, the description of said outgroup is less stereotypical and negative (SIT). These inter-group dynamics then affect the willingness to cooperate in conflict resolution (LoC). 6.5. Ways forward for conflict resolution</p>
+<p>The reported results are consistent with what many papers have pointed out before: That the true conflict is not between wildlife and people but between groups who see their needs and values to be under threat by those who hold opposing opinions (Dickman, 2010; Madden &amp; McQuinn, 2014; Zimmermann et al., 2020). As a level three, or identity conflict, it revolves around deeply held beliefs and values and is connected to the self-image of many respondents, which makes it particularly difficult to resolve (Zimmermann &amp; McQuinn, 2026). It is characterized by entrenched positions on the acceptability of otter culling, the common perception of being disrespected and, in part, by negative stereotypes of the other &quot;side&quot;, all of which hinder cooperation. Identity conflicts warrant close attention, since they come with intra-and intergroup dynamics that have the potential to damage social cohesion (Tajfel, 1974; Tajfel &amp; Turner, 1979 , 2004). The literature suggests that a level three conflict requires a reconciliation process which creates the space for those involved to see the issues and everyone involved from a different side (Fischer, 2011). A good starting point for reconciliation can be a shared reflection on the common ground which makes the matter so relevant for stakeholders to begin with (Zimmermann &amp; McQuinn, 2026). Relating to this, one of the most interesting findings of this study is that the common denominator between the two main groups is also what makes this conflict so challenging -the great love for nature and the wish to protect it from the perceived threat through others. A suggestion for conflict resolution would be to create a space for dialogue in which stakeholders get to gather a deeper understanding of the relevance that nature has for all of them, notwithstanding the different foci and understandings of nature that the analysis has revealed. Even though the potential of such a process is likely limited because of otter culling being a non-negotiable, &quot;sacred value&quot; (Zimmermann &amp; McQuinn, 2026, p. 104) this should not discourage facilitators from encouraging exchange but to handle the subject matter sensitively. Most promising in this regard would be an in-person process in which the &quot;deeply entrenched misunderstandings of each other and an us versus them mentality&quot; can be overcome (Zimmermann &amp; McQuinn, 2026, p. 99). Preferably, this would include visiting the pond landscapes at the heart of the conflict, whose ecosystem services are subject of a polarized debate which contributes to conflict escalation. The potential of personal exchange in the affected regions is also suggested by the repeated frustration expressed among Bavarian stakeholders who feel they have to endure the interference of people who they perceive as never having been to the region and as not caring about their problems. In general, the material reveals many prejudices against the supposedly &quot;other&quot; side, which could at least be mitigated through a personal and mediated exchange process. Further, addressing the commonly reported lack of data in a joint study could also be a promising endeavor for bridging gaps between the groups that at this point show high levels of distrust in the knowledge of others and express the wish for their knowledge to be recognized. Any attempt at conflict resolution will require that the deeply relevant and personal relationships with nature are taken seriously, even if the approaches to nature conservation do not match.</p>
+<h3>6.6. Limitations</h3>
+<p>A first limitation is the positionality of the interviewer and authors as employees of the Otterland project, which is led by the NGO Environmental Action Germany (DUH) which is one important conflict party. It cannot be ruled out that the interviewer´s questions or the answers she received might have been biased. Further, a study based on the answers of 26 respondents cannot claim to be representative. Even though the response rate was high, some requests for interviews were rejected which might have created a distorted sample. While this study has provided the space for different voices to be heard, it can only report on what has been said and not on the dynamics that could potentially be observed between stakeholders in a face-to-face setting. It would be promising for future research to set up focus groups to analyze the dynamics between stakeholders in an in-person setting in which respondents can answer directly to the opinions of others. This, if conducted competently, could also be a first step towards conflict resolution. One methodological aspect that needs to be mentioned is that the willingness to adapt one´s behavior to enable coexistence which is one part of the LoC categorization was not directly asked for but derived from the interview material.</p>
+<h3>7. Conclusion</h3>
+<p>This study found that the conflict revolving around the recovery of the otter population in Bavaria is a level three, or identity conflict. The synthesis of LoC, SRN and SIT allowed a detailed look into the conflicting positions and conflict dynamics, underlining that the relationships that people have with nature and each other are highly important for understanding so called human-wildlife conflicts.</p>
+<p>Connecting the three frameworks and applying them to a specific case study is one of the major contributions of the study. Further, there is to our knowledge no other interview-based study on the otter-pond farming conflict in Germany. In light of the Germany-wide recovery of the otter population it is necessary that a dialogue is started between those involved in otter protection and those who feel threatened by it. This is all the truer since the study shows that conflict escalation on one specific topic can have detrimental consequences for general cooperation in the interest of environmental protection. In addition to that, the relevance of identity and recognition for the conflict dynamics in this case study are likely to also be fundamental to further societal struggles which implies that lessons learnt from the conflict surrounding the recovery of the otter population could be transferred to other social issues.</p>
+<h3>Data Availability Statement</h3>
+<p>The qualitative interview data generated and analyzed during this study are not publicly available due to privacy and ethical restrictions. Participants only consented to the processing of their data by the research team and the publication of anonymized excerpts, and full transcripts cannot be shared without risking the re-identification of interviewees.</p>
+<h3>References</h3>
+<p>Babst, A., Groß, M., &amp; Lang, V. (2024). Rise of Populism: Identity Threats as an Explanation in Relation With Deprivation and Cultural Fear. Political Research Quarterly, 77(3), 805-820. https://doi.org/10.1177/10659129241246213</p>
+<p>Bavarian State Ministry of Food, Agriculture, Forestry and Tourism. (2025). Bayern zahlt Rekordsumme für Fischotterschäden-Bayerisches Staatsministerium für Ernährung, Landwirtschaft, Forsten und Tourismus. https://www.stmelf.bayern.de/service/presse/pm/2025/bayern-zahlt-rekordsumme-fuer- fischotterschaeden/index.html</p>
+<p>Becker, E., &amp; Jahn, T. (2006). Soziale Ökologie: Grundzüge einer Wissenschaft von den gesellschaftlichen Naturverhältnissen. Campus Verl.</p>
+<p>Berghoefer, U., Rozzi, R., &amp; Jax, K. (2010). Many Eyes on Nature: Diverse Perspectives in the Cape Horn Biosphere Reserve and Their Relevance for Conservation. Ecology and Society, 15(1), art18. https://doi.org/10.5751/ES-03316-150118</p>
+<p>Berghöfer, U., Rode, J., Jax, K., Förster, J., Berghöfer, A., &amp; Wittmer, H. (2022). &#x27;Societal Relationships with Nature&#x27;: A framework for understanding nature-related conflicts and multiple values. People and Nature, 4(2), 534-548. https://doi.org/10.1002/pan3.10305</p>
+<p>Birdsong, M. H., Metcalf, A. L., Metcalf, E. C., Nesbitt, H. K., &amp; Gude, J. A. (2024). The influence of social identity on attitudes toward wildlife. Conservation Biology, 38(4), e14243. https://doi.org/10.1111/cobi.14243</p>
+<p>Bratton, R., Dowling-Guyer, S., Vaske, J., &amp; Jackman, J. (2024). Seals, sharks, and social identity: Ocean management preferences and priorities. Frontiers in Conservation Science, 5, 1390680. https://doi.org/10.3389/fcosc.2024.1390680</p>
+<p>Brown, R. (2000). Social identity theory: Past achievements, current problems and future challenges. European Journal of Social Psychology, 30(6), 745-778. https://doi.org/10.1002/1099-0992(200011/12)30:6&lt;745::AID-EJSP24&gt;3.0.CO;2-O</p>
+<p>Deutsche UNESCO-Kommission e.V. (Ed.). (2025). Bundesweites Verzeichnis Immaterielles Kulturerbe 2025. Deutsche UNESCO-Kommission e.V. https://unesco.de</p>
+<p>Dickman, A. J. (2010). Complexities of conflict: The importance of considering social factors for effectively resolving human-wildlife conflict. Animal Conservation, 13(5), 458-466. https://doi.org/10.1111/j.1469-1795.2010.00368.x</p>
+<p>Fischer, M. (2011). Transitional Justice and Reconciliation: Theory and Practice. In B. Austin, M. Fischer, &amp; H. J. Giessmann (Eds.), Advancing Conflict Transformation: The Berghof Handbook II (pp. 405-430). Barbara Budrich Publishers. https://doi.org/10.15496/publikation-118230</p>
+<p>Görg, C. (2004). The construction of societal relationships with nature. Poiesis &amp; Praxis, 3(1-2), 22- 36. https://doi.org/10.1007/s10202-004-0066-5</p>
+<p>Habitats Directive 92/43/EEC, Pub. L. No. 92/43/EEC, L 206 Official Journal of the European Communities 7 (1992). europa.eu</p>
+<p>Hodgson, I. D., Redpath, S. M., Sandström, C., &amp; Biggs, D. (2020). Human-Wildlife Conflicts. Luc Hoffmann Institute.</p>
+<p>Hornsey, M. J. (2008). Social Identity Theory and Self-categorization Theory: A Historical Review. Social and Personality Psychology Compass, 2(1), 204-222. https://doi.org/10.1111/j.1751-9004.2007.00066.x</p>
+<p>Jütersonke, S., &amp; Groß, M. (2023). The Effect of Social Recognition on Support for Climate Change Mitigation Measures. Sustainability, 15(23), 16486. https://doi.org/10.3390/su152316486</p>
+<p>Jütersonke, S., Groß, M., &amp; Lang, V. (2026). Der Zusammenhang zwischen wahrgenommener Geschlechteridentitätsbedrohung und einer ablehnenden Haltung zu &quot;politisch korrekter&quot; Sprache. Zeitschrift Für Soziologie. https://doi.org/10.1515/zfsoz-2026-3016</p>
+<p>Klenke, R., Ring, I., Máñez, K. S., Habighorst, R., Weiss, V., Wittmer, H., Gruber, B., Lampa, S., &amp; Henle, K. (2013). Otters in Saxony: A Story of Successful Conflict Resolution. In R. A. Klenke, I. Ring, A. Kranz, N. Jepsen, F. Rauschmayer, &amp; K. Henle (Eds.), Human-Wildlife Conflicts in Europe (pp. 107-140). Springer Berlin Heidelberg. https://doi.org/10.1007/978-3-540-34789-7_6</p>
+<p>Kuckartz, U., &amp; Rädiker, S. (2024). Qualitative Inhaltsanalyse. Methoden, Praxis, Umsetzung mit Software und künstlicher Intelligenz (6. Auflage). Juventa Verlag.</p>
+<p>Lee, C., &amp; Luan, X. (2025). A Review on Eurasian Otters in Urban Areas: Principles for the Enhancement of Biodiversity. Diversity, 17(5), 356. https://doi.org/10.3390/d17050356</p>
+<p>Lute, M. L., Bump, A., &amp; Gore, M. L. (2014). Identity-Driven Differences in Stakeholder Concerns about Hunting Wolves. PLoS ONE, 9(12), e114460. https://doi.org/10.1371/journal.pone.0114460</p>
+<p>Lute, M. L., &amp; Gore, M. L. (2014). Stewardship as a Path to Cooperation? Exploring the Role of Identity in Intergroup Conflict Among Michigan Wolf Stakeholders. Human Dimensions of Wildlife, 19(3), 267-279. https://doi.org/10.1080/10871209.2014.888600</p>
+<p>Lute, M. L., &amp; Gore, M. L. (2018). Challenging the false dichotomy of Us vs. Them. In T. Hovardas (Ed.), Large Carnivore Conservation and Management: Human Dimensions (1st ed.). Routledge. https://doi.org/10.4324/9781315175454</p>
+<p>Madden, F., &amp; McQuinn, B. (2014). Conservation&#x27;s blind spot: The case for conflict transformation in wildlife conservation. Biological Conservation, 178, 97-106. https://doi.org/10.1016/j.biocon.2014.07.015</p>
+<p>Naughton-Treves, L., Grossberg, R., &amp; Treves, A. (2003). Paying for Tolerance: Rural Citizens&#x27; Attitudes toward Wolf Depredation and Compensation. Conservation Biology, 17(6), 1500- 1511. https://doi.org/10.1111/j.1523-1739.2003.00060.x</p>
+<p>Rabe von Pappenheim, C. (2023). Teichwirtschaft und geschützte Arten: Abwehr und Ausgleich von Schäden in Brandenburg und Sachsen. [Master thesis]. TUD Dresden University of Technology, International Institute (IHI) Zittau.</p>
+<p>Roy, A., Krüger, H.-H., &amp; Schmalz, M. (2023). Management in wesentlichen Konfliktfeldern um den Fischotter -Übersicht zum aktuellen Wissensstand. In C. C. Voigt (Ed.), Evidenzbasiertes Wildtiermanagement (pp. 127-147). Springer Berlin Heidelberg. https://doi.org/10.1007/978-3-662-65745-4_6</p>
+<p>Roy, K., Vrba, J., Kaushik, S. J., &amp; Mraz, J. (2020). Nutrient footprint and ecosystem services of carp production in European fishponds in contrast to EU crop and livestock sectors. Journal of Cleaner Production, 270, 122268. https://doi.org/10.1016/j.jclepro.2020.122268</p>
+<p>Schmüdderich, C., &amp; Lasner, T. (2017). Perspektivstudie Aquakultur -Analyse der wirtschaftlichen Situation und der Zukunftsfähigkeit der deutschen Aquakultur im internationalen Vergleich (Langfassung). Bundesanstalt für Landwirtschaft und Ernährung (BLE).</p>
+<p>Schwerdtner Máñez, K., Ring, I., Hildebrandt, R., &amp; Brämick, U. (2025). Of ponds and people: Governance to balance biodiversity conservation and carp pond farming in Central Europe. Ambio, 54(11), 1809-1820. https://doi.org/10.1007/s13280-025-02192-y</p>
+<p>Tajfel, H. (1974). Social identity and intergroup behaviour. Social Science Information, 13(2), 65-93. https://doi.org/10.1177/053901847401300204</p>
+<p>Tajfel, H., &amp; Turner, J. C. (1979). An Integrative Theory of Intergroup Conflict. In The Social Psychology of Intergroup Relations (Vol. 1).</p>
+<p>Tajfel, H., &amp; Turner, J. C. (2004). The Social Identity Theory of Intergroup Behavior. In J. T. Jost &amp; J. Sidanius (Eds.), Political Psychology (0 ed., pp. 276-293). Psychology Press. https://doi.org/10.4324/9780203505984-16</p>
+<p>Van Eeden, L. M., Newsome, T. M., Crowther, M. S., Dickman, C. R., &amp; Bruskotter, J. (2019). Social identity shapes support for management of wildlife and pests. Biological Conservation, 231, 167-173. https://doi.org/10.1016/j.biocon.2019.01.012</p>
+<p>Yeates, J., Röcklinsberg, H., &amp; Gjerris, M. (2011). Is welfare all that matters? A discussion of what should be included in policy-making regarding animals. Animal Welfare, 20(3), 423-432. https://doi.org/10.1017/S0962728600002980</p>
+<p>Young, J. C., Thompson, D. B. A., Moore, P., MacGugan, A., Watt, A., &amp; Redpath, S. M. (2016). A conflict management tool for conservation agencies. Journal of Applied Ecology, 53(3), 705- 711. https://doi.org/10.1111/1365-2664.12612</p>
+<p>Zimmermann, A., &amp; McQuinn, B. (2026). Negotiating coexistence: The art and science of resolving conflicts in conservation. Oxford University Press.</p>
+<p>Zimmermann, A., McQuinn, B., &amp; Macdonald, D. W. (2020). Levels of conflict over wildlife: Understanding and addressing the right problem. Conservation Science and Practice, 2(10), e259. https://doi.org/10.1111/csp2.259</p>
+<p>Figure 1: The integrated framework: Combining Levels of Conflict, Societal Relations with Nature and Social Identity Theory</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
