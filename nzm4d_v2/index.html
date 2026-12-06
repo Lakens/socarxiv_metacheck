@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Who Produces Which Errors? Error Patterns by
+Translators of Different Backgrounds Translating Questionnaires for
+Cross-Cultural Surveys</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Who Produces Which Errors? Error Patterns by Translators of Different
+Backgrounds Translating Questionnaires for Cross-Cultural Surveys
+</p>
+<p class="meta">
+2026-12-06 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>2</b><span>fine</span></a><a class="count na" href="#na"><b>12</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 4 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<table class="dt-static">
+<colgroup>
+<col style="width:10%" />
+<col style="width:90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align:left;">
+Text
+</th>
+<th style="text-align:left;">
+Sentence
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+p = 0.16
+</td>
+<td style="text-align:left;">
+However, the difference between the two groups was not statistically
+significant (Wilcoxon rank-sum test, W = 90, p = 0.16).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p = 0.09
+</td>
+<td style="text-align:left;">
+However, the difference between these two groups was not statistically
+significant (Wilcoxon rank-sum test, W = 81, p = 0.09).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p-value = 0.79
+</td>
+<td style="text-align:left;">
+A Wilcoxon rank sum test showed that the overall error difference
+between both professional groups in the post-editing task was not
+statistically significant (W = 120.5, p-value = 0.79) with a negligible
+effect size (Cliff’s δ = −0.06, 95% CI [−0.44, 0.35]).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p = 0.11
+</td>
+<td style="text-align:left;">
+In the post-editing task, when comparing participants who had experience
+with the text-type questionnaires and those that were less experienced –
+regardless of their professional background – the experienced tended to
+have a lower overall error count (median = 20 errors) than inexperienced
+participa…
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</div>
+</div>
+</details>
+</div>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-3">Preregistration Check</a></p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+</div>
+<h2 id="fine">Fine <span class="n">(2)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We found no imprecise <em>p</em> values, <em>p</em>-values of exactly
+zero or impossible <em>p</em> values out of 12 detected.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(12)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals, but it has an ethics statement.</p>
+<p>We based this on: a named study, survey or cohort.</p>
+<p>Ethics statement:</p>
+<blockquote>
+<p>The GESIS Ethics committee approved the proposal (application 2020-7)
+prior to submitting it to the German Research Foundation (DFG).</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-3">
+<summary>
+Preregistration Check
+</summary>
+<div class="fold">
+<p>No preregistration links were found.</p>
+<p>The article states that the study was not preregistered:</p>
+<blockquote>
+<p>This study design and analysis was not preregistered.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 32 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 32 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 32 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Questionnaires in different languages are at the heart of cross-cultural survey research. To ensure comparability and comprehensibility and ultimately valid research conclusions, translation procedures, such as team approaches, have continuously been examined and improved. In practice, translators of different backgrounds (i.e. mostly professional translators and social sciences researchers) translate questionnaires. However, the impact of a translator’s background on questionnaire translation and post-editing quality has, to date, not been systematically examined. With the aim to inform guidelines and optimize team compositions, this study looks at the very first step of a prototypical questionnaire translation process – initial translations and the translators producing them.</p>
+<p>In a translation experiment, 16 professional translators and 16 bilingual social scientists (with different levels of questionnaire experience) translated an experimental questionnaire containing 45 items. 26 of these items had to be translated from scratch and 19 items were to be post-edited. The focus of this study was to compare the performance between these 32 translators of different backgrounds within each task as measured by error counts overall and across different error categories. Additionally, to explore how a large language model (ChatGPT4.0) compares, one raw LLM version of the same 46 items was generated.</p>
+<p>A blind expert assessment of the translations showed that overall error counts were comparable across both groups, but professional translators produced significantly fewer linguistic errors (linguistic conventions, style and register) in both tasks, translation and post-editing. Text-type experience helped both professional groups to achieve better results in certain categories. The LLM-generated translation contained fewer errors than the median number of overall errors in the human translations. The results back an interdisciplinary team approach that includes (experienced) professional translators in the process.</p>
+<p>Ulrike Efu Nkong, Dorothée Behr, Anke Radinger</p>
+<p>GESIS Leibniz Institute for the Social Sciences, Germany 2.1 Translation Experiments</p>
+<h3>2. Background</h3>
+<p>The question of whether specialized professional translators or bilingual subject-matter experts perform better at specialized translation tasks has been a concern in translation studies for some time, since both groups compete against each other on the market. While most empirical experiments focus on comparing students and professional translators (e.g. Göpferich 2010, Reich 2013, Carl 2021), few studies compare the translation products of professional translators and subject-matter experts empirically: In the legal domain, professional translators seem to outperform lawyers by producing fewer errors overall (Orlando 2017) and professional translators specialized in legal translation perform better at revision tasks than lawyer-linguists (Guzmán &amp; Prieto 2024). In the technical domain, professional translators also perform better concerning language and accuracy errors, but they make more mistakes concerning specialized terminology than engineers (Temizöz 2016). In the clinical field, Jensen and Zethsen (2012) found that pharmacists use too high of a language register and do not consider the target group as much as professional translators when translating patient information leaflets. To date, no experiment directly compares translations of social science questionnaires produced by professional translators and social scientists.</p>
+<p>2.2 Questionnaire translation – what does it take?</p>
+<p>In an exploratory survey among cross-cultural academic survey programs on the topic of questionnaire translation, about half of the respondents (i.e. members of the national research teams involved in or responsible for their latest translation process) indicated that translation expertise was the most important competence in questionnaire translation. The other half found domain knowledge or questionnaire (design) experience more important (Efu Nkong 2024).</p>
+<p>Researchers in cross-cultural survey methodology have identified the following key competencies for questionnaire translation:</p>
+<p>Translators should have an excellent command of both source and target language and culture […]. Other requirements include a combination of (questionnaire) translation experience, knowledge of the study topic and of questionnaire design principles.</p>
+<p>(Behr and Shishido 2016: 271)</p>
+<p>What is called “translation experience” in the quote above has been explained by different competence models in translation studies, e.g. the translation competence model developed by the PACTE Group (Hurtado 2017) or the ISO 17100 standard (ISO 2015). The ISO 17100 standard enumerates the following competencies professional translators need to have: “Translation competence” (defined as translating “in accordance with the purpose of the translation project, including the linguistic conventions of the target language and relevant project specifications”), “Linguistic and textual competence in source and target language”, “Competence in research […]”, “Cultural competence”, “Technical competence” and “Domain competence” (ISO 2015). Additionally, some translation scholars have pointed out that competencies acquired during translator’s training evolve to what they call translation expertise through “deliberate practice” (Shreve 2006) acquired by translating huge volumes of text over many years during a translator’s career. With time, professional translators develop “a stronger ability to free themselves during the reformulating process from the almost hypnotic attraction of the source text’s linguistic forms. This strategy can expectedly be attributed to their higher level of translational expertise” (Rydning &amp; Lachaud 2010:107).</p>
+<p>What is called “knowledge of the study topic” in the quote above is referred to in translation studies as “Domain knowledge” (ISO 2015) or extra-linguistic (Hurtado 2017) and also extratextual knowledge that can be specific expert knowledge or professional knowledge (Tirkkonen-Condit 1992). Kim (2006) stated that “extralinguistic knowledge seems to precede linguistic knowledge in its contribution to translation: it makes it possible for a translator to infer meaning at cognitive levels, leading to in-depth comprehension and thus successful translation” (Kim 2006: 286). Her analysis showed that “expert or specialized knowledge […] was a more significant predictor of the success of translation compared to linguistic knowledge” (Kim 2006: 295).</p>
+<p>Lastly, “(questionnaire) translation experience” and “knowledge of […] questionnaire design principles” relates to experience with the very specific text-type questionnaires. Text-types or genres “are distinguished by the ‘characteristic patterns of language use and composition’ also called ‘conventions’.” (Reiss &amp; Vermeer 2013: 164). These conventions may, amongst others, refer to the vocabulary, grammar, phraseology or content structure of a text-type (Reis and Vermeer 2013: 165). Questionnaires fulfill the function of measurement instruments and are thus a highly conventionalized text-type. Therefore, textual competence defined as “general or specialized knowledge of text-type conventions” (ISO 2015) can be considered particularly important in questionnaire translation. Text-type or, in this case, “questionnaire (translation) experience” is therefore expected to have a high impact on quality in the field of questionnaire translation.</p>
+<p>2.3 Machine translation</p>
+<p>Machine translation (MT) has existed for decades (Nitzke &amp; Hansen-Schirra 2021: 15 ff.) but has recently been evolving at an increasingly rapid pace. The rise of neural machine translation (NMT) around 2016, such as DeepL or Google Translate, has led to a “substantial improvement in translation quality” (Toral et al. 2018:1) and experiments comparing different machine translations to human translations have consequently become more frequent as well (Rivera-Trigueros 2022:1). Until recently, conclusions were mixed (Hassen et al. 2018, Läubli et al. 2018) and a post-editing step, i.e. “the correction of raw machine translated output by a human translator according to specific guidelines and quality criteria” (O’Brien 2011:197–198) remained indispensable (Nitzke &amp; Hansen-Schirra 2021:4).</p>
+<p>With the release of Generative AI or Large Language Models (LLM) in November 2022, machine translation performance has reached, again, a new level (for a literature review, see Chan &amp; Tang 2024, Siu 2024). These models can now recognize text-types, consider context, follow translation briefs (i.e. specific prompts), use different translation approaches (e.g. literal vs free translation) or adapt their output to target groups. At the time of the design phase of the experiment at hand, only one study had been published on the use of LLMs for questionnaire translation (Kunst &amp; Bierwiaczonek 2023). Its authors concluded that “AI-generated translations can already today achieve a quality approaching that of human translations”, at least for European languages that are genetically similar (Kunst &amp; Bierwiaczonek 2023:8). Newer studies across different disciplines and languages come to similar conclusions but also warn of risks coming with subtle errors, lack of cultural adaptations (Zavala-Rojas &amp; Sorato 2025:185) or hallucinations (Benkirane et al. 2024), thus “strengthening the case for caution and for professional oversight in non-low-risk communication” (Kong et al. 2026:150).</p>
+<h3>3 Methods</h3>
+<p>3.1 Translation experiment</p>
+<p>With the aim to compare professional translators and subject-matter experts (in our case: social scientists) carrying out questionnaire translations with and without the help of MT, we implemented an experiment at GESIS - Leibniz Institute for the Social Sciences in Mannheim, Germany, between May and July 2024. 16 professional translators and 16 social scientists were asked to translate the same questionnaire from English to German (see Annexes 1 and 2). The experiment consisted of two separate tasks: 26 survey items (785 words) were to be translated from scratch (Task T1) and 19 items (384 words) had been pre-translated by the NMT engine DeepL (DeepL SE, Germany) and had to be post-edited by the participants (Task P2). DeepL was used for the post-editing step as it was the state-of-the-art (Nitzke &amp; Hansen-Schirra 2021: 21) open access NMT system for the language combination English-German at the time the experiment was planned.</p>
+<p>At the beginning of the experiment, all participants read and signed a data protection and consent form, and they received unified instructions, including a translation briefing. Both translation and post-editing tasks were then performed using the Translog-II Editor, a basic text editor used in translation process research (Carl 2012). The participants could use any online resources for their research purposes, including Google search engine and online dictionaries, except for online machine translation tools or LLMs. At the end of the experiment, all participants filled out a background questionnaire about their qualifications and experiences as well as their perceptions of the experiment. All participants were offered the same translation industry standard payment for their participation.</p>
+<p>3.2 Experimental questionnaire</p>
+<p>The items used for the experimental questionnaire were original items taken from three authentic large-scale cross-cultural social science survey programs (European Social Survey, International Social Survey Programme and World Values Survey) and several personality inventories. Some of the items contained certain translation difficulties (also for the machine) so that differences between the groups would become visible. The T1 task contained more items than P2 since the post-edited translations were expected to be more similar due to priming effects caused by the machine output. Furthermore, some multi-item batteries were included to be able to perform confirmatory factor analysis which were needed for other analyses within the framework of the larger study. Finally, the selected items needed to form a reasonable questionnaire since all the translation versions were to be fielded as an actual web survey in a third project phase (not part of this paper).</p>
+<p>3.3 Participants</p>
+<p>Using a recruitment questionnaire, we ensured that all participants in the experiment were German native speakers living in Germany with high English proficiency according to self-assessment (one participant indicating a level of B2, the others C1 or C2) (Council of Europe 2001). All had a university/professional degree and at least five years of professional experience in their respective fields. The participants had different levels of questionnaire experience (see Table 1): seven professional translators had never translated questionnaires before and had no other professional experience in this field (“no questionnaire experience”, see Table 1) while nine of them had translated questionnaires before (between 6 and 100 questionnaire translation jobs), some of those even having received additional briefings or client feedback (“some questionnaire experience”). Among the social scientists, only one person had no experience with translating or developing questionnaires at all and another six only had very limited experience in this domain (max. 10 questionnaire design projects, translations or reviews of translated questionnaires, “no or little questionnaire experience” in Table 1). Nine social scientists indicated working with questionnaires more regularly (“much questionnaire experience”). All participant identifiers were anonymized for this paper.</p>
+<p>Table 1. Participants’ qualifications and questionnaire experience 3.4 Additional explorative study: LLM-generated translation</p>
+<p>In addition to the experiment and paving the way for future research, one translation of the same full source questionnaire was generated by a large language model (ChatGPT4.0 OpenAI, USA). ChatGPT4.0 was selected as the most well-known publicly accessible LLM in August 2024 that had experienced “a notable increase in the utilization […] for translation purposes” (Chan &amp; Tang 2024:1), at least for high-resource languages such as English-German. It also delivered good quality translations during preliminary project tests. Similar questionnaires and their translations may have been part of its training material. However, internet search by ChatGPT had not yet been introduced in Germany by the time the LLM translation was generated for this experiment so that the model was not able to directly access any questionnaire translations online. For this exploratory analysis, the model received the same instructions as the human translators as a user prompt (see Annex 4). The raw ChatGPT version was not edited by any human before the blind quality assessment.</p>
+<p>3.5 Translation assessment</p>
+<p>The human translation assessment was based on the Multidimensional Quality Metric for analytic Translation Quality Evaluation (MQM TQE), as commonly used for quality assessment in translation studies (Lommel et al. 2024). The metric was adapted to questionnaire translation, mainly by changing the category “terminology” to “survey-specific terminology/phrases and features” (s. Figure 2). The full metric with all subcategories used for the translation assessment as well as example errors from the experiment can be found in Annex 3. Repeat errors within a single item were not counted. Repeat errors often appear within response scales: One bad translation decision, e.g. a wrongly translated term in a response scale, would then be repeated several times and therefore artificially inflate the error count in this category. Analysis of error counts, including and excluding repeat errors, showed that the observed patterns did not change.</p>
+<p>This paper focuses on different error patterns produced by translators of different backgrounds. Translation errors here include minor typos as well as more serious meaning shifts, mistranslations or omissions (see examples for all error types in Annex 3). Thus, the number of errors itself does not inform about the possible gravity and impact these errors may have on survey respondents’ understanding. Impact levels were assessed but not considered for this analysis as they turned out to be highly subjective. The impact of errors on actual survey data was explored in another study within the same project (Tsai et al. 2026) and is currently further examined by the authors.</p>
+<p>Figure 2. Adapted Multidimensional Quality Metric for analytic Translation Quality Evaluation (MQM TQE) error scheme</p>
+<p>The raters consisted of three trained translators, two of them having several years of experience in questionnaire translation in the domain of social sciences. For each task (from-scratch translation and post-editing) two raters independently performed a full quality assessment on all 32 translations and on the LLM translation output (ChatGPT4.0), without knowing who had produced the respective translation.</p>
+<p>The overall interrater agreement for “error vs. no error” in this study was high (percent agreement = 0.93, Gwet AC1 = 0.91). This is largely because most alignment units (the translation segments that were rated, see Annex 5, Figure 1) did not contain any error. The positive agreement was 0.67 (95% CI [0.65, 0.68]), indicating that when at least one rater identified an error, both raters agreed on the presence of an error in roughly two-thirds of the units. However, within the individual error categories the positive agreement was mostly lower (for detailed agreement rates and an explanation for the choice of interrater agreement metrics, see Annex 5). In order to have stable error counts, the evaluators harmonized their results in a second round, i.e. they agreed on final error codes in case of discrepancies. This is a procedure commonly applied in translation assessment studies (e.g. Daems et al. 2017, Zavala-Rojas et al. 2024).</p>
+<h3>4 Data &amp; Analysis</h3>
+<p>The units of analysis were questionnaire translations produced by professional translators and social scientists within two separate tasks: from-scratch translation and post-editing. The focus was on comparing the performance of these groups within each task, not between the two tasks. Independent variables were translator background, i.e. professional translators vs. social scientists, and their different levels of text-type experience as obtained from the background questionnaire (see Chapter 3.3). We examined group differences by measuring the overall error count as well as error counts across four overarching error categories per participant as obtained from the translation assessment described above.</p>
+<p>A Wilcoxon rank-sum test was used to compare error counts between the two groups, since the sample size per group was small (n = 16) and error counts are typically non-normally distributed. Effect sizes for between-group comparisons were quantified using Cliff’s delta because it works independently of sample sizes. It quantifies the degree to which values in one group tend to dominate those in another and ranges from −1 to +1, with 0 indicating complete overlap. According to the effsize package (Torchiano 2020) in R version 4.4.0, a result |δ| &lt; 0.147 was interpreted as negligible, |δ| between 0.147 and 0.33 as small, |δ| between 0.33 and 0.474 as medium, and |δ| ≥ 0.474 as large effects.</p>
+<p>In the from-scratch translation task (T1), the following analyses were carried out:</p>
+<p>RQ 1: The overall error count produced by each participant, i.e. the total errors from all categories of the MQM error scheme according to Figure 2 and a median per professional group were calculated. The two professional groups were compared using a Wilcoxon rank-sum test. Effect size was tested using Cliff’s delta. Next, four overarching error categories were examined: “accuracy”, “linguistic”, “survey-specific” and “audience-appropriateness” errors (the “other” category did not contain any errors). For this analysis, the category “Linguistic” was created by merging both the “Linguistic conventions” and the “Style” category to make all errors visible that suggest wrong, unnatural or inadequate language use (see dark grey boxes in Figure 2). Errors were added up again for each participant in each category and a median per translator background and category was calculated. The professional groups were compared across the four overarching error categories using Wilcoxon rank-sum tests and Cliff’s delta. Finally, errors were summed up in each individual error category of the MQM error scheme (see Annex 3) per translator and a median per professional background was calculated. The professional groups were compared across all error categories using Wilcoxon rank-sum tests and Cliff’s delta.</p>
+<p>RQ 2: Participants having no or little text-type experience and those having more experience, regardless of their professional background, were compared regarding their overall error counts and error counts across four overarching error categories. Next, participants having no or little text-type experience and those having more experience combined with their professional background were compared regarding their overall error counts and error counts across three overarching error categories (since the category “audience appropriateness” contained too few errors, it was excluded from this analysis). The different groups were compared using Wilcoxon rank-sum tests and Cliff’s delta.</p>
+<p>In the post-editing task (P2), the following analyses were carried out:</p>
+<p>RQ 3: The overall counts of errors remaining in the translations after post-editing were added up by translator and a median per professional group was calculated. The professional groups were compared using a Wilcoxon rank-sum test and Cliff’ delta. The same analysis was done after adding up the error counts separately in each of the four overarching error categories (see the second analysis for the translation task).</p>
+<p>RQ 4: Participants having no or little text-type experience and those having more experience, regardless of their professional background, were compared regarding their overall error counts and error counts across four overarching error categories after post-editing. The different groups were compared using Wilcoxon rank-sum tests and Cliff’s delta. The impact of professional background and questionnaire experience across the four overarching error categories could not be analyzed for the post-editing task as the error counts in this task became too low when subdivided.</p>
+<p>RQ5: Finally, in an exploratory and descriptive manner, the error count (overall and across the four overarching error categories) of the LLM-generated translation coming from the T1 task was compared to the median error counts of the human translations. The error counts produced by the raw LLM-generated translation of the P2 part of the experimental questionnaire were compared to the median error counts in the final outcomes post-edited by the 32 human translators and also to the original DeepL machine translation output that had served as a post-editing base.</p>
+<h3>5 Results</h3>
+<p>5 Results 5.1.1 Differences by background in overall error counts</p>
+<h3>5.1 Task T1 - Translation from scratch</h3>
+<p>In the from-scratch translation task, the median error count for the group of professional translators (n= 16) was 58 and for social scientists (n = 16) it was 71.5 errors. There was more variance within the group of professional translators with some extreme outliers. The translations with highest (PT5, 105 errors) and lowest error counts (PT8, 24 errors) were both produced by professional translators. However, the difference between the two groups was not statistically significant (Wilcoxon rank-sum test, W = 90, p = 0.16). The effect size was small (Cliff’s δ = −0.30, 95% CI [−0.64, 0.15].</p>
+<p>5.1.2 Differences by background across four overarching error categories</p>
+<p>Looking more deeply into the four overarching error categories (see Figure 2), it becomes more apparent where the two professional groups differ (Figure 3). In the “accuracy” category, consisting of mistranslations, omissions, additions and wrong connotations, both groups performed very similarly (Median PT: 15, S: 16) with one extreme outlier among the professional translators (PT5, 42 errors). The category “audience appropriateness”, which includes errors relating to realia and non-inclusiveness, contained only very few errors overall. Both groups performed the same way here, the median error count being 2 errors in each group. In the “survey-specific” category, which includes errors concerning survey-specific terminology, response scales, survey mode, broken stem questions, placeholders as well as inconsistencies, social scientists tended to produce slightly fewer errors (median = 15.5) than professional translators (median = 20.5). In all of these three categories there were no significant differences between the groups and effect sizes were negligible to medium (see Annex 7, Table 1). However, in the “linguistic” category, which encompasses linguistic convention errors such as spelling and grammar mistakes but also awkward language and an inadequate language register, professional translators produced fewer errors (median = 19) than social scientists (median = 30.5). Only in this category, a Wilcoxon rank sum test showed a significant difference between the two professional groups (W = 45, p = 0.002) and the effect size was of large magnitude (Cliff’s δ = −0.65, 95% CI [−0.86, −0.23]).</p>
+<p>Figure 3. Error counts by participant and group (medians) across four overarching categories (PT= professional translators, S = Social Scientists, LLM = ChatGPT 4.0) 5.1.3 Zooming in: Differences by background across individual error categories</p>
+<p>The heatmap in Figure 4 shows error patterns of participants and groups according to the individual error categories in the MQM error scheme (see Annex 3). Figure 4 visualizes these outcomes by the darker shades of blue for higher error counts and separated by background. The dominance of linguistic convention errors (orthographic, grammar and punctuation errors) among social scientists may partly have been the case because the editor Translog-II used for the experiment did not have an auto-correct function, which was a rather unnatural setting for all participants.</p>
+<p>Figure 4. Heatmap showing individual error categories by participant (PT= professional translators, S = Social Scientists, LLM = ChatGPT 4.0)</p>
+<p>We used Wilcoxon tests and Cliff’s delta to compare both professional groups across all individual error categories (see Annex 7, Table 2). There were significant differences between the groups only in two categories: professional translators produced significantly fewer linguistic convention errors than social scientists (Wilcoxon rank-sum test, W = 40.5, p = .001), with a large effect size (Cliff’s δ = −0.68, 95% CI [−0.87, −0.33]) and significantly fewer awkward language errors (Wilcoxon rank-sum test, W = 74.5, p = .045), with a medium-sized effect (Cliff’s δ = −0.42, 95% CI [−0.71, −0.01]).</p>
+<p>5.1.4 Differences by text-type experience in overall error counts</p>
+<p>When looking into the text-type (here: questionnaire) experience of the participants while disregarding their professional background, participants having experience in working with questionnaires (see chapter 3.3) tended to produce fewer overall errors than participants who had no or little experience (median: 54.5 vs. 71.5). However, the difference between these two groups was not statistically significant (Wilcoxon rank-sum test, W = 81, p = 0.09). The effect size was medium (Cliff’s δ = −0.36, 95% CI [−0.66, 0.05]).</p>
+<p>5.1.5 Differences by text-type experience across four overarching error categories</p>
+<p>When looking at the four overarching error categories as described in Figure 2, these two groups did not differ much in their error counts either. In the “accuracy”, and “audience appropriateness” categories, their medians differed only by 0.5, in “survey-specific” by 1.5 errors. In the “linguistic” category, their median differed by 6 errors, but a Wilcoxon rank-sum test showed no significant difference in either of the categories. Effect sizes were small to negligible (see Annex 7, Table 3).</p>
+<p>5.1.6 Differences by professional background and text-type experience in overall error counts</p>
+<p>To explore whether text-type experience helps reduce errors within and across professional groups we compared four groups: experienced professional translators, inexperienced professional translators, experienced social scientists and less experienced social scientists (Exp_PT, Inexp_PT, Exp_S, Inexp_S).</p>
+<p>Differences in the overall error count of participants with and without questionnaire experience within each professional group were minor. Professional translators with text-type experience (median = 46) tended to perform slightly better than professional translators without (median = 63). The same was true for experienced (median = 69) and inexperienced social scientists (median = 75). However, the differences here were not significant and effect sizes were negligible to medium (see Annex 7, Table 4). Looking at overall errors by text-type experience and across professional groups, we observed that professional translators with questionnaire experience produced significantly fewer errors than social scientists having little experience with questionnaires (Wilcoxon rank-sum test, W = 12, p = 0.04) with a large effect size (Cliff’s δ = −0.61, 95% CI [−0.91, 0.08]).</p>
+<p>5.1.7 Differences by professional background and text-type experience across three error categories</p>
+<p>We also explored whether the four groups (Exp_PT, Inexp_PT, Exp_S, Inexp_S) differed when it comes to three overarching error categories. When comparing all these group combinations across the three error categories using Wicoxon tests and Cliff’s delta, the tests revealed that professional translators who were experienced with the text-type questionnaires produced significantly fewer linguistic errors than both experienced and less experienced social scientists (see Annex 7, Table 5). Even professional translators who had never translated questionnaires before produced significantly fewer linguistic errors than inexperienced social scientists (Inexp_PT vs Inexp_S: δ = −0.8, CI [−0.98, −0.08], p = 0.02). The effect size was large in each of these cases. However, the analysis also showed that experienced social scientists produced significantly fewer errors than inexperienced professional translators in the survey-specific category (Exp_S vs Inexp_PT: δ = −0.63, CI [−0.89, −0.07], p = 0.04). Here too, the effect size was large. No significant differences were observed in the accuracy category (see Annex 7, Table 5). The error outcomes are visualized in Figure 5.</p>
+<p>Figure 5. Error counts by participants/groups and questionnaire experience (medians) over four overarching categories 5.2.1 Differences by background in overall error counts after post-editing</p>
+<h3>5.2 Task P2: Post-editing</h3>
+<p>We now present the results from the post-editing task (P2), where participants had been asked to correct machine translation (NMT) output created by DeepL. As Annex 6, Figure 2 shows, the NMT had produced 39 errors according to the expert assessment. The final post-edited translation products coming from the professional translators had a slightly lower median error count (median = 20.5) than those coming from the social scientists (median = 22.5). There was somewhat more variance within the group of professional translators with, again, one clear outlier (PT5, 47 errors). Annex 6, Figure 2 also shows that PT5 increased the error count compared to the NMT output. This happens whenever the translator makes changes and introduces additional errors where there were none in the NMT output.</p>
+<p>A Wilcoxon rank sum test showed that the overall error difference between both professional groups in the post-editing task was not statistically significant (W = 120.5, p-value = 0.79) with a negligible effect size (Cliff’s δ = −0.06, 95% CI [−0.44, 0.35]).</p>
+<p>5.2.2 Differences by background across four overarching error categories after post-editing</p>
+<p>When looking into the four overarching error categories after post-editing (see Figure 6), it appears that both professional groups performed very similarly in all of them. In the “accuracy” and “survey-specific” categories, the median of social scientists was 0.5 errors lower and in the “audience appropriateness” one error lower than the median of professional translators. In the category “linguistic errors”, the median of professional translators was 1.5 errors lower than the median of social scientists in their final post-edited products. Figure 6 also shows that the additional errors produced by some professional translators all appear in the “accuracy” category while some social scientists rather tended to create additional errors in the “linguistic” category. Further research will look more deeply into specific post-editing phenomena, such as deterioration or preferential changes.</p>
+<p>Wilcoxon tests and Cliff delta showed no significant differences for accuracy, audience-appropriateness and survey-specific errors between the two professional groups after post-editing (see Annex 7, Table 6). However, professional translators ended up with significantly fewer linguistic errors than social scientists (W = 68.5, p = 0.03), with a medium effect size (Cliff’s δ = −0.46, 95% CI [−0.74, −0.05]).</p>
+<p>Figure 6: Error counts by participant and group (medians) over four overarching categories after post-editing (PT= professional translators, S = Social Scientists, MT = DeepL) 5.2.3 Differences by text-type experience in overall error counts after post-editing</p>
+<p>In the post-editing task, when comparing participants who had experience with the text-type questionnaires and those that were less experienced – regardless of their professional background – the experienced tended to have a lower overall error count (median = 20 errors) than inexperienced participants (median = 25.5 errors) but there was no significant difference between the two groups (Wilcoxon rank sum test, W = 83.5 p = 0.11). The effect size was medium (Cliff’s δ = −0.34, 95% CI [−0.66, 0.08]).</p>
+<p>5.2.4 Differences by text-type experience across four error categories after post-editing</p>
+<p>When looking into the four overarching error categories, Wilcoxon rank sum tests showed no significant differences between the experienced and the inexperienced participants (regardless of their profession) for accuracy, linguistic and audience-appropriateness errors after post-editing (see Annex 7, Table 7). However, the experienced participants ended up with significantly fewer survey-specific errors than the inexperienced participants in the post-editing task (W = 65, p = 0.02), with a medium effect size (Cliff’s δ = −0.48, 95% CI [−0.75, −0.09]).</p>
+<h3>6. Where does the LLM position itself?</h3>
+<p>When comparing the exploratively produced LLM version to the human translations in the from-scratch translation task of this experiment, descriptive data show that ChatGPT4.0 produced fewer overall errors (39) than both professional groups in their median overall error counts (median PT = 58; median S = 71.5). Only two professional translators and one social scientist performed better than the LLM (see Annex 6, Figure 1). However, it was not tested how 32 different LLMs performed on average, so this result needs to be treated with care. For the same reason, it was not possible to apply statistical tests in this analysis and it remains purely descriptive.</p>
+<p>When splitting up the errors into four overarching error categories, ChatGPT4.0 produced fewer errors than the median error counts of both professional groups in the “accuracy” category (see Figure 3). Only three professional translators and one social scientist performed better in this category. In the “audience appropriateness” category, the LLM performed similarly to both human groups. In the “survey-specific” category, the LLM produced fewer errors than the median error count of both professional groups. Only one professional translator and one social scientist performed better. The “linguistic” category was the only one where professional translators slightly outperformed the LLM: Their median was 19 errors while the LLM produced 22 errors in this category. 13 out of 16 professional translators performed better than the LLM or reached the same level.</p>
+<p>The LLM was also prompted to produce a translation of the post-editing part of the experimental questionnaire (it did not perform post-editing but was prompted to translate from scratch). This raw LLM generated version contained far fewer overall errors (22) than the NMT (DeepL) translation (39) that had been used as a basis for the post-editing task in this experiment (see Annex 6, Figure 2). The LLM’s overall error count came very close to the median of human post-edited versions (median PT = 20,5; median S = 22,5).</p>
+<h3>7. Discussion and conclusions</h3>
+<p>High-quality questionnaire translations are a precondition for collecting survey data that allow valid substantive conclusions when researchers compare countries or societies. Sound translation procedures, including the choice of the right personnel, are important to produce high-quality questionnaires in multiple languages. Against this backdrop, we compared the translation products of 16 professional translators and 16 social scientists, having different levels of questionnaire experience, in two different tasks (from-scratch translation and post-editing). Our goal was to assess the error count and error types by professional background in both tasks, to zoom in on the role of text-type experience and to tackle LLM translation quality in this field by an additional exploratory study.</p>
+<p>In the from-scratch translation task, no significant differences in the overall error counts were observed between the two professional groups. However, looking more deeply into four overarching error categories, the two groups differed in the linguistic category (containing linguistic convention, awkward language, too high and too low language register) where professional translators produced significantly fewer errors than social scientists. Among these linguistic errors, the subcategories linguistic conventions and awkward language were the driving factors for this difference. When looking at the participants’ text-type experience, i.e. having experience working with questionnaires, professional translators with this experience produced significantly fewer overall errors than social scientists who were less experienced with questionnaires. When it comes to linguistic errors, experienced professional translators produced fewer errors than social scientists, regardless of the latter’s text-type experience. However, experienced social scientists produced significantly fewer errors in the survey-specific category than professional translators who did not have questionnaire translation experience.</p>
+<p>It is not surprising that linguists such as professional translators would produce linguistically correct and fluent text. Rephrasing meaning in a natural way in the target language is a competence that lies at the core of translation expertise (Rydning &amp; Lachaud 2010:107). Thus, in from-scratch translation, translation expertise, i.e. knowledge of translation and many years of experience in transferring meaning from one language to another, help to produce questionnaires that are correctly and naturally worded. Temizöz (2016) found similar results: professional translators made significantly fewer language errors, though engineers performed better regarding specialized terminology. In the present experiment, professional translators profited from text-type experience, especially regarding linguistic errors. Missing text-type experience also became apparent in that inexperienced professional translators produced more errors in the survey-specific category than experienced social scientists. Overall, these findings support previous research having advocated for an interdisciplinary team approach, integrating experienced professional translators into the team of researchers and training them for this specific text-type (Behr &amp; Shishido 2016, Harkness et al. 2003, Walde &amp; Völlm, 2023). Professional translators can bring translations of high linguistic quality to the review session as a basis for discussion.</p>
+<p>When training or preparing professional translators for the text-type questionnaires, it is important to stress a balanced translation approach between accurate (close) and well worded (free/adaptive) translation (Harkness et al. 2010, Repke &amp; Dorer 2021). What should be avoided in this field – and that is what we see in the performance of an outlier among the professional translators in this experiment – is to become overly creative and sacrifice accuracy for language. This is a phenomenon often criticized by social science researchers in questionnaire translation produced by professional translators. A written translator brief or guideline, as was provided in this experiment, may not be enough. Hands-on training on questionnaire specifics, such as the importance of concept equivalence, comparable distances in response scale labels, correct time frames or consistency within and across surveys, is very important. Feedback from social scientists, e.g. within team review sessions, can be very helpful as Janet Harkness already suggested in 2004: “Team approaches offer useful opportunities to train translators, learning by simply doing (with no mentor) is unlikely to be successful” (Harkness et al. 2004).</p>
+<p>Social scientists produced similar numbers of accuracy errors as professional translators in this experiment, but they were less successful in rewording the meaning naturally in the target language, a common problem for unexperienced or lay translators (Rydning &amp; Lachaud 2010). These rather literal translations that often show interferences with the source language and thus result in awkward sounding target texts may lead to decreased comprehensibility among survey respondents (Harkness et al. 2004). Further research concerning potential impacts on respondent reception of such errors is currently ongoing. In the background questionnaire accompanying this experiment, ten social scientists found it rather difficult and two found it very difficult to “create a natural and comprehensible target translation” in the from-scratch task. Among the professional translators, ten found it rather easy and one found it very easy. More general translation experience, most certainly, but also more experience with the text-type questionnaire may help social scientists improve their performance.</p>
+<p>In the post-editing task (i.e., correcting DeepL output), the two professional groups performed very similarly. The only difference, again, was found in the linguistic category where professional translators were able to refine the machine translation output more than social scientists. The question of whether the participants’ performance was better or worse compared to the from-scratch translation cannot be answered in this study as different items were translated in each task and a random assignment of items was not possible. However, in the post-editing task, the background of the participants seemed less relevant, probably because participants were similarly primed by the machine pre-translation. When looking at the participants having experience with questionnaires and those without or less experience, regardless of their professional background, we saw that experienced participants ended up with significantly fewer survey specific errors than the inexperienced participants in the post-editing task.</p>
+<p>Having a machine pre-translation as a basis for post-editing tends to reduce the cognitive burden of having to transfer the meaning from one language to another while rephrasing it adequately, especially for social scientists as expressed in the background questionnaire: When asked how easy or difficult the translation from-scratch task was for them, 14 professional translators responded “rather easy” and two said “rather difficult”, while only seven social scientists responded “rather easy” and nine found it “rather difficult” or “very difficult”. When asked the same question about the post-editing task, both groups replied similarly: 15 professional translators and 15 social scientists found the task “very easy” or “rather easy”. These answers suggest that machine translation tools could be useful assistants, especially to social scientists. However, results of this study also show that some errors produced by the machine (DeepL) were not detected through an individual post-editing step. Both professional groups tended to overlook some errors that could be detrimental in questionnaires (see Tsai et al. 2026 for examples from this project and their impact on data). This is a phenomenon often observed in post-editing studies: translators are influenced or “primed” by the machine translation, especially if it reads fluently at first glance (Nitzke &amp; Hansen-Schirra 2021:71).</p>
+<p>As an additional exploratory study, it was tested where an LLM-generated translation positioned itself compared to 32 human from-scratch translations. Descriptive results show that ChatGPT4.0 produced fewer errors than the median overall error count of all human participants. When looking at the four overarching error categories, only in the linguistic category professional translators had a slightly lower median error count than the LLM. In the post-editing part of the experimental questionnaire, the raw, unedited LLM-generated translation contained fewer overall errors than the DeepL version and its error counts were comparable to the median of all human post-edited versions. However, the LLM did also produce errors. Just as was the case with human translations, in some cases this was an overly close translation that led to awkward wording, a mistranslation or a wrong connotation (see Figure 4) that could have an impact on the response distributions or response behavior. It is known in translation studies that finding subtle errors in machine translation output becomes more difficult when the language sounds natural and eloquent (Nitzke &amp; Hansen-Schirra 2021:71). Just as is the case with any questionnaire translation done by one single human translator, it is therefore important that an interdisciplinary team comes together to uncover possible ambiguities or wrong human associations triggered by the machine translation, as practiced in the TRAPD approach (Zavala-Rojas et al. 2024). Additionally, qualitative cognitive interviewing to reveal comprehensibility problems or quantitative pretesting among the target population could gain importance to avoid machine translation bias when these models are used for translation.</p>
+<p>Limitations of this study were the small sample sizes of the two professional groups. The statistical analysis should therefore be treated with caution. In translation studies, however, it is common to examine small sample sizes as the time and effort needed for an experiment itself and the quality assessment are high. For the same reason, it was only possible to test one language pair (English-German). Future research should replicate a similar experiment with other language pairs. Moreover, for this explorative study, only one LLM translation was generated and compared to 32 human translations. Having several versions created by different LLM models, on different days, using different prompts and settings (see Sorato &amp; Zavala-Rojas, 2025) may lead to more robust results and could be another relevant research project. Future research should also examine the usefulness of LLM translations for low-resource languages in this regard.</p>
+<p>Acknowledgements:</p>
+<p>The authors would like to thank all participants of the experiment for their contribution to this study.</p>
+<p>The first author analyzed the data for this article and wrote the paper. ChatGPT5.1 served as a tool to help translate analysis ideas into R-Code. Thank you to Chia-Jung Tsai for reviewing the code. All authors were involved in collecting data, assessing translations and reviewing the paper.</p>
+<p>Disclosure statement:</p>
+<p>This work was supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Project number 502005913.</p>
+<p>We have no competing interests to disclose.</p>
+<p>The GESIS Ethics committee approved the proposal (application 2020-7) prior to submitting it to the German Research Foundation (DFG).</p>
+<p>This study design and analysis was not preregistered.</p>
+<p>Data availability:</p>
+<p>All data of the experiment is available here: Behr, D., Tsai, C., Radinger, A., &amp; Efu Nkong,</p>
+<p>U. (2026). “DFG-Project TransBack: Phase 2 (Translation experiment) and Phase 3 (Survey data collection) (Version 1.0.0) [Data set].”</p>
+<p>GESIS, Köln. https://doi.org/10.7802/3000</p>
+<h3>Annex 1 – Experimental questionnaire: translation from-scratch, including item sources</h3>
+<h3>Annex 2 – Experimental questionnaire: post-editing task, including machine pre-translation and item sources</h3>
+<p>Annex 3 – The error coding scheme based on MQM TQE including examples for each error category from the experiment (Lommel et al. 2014)</p>
+<h3>Annex 4 - Prompt ChatGPT</h3>
+<p>Original German prompt used for ChatGPT4.0 in August 2024, corresponding to the translation and comments sections of the instructions given to human participants:</p>
+<p>English translation of the prompt:</p>
+<h3>Annex 5</h3>
+<p>Table 1: Interrater agreement from-scratch translation</p>
+<p>Table 2: Interrater agreement post-editing</p>
+<p>Table 1 shows the following: category: adapted MQM TQE error category n_units: total number of alignment units (see Figure 2) that were rated n_positive: number of alignment units where at least one rater marked an error in this category both_1: number of alignment units where both raters marked an error in this category r1_only: number of alignment units where only rater 1 marked an error in this category r2_only: number of alignment units where only rater 2 marked an error in this category percent_agree: proportion of all alignment units where the raters agreed, including wherever they agreed on “no error” ac1: Gwet’s AC1 coefficient of overall agreement for this category positive_agree: proportion of agreement wherever at least one rater marked an error in this category pa_ci_lower (positive agreement confidence interval lower): lower bound of the 95% confidence interval for positive agreement pa_ci_upper (positive agreement confidence interval upper): upper bound of the 95% confidence interval for positive agreement</p>
+<p>ANY_ERROR (last row): agreement on presence of any error, regardless of category</p>
+<p>The error coding was performed by two raters independently on 32 translations and 1 LLM translation, i.e. on 15798 alignment units altogether. The Interrater agreement for the MQM error annotations was assessed on binary error/no-error codes per error category and alignment unit (see Annex 5, Figure 1). Alignment units were chosen for the assessment to gain more detailed information than an assessment on sentence level would provide.</p>
+<p>Figure 1: Excerpt from the coding environment showing an example for alignment units (English source item, German translation, source alignment units, target alignment units)</p>
+<p>Most alignment units did not contain any error. Percentage agreement therefore shows very high agreement values. For chance-corrected agreement, we also report Gwet’s AC1. We chose this as Cohens’ Kappa is known to behave paradoxically when category prevalence is highly imbalanced, producing low reliability estimates even under high observed agreement (Cicchetti &amp; Feinstein, 1990; Derksen et al. 2024, James 2026, Gwet, 2002, 2014). AC1 is less sensitive to category prevalence and has been recommended as a more robust agreement coefficient in such settings. Still the AC1 values are very high.</p>
+<p>Due to the imbalanced structure of our data, we additionally report positive agreement (Cicchetti &amp; Feinstein, 1990). Positive agreement provides a more informative view of reliability for the presence of errors (conditional on at least one rater marking an error). A focus was therefore put on positive agreement and its confidence interval to assess how consistently raters identify the position and type of errors.</p>
+<p>The low values in positive agreement within some categories can be explained by what is largely known in translation studies: Interrater agreement in translation assessment is difficult to achieve as “these evaluations are often subjective statements of taste” (Lommel et al. 2014: 457). According to Amidei et al. (2019), it “can be explained with variability in language interpretation and quality judgement” and the subjectivity of “human language processing and understanding” (Amidei et al. 2019:345).</p>
+<p>Another explanation could be that the raters did not only have to decide on the presence and category of an error, but also exactly which alignment unit (see Annex 5, Figure 1) is responsible for this error. In the case of “awkward language” for example, it is quite difficult to decide which part of the wording, i.e. which alignment unit causes the unnaturalness of the sentence. Different decisions here have thus often led to deviating codes.</p>
+<p>Derksen, B. M., Bruinsma, W., Goslings, J. C., and Schep, N. W. (2024), “The Kappa Paradox Explained,” Journal of Hand Surgery, 49, 482–485.</p>
+<p>Cicchetti, D. V., and Feinstein, A. R. (1990), “High Agreement but Low Kappa: II. Resolving the Paradoxes,” Journal of Clinical Epidemiology, 43, 551–558.</p>
+<p>Gwet, K. (2002), “Kappa Statistic Is Not Satisfactory for Assessing the Extent of Agreement Between Raters,” Statistical Methods for Inter-Rater Reliability Assessment, 1, 1–6.</p>
+<p>James, J. (2026), “Counting on Consensus: Selecting the Right Inter-Annotator Agreement Metric for NLP Annotation and Evaluation,” arXiv preprint arXiv:2603.06865</p>
+<h3>Annex 6</h3>
+<p>Figure 1. From-scratch task (T1): Overall error count by participant and group (median lines; PT= professional translators, S = Social Scientists, LLM = ChatGPT 4.0)</p>
+<p>Figure 2. Post-editing task (P2): Overall error counts by participant and group (median lines) (LLM = ChatGPT 4.0, MT = DeepL, PT= professional translators, S = Social Scientists)</p>
+<h3>Annex 7</h3>
+<p>From-scratch translation (T1):</p>
+<p>Table 1. Differences by background (PT vs. S) across 4 overarching error categories (Wilcoxon Rank Sum tests and Cliff’s delta) *Significant results highlighted</p>
+<p>Table 2. Differences by background (PT vs. S) across all individual error categories (Wilcoxon Rank Sum tests and Cliff’s delta) *Significant results highlighted</p>
+<p>Table 3. Differences by questionnaire experience (Exp vs. Inexp) across 4 overarching error categories (Wilcoxon Rank Sum tests and Cliff’s delta)</p>
+<p>Table 4. Differences by background and questionnaire experience in overall errors (Wilcoxon Rank Sum tests and Cliff’s delta) *Significant results highlighted</p>
+<p>Table 5. Differences by background and questionnaire experience across 3 error categories (Wilcoxon Rank Sum tests and Cliff’s delta) *Significant results highlighted</p>
+<p>Post-editing task (P2):</p>
+<p>Table 6. Differences by background (PT vs. S) across 4 overarching error categories (Wilcoxon Rank Sum tests and Cliff’s delta) *Significant results highlighted</p>
+<p>Table 7. Differences by questionnaire experience (Exp vs. Inexp) across 4 overarching error categories (Wilcoxon Rank Sum tests and Cliff’s delta) *Significant results highlighted</p>
+<h3>References</h3>
+<p>Amidei, J., Piwek, P., &amp; Willis, A. (2019). Agreement is overrated: A plea for correlation to assess human evaluation reliability. Proceedings of the 12th International Conference on Natural Language Generation, 344–354. https://aclanthology.org/W19-8642/</p>
+<p>Behr, D., &amp; Shishido, K. (2016). The translation of measurement instruments for cross-cultural surveys. In C. Wolf, D. Joye, T. W. Smith, &amp; Y.-c. Fu (Eds.), The SAGE handbook of survey methodology (pp. 269–287). SAGE.</p>
+<p>Behr, D., &amp; Braun, M. (2023). How does back translation fare against team translation? An experimental case study in the language combination English–German. Journal of Survey Statistics and Methodology, 11, 285–315. https://doi.org/10.1093/jssam/smac005</p>
+<p>Behr, D., Tsai, C., Radinger, A., &amp; Efu Nkong, U. (2026). DFG-Project TransBack: Phase 2 (translation experiment) and phase 3 (survey data collection) (Version 1.0.0) [Data set]. GESIS. https://doi.org/10.7802/3000</p>
+<p>Benkirane, K., Gongas, L., Pelles, S., Fuchs, N., Darmon, J., Stenetorp, P., Adelani, D. I., &amp; Sánchez, E. (2024). Machine translation hallucination detection for low and high resource languages using large language models. Findings of the Association for Computational Linguistics: EMNLP 2024, 9647–9665. https://aclanthology.org/2024.findings-emnlp.564/</p>
+<p>Bluemke, M., Engel, L., Grüning, D. J., &amp; Lechner, C. M. (2024). Measuring intellectual curiosity across cultures: Validity and comparability of a new scale in six languages. Journal of Personality Assessment, 106, 156–173. https://doi.org/10.1080/00223891.2023.2199863</p>
+<p>Carl, M. (2012). Translog-II: A program for recording user activity data for empirical translation process research. https://research-api.cbs.dk/ws/portalfiles/portal/58900336/Michael_Carl_2012.pdf</p>
+<p>Carl, M. (Ed.). (2021). Explorations in empirical translation process research. Springer. https://doi.org/10.7202/1125414ar</p>
+<p>Chan, V., &amp; Tang, W. K. W. (2024). GPT for translation: A systematic literature review. SN Computer Science, 5, 986. https://doi.org/10.1007/s42979-024-03340-z</p>
+<p>Council of Europe, Council for Cultural Co-operation, Education Committee, &amp; Modern Languages Division. (2001). Common European framework of reference for languages: Learning, teaching, assessment. Cambridge University Press.</p>
+<p>Cruchinho, P., López-Franco, M. D., Capelas, M. L., Almeida, S., Bennett, P. M., Miranda da Silva, M., Teixeira, G., Nunes, E., Lucas, P., &amp; Gaspar, F. (2024). Translation, cross-cultural adaptation, and validation of measurement instruments: A practical guideline for novice researchers. Journal of Multidisciplinary Healthcare, 2701–2728. https://doi.org/10.2147/JMDH.S419714</p>
+<p>Daems, J., De Clercq, O., &amp; Macken, L. (2017). Translationese and post-editese: How comparable is comparable quality? Linguistica Antverpiensia, New Series – Themes in Translation Studies, 16, 89–103.</p>
+<p>Efu Nkong, U. (2024). Questionnaire translation in cross-cultural survey research: Translators, their background, and relevant competencies from the perspective of international research teams. Trans-kom, 17, 399–441.</p>
+<p>https://www.trans-kom_17_02_08_Efu_Nkong_Questionnaire.20241128.pdf</p>
+<p>Epstein, J., Osborne, R. H., Elsworth, G. R., Beaton, D. E., &amp; Guillemin, F. (2015). Cross-cultural adaptation of the health education impact questionnaire: Experimental study showed expert committee, not back-translation, added value. Journal of Clinical Epidemiology, 68, 360–369. https://doi.org/10.1016/j.jclinepi.2013.07.013</p>
+<p>Epstein, J., Santo, R. M., &amp; Guillemin, F. (2015). A review of guidelines for cross-cultural adaptation of questionnaires could not bring out a consensus. Journal of Clinical Epidemiology, 68, 435–441. https://doi.org/10.1016/j.jclinepi.2014.11.021</p>
+<p>European Social Survey. (2022). ESS Round 11 translation guidelines. ESS ERIC Headquarters. https://www.europeansocialsurvey.org/sites/default/files/2024-08/ESS_R11_Translation_Guidelines.pdf</p>
+<p>Göpferich, S. (2010). The translation of instructive texts from a cognitive perspective: Novices and professionals compared. In S. Göpferich, F. Jakobsen, &amp; I. M. Mees (Eds.), New approaches in translation process research (pp. 39–68). Samfundslitteratur.</p>
+<p>Grisay, A. (2003). Translation procedures in OECD/PISA 2000 international assessment. Language Testing, 20, 225–240. https://doi.org/10.1191/0265532203lt254oa</p>
+<p>Guzmán, D., &amp; Prieto Ramos, F. (2024). Human and machine translation of legal terminology in international institutional settings: A case study. De Europa – European and Global Studies Journal, special issue, 61–81.</p>
+<p>Harkness, J. A., van de Vijver, F. J. R., &amp; Mohler, P. P. (Eds.). (2003). Cross-cultural survey methods. Wiley.</p>
+<p>Harkness, J., Pennell, B. E., &amp; Schoua-Glusberg, A. (2004). Survey questionnaire translation and assessment. In R. M. Groves, G. Kalton, J. N. K. Rao, N. Schwarz, &amp; C. Skinner (Eds.), Methods for testing and evaluating survey questionnaires (pp. 453–473). https://doi.org/10.1002/0471654728.ch22</p>
+<p>Harkness, J. A., Braun, M., Edwards, B., Johnson, T. P., Lyberg, L. E., Mohler, P. P., ... &amp; Smith, T. W. (Eds.). (2010). Survey methods in multinational, multiregional, and multicultural contexts. John Wiley &amp; Sons.</p>
+<p>Hurtado Albir, A. (2017). Researching translation competence by the PACTE group. John Benjamins.</p>
+<p>Hassan, H., Aue, A., Chen, C., Chowdhary, V., Clark, J., Federmann, C., Huang, X., Junczys-Dowmunt, M., Lewis, W., Li, M., Liu, S., Liu, T.-Y., Luo, R., Menezes, A., Qin, T., Seide, F., Tan, X., Tian, F., Wu, L., ... &amp; Zhou, M. (2018). Achieving human parity on automatic Chinese to English news translation. https://doi.org/10.48550/ARXIV.1803.05567</p>
+<p>ISO. (2015). ISO 17100: Translation services – Requirements for translation services. ISO. https://www.iso.org/standard/59149.html</p>
+<p>Jadesi, N., &amp; Sadeghzadeh, M. (2026). A pathological investigation of questionnaire translation: Type, frequency, and severity of questionnaire translation errors made by Iranian researchers. Journal of Survey Statistics and Methodology, 14, 686–712. https://doi.org/10.1093/jssam/smaf029</p>
+<p>Jensen, M. N., &amp; Zethsen, K. K. (2012). Translation of patient information leaflets: Trained translators and pharmacists-cum-translators – A comparison. Linguistica Antverpiensia: New Series, Themes in Translation Studies, 11, 31–57. https://doi.org/10.52034/lanstts.v11i.295</p>
+<p>Kashdan, T. B., Disabato, D. J., Goodman, F. R., &amp; McKnight, P. E. (2020). The five-dimensional curiosity scale revised (5DCR): Briefer subscales while separating overt and covert social curiosity. Personality and Individual Differences, 157, 109836. https://doi.org/10.1016/j.paid.2020.109836</p>
+<p>Kim, R. (2006). Use of extralinguistic knowledge in translation. Meta, 51, 284–303. https://doi.org/10.7202/013257ar</p>
+<p>Kong, M., Fernandez, A., Bains, J., Milisavljevic, A., Brooks, K. C., Shanmugam, A., ... &amp; Khoong, E. C. (2026). Evaluation of the accuracy and safety of machine translation of patient-specific discharge instructions: A comparative analysis. BMJ Quality &amp; Safety, 35, 150–158. https://doi.org/10.1136/bmjqs-2024-018384</p>
+<p>Kunst, J. R., &amp; Bierwiaczonek, K. (2023). Utilizing AI questionnaire translations in cross-cultural and intercultural research: Insights and recommendations. International Journal of Intercultural Relations, 97, 101888. https://doi.org/10.1016/j.ijintrel.2023.101888</p>
+<p>Läubli, S., Sennrich, R., &amp; Volk, M. (2018). Has machine translation achieved human parity? a case for document-level evaluation. In Proceedings of the 2018 conference on empirical methods in natural language processing (pp. 4791-4796). https://doi.org/10.18653/v1/D18-1512</p>
+<p>Lenzner, T. (2012). Effects of survey question comprehensibility on response quality. Field Methods, 24, 409–428. https://doi.org/10.1177/1525822X12448166</p>
+<p>Lommel, A., Gladkoff, S., Melby, A., Wright, S. E., Strandvik, I., Gasova, K., Vaasa, A., Benzo, A., Marazzato Sparano, R., Foresi, M., Innis, J., Han, L., &amp; Nenadic, G. (2024). The multi-range theory of translation quality measurement: MQM scoring models and statistical quality control. In Proceedings of the 16th Conference of the Association for Machine Translation in the Americas (Volume 2: Presentations) (pp. 75–94). Association for Machine Translation in the Americas. https://aclanthology.org/2024.amta-presentations.6/</p>
+<p>Lommel, A., Uszkoreit, H., &amp; Burchardt, A. (2014). Multidimensional quality metrics (MQM): A framework for declaring and describing translation quality metrics. Revista Tradumàtica: Tecnologies de la Traducció, 12, 455–463. https://ddd.uab.cat/record/130144</p>
+<p>Lyberg, L., Pennell, B.-E., Cibelli Hibben, K. L., de Jong, J. et al. (2021). AAPOR/WAPOR task force report on quality in comparative surveys. https://aapor.org/wp-content/uploads/2022/11/AAPOR-WAPOR-Task-Force-Report-on-Quality-in-Comparative-Surveys_Full-Report.pdf</p>
+<p>Manuel, L., Contreras, L. M., Lee, L., Fernandez, B. M., Vanicek, J., Gonsahn, M., Salinas, E., &amp; Graf, E. (2025). Development of a practical translation approach for survey research projects. Survey Practice, 19. https://doi.org/10.29115/SP-2024-0033</p>
+<p>Nitzke, J., &amp; Hansen-Schirra, S. (2021). A short guide to post-editing. Language Science Press. https://doi.org/10.5281/zenodo.5646896</p>
+<p>O’Brien, S. (2011). Towards predicting post-editing productivity. Machine Translation, 25, 197–215. https://doi.org/10.1007/s10590-011-9096-7</p>
+<p>Orlando, D. (2017). Calling translation to the bar: A comparative analysis of the translation errors made by translators and lawyers. Translation and Translanguaging in Multilingual Contexts, 3, 81–96. https://doi.org/10.1075/ttmc.3.1.06orl</p>
+<p>Pan, Y., &amp; de La Puente, M. (2005). Census Bureau guideline for the translation of data collection instruments and supporting materials: Documentation on how the guideline was developed. Survey Methodology, 6, 1–39. https://www.census.gov/content/dam/Census/library/working-papers/2005/adrm/rsm2005-06.pdf</p>
+<p>Rammstedt, B., Kemper, C., Klein, M. C., Beierlein, C., &amp; Kovaleva, A. (2014). Big Five Inventory 10 (BFI-10). In GESIS (Hg.), Zusammenstellung sozialwissenschaftlicher Items und Skalen (ZIS). (ZIS). https://doi.org/10.6102/zis76</p>
+<p>Rammstedt, B., Grüning, D. J., &amp; Lechner, C. M. (2024). Measuring growth mindset: Validation of a three-item and a single-item scale in adolescents and adults.European Journal of Psychological Assessment, 40(1), 84–95. https://doi.org/10.1027/1015-5759/a000735</p>
+<p>Reich, M. (2013). The development and use of translation competence by novice and experienced professional translators: Implications for translation pedagogy (Doctoral dissertation). http://hdl.handle.net/10315/32374</p>
+<p>Reiss, K., &amp; Vermeer, H. J. (2013). Towards a general theory of translational action: Skopos theory explained (C. Nord, Trans.; 1st ed.). Routledge.</p>
+<p>Repke, L., &amp; Dorer, B. (2021). Translate wisely! An evaluation of close and adaptive translation procedures in an experiment involving questionnaire translation. International Journal of Sociology, 51, 135–162. https://doi.org/10.1080/00207659.2020.1856541</p>
+<p>Rivera-Trigueros, I. (2022). Machine translation systems and quality assessment: A systematic review. Language Resources and Evaluation, 56, 593–619. https://doi.org/10.1007/s10579-021-09537-5</p>
+<p>Rydning, A. F., &amp; Lachaud, C. (2010). The reformulation challenge in translation: Context reduces polysemy during comprehension but multiplies creativity during production. In E. Angelone &amp; G. M. Shreve (Eds.), Translation and cognition (pp. 85–108). John Benjamins Publishing Company. https://digital.casalini.it/9789027288110</p>
+<p>Siu, S. C. (2024). Revolutionising translation with AI: Unravelling neural machine translation and generative pre-trained large language models. In Y. Peng, H. Huang, &amp; D. Li (Eds.), New advances in translation technology: Applications and pedagogy (pp. 29–54). Springer Nature. https://doi.org/10.1007/978-981-97-2958-6_3</p>
+<p>Sha, M., &amp; Gabel, T. (Eds.). (2020). The essential role of language in survey research. RTI Press.</p>
+<p>Shreve, G. M. (2006). The deliberate practice: Translation and expertise. Journal of Translation Studies, 9, 27–42.</p>
+<p>Sorato, D., &amp; Zavala-Rojas, D. (2025). Evaluating the feasibility of using ChatGPT for cross-cultural survey translation. Proceedings of the 21st Conference on Natural Language Processing (KONVENS 2025): Long and Short Papers, 177–191. https://aclanthology.org/2025.konvens-1.16.pdf</p>
+<p>Survey Research Center. (2016). Guidelines for best practice in cross-cultural surveys. Institute for Social Research, University of Michigan. https://ccsg.isr.umich.edu/wp-content/uploads/2019/06/CCSG_Full_Guidelines_2016_Version.pdf</p>
+<p>Temizöz, Ö. (2016). Post-editing machine translation output: Subject-matter experts versus professional translators. Perspectives, 24, 646–665. https://doi.org/10.1080/0907676X.2015.1119862</p>
+<p>Tirkkonen-Condit, S. (1992). The interaction of world knowledge and linguistic knowledge in the processes of translation: A think-aloud protocol study. In Translation and meaning (Part 2, pp. 433–440).</p>
+<p>Toral, A., Castilho, S., Hu, K., &amp; Way, A. (2018). Attaining the unattainable? Reassessing claims of human parity in neural machine translation. In Proceedings of the Third Conference on Machine Translation: Research Papers (pp. 113–123). Association for Computational Linguistics. https://aclanthology.org/W18-6312/</p>
+<p>Torchiano, M. (2020). effsize: Efficient effect size computation. https://cran.r-project.org/package=effsize</p>
+<p>Tsai, C.-J., Lechner, C., Behr, D., Efu Nkong, U., &amp; Radinger, A. (2026). The influence of translator backgrounds and machine translation on statistical properties of surveys: Evidence from a survey experiment. Journal of Survey Statistics and Methodology, smag029. https://doi.org/10.1093/jssam/smag029</p>
+<p>Walde, P., &amp; Völlm, B. A. (2023). The TRAPD approach as a method for questionnaire translation. Frontiers in Psychiatry, 14, 1199989. https://doi.org/10.3389/fpsyt.2023.1199989</p>
+<p>Zavala-Rojas, D., Behr, D., Dorer, B., Sorato, D., &amp; Keck, V. (2024). Using machine translation and post-editing in the TRAPD approach: Effects on the quality of translated survey texts. Public Opinion Quarterly, 88, 123–148. https://doi.org/10.1093/poq/nfad060</p>
+<p>An item being a question or a statement that requires a response by the survey respondent (e.g. an agreement rating).</p>
+<p>Translog II Editor can record typing and optional gaze data and was used to allow for additional research on translation process data.</p>
+<p>Google AI Overviews were not yet available in Germany in 2024.</p>
+<p>The source of each item is indicated in Annexes 1 and 2.</p>
+<p>We were not able to match the social scientists specifically to the topics covered in the questionnaire because we had to accept those who volunteered for this experiment, and they came from different social science fields.</p>
+<p>All experimental data (process data, product data, technical report, etc.) have been made available here: https://doi.org/10.7802/3000</p>
+<p>Except the category “Bonus” as these are no errors.</p>
+<p>The participant identifiers were anonymized.</p>
+<p>“Audience appropriateness” could not be analyzed here as the category contained only two errors in its median, see Figure 5.</p>
+<p>The reasons being that a randomization would have either meant that items are translated in isolation and thus without necessary questionnaire context or that participants receive a questionnaire with some translations already filled in - the latter would have influenced their translation decisions.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
