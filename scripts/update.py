@@ -7,11 +7,10 @@
 #   python scripts/update.py --redo jc6rp_v1 qgef5_v2   (check these again; their
 #                     files are overwritten)
 #
-# Order: preprints published since the last run, newest first. Older
-# preprints are not checked (BACKFILL_LIMIT is 0; with a higher number, older
-# ones are checked one day at a time going back when no new one is waiting,
-# until that many have been sent to the server). A preprint is checked in the
-# version that is its newest when it is checked; the reports on its older
+# Order: preprints published since the last run, newest first. When no new one
+# is waiting, older preprints are checked one day at a time going back, until
+# BACKFILL_LIMIT (100) have been sent to the server. A preprint is checked in
+# the version that is its newest when it is checked; the reports on its older
 # versions stay.
 #
 # Each preprint, named by its OSF id with its version (e.g. jc6rp_v1):
@@ -88,8 +87,8 @@ FILE_TYPES = {"pdf": "application/pdf",
 MAX_BYTES = 50 * 1024 ** 2      # the server refuses larger files (api.R MAX_UPLOAD_BYTES)
 JOB_WAIT_MINUTES = 85           # the server stops a job after 70 minutes (60, and 10 for its report)
 MAX_TRIES = 2                   # a preprint whose job fails is tried this often
-BACKFILL_LIMIT = 0              # older preprints sent to the server, at most (none:
-                                # only new preprints are checked; Daniel, 6 December 2026)
+BACKFILL_LIMIT = 100            # older preprints sent to the server, at most (Daniel,
+                                # 6 December 2026; it was 0 at first: only new ones)
 # A result is current when metacheck CURRENT_FROM or newer made it, after
 # CURRENT_SINCE: the moment that version was installed on the SURF server
 # (the server keeps repo_check's `ownership` and `table_not_checked` since
