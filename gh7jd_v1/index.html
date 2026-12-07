@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Governing “relational risks” at work:
+Actor-centered institutionalism and OSH in interactive service
+work</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Governing “relational risks” at work: Actor-centered institutionalism
+and OSH in interactive service work
+</p>
+<p class="meta">
+2026-12-07 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to analyse data about people, but we could not tell
+where the data came from. If the authors collected them, or obtained
+records for this study, an ethics statement is needed. If they come from
+an open resource such as UK Biobank or NHANES, it is not. We found no
+ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>This observation is underlined by data from the European Survey of
+Enterprises on New and Emerging Risks (ESENER) from 2019 and 2024,
+indicating that organisations particularly deal with mitigating physical
+risks while psychosocial ones are often neglected (EU-OSHA, 2019).</p>
+</blockquote>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 40 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 40 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 40 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>This article develops a conceptual framework grounded in actor-centred institutionalism and governance theory to explain why formally universal occupational safety and health (OSH) systems produce gaps in the protection of interactive service workers. It conceptualises worker protection as the outcome of multi-level interactions between various actors and institutions. Through a theory-guided comparative analysis of Germany and the United Kingdom, the article shows how institutions shape constellations of actors that structure the relationships between actors possessing varying rights, interests, dependencies, and capacities for enforcement. Moreover, it introduces the concept of &quot;relational&quot; risks to capture occupational risks arising from work-related social interactions. The analysis shows that these are systemic, occupational risks arising within the &#x27;service triangle&#x27; that should be mitigated through organisational measures-rather than being individualised and treated as risks for which the workers themselves are held responsible.</p>
+<h3>1. Introduction</h3>
+<p>The Covid-19 pandemic exposed weaknesses in national Occupational Safety and Health (OSH) governance systems with respect to the protection of interactive service workers against work-related hazards and risks (ILO, 2023). Employees in sectors such as healthcare, retail, logistics and education who continued to carry out work that required face-to-face interactions, were poorly protected against the manifold risks to which they were exposed (Eurofound, 2020; ILO, 2023). Interactive work generally often takes place in contexts characterised by challenging working conditions involving high work intensity, atypical working hours, emotionally stressful work and low pay (e.g. Korczynski, 2002; Lopez, 2006; Sherman, 2 interactions or micro-level exchanges with people external to the organisation (e.g. customers, patients, clients, students, citizens) are characterised by significant &quot;relational&quot; risks which are not adequately mitigated by current OSH systems, generating protection gaps for many interactive service workers.</p>
+<p>Historically, national OSH systems and organisational level practices were developed when industrial work was the key paradigm in European labour markets; hence, protection focused on physical and chemical hazards. It is thus hardly surprising that industrial (physical) work is still often considered to be more hazardous compared to service work (EU-OSHA, 2022).</p>
+<p>While OSH regulation traditionally assigns employers the responsibility for assessing, preventing and mitigating workplace risks, the commonly used approaches are less suited to address risks arising from social interactions with external actors. As service work has tremendously expanded in Europe in the context of tertiarisation, and forms of interactive service work have become central to contemporary employment, this raises a broader question about whether existing OSH systems adequately govern risks associated with this specific form of work (i.e. relational risks). Investigating how and why protection gaps emerge in the regulation of health and safety in interactive service work is thus important. Relational risks can have various effects on both physical and mental health, the latter being one of the leading causes of work limiting health conditions (Rugulies et al. 2023; DAK, 2024; CIPD, 2025).</p>
+<p>Against this background, we aim to develop a conceptual framework to investigate how OSH-outcomes are shaped for interactive service workers. We particularly focus on the interplay of institutional configurations, actor constellations and work-related social interactions, and specify the mechanisms linking actors, institutions and OSH. Hence, the conceptual framework allows for assessing the mechanisms and suitability of national OSH systems in protecting interactive service workers against the relational risks that are typical for this form of work. Building on actor-centred institutionalism, we examine how such risks are regulated and managed across different levels of governance (Mayntz and Scharpf, 1995).</p>
+<p>Therefore, we conceptualise OSH governance as the outcome of interactions among multiple actors at different levels, including institutional actors, regulators, employers, trade unions, employee representatives and workers. Actor-centred institutionalism enables understanding the relational and institutional context that shapes actors&#x27; interests and capabilities, which influence the design and implementation of health and safety policies and practices. Treating institutions as incentive structures shaping actors&#x27; strategic responses allows us to analyse how actor constellations and their interactions influence actions and the governance of OSH, particularly in service work environments characterised by direct and continuous social interactions with external publics (e.g. Eurofound, 2020; ILO, 2023; Lehweß-Litzmann, 2024; Wehrmann, 2025; Doerflinger, 2026). While there is comprehensive und universally applicable OSH legislation that aims to protect workers in general, research shows that poor implementation and enforcement can undermine its effectiveness (European Commission, 2013 , EU-OSHA, 2025). This observation generally questions the adequacy of existing OSH governance systems in post-industrial labour markets.</p>
+<p>Our article is novel in the sense that it integrates sociological debates on service work and OSH governance within an actor-centred institutionalist framework, which has rather been applied to macro policy coordination, but not to workplace-level OSH-systems. By focusing on actor constellations and actors&#x27; strategic behaviour within institutional settings, we identify mechanisms through which formally universal OSH regulations can generate uneven outcomes across institutional settings. We illustrate how different institutional configurations shape these mechanisms by comparing Germany and the United Kingdom (UK). This does not only enable deconstructing the conditions explaining interactive service workers&#x27; lacking protection, but also a reflection about institutions as a set of conditions influencing the choices and interactions that could be conducive to achieve better protection for interactive service workers in post-industrial labour markets. Furthermore, our article connects risk exposure to structural features of interactive service work, framing these risks as systemic regulatory blind spots rather than risks emerging from workers&#x27; behaviour. The cross-level governance analysis provides a multi-level explanation of why protection remains at least patchy (or even inadequate) for interactive service workers. The explanation distinguishes between institutional conditions at the macro level, organisational regulations at the meso level, and interaction processes between the micro and meso levels.</p>
+<p>The article is structured as follows. Having explained key characteristics of interactive service work and the implications for the health and safety of respective workers, we start with building up the conceptual framework using an actor-centred institutionalist approach to OSH governance. Specifically, we elaborate on OSH actors, actor constellations, and interactions at multiple levels in detail before briefly explaining the methodological approach. The following comparative institutional analysis illustrates the conceptual model based on secondary data.</p>
+<p>The concluding section discusses the potential applicability and utility of the conceptual model for different research questions, discusses limitations and indicates directions for further research.</p>
+<h3>2. Key characteristics of interactive service work</h3>
+<p>Interactive service work differs from traditional industrial work in three ways (Doerflinger, 2026). First, service work is performed within the service triangle which consists of the employee, an employing organisation and the customer or similar groups such as patients, clients, students etc. (Leidner, 1993). Second, service work involves micro-level exchanges with other human beings. Therefore, it is characterised by indeterminacy and uncertainties, and potentially high emotional demands as social interactions between service providers and recipients are hardly predictable (Böhle and Weihrich, 2020; Llewellyn and Hindmarch, 2013). Third, service work is essential for valorisation, especially in the service sector as production and consumption happen simultaneously; hence, there is solely one stage of accumulation (Bélanger and Edwards, 2013, Doerflinger, 2022).</p>
+<p>The interactive nature of work comes along with three-way interactional dynamics between the employing organisation, the employees (i.e. service providers) and service recipients (Leidner, 1993). Special in this trilateral relationship is the service recipient who is disconnected from the structural basis of the organisational employment relationship and its OSH practices, but still part of the labour process (Korczynski, 2009; Bélanger and Edwards, 2013). As service work involves micro-level interactions with customers or similar groups, it is beset with specific occupational risks that are in parts different from industrial work. While physical risks (e.g. carrying heavy items, being exposed to heat or noise) exist in industrial and service work alike, the latter is also characterised by a range of psychosocial risks which directly relate to the interactive nature of work (Doerflinger, 2026). Specifically, Wehrmann (2023, 2025) identified several interaction-related stressors that could translate into occupational risks, namely negative customer behaviour, traumatic experiences, the unpredictability of customer interactions, working with emotions as well as high (qualitative and/or quantitative) interaction intensity. Despite service workers&#x27; potential exposure to such relational risks, recent studies underline that there is still a relatively traditional understanding of health and safety at work and OSH in general (e.g. Wehrmann, 2023; Doerflinger, 2026). This observation is underlined by data from the European Survey of Enterprises on New and Emerging Risks (ESENER) from 2019 and 2024, indicating that organisations particularly deal with mitigating physical risks while psychosocial ones are often neglected (EU-OSHA, 2019). The ESENER-data also reveal that many organisations struggle with finding ways to mitigate such psychosocial risks. This could be linked to a key difference between physical and psychosocial risks: For physical risks like heat or noise, the exposure can be measured, and threshold values relatively easily be defined; this is hardly possible with regard to the psychosocial risks coming along with service work. It is impossible to define thresholds for issues like emotional labour, also because of the ambiguity of customers as &quot;source of pleasure and pain&quot; (Korczynski, 2003: 55). While some customer interactions are considered rewarding and meaningful by service workers, others can be challenging in many ways. Thus, the unpredictability governing service work also translates into challenges regarding the identification and mitigation of related occupational risks.</p>
+<h3>Interactive service work and compliance with OSH measures</h3>
+<p>Although the employer is legally responsible for the costs of inadequate OSH protection and the employee is responsible for the consequences of improper conduct, the predominant normative framing assumes that incidents result from individual behaviour (Tharaldsen and Haukelid, 2009). It is important to distinguish between individual behaviour and structural risk production, particularly with regard to psychosocial risks in the workplace. Such risks are often attributable to management or organisational practices, corporate culture, power asymmetries, or the behaviour of third parties. Regarding interactive service work, it is important to consider both factors at the organisational level (e.g., industry, size, employment practices) and the distribution of responsibilities to manage the risks arising from interactions in the service triangle (Korczynski, 2002; Lopez, 2006). Employers shape the &#x27;risk environment&#x27; through sales targets, staffing ratios, algorithmic management tools, or specific customer policies (e.g. behavioural, display or feeling rules). Thus, employers do not only respond to risks but also create the conditions contributing to producing them, and they determine how they are managed.</p>
+<p>The assumption that employers&#x27; responsibility for health and safety promotes risk-averse behaviour requires further substantiation, as incentives can lead to a shifting of risk. For example, work-related stress or harassment can be concealed if the employer shifts responsibility onto the employees, or if employees face higher costs for reporting incidents or fear retaliation (Rasmussen, 2010). In interactive service work, risk assessments and effective union voice, i.e., conditions under which incentive alignment is likely to improve health and safety at work, are often missing, also because of structural characteristics of many European service sectors and the often traditional understanding of occupational risks (Doerflinger, 2026). This is particularly relevant in (low skill) service sectors characterised by commodification trends, precarious employment conditions and job insecurity, low bargaining power, a high share of female, young or migrant workers (who are often not part of the traditional trade union membership base), information asymmetries, and the normalisation of risks. Despite potentially being exposed to high risks, interactive service workers could be less likely to demand protection, also because they lack ways to voice their claims (Doerflinger, 2026). As mentioned earlier, psychosocial risks are difficult to quantify, intangible, and often cumulative over time; these characteristics could entail the fact that they are frequently underreported and undocumented. Unlike physical accidents, causality is diffuse and attribution contested (structural vs. behavioural risk production). Consequently, there is a danger that existing incentives may fail to trigger preventive actions. We therefore develop a conceptual framework to analyse how OSH systems provide incentives to address relational risks that are often intangible, long-term and socially embedded.</p>
+<h3>3. An actor-centred institutionalist approach to OSH governance</h3>
+<p>Health and safety outcomes are not produced mechanically by legal regulations. They result from strategic interactions among multiple actors at multiple levels -including OSH regulators, employers, trade unions, employee representatives and workers -whose interests and capabilities shape both the design and implementation of respective policies. This top-down approach specifies that rules, standards, and compliance requirements are set by governments and regulatory authorities and enforced through organisational structures down to the employees. Accordingly, regulations established at higher, European Union (EU) level (e.g. EU Framework Directive on OSH) must be implemented at the national level and translated into policies and practices. The first instance of OSH authorities translates regulations (&#x27;hard law&#x27;) into policy, tools, and good practice guidelines (&#x27;soft law&#x27;) to direct policy implementation by actors at lower levels. This process involves various stakeholders defining the understanding and interpretation of standards for their compliance and enforcement in the workplace (James and Walters 2002). These actors possess unequal capabilities -such as regulatory authority, organisational resources, bargaining power and expertise -which influence their ability to shape the design and the practical implementation of health and safety policies and practices.</p>
+<p>The involved actors produce tools, guidelines or recommendations that can be used to address sector specific risks and achieve compliance at the workplace level. All this resembles the character of &#x27;soft law&#x27; (Snyder, 1994) where normative standards as well as self-interested calculation and values of powerful actors can greatly impact -positively and negatively -the process and outcomes (Scharpf, 1994). Overall, OSH regulation emerges through the interaction of multiple actors located at different governance levels. The translation from regulation to policies, and then into practices, tools, and guidelines, takes place at multiple levels. OSH systems are linked to national institutional frameworks and the regulation of employment relationships; these are likely to shape the involved stakeholders&#x27; preferences, resources and opportunities for action. Consequently, OSH systems exhibit national, sectoral and organisational differences, which reflect the involvement of various actors at different levels (Fulton, 2018 , Weber et al., 2023).</p>
+<p>Given the multi-level structure of OSH systems, we build on the actor-centred institutionalism framework of Mayntz and Scharpf (1995) to analyse how OSH risks in interactive service work are governed. Accordingly, social phenomena should be explained as the outcome of interactions among intentional actors (Parsons, 1951 (Parsons, /2013)). Their strategic capacity depends on both the institutional settings and actor constellations in which interactions among actors take place (Child, 1972). This perspective is particularly relevant for analysing risks associated with service work, which arise from interactions with third parties external to the organisation and where responsibility for prevention may be distributed across multiple levels. By focusing on actor constellations and actors&#x27; strategic behaviour at different levels, the framework enables us to examine how competing interests, power asymmetries, coordination problems and control over work processes shape different interests and preferences (Johnstone et al., 2005 , Karlsen et al., 2006). Drawing on Mayntz and Scharpf (1995: 45), we conceptualise OSH outcomes as the result of strategic interactions among purposive actors operating within institutional constraints.</p>
+<p>This highlights the role of actors&#x27; interests and capabilities in shaping policy outcomes such as OSH regulations (Scharpf, 1997). Entitlements, institutional roles and relationships represent social and structural capabilities that shape actor constellations and interactions between actors (Scharpf, 1994). However, the linkages between OSH actors&#x27; capabilities and the underlying interests are complex. Actors such as trade unions and organisations have specific interests and roles in the design and implementation of regulations, and their intentions can be subjective (Scharpf, 1997: 51). Our proposed conceptual framework -which is illustrated in Figure 1 -emphasises institutional configurations that shape actor constellations, structure patterns of interactions, and influence outcomes in the field of health and safety. This perspective is particularly relevant for analysing the risks characterising interactive service work, as responsibility for prevention may be institutionally fragmented.</p>
+<p>Hence, the framework provides an analytical lens for understanding why gaps in worker protection may persist despite the existence of formal OSH regulation. Source: Own illustration; adapted from Mayntz and Scharpf (1995) OSH actors, actor constellations, and interactions at multiple levels Responsibility for OSH legislation in the EU is divided between EU institutions and individual Member States (national level), operating under a system of shared competence, as outlined States. Influential actors involved in this process -like trade unions and employer associations -could shape the interpretation of respective standards (Morantz, 2011). The Framework Directive also specifies the employer&#x27;s responsibility for the assessment of occupational risks, their prevention, and for developing an overall prevention policy (89/391/EEC No L 183/3-5).</p>
+<p>The procedures and methods for enforcing rights and obligations under national law, establish the employer&#x27;s obligation to consult employees and their representatives on matters of health and safety at the workplace (Johnstone, 2011). Employers are obliged to offer safety trainings to the employees, and employees must follow safety guidelines and thereby ensure their own safety and health, as well as of others in the workplace (L 183/7).</p>
+<p>At the macro-level, national OSH systems, their institutional configurations and interaction structures represent structured conditions under which OSH policies and practices are shaped. Cross-national differences in institutional coordination (Hall and Soskice, 2001) and regulatory orientation (Hall 2015) generate differences in employer preferences and the extent to which they influence the distribution of the costs of workplace risks (Rothstein et al., 2019).</p>
+<p>In coordinated market economies (CMEs), the OSH system&#x27;s enforcement mechanisms are based on collective risk management and preventive coordination. In contrast, in liberal market economies (LMEs), cost calculation and risk management at the company level are more prominent (Rasmussen, 2013). Furthermore, national enforcement institutions, sanctions, and compensation systems influence how actors operationalise OSH rules and explain why employers might prioritise prevention, compliance, or minimal adherence under different institutional conditions (Aguilera and Jackson, 2003).</p>
+<p>Enforcement authorities use deterrence as a mechanism to enforce compliance with regulations. The deterrence argument posits that enforcement systems designed to increase the perceived cost of deviant behaviour influences actors&#x27; preferences (Dorrian and Purse, 2011). This explains why employers might have different priorities under different incentive conditions (&#x27;incentive environments&#x27;). However, deterrence cannot be reduced to formal sanctions, but depends on credibility, consistency, and administrative capacity. By focusing on how compliance is produced through the interplay of deterrence (credible sanctions) and legitimacy (guidance, internalisation of social norms), our conceptual framework goes beyond institutional description. By focusing on actors and the ways in which they operationalise rules through inspection strategies, resource allocation, and enforcement practices, an analytical distinction between formal powers and operational capacity becomes possible. This is essential, as it underlines that institutional capacity alone does not determine regulatory effectiveness.</p>
+<p>At the meso (organisational) level, the analysis shifts to the inside of the firm where macrolevel incentives and organisational structures shape how OSH rights and responsibilities are coordinated between employers and employee representatives, as well as between employees and their supervisors (Fulton, 2018). OSH systems differ in the scope and institutionalisation of employee representation, participation rights, and resource capacity, which can improve monitoring and enforcement capacity within the respective actor constellations (Rothstein et al., 2020). Participation mechanisms, including joint health and safety committees, involve negotiations on mutual benefits, essential agreements, rights and obligations (Hall 1993). OSH actor constellations that arise from legislation between employers and employee representation bodies are relatively permanent (Scharpf, 1994).</p>
+<p>Their structural relationships define the power relations of these actors and influence their interactions.</p>
+<p>Whether employee representatives (unionised or not) can act as an effective countervailing power depends more on their ability to exert pressure on employers than on formal (consultation) rights (Morantz, 2011). Employee representatives can be appointed by a trade union, management, or a body elected by the employees themselves. This divergence reflects the different participation systems in Europe (Fulton, 2018), which also influence their independence and impact. Specifically, representatives appointed by a trade union generally have more power due to specific rights (e.g., special rights under the Occupational Health and Safety Act) and a stronger mandate to represent employee interests in joint safety committees (Bacon and Blyton, 1999; Fulton, 2018; Menéndez et al., 2009: 20-22). These bodies differ in terms of their powers of action -such as access to information regarding hazards and risks and participation in joint safety committees -which can lead to differences in their influence on regulations compared to non-union representation (James and Walters, 2002).</p>
+<p>At the micro-meso interface, interaction practices include the employer and their representatives (e.g., managers), occupational health and safety representatives (unionised or not), and the employees. At workplace level, OSH risks must be identified, assessed, avoided or mitigated, to prevent work-related accidents and diseases according to the Framework Directive. Typically, and dependent on the national institutional framework, dedicated trade union or employee representatives for health and safety represent the workforce&#x27;s collective interests in these matters. Union support and detailed knowledge of risks are capabilities that health and safety representatives use to influence organisational OSH policies and practices (Harris et. al. 2012). OSH legislation foresees a special role for health and safety representatives, providing them with the opportunity to establish a joint health and safety committee to manage OSH at organisational level (Fulton, 2018). Typically, non-union health and safety representatives have a more restricted role than their union counterparts, often limited to consultation. General, the constellation of organisational actors shapes interaction practices and outcomes. However, the existence of formal representation does not in itself determine the results; it rather depends on how these can influence management decisions under certain conditions or &quot;incentive environments&quot; (Morantz, 2011).</p>
+<p>However, the structure of many service sectors -which is characterised by many small and medium-sized organisations -leads to a situation characterised by weak unions presence at the sectoral level and an absence at the organisational level which makes it difficult to represent the interests of employees (also regarding health and safety policies) and to enforce OSH measures (e.g. Vandaele 2019).</p>
+<p>By integrating actors and institutions, our conceptual framework introduces an analytical distinction between formal OSH authority and operational capacity, clarifying that institutional design alone does not determine the effectiveness of regulations in general and of interactive service work in particular. Accordingly, OSH governance is mediated, multifaceted, and empirically dependent on actor constellations and incentive environments that shape their interactions.</p>
+<h3>Analysis of actor constellations and safety preferences in interactive service work</h3>
+<p>Figure 2 illustrates the multi-level interaction and the constellation of actors that shape the labour process and the power relations within organisations. At the lowest end of the interaction structures are the employees (i.e. service providers) working in direct interaction with service recipients. Social interactions between service providers and recipients often happen in the absence of direct structural support from the higher level (e.g. management, line manager, trade union reps), so the duty of care shifts from the employer to the employee who represents the organisation vis-à-vis the service recipients. These social interactions are likely to give rise to risks, particularly because service workers have only limited influence over service recipients (and their behaviour). Selective application of the law and inadequate implementation of preventive measures may stem from external influences, including customer demands and regulatory priorities. Organisations&#x27; economic constraints possibly also play a role in regulatory responses (Cooke and Bartram, 2015).</p>
+<p>While general health and safety issues are often managed through broad organisational policies with the involvement of collective representation, service roles expose workers to a unique set of relational risks, which require immediate personal precautions and individual responsibility in addition to employer-provided safety measures. Therefore, interactive service workers are directly involved in the execution of OSH policies aimed at eliminating, reducing or mitigating risks at the source. Accordingly, responsibility for OSH is delegated to the level where the services are actually provided.</p>
+<p>When interacting with service recipients -who are part of the labour process despite being external to the organisation -it is the responsibility of interactive service workers to protect themselves (and the service recipients) against specific risks. Furthermore, the relationship between management control and the demands of service recipients&#x27; can be mutually reinforcing, e.g. when the service experience is used as a management control mechanism, thereby pressuring service workers to please their customers (Korczynski, 2002). Delegating this OSH responsibility from the employer to the employee constitutes a governance practice known as &quot;responsibilisation&quot; (Pyysiäinena et al., 2017; Rasmussen, 2013; Nielsen et al., 2022). Source: Own illustration Generally, responsibilisation of workers in relation to their health and safety at work operates through the blurring of responsibility by ascribing autonomy and discretion to individuals while simultaneously appealing to individual responsibility-taking, independent selfsteering and self-care (O&#x27;Malley , 2008). The motivational underpinnings of responsibilisation as a governance practice are incentives that invoke self-interest in safe behaviour. The transfer of freedom of autonomy and agency to employees is seen as suitable to direct their self-interest and control their behaviour (Eisenhardt, 1989; Shapiro, 2005). However, to effectively address relational risks in service interactions requires having the capabilities to do so (e.g. Nielsen et al., 2022). Interactions within the service triangle include the line manager bound to workplace OSH policies, the service worker and the service recipients who are external to the organisation. This specific triangular constellation is characterised by nonrepeated interactions or expectations of future interactions among otherwise unrelated, and self-interested individuals (Scharpf, 1994: 42). Using the examples of Germany and the UK, we specify the main institutional mechanisms through which OSH systems can influence implementation at the workplace level.</p>
+<h3>4. Methodology</h3>
+<p>To investigate the mechanisms outlined above, we adopt a comparative design, which is suitable for concept development and theory refinement (Gerring, 2017). Specifically, the developed conceptual framework is subjected to empirical plausibility checks using two maximally dissimilar cases (Przeworski and Teune, 1970). Comparing OSH systems is relevant because they are mediating structures within which various actors exert influence, which then results in more or less effective protection. We employ a structured, theory-guided comparison of Germany and the UK, combining multiple sources of secondary data to capture variation across the macro, meso, and micro-meso levels identified and to assess the plausibility of theoretically specified mechanisms with the following analytical structure: (1) Institutional configurations and regulatory orientation of OSH systems create the incentive environment; (2) enforcement rules, authorities, and mechanisms determine these incentives; (3) organisations mediate these incentives through actor constellations representing different internal power resource structures; (4) interaction practices shape the implementation of the rules; (5) external pressure (e.g., sectors, labour markets, economic pressure) leads to variations in labour processes and OSH practices.</p>
+<p>It is important to note that OSH outcomes emerge as indirect and mediated governance. For each level of analysis, the mechanisms are described in the form of propositions.</p>
+<p>We select cases -Germany and the UK -that vary significantly in the structures, actors, and processes that bridge the gap between OSH regulation and workplace practice (Yin, 2003). Their OSH systems are considered ideal-typical and not pure cases, with differing institutional arrangements, actor structures, and orientation towards health risk management for the prevention and avoidance of risks, and enforcement arrangements supporting organisational compliance strategies. We investigate whether our conceptual framework can explain how the proposed mechanisms operate under different institutional configurations to substantiate claims about its analytical validity. The comparison progresses from macroinstitutional configurations through organisational mediation to interaction practices and observed outcomes. It uses administrative, policy and survey data as well as existing case studies, and published research enabling a structured, comparison of OSH systems to assess the plausibility of the earlier identified mechanisms.</p>
+<h3>5. Comparison of mechanisms under different institutional configurations</h3>
+<p>&gt;Comparison of mechanisms under different institutional configurations</p>
+<h3>Macro-level context: the institutional system and incentive environment</h3>
+<p>National institutional frameworks for OSH regulate legal liability, implementation, and enforcement. Institutional configurations also structure actor constellations and their interactions and are embedded in different varieties of capitalism that shape the incentives and mechanisms for protection against occupational risks. For OSH governance, this distinction is relevant as it shapes the actors&#x27; regulatory orientation and the type and scope of the associated measures taken by them. Setting OSH standards requires the consideration of costs and benefits of a regulatory policy. In Germany, institutional arrangements are oriented towards collective risk management and coordination that prioritises the elimination of hazards, while the UK with its market-oriented system places greater emphasis on proportional risk management than hazard elimination and cost-benefit calculated compliance with regulations. In both countries, OSH authorities regulate risks and exert influence to ensure that employers comply with legal obligations and safety standards.</p>
+<p>In Germany, multiple actors are involved in OSH: state regulation (main legislation) and labour inspectorates (the latter are run by the German Länder) and the statutory accident insurance. These actors collaborate in setting standards, meaning that preventive measures represent negotiated compromises between them; moreover, they also share responsibility regarding enforcement. In the UK, OSH is primarily governed by the Health and Safety at Work etc Act 1974. The Health and Safety Executive (HSE) is the national regulatory body responsible for advising on and enforcing health and safety regulations in the workplace. The actors in the German system support hazard prevention, as the constellation of actors promotes a common interest in avoiding hazards and minimising the consequential costs of health risks. In contrast, the UK system is risk based and comparatively strong in procedural regulation and the control of risks through management processes, prioritising cost control and liability management over prevention (Robinson and Smallman, 2006).</p>
+<p>National OSH systems differ in terms of enforcement arrangements. In Germany, both the Länder and the statutory accident insurance carry out inspections. In contrast, in the UK inspections are organised and executed centrally. However, the HSE works with local authorities who carry out inspections in certain sectors to ensure that the inspections cover the most serious risks and related organisations (e.g., in sectors such as retail, logistics, care, hospitality). The labour inspectorates serve as a deterrent to promote compliance with regulations and hold accountable those who violate the law. However, their effectiveness depends more on the credibility of the enforcement of sanctions than on its severity alone (Almond and Esbester, 2018). In Germany, the potentially higher costs of insurance premiums in the event of accidents and ill-health represent a greater deterrent than in the UK system, with low inspection rates and their focus on sectors with the most serious risks (UK Parliament, 2024). In a relatively weak deterrence environment, enforcement may become selective and risk prioritised, compared with coordinated systems focused upon prevention.</p>
+<p>Both systems also differ concerning the ways in which workplace safety costs are shared between employers, employees, and the wider society. The question of who bears the costs of work-related injuries and illnesses creates incentives for employers and employees to take preventive measures to minimise costs in the event of a risk. The prevention focused German system collectivises occupational risks, however, by offering generous compensations, risky behaviour among employees could be encouraged. In contrast, a focus on proportional risk management and behavioural interventions likely encourages the system prioritising individual measures over collective protection. It incentivises employees to take precautions (if possible) to prevent injuries or illnesses. In case of an accident, German employees are covered by a generous accident insurance (as well as sick pay arrangements) that also support rehabilitation and re-integration. In the UK, Statutory Sick Pay is comparatively very low, which creates incentives for presenteeism and the underreporting of illness or injury, particularly among precarious or low-paid workers (Collins et al., 2021). Focusing on effective liability risk management and compliance with procedural rules leads to accidents being attributed to &#x27;unsafe actions&#x27; by employees what shifts the responsibility and attention from employers to employees (Pyysiäinen et al., 2017). Another deterrent is that in the event of an accident, employees must file a claim -with an uncertain outcome -in order to potentially receive compensation for workplace accidents.</p>
+<p>Industrial relations actors could utilise their collective representation rights as a means of balancing power in workplace safety. Health and safety representatives can contribute to a better identification of workplace risks, the implementation of appropriate safety measures, and their enforcement. However, effective representation depends largely on recognised trade unions and credible enforcement rights (e.g., collective bargaining, stoppage rights, codetermination). Although OSH regulations grant the workforce participation rights, employers retain decision-making power over the work process and the determinants of risks. Works councils are powerful in the sense that they have information, consultation and codetermination rights -also in the area of OSH -and thus represent a kind of &#x27;co-responsible party&#x27; in the workplace (Müller-Jentsch, 1997). In the UK comparable institutions and structures are lacking, and effective representation depends on the presence of trade unions in the workplace, which in turn depends on recognition by employers, and their role is more advisory than involved in joint decision-making.</p>
+<h3>Macro-level proposition: OSH governance is determined by the mechanisms that link institutional configurations and occupational safety practices, namely through formal codetermination rights, enforcement capacity and cost-sharing mechanisms.</h3>
+<h3>Meso-level context and the micro-meso interface: actor constellations and interactions</h3>
+<p>Actor-centred institutionalism theorises OSH implementation and governance as multi-level interaction (Figure 2); this is because institutional configurations (macro) interact with actor constellations at the meso-or organisational level. At this level, employers are primarily responsible for implementing regulations and guidelines. However, legislation stipulates that employees must be involved either directly or through representative bodies. In Germany, the key workplace actors are the workplace safety officer, and if available, the work council -with extensive co-determination rights -and the Occupational Health and Safety Committee (ASA; mandatory in companies with more than 20 employees; also including members of the works council). The safety officer is appointed by the employer and acts as the central point of contact within the company for all OSH matters. Work councils as institutionalised representation bodies have formal rights, training entitlements and information regarding risks via the workforce and as provided by the accident insurance. The Occupational Safety and Health Act grants work councils a strong, enforceable right of co-determination regarding risk assessments. They are actively shaping the entire process (how, when, and who), the selection of methods, and the planning of measures, even in cases in which the process is outsourced. The latter underlines the translation of legal requirements into enforced actionworks councillors have a mandate to do so.</p>
+<p>In the UK, companies in which trade unions are recognised for collective bargaining have on-site union representatives. These representatives (&#x27;safety reps&#x27;) are appointed by a recognised trade union. If no recognised trade union exists, the employer must consult employees either directly or through elected safety representatives (Health and Safety Consultation Regulations 1996 (as amended)). While the obligation to consult applies to both the trade union and elected representatives, only trade union reps have the right to investigate potential hazards and dangerous incidents in the workplace, employee complaints about health and safety, and the causes of workplace accidents. Trade union recognition is inconsistent, particularly in small businesses that lack both a trade union presence and internal expertise in occupational health and safety (James and Walters, 2002). Companies lacking in-house expertise in occupational health and safety engage external consultants registered with the HSE. Employers are required to establish a Joint Health and Safety Committee (JHSC) if at least two union appointed representatives request that a committee is formed in the workplace. The JHSC must include representatives from management and the workforce, as well as co-opted members with specific expertise. The actors involved can be strongly influenced by management, such that the management perspective may take precedence over the needs of the employees. This may also affect the methodology for identifying and mitigating OSH risks.</p>
+<p>These meso-level differences between Germany and the UK reflect d regarding the enforcement of regulations. While the German approach to eliminating work-related risks is driven by a logic of prevention, the UK approach is based on cost-benefit analyses. The German logic of prevention is underpinned by the system of co-determination, which grants works councillors a range of rights (i.e., access to information, co-determination regarding workplace-related OSH-issues as well as the capacity to halt dangerous work) empowering them to alter OSH outcomes in two ways: first, they are actively involved in work design issues and can ensure that a logic of prevention is generally followed; second, they can use their rights as a deterrent to exert pressure to amend the work design. Risk reduction is thus linked more to changes in the work design than to behavioural solutions. However, this system only works in settings with committed works councils; in organisations without a works council, strong formal rights may not lead to prevention and protection. This is likely to happen in private services, a sub-sector characterised by many small and medium-sized establishments which often do not have works councils. Ultimately, the identification and mitigation of relational risks may be patchy, and Germany&#x27;s institutional strength in the area of OSH is likely more applicable to industrial work (Doerflinger, 2026).</p>
+<p>In contrast, the cost-benefit-analysis approach in the UK may legitimatise the partial implementation of control measures -or even managerial inaction -if prevention measures are deemed to be too costly. The presence of a trade union at workplace level can improve the organisation&#x27;s adherence to regulatory mandates. Wadsworth and Walters (2020) report a positive correlation between unionism and levels of compliance; however, the mere presence of a union does not automatically translate into influence, as unions require the necessary resources to actually exert influence and achieve enforcement power. Overall, the situation in the UK is characterised by a weak institutional framework, weak regulatory enforcement, low levels of unionisation, and management-dominated workplace governance; these factors may reinforce one another, making it difficult to ensure effective protection for employee with customer contact. OSH risks are closely linked to the labour process. In contrast to industrial work, where latent, systemic and organisationally produced risk dominate, service work is also characterised by relational risks stemming from customer interactions. Typical risks in industrial work differ from relations ones in terms of their visibility, attribution, measurability, and contestability. Traditionally, the scope of OSH has focused on the workplace -the fact that customers are external actors challenges this understanding. This affects the ways in which risks should be identified, assessed and mitigated in workplaces; thereby, differences are likely to exist between traditional industrial and post-industrial (service) workplaces, which are often characterised by a mix of physical, psychosocial and relational risks. In Germany, work councils are strongly involved in the entire process -also in ensuring the enforcement of mitigation measures. This suggest that co-determination rights are a necessary mechanism, but they are not sufficient without knowledge on the specific labour process and the potential relational risks it generates. In contrast, employers in the UK are legally required to consult with workers and health and safety representatives when identifying hazards. Although estimates suggest that only half of the workforce is represented by trade union reps, it is difficult to draw general conclusions regarding involvement of non-union representatives, as they lack the authority to inspect the workplace or establish a safety committee.</p>
+<h3>Meso-level proposition:</h3>
+<p>The involved actors implement OSH policies at the organisational level; in doing so, they enact the aforementioned institutions, e.g. when identifying, assessing, and mitigating OSH risks, and enforcing measures to counter them. Importantly, there is a difference between the existence of formal rights and their practical realisation.</p>
+<h3>Micro-external interface: service triangle, outcomes and mediation</h3>
+<p>The service triangle characterises service constellations in which the participating actors -i.e. the organisation, employees, and customers or similar groups -create health risks within the service process, but at the same time, must ensure the health and safety of those involved. This includes service recipients who are outside of the organisation, but part of the labour process (Bélanger and Edwards, 2013). While health and safety are often managed through broad organisational policies, and the involvement of collective representation, interactive work exposes workers to physical and psychosocial relational risks and sudden dangers, requiring personal precautions and individual responsibility in addition to employer-provided measures. Generally, interactive workers across countries are not only responsible for taking care of their own health, but also for the service recipients&#x27; health.</p>
+<p>Following the ESENER data, about 2/3 of interactive service workers are regularly confronted with difficult customer interactions in Germany and the UK. Such interactions are embedded in the earlier explained meso-and macro-contexts, which likely influence interactive workers&#x27; behaviour and actions when interacting with customers. Respective decisions are mostly taken individually and in the absence of colleagues or line managers; this is why workers tend to situationally decide how to act in specific interaction situations based on prior experiences and experiential knowledge (Llewellyn and Hindmarch, 2013) as well as organisational rules. Many organisations aim at (partially) standardising service interactions by defining procedural and sometimes display or feeling rules that interactive workers are supposed to follow (Bolton, 2005).</p>
+<p>In recent years, such &#x27;behavioural rules&#x27; have also been extended to customers in the UK in order to protect the workforce. This type of deterrence has emerged responding to the International Labour Organisation (ILO) Convention 190 (C190) on Violence and Harassment, which was ratified in 2023. Customers are informed by signs that respectful and appropriate behaviour is expected of them and that they will be refused service in the event of inappropriate behaviour (i.e. &#x27;unacceptable customer behaviour policy&#x27;). At the same time, risk management is delegated to employees who are expected to follow procedures and take appropriate behavioural actions to keep themselves and their customers healthy. Against this background, it hardly surprises that procedural rules -e.g. on how to deal with cases of bullying, harassment, threats, abuse or assault are more widespread in the UK than in Germany according to the ESENER data. The UK&#x27;s risk-based approach fosters regulatory compliance by influencing the behaviour of employees (and customers) through incentives for health promoting measures. This is linked to the fact that employees bear (the majority of) the economic burden of workplace accidents, while customers bear the cost of not being served if they behave inappropriately. The principle of deterrence thus governs behaviour within the service triangle. Consequently, responsibilisation -combined with (customer-oriented) deterrence and the absence of a generous accident insurance in the UK -could encourage staff in direct contact with customers to comply with existing regulations. The UK system is thus characterised by individualised risk management.</p>
+<p>In contrast, the German institutional system places a different emphasis; the strong focus on prevention aims to ensure that cases of bullying, harassment, threats or abuse do not occur in the first place. This is often complemented with a prospective work design and training opportunities for workers (e.g., Wehrmann, 2025); following this logic, there might be no need for defining specific procedural rules. In addition, risks are collectivised and once injuries or accidents happen, workers are covered by the provisions of the comprehensive accident insurance. Hence, the German system generally targets decreasing the likelihood of accidents and injuries as much as possible.</p>
+<p>It is an open question, whether both institutional systems are capable of dealing with the specific characteristics of relational risks, given that these may be more difficult to eliminate or mitigate than physical risks (this is at least suggested by general ESENER data). This is because of the indeterminacy surrounding customer interactions, and the fact that it may be reinforced by organisational contexts characterised by staff shortages, situations in which work is performed alone and pressure on staff to accept any kind of customer behaviour due to &#x27;customer first&#x27;-narratives. While the dominant narrative could explain accidents or injuries with workers&#x27; individual behaviour, they result from the labour process of which the customer is an important part despite being situated outside the boundaries of the organisation. The risks caused by the relationships between service providers and recipients are occupational ones; they must not be explained by individual behaviour. It is difficult to capture the health-related outcomes for interactive service workers out of two reasons: First, it is hardly possible to directly interpret outcomes -e.g. in terms of accidents, injuries, illnesses or lost workdaysas the result of OSH practices. Second, the group of interactive service workers cannot be easily demarcated in existing labour and health statistics; it is not a common category yet (Doerflinger, 2022). This arguably complicates drawing conclusions on outcomes for this specific group of workers, too. What can be concluded is the fact that any outcomes are mediated by actors and actor constellations as well as incentive structures that promote or hamper compliance.</p>
+<p>Micro-level proposition: The enforcement of OSH provisions at the level of the social interaction is shaped by the need to balance economic considerations, customer needs, and worker protection within the wider institutional framework. Selective enforcement and a reliance on self-regulation are likely to emerge, as employers shift responsibilities onto the worker.</p>
+<h3>6. Discussion and conclusion</h3>
+<p>Although EU and national level occupational health and safety regulations -which must be implemented within organisations -apply universally, not all groups of employees are equally well protected. Empirical realities like the COVID-19 pandemic demonstrated that especially service sector employees and the relational risks arising from their direct interactions with service recipients are often not adequately covered by organisational policies and practices.</p>
+<p>In this paper, we built up a conceptual framework based on an actor-centred institutional perspective to explain the causes for such protection gaps. Specifically, the various actors and their interactions are embedded in institutions at macro, meso, and micro levels. Their specific institutional configurations shape the constellation of actors and thus create an incentive structure that enables the actors involved to pursue certain strategies and practices, while simultaneously determining their power and capacity for action. This approach makes it possible to assess the effectiveness of mechanisms shaped by interactions-where available procedural rights do not automatically translate into enforcement and effective protection.</p>
+<p>At the macro-level, OSH institutions provide the basis for analysis; they explain why employers -operating under varying institutional frameworks -prioritise prevention, calculated rule compliance, or merely meeting the minimum regulatory requirements. Our analytical framework makes it possible to uncover the mechanisms through which these institutions operate: they shape the &#x27;rules of the game&#x27; (Scharpf, 1997) at the interface between institutions and human behaviour, thereby determining the interactions and actions of the actors at lower levels, which in turn influence the ultimate outcomes in the field of occupational safety and health. Moreover, they shape the &#x27;regulatory orientation&#x27;-or the structures of rights and power that organise the interactions among the actors-as well as the way in which the risks and costs associated with health and safety practices are distributed.</p>
+<p>At meso-level, and based on the comparison of the German and UK OSH-systems, we demonstrate that systems employing mechanisms such as guaranteeing workers&#x27; rights to codetermination tend to be superior to those that merely provide for consultation rights regarding risk identification and the implementation of preventive measures. Strong trade unions or employee representation bodies alone-lacking the capacity to exert a deterrent effect-are insufficient to influence the labour processes responsible for generating risks in the first place.</p>
+<p>In Germany, co-determination is a governance model that ensures employee representation through the works council. The works council&#x27;s veto rights likely prevent corporate management from making arbitrary decisions-driven by short-term financial gains-that could harm the workforce. The statutory accident insurance-model acts as an additional deterrent, since inadequate risk protection and a high number of workplace accidents trigger higher insurance premiums to be borne solely by the employer. In contrast, in systems where employee participation is limited to consultation -like in the UK -, employers retain control over labour processes and the management of risks. Deterrent measures like unions&#x27; ability to harm employers depend on their recognition by employers. However, such recognition is often lacking in service organisations. Employers thus have decision-making authority regarding OSH, which enables them to shift the responsibility for risk prevention and mitigation onto employees. The fact that employees must bear the costs themselves in the event of illness or injury is an example for a deterrent measure. Cost-sharing arrangements generally differ depending on whether a system is primarily geared towards prevention or towards balancing risks and cost-benefit considerations: while the German system focuses ex ante on eliminating hazards and implementing risk-reducing measures, the UK system aims to avoid serious risks and to establish economically justifiable mitigation measures and liability rules.</p>
+<p>At micro-level, the practical management of risk -particularly relational risks -is frequently shifted to the moment of service delivery. Interactive workers need to find ways to reconcile the interests of all actors in the service triangle, and protect their own health, with the latter frequently being subordinated to customer and business interests. Given the specific relationship dynamics between employees and service recipients, as well as the nature of the associated risks, these are often treated as individual rather than occupational risks requiring collective protective measures. While the German system -which is still strongly grounded in the industrial work paradigm -struggles to identify and mitigate relational risks, the UK system focuses upon behavioural prevention. Specifically, it assigns responsibility to employees and relies on deterrent measures intended to encourage individuals to protect themselves and even extends this deterrence to customers by allowing service to be refused to those who behave inappropriately towards staff. Generally, the shift of the practical management of risks onto workers can be understood as responsibilisation; workers are granted &#x27;situational discretion&#x27; while being made individually accountable for managing risks that are structurally produced.</p>
+<p>The article generally underlines the importance of the concept of relational risks to capture a specific and still insufficiently theorised form of occupational risk that emerges from workrelated social interactions. While OSH regulation has historically been shaped by the industrial paradigm of identifiable (physical and chemical) hazards, interactive service work confronts OSH systems with risks that are less visible, less measurable and more difficult to attribute.</p>
+<p>These risks emerge at the boundaries of the organisation, as service recipients are external to the organisation but nevertheless constitutive actors within the labour process. This creates a distinctive governance problem because the source of risk is neither fully inside the organisation nor fully outside the employment relationship. Moreover, relational risks are not reducible to individual customer behaviour or to workers&#x27; individual coping capacities; they are structured by organisational policies and practices, staffing levels, sales pressures, and wider institutional arrangements that distribute responsibility for prevention, reporting and compensation. In this sense, relational risks are systemic occupational risks that are generated within the service triangle and mediated by the employment relationship and the wider institutional context. Therefore, relational risk governance should move beyond responsibilising workers and instead address the organisational and institutional conditions that produce risky service encounters.</p>
+<p>Overall, our contribution demonstrates that OSH institutions do not determine the effectiveness of regulations in isolation, an analytical distinction between formal structures and operational capacity for action is required; this necessitates linking the institutional perspective with labour process analysis. Work-related social interactions need to be recognised as a source of occupational risk, and OSH frameworks apt to identify and mitigate them, and enforce protective measures are needed. While our article demonstrated this necessity based on a systematic analysis guided by an actor-centered framework, future research should delve deeper-developing case studies or workplace ethnographies within and across various service sectors and countries-and examine the operational capacity for ensuring occupational health and safety. Furthermore, studies should focus on developing a concept for capturing risks that arise within the service process-relational risks-which can serve as an analytical basis for protection in post-industrial labour markets.</p>
+<h3>References</h3>
+<p>Aguilera RV and Jackson G (2003) The Cross-National Diversity of Corporate Governance: Dimensions and Determinants. Academy of Management Review 28 (3): 447-465.</p>
+<p>Almond P and Esbester (2018) Regulatory inspection and the changing legitimacy of health and safety. Regulation &amp; Governance 12: 46-63.</p>
+<p>Bacon N and Blyton P (1999) Co-operation and conflict in industrial relations: what are the implications for employees and trade unions? International Journal of Human Resource Management 10(4): 638-654.</p>
+<p>Bolton S (2005) Emotion management in the workplace. Basingstoke: Palgrave.</p>
+<p>Bélanger J and Edwards P (2013) The nature of front-line service work: distinctive features and continuity in the employment relationship. Work, Employment and Society 27(3): 433-450.</p>
+<p>Böhle F and Weihrich M (2020) Das Konzept der Interaktionsarbeit. Zeitschrift für Arbeitswissenschaft 74(1): 9-22.</p>
+<p>Child J (1972) Organizational structure, environment and performance: The role of strategic choice. Sociology 6(1): 1-22.</p>
+<p>CIPD (2025) Health and Wellbeing at Work. Survey Report September 2025. Chartered Institute of Personnel and Development.</p>
+<p>Collins H, Barry S and Dzuga P (2022) Working While Feeling Awful Is Normal: One Roma&#x27;s Experience of Presenteeism. Work, Employment and Society 36(2): 362-371.</p>
+<p>Cooke FL and Bartram T (2015) Guest editors&#x27; introduction: Human resource management in health care and elderly care: Current challenges and toward a research agenda. Human Resource Management 54(5): 711-735.</p>
+<p>DAK (April 26, 2024) Sick days due taken to mental illness in Germany from 1997 to 2023 (index representation*). Available at https://www.statista.com/statistics/1372953/sick-leave- index-mental-illness-germany/ (accessed 6 June 2025).</p>
+<p>Doerflinger N (2022) Social interactions at work: Why interactive work should be an analytical category in its own right. Employee Relations 44(7): 81-95.</p>
+<p>Doerflinger N (2026) Interaction-as-a-risk: Deconstructing experiences of extreme work in &#x27;key&#x27; services during the Covid-19 pandemic in Germany. German Journal of Human Resource Management. https://doi.org/10.1177/23970022261428849.</p>
+<p>Dorrian J and Purse K (2011) Deterrence and Enforcement of Occupational Health and Safety Law&#x27;. International Journal of Comparative Labour Law and Industrial Relations 27(1): 23-39.</p>
+<p>Eisenhardt, KM (1989) Agency theory: An assessment and review. Academy of management review 14(1): 57-74.</p>
+<p>Eurofound (2020) At your service: Working conditions of interactive service workers. Luxembourg: Publications Office of the European Union.</p>
+<p>EU-OSHA (2022) Third European Survey of Enterprises on New and Emerging Risks (ESENER 2019): Overview Report How European workplaces manage safety and health. Available at https://osha.europa.eu/en/publications/esener-2019-overview-report-how- european-workplaces-manage-safety-and-health (accessed 14 July 2026).</p>
+<p>EU-OSHA (2025) ESENER 2024 -Key insights from first findings. Available at https://osha.europa.eu/en/publications/esener-2024-key-insights-first-findings (accessed 14 July 2026).</p>
+<p>European Commission (2013) Evaluation of the European Strategy on Safety and Health at Work 2007-2012, COMMISSION STAFF WORKING DOCUMENT, SWD (2013) 202 final/ Final Report, March 2013.</p>
+<p>Fulton L (2018) Health and safety representation in Europe. Labour Research Department and ETUI. Available at http://www.worker-participation.eu/National-Industrial-Relations (accessed 14 July 2026).</p>
+<p>Gerring J (2017) Qualitative methods. Annual review of political science 20: 15-36.</p>
+<p>Hall A (1993) The corporate construction of occupational health and safety: A labour process analysis. Canadian Journal of Sociology/Cahiers canadiens de sociologie 18(1): 1-20.</p>
+<p>Hall P and Soskice D (2001) Varieties of Capitalism: The Institutional Foundations of Comparative Advantage. Oxford: Oxford University Press.</p>
+<p>Harris LA, Bendix Olsen K and Walker RJ (2012) Role typology for health and safety representatives. Employee Relations 34(5): 481-500.</p>
+<p>ILO (2023) World Employment and Social Outlook 2023: The Value of Essential Work. Geneva: ILO Publications Office.</p>
+<p>ILO (2024) Safety in numbers: what labour inspection data tells us. Available at https://ilostat.ilo.org/blog/safety-in-numbers-what-labour-inspection-data-tells-us/ (accessed 14 July 2026).</p>
+<p>James P and Walters D (2002) Worker representation in health and safety: options for regulatory reform. Industrial Relations Journal 33: 141-156.</p>
+<p>Johnstone R, Mayhew C and Quinlan M (2000) Outsourcing risk-the regulation of occupational health and safety where subcontractors are employed. Comp. Lab. L. &amp; Pol&#x27;y J. 22(2/3): 351.</p>
+<p>Karlsen JE and Hempel Lindøe P (2006) The Nordic OSH model at a turning point? Policy and practice in health and safety 4(1): 17-30.</p>
+<p>Korczynski M (2002) Human Resource Management in Service Work. London: Palgrave.</p>
+<p>Korczynski M (2003) Communities of coping: Collective emotional labour in service work. Organization 10(1): 55-79.</p>
+<p>Korczynski M (2009) The mystery customer. Sociology 43(5): 952-67.</p>
+<p>Lehweß-Litzmann R (2024) Fachkräfte für die Daseinsvorsorge. Heute hier, morgen weg? Baden-Baden: Nomos.</p>
+<p>Leidner R (1993) Fast Food, Fast Talk. Service Work and the Routinization of Everyday Life. Berkeley: University of California Press.</p>
+<p>Llewellyn N and Hindmarsh J (2013) The order problem: Inference and interaction in interactive service work. Human Relations 66(11): 1401-1426.</p>
+<p>Lopez SH (2006) Emotional labor and organized emotional care: conceptualizing nursing home care work. Work and Occupations 33(2): 133-160.</p>
+<p>Mayntz R and Scharpf F (1995) Der Ansatz des akteurzentrierten Institutionalismus. In: Mayntz R and Scharpf F (eds.), Gesellschaftliche Selbstregelung und politische Steuerung. Campus: Frankfurt am Main.</p>
+<p>Menéndez M, Benach J and Vogel L (2009) The impact of safety representatives on occupational health. A European perspective. Brussels: ETUI.</p>
+<p>Morantz A. (2011) Does unionization strengthen regulatory enforcement? N.Y.U. Journal of Legislation and Public Policy 14(13): 697-727.</p>
+<p>Müller-Jentsch W (1997) Soziologie der industriellen Beziehungen. Eine Einführung. Campus: Frankfurt am Main.</p>
+<p>Nielsen ML, Laursen CS and Dyreborg J (2022) Who takes care of safety and health among young workers? Responsibilization of OSH in the platform economy. Safety science 149: 105674.</p>
+<p>O&#x27;Malley P (2008) Governmentality and Risk. In: Zinn JO (ed.), Social Theories of Risk and Uncertainty, https://doi.org/10.1002/9781444301489.ch3.</p>
+<p>Parsons T (1951, 2013) The social system. London: Routledge.</p>
+<p>Przeworski A and Teune H (1970) The logic of comparative social inquiry. New York: John Wiley.</p>
+<p>Pyysiäinen J, Halpin D and Guilfoyle A (2017) Neoliberal governance and &#x27;responsibilization&#x27;of agents: reassessing the mechanisms of responsibility-shift in neoliberal discursive environments. Distinktion: Journal of Social Theory 18(2): 215-235.</p>
+<p>Rugulies R, Aust B, Greiner BA. et al. (2023) Work-related causes of mental health conditions and interventions for their improvement in workplaces. The Lancet 402(10410): 1368-1381.</p>
+<p>Rasmussen J (2013) Governing the workplace or the worker? Evolving dilemmas in chemical professionals&#x27; discourse on occupational health and safety. Discourse &amp; Communication 7(1): 75-94.</p>
+<p>Robinson AM and Smallman C (2006) The contemporary British workplace: a safer and healthier place? Work, Employment and Society 20(1): 87-107.</p>
+<p>Rothstein H, Demeritt D, Paul R et al. (2019) Varieties of risk regulation in Europe: coordination, complementarity and occupational safety in capitalist welfare states. Socio- Economic Review 17(4): 993-1020.</p>
+<p>Rothstein H, Paul R and Demeritt, D (2020) The boundary conditions for regulation: Welfare systems, state traditions, and the varied governance of work safety in Europe. Governance 33(1): 21-39.</p>
+<p>Scharpf FW (1994) Games real actors could play: Positive and negative coordination in embedded negotiations. Journal of theoretical politics 6(1): 27-53.</p>
+<p>Scharpf FW (1997) Games real actors play: Actor-centered institutionalism in policy research. London: Routledge.</p>
+<p>Shapiro SP (2005) Agency theory. Annu. Rev. Sociol. 31(1): 263-284.</p>
+<p>Sherman R (2011) Beyond interaction: customer influence on housekeeping and room service work in hotels: customer influence on housekeeping and room service work in hotels. Work, Employment and Society 25(1): 19-33.</p>
+<p>Snyder, F. (1994) Soft law and institutional practice in the European Community. In The construction of Europe: Essays in honour of Emile Noël (pp. 197-225). Dordrecht: Springer Netherlands.</p>
+<p>Tharaldsen J and Haukelid K (2009) Culture and behavioural perspectives on safety -towards a balanced approach. Journal of Risk Research 12(3-4): 375-388.</p>
+<p>UK Parliament (2024) Health and Safety Executive: Inspections Question for Department for Work and Pensions. UIN 7924, tabled on 5 January 2024.</p>
+<p>Vandaele K (2019) Bleak prospects: mapping trade union membership in Europe since 2000. ETUI, Brussels.</p>
+<p>Walters D and Wadsworth E (2020) Participation in safety and health in European workplaces: Framing the capture of representation. European Journal of Industrial Relations 26(1): 75-90.</p>
+<p>Weber S, Bechter B, Galetto M et al. (2023) Social partners and OSH: a multilevel and cross- country exploration in the hospital and social services sectors. Zeitschrift für Sozialreform - Journal of Social Policy Research 69(4): 253-277.</p>
+<p>Wehrmann J (2023) Interaktionsbezogene Stressoren und Ressourcen -Entwicklung einer Taxonomie zur menschengerechten Gestaltung von Interaktionsarbeit. Zeitschrift für Arbeitswissenschaft 77: 188-217.</p>
+<p>Wehrmann J (2025) Stressoren und Ressourcen in der Interaktionsarbeit. Berücksichtigung spezifischer Belastungsfaktoren in der Gefährdungsbeurteilung. Wiesbaden: Springer.</p>
+<p>Yin RK (2003) Designing case studies. Qualitative research methods 5(14): 359-386.</p>
+<p>Figure 1: Conceptual framework for illustrating actor constellations and levels of interaction</p>
+<p>Figure 2: Actors, actor constellations, and interactions at the organisational level</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
