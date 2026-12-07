@@ -222,13 +222,13 @@ isolated Docker container).</li>
 <li>0 of 1 script ran without error when executed.</li>
 <li>Of the others, 1 could not be checked automatically.</li>
 <li>2 installable dependencies detected.</li>
-<li>We assessed 17 Python code files for reproducibility and ran
+<li>We assessed 14 Python code files for reproducibility and ran
 them.</li>
 <li>1 Python file skipped as byte-identical duplicate of another file
 already in the run.</li>
-<li>2 of 17 Python scripts ran without error when executed.</li>
-<li>Of the others, 15 did not reproduce.</li>
-<li>8 installable Python dependencies detected.</li>
+<li>2 of 14 Python scripts ran without error when executed.</li>
+<li>Of the others, 12 did not reproduce.</li>
+<li>7 installable Python dependencies detected.</li>
 </ul>
 </div>
 <div class="label">
@@ -262,7 +262,7 @@ Show details
 <p>This module checks whether each extracted data column is documented
 in a codebook or README, and flags documented variables that never
 appear in the data.</p>
-<p>We examined 3 codebook/README/label sources and 405 data columns
+<p>We examined 1 codebook/README/label source and 405 data columns
 across 39 files.</p>
 <p>No codebook or README documentation was found, so no data columns
 could be matched to variable definitions.</p>
@@ -279,14 +279,16 @@ could be matched to variable definitions.</p>
 </div>
 <div class="text">
 <ul>
-<li>We found 1 R, 18 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+<li>We found 1 R, 15 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
 and 0 JASP code files.</li>
-<li>10 code files (collect_documents.py, fetch_inputs.py,
-vintage_counts.py, adjacent_family_check.py, freeze_lineage.py,
-effective_weights.py, run_all.py, bootstrap_displacement.py,
-fetch_inputs.py, build_documents.py) had no comments.</li>
+<li>16 code files (rebuild_bli.py, build_audit.py, collect_documents.py,
+fetch_inputs.py, run_ghsi.py, vintage_counts.py,
+adjacent_family_check.py, run_case.py, verify_microdata.R,
+effective_weights.py, rebuild_rc19.py, st034_rotation.py, run_all.py,
+bootstrap_displacement.py, fetch_inputs.py, run_whr.py) had no
+comments.</li>
 <li>Libraries/imports were loaded in multiple places in
-st034_rotation.py, verify_package.py.</li>
+st034_rotation.py.</li>
 <li>No pinned R/package environment (renv.lock, sessionInfo(), or
 groundhog/checkpoint) was found. Consider adding a solution to improve
 computational reproducibility.</li>
@@ -331,7 +333,7 @@ Code Between Libraries
 reproducibility-package.zip/analysis/bli/rebuild_bli.py
 </td>
 <td style="text-align:left;">
-7%
+0%
 </td>
 <td style="text-align:right;">
 1
@@ -348,7 +350,7 @@ reproducibility-package.zip/analysis/bli/rebuild_bli.py
 reproducibility-package.zip/analysis/communication/build_audit.py
 </td>
 <td style="text-align:left;">
-2%
+0%
 </td>
 <td style="text-align:right;">
 0
@@ -399,7 +401,7 @@ reproducibility-package.zip/analysis/ghsi/fetch_inputs.py
 reproducibility-package.zip/analysis/ghsi/run_ghsi.py
 </td>
 <td style="text-align:left;">
-5%
+0%
 </td>
 <td style="text-align:right;">
 1
@@ -447,27 +449,10 @@ reproducibility-package.zip/analysis/pisa/adjacent_family_check.py
 </tr>
 <tr>
 <td style="text-align:left;">
-reproducibility-package.zip/analysis/pisa/freeze_lineage.py
-</td>
-<td style="text-align:left;">
-0%
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 reproducibility-package.zip/analysis/pisa/run_case.py
 </td>
 <td style="text-align:left;">
-1%
+0%
 </td>
 <td style="text-align:right;">
 1
@@ -484,7 +469,7 @@ reproducibility-package.zip/analysis/pisa/run_case.py
 reproducibility-package.zip/analysis/pisa/verify_microdata.R
 </td>
 <td style="text-align:left;">
-7%
+0%
 </td>
 <td style="text-align:right;">
 0
@@ -518,7 +503,7 @@ reproducibility-package.zip/analysis/rc19/effective_weights.py
 reproducibility-package.zip/analysis/rc19/rebuild_rc19.py
 </td>
 <td style="text-align:left;">
-4%
+0%
 </td>
 <td style="text-align:right;">
 0
@@ -535,7 +520,7 @@ reproducibility-package.zip/analysis/rc19/rebuild_rc19.py
 reproducibility-package.zip/analysis/rotation/st034_rotation.py
 </td>
 <td style="text-align:left;">
-1%
+0%
 </td>
 <td style="text-align:right;">
 0
@@ -603,23 +588,6 @@ reproducibility-package.zip/analysis/whr/fetch_inputs.py
 reproducibility-package.zip/analysis/whr/run_whr.py
 </td>
 <td style="text-align:left;">
-7%
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-reproducibility-package.zip/build/build_documents.py
-</td>
-<td style="text-align:left;">
 0%
 </td>
 <td style="text-align:right;">
@@ -632,31 +600,14 @@ reproducibility-package.zip/build/build_documents.py
 1
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-reproducibility-package.zip/build/verify_package.py
-</td>
-<td style="text-align:left;">
-5%
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-54
-</td>
-</tr>
 </tbody>
 </table>
 </div>
 <h4 id="code-comments">Code Comments</h4>
 <p>Best programming practice is to add comments to code, to explain what
 the code does (to yourself in the future, or peers who want to re-use
-your code). Note: this percentage counts only <code>#</code> comments;
-10 of these Python files are documented via docstrings
+your code). Note: this percentage counts only <code>#</code> comments; 1
+of these Python file is documented via docstrings
 (<code>&quot;&quot;&quot;...&quot;&quot;&quot;</code>), which are not counted as comments here since
 they are string literals, not comment syntax.</p>
 <h4 id="missing-files">Missing Files</h4>
@@ -697,7 +648,7 @@ run_ghsi.py
 run_case.py
 </td>
 <td style="text-align:left;">
-inherited_pv1_handover.csv
+pv1_approximation_aggregates.csv
 </td>
 </tr>
 <tr>
@@ -737,13 +688,13 @@ Document required packages instead (a README, or a list of them: an
 files.</p>
 <h4 id="libraries-imports">Libraries / Imports</h4>
 <p>Best programming practice is to load all required libraries/imports
-in one block near the top of the code. In 2 code files,
-libraries/imports were at multiple places (i.e., with more than 3
-non-comment lines in between).</p>
+in one block near the top of the code. In 1 code file, libraries/imports
+were at multiple places (i.e., with more than 3 non-comment lines in
+between).</p>
 <h4 id="packages-dependencies">Packages / Dependencies</h4>
-<p>The code files load 28 distinct packages/libraries: argparse,
-collections, csv, data.table, datetime, decimal, docx, hashlib, haven,
-io, json, lxml, numpy, openpyxl, os, pandas, pathlib, platform, pypdf,
+<p>The code files load 26 distinct packages/libraries: argparse,
+collections, csv, data.table, datetime, decimal, hashlib, haven, io,
+json, lxml, numpy, openpyxl, pandas, pathlib, platform, pypdf,
 pyreadstat, re, scipy, shutil, subprocess, sys, urllib, xml, zipfile.
 These are the names found in the source (no version information is
 available from static analysis).</p>
@@ -777,11 +728,11 @@ no parsing issues.</p>
 </div>
 <div class="text">
 <ul>
-<li>We classified 126 files: 79 data, 22 code, 25 documentation.</li>
+<li>We classified 83 files: 60 data, 19 code, 4 documentation.</li>
 <li>We found 39 tabular data files and extracted 405 columns from 39 of
 them.</li>
-<li>We grouped the files into 1 study group (ex1), plus 3
-collection-level files (README/ro-crate metadata). We ran automated
+<li>We grouped the files into 1 study group (ex1), plus 1
+collection-level file (README/ro-crate metadata). We ran automated
 data-quality checks on 405 columns; 1 column has at least one potential
 issue (1 column of free text that may contain personal detail).</li>
 </ul>
@@ -58766,8 +58717,8 @@ a dataset is free of careless responding.</p>
 </div>
 <div class="d">
 <ul>
-<li>We found 126 files in 1 repository.</li>
-<li>We found 3 README files and 0 repositories without READMEs.</li>
+<li>We found 83 files in 1 repository.</li>
+<li>We found 1 README file and 0 repositories without READMEs.</li>
 </ul>
 </div>
 </div>
@@ -58890,11 +58841,11 @@ found.</p>
 </div>
 </div>
 <h2 id="section-reproducibility_check">Reproducibility Check</h2>
-<p>We ran the paper’s 1 R script and 17 Python scripts in the order they
+<p>We ran the paper’s 1 R script and 14 Python scripts in the order they
 depend on each other, each in an isolated container, for at most 5
 minutes per script. 1 identical copy of these scripts, which other links
 in the paper lead to, was not run again.</p>
-<p><strong>2 of 18 scripts ran to the end</strong>: 15 did not
+<p><strong>2 of 15 scripts ran to the end</strong>: 12 did not
 reproduce, and 1 could not be checked automatically (1 needed a
 person).</p>
 <table>
@@ -58926,8 +58877,8 @@ app, or is a program that needs its arguments.</td>
 <tr class="odd">
 <td>st034_rotation.py</td>
 <td>Stopped with an error</td>
-<td><code>FileNotFoundError: [Errno 2] No such file or directory:
-‘&lt;local path, not redistributed&gt;’</code></td>
+<td><code>FileNotFoundError: [Errno 2] No such file or directory: ‘not
+redistributed’</code></td>
 </tr>
 <tr class="even">
 <td>adjacent_family_check.py</td>
@@ -58941,34 +58892,22 @@ app, or is a program that needs its arguments.</td>
 ‘/sandbox/reproducibility-package/analysis/rc19/inputs/rc19-official-2025.pdf’</code></td>
 </tr>
 <tr class="even">
-<td>build_documents.py</td>
-<td>Stopped with an error</td>
-<td><code>FileNotFoundError: [Errno 2] No such file or directory:
-‘/sandbox/reproducibility-package/build/title-page.md’</code></td>
-</tr>
-<tr class="odd">
 <td>collect_documents.py</td>
 <td>Ran to the end</td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>effective_weights.py</td>
 <td>Stopped with an error</td>
 <td><code>FileNotFoundError: [Errno 2] No such file or directory:
 ‘/sandbox/reproducibility-package/analysis/rc19/inputs/indicator-values-rounded.csv’</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>fetch_inputs.py</td>
 <td>Stopped with an error</td>
 <td><code>FileNotFoundError:
 /sandbox/reproducibility-package/analysis/ghsi/inputs/2019_original_model.zip;
 use –download-missing to restore public inputs</code></td>
-</tr>
-<tr class="even">
-<td>freeze_lineage.py</td>
-<td>Stopped with an error</td>
-<td><code>FileNotFoundError: [Errno 2] No such file or directory: ‘/PISA
-Deep-Dive/analysis/out/HANDOVER_pisa2022_math_means_se.csv’</code></td>
 </tr>
 <tr class="odd">
 <td>run_all.py</td>
@@ -59011,11 +58950,6 @@ Deep-Dive/analysis/out/HANDOVER_pisa2022_math_means_se.csv’</code></td>
 <td><code>FileNotFoundError: [Errno 2] No such file or directory:
 ‘/sandbox/reproducibility-package/analysis/pisa/inputs/OECD_PISA2022_VolI_AnnexB1_Chapter2.xlsx’</code></td>
 </tr>
-<tr class="even">
-<td>verify_package.py</td>
-<td>Stopped with an error</td>
-<td>The script stopped with an error (see its output below).</td>
-</tr>
 </tbody>
 </table>
 <h3 id="how-to-make-your-code-run-on-another-computer">How to make your
@@ -59042,12 +58976,10 @@ script that runs the others in order.</p>
 <ul>
 <li><code>rebuild_rc19.py</code> reads
 <code>rc19-official-2025.pdf</code>.</li>
-<li><code>st034_rotation.py</code> reads <code>&lt;local path, not
-redistributed&gt;</code>.</li>
+<li><code>st034_rotation.py</code> reads <code>not
+redistributed</code>.</li>
 <li><code>build_audit.py</code> reads
 <code>rc19-official-2025.pdf</code>.</li>
-<li><code>build_documents.py</code> reads
-<code>title-page.md</code>.</li>
 <li><code>fetch_inputs.py</code> reads
 <code>2019_original_model.zip;</code>.</li>
 <li><code>run_ghsi.py</code> reads
@@ -59070,21 +59002,6 @@ it.</li>
 the README, and explain where readers can get it and where to put
 it.</li>
 </ol>
-<p><strong>A script uses a location that exists only on your
-computer.</strong></p>
-<ul>
-<li><code>freeze_lineage.py</code> reads <code>/PISA
-Deep-Dive/analysis/out/HANDOVER_pisa2022_math_means_se.csv</code>.</li>
-</ul>
-<p>No other computer has that folder, and the file is also not in the
-deposit.</p>
-<ol style="list-style-type: decimal">
-<li>Add the file to the deposit.</li>
-<li>In the script, write the location from the top folder of your
-project, such as <code>data/survey.csv</code>. In R,
-<code>here::here(“data”, “survey.csv”)</code> does this for you.</li>
-<li>Remove any <code>setwd()</code> lines.</li>
-</ol>
 <p><strong>A script waits for a person to choose a file, answer a
 question, or give arguments on the command line.</strong></p>
 <ul>
@@ -59097,7 +59014,6 @@ in the README.</p>
 error, or how it should be improved.</strong></p>
 <ul>
 <li><code>run_all.py</code></li>
-<li><code>verify_package.py</code></li>
 </ul>
 <p>The error message of each script is in the table above.</p>
 <h3 id="comparison-with-the-paper">Comparison with the paper</h3>
@@ -59190,7 +59106,7 @@ needs_a_person
 <td style="text-align:left;">
 </td>
 <td style="text-align:right;">
-1.5
+2.3
 </td>
 </tr>
 </tbody>
@@ -59213,12 +59129,12 @@ Execution halted</code></pre>
 <h3 id="python-code">Python code</h3>
 <p>This module also assesses whether the paper’s Python code could be
 run on its data, and — because <code>execute = TRUE</code> —
-<strong>actually ran it</strong>. We examined 17 Python code files.</p>
+<strong>actually ran it</strong>. We examined 14 Python code files.</p>
 <h4 id="run-order-1">Run order</h4>
-<p>A dependency <strong>cycle</strong> was detected among 3 files
-(rebuild_bli.py, run_case.py, verify_package.py): each reads a file
-another writes, so no run order satisfies all of them. This must be
-resolved before the code can run.</p>
+<p>A dependency <strong>cycle</strong> was detected among 2 files
+(rebuild_bli.py, run_case.py): each reads a file another writes, so no
+run order satisfies all of them. This must be resolved before the code
+can run.</p>
 <div style="max-height:28em;overflow:auto;">
 <table class="dt-static">
 <thead>
@@ -59299,7 +59215,7 @@ none
 5
 </td>
 <td style="text-align:left;">
-build_documents.py
+collect_documents.py
 </td>
 <td style="text-align:left;">
 —
@@ -59313,20 +59229,6 @@ none
 6
 </td>
 <td style="text-align:left;">
-collect_documents.py
-</td>
-<td style="text-align:left;">
-—
-</td>
-<td style="text-align:left;">
-none
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:left;">
 effective_weights.py
 </td>
 <td style="text-align:left;">
@@ -59338,7 +59240,7 @@ dependency
 </tr>
 <tr>
 <td style="text-align:right;">
-8
+7
 </td>
 <td style="text-align:left;">
 fetch_inputs.py
@@ -59352,21 +59254,7 @@ dependency
 </tr>
 <tr>
 <td style="text-align:right;">
-9
-</td>
-<td style="text-align:left;">
-freeze_lineage.py
-</td>
-<td style="text-align:left;">
-—
-</td>
-<td style="text-align:left;">
-none
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-10
+8
 </td>
 <td style="text-align:left;">
 run_all.py
@@ -59380,7 +59268,7 @@ none
 </tr>
 <tr>
 <td style="text-align:right;">
-11
+9
 </td>
 <td style="text-align:left;">
 run_ghsi.py
@@ -59394,7 +59282,7 @@ dependency
 </tr>
 <tr>
 <td style="text-align:right;">
-12
+10
 </td>
 <td style="text-align:left;">
 run_whr.py
@@ -59408,7 +59296,7 @@ dependency
 </tr>
 <tr>
 <td style="text-align:right;">
-13
+11
 </td>
 <td style="text-align:left;">
 bootstrap_displacement.py
@@ -59422,7 +59310,7 @@ dependency
 </tr>
 <tr>
 <td style="text-align:right;">
-14
+12
 </td>
 <td style="text-align:left;">
 vintage_counts.py
@@ -59438,7 +59326,7 @@ none
 </table>
 </div>
 <h4 id="file-paths-1">File paths</h4>
-<p><strong>4 data paths in the code do not work in the repository as
+<p><strong>3 data paths in the code do not work in the repository as
 deposited.</strong> We pointed them to where the file is, so the code
 could run: <code>source-register.json</code> to
 <code>../uncertainty/source-register.json</code> (in rebuild_bli.py);
@@ -59446,34 +59334,30 @@ could run: <code>source-register.json</code> to
 <code>outputs/rounded-reconstruction.csv</code> (in
 effective_weights.py); <code>aligned_country_rankings.csv</code> to
 <code>tables/aligned_country_rankings.csv</code> (in
-bootstrap_displacement.py); <code>manuscript.md</code> to
-<code>build/manuscript.md</code> (in verify_package.py). The code should
-be changed, because as written it does not find these files. The code
-reads files that are only inside
-<code>reproducibility-package.zip</code>, and no script unpacks it. We
-unpacked it in its folder before the run. So that others can run the
-code as deposited, start the code with a line that unpacks it (such as
+bootstrap_displacement.py). The code should be changed, because as
+written it does not find these files. The code reads files that are only
+inside <code>reproducibility-package.zip</code>, and no script unpacks
+it. We unpacked it in its folder before the run. So that others can run
+the code as deposited, start the code with a line that unpacks it (such
+as
 <code>zipfile.ZipFile(&quot;reproducibility-package.zip&quot;).extractall()</code>
-in Python), or upload the files unpacked. 1 reference matched several
-files sharing a name and could not be resolved by study group or folder;
-it was left unrewritten and flagged.</p>
+in Python), or upload the files unpacked.</p>
 <h4 id="files-the-deposit-does-not-hold">Files the deposit does not
 hold</h4>
 <p>The scripts that did not run through read 3 data files that are not
 in the deposit, and no script of the deposit writes:
 <code>2021_combined_model.csv</code>,
-<code>inherited_pv1_handover.csv</code>,
+<code>pv1_approximation_aggregates.csv</code>,
 <code>whr24_data_figure_2.1.xls</code>.</p>
 <h4 id="execution-1">Execution</h4>
 <p><strong>The Python code was run.</strong> Each script ran in an
 isolated Docker container against a throwaway copy of the repository, in
-the run order above, with a 300-second per-script timeout. Of 17
-scripts: 2 ran without error, 15 errored, 0 timed out, 0 could not run
+the run order above, with a 300-second per-script timeout. Of 14
+scripts: 2 ran without error, 12 errored, 0 timed out, 0 could not run
 because one of its own dependencies is unavailable, 0 did not parse, and
 0 are written for Python 2 and not run. Running against current package
 versions: a break can reflect version drift, which argues for pinning
 versions (e.g. in a <code>requirements.txt</code>).</p>
-<div style="max-height:40em;overflow:auto;">
 <table class="dt-static">
 <thead>
 <tr>
@@ -59503,7 +59387,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-2.4
+3.9
 </td>
 </tr>
 <tr>
@@ -59517,7 +59401,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-0.8
+1.5
 </td>
 </tr>
 <tr>
@@ -59530,7 +59414,7 @@ ran_ok
 <td style="text-align:left;">
 </td>
 <td style="text-align:right;">
-0.4
+1.2
 </td>
 </tr>
 <tr>
@@ -59544,21 +59428,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-0.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-build_documents.py
-</td>
-<td style="text-align:left;">
-errored
-</td>
-<td style="text-align:left;">
-FileNotFoundError
-</td>
-<td style="text-align:right;">
-0.9
+1.1
 </td>
 </tr>
 <tr>
@@ -59571,7 +59441,7 @@ ran_ok
 <td style="text-align:left;">
 </td>
 <td style="text-align:right;">
-0.5
+1.4
 </td>
 </tr>
 <tr>
@@ -59585,7 +59455,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-0.8
+1.7
 </td>
 </tr>
 <tr>
@@ -59599,21 +59469,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-0.4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-freeze_lineage.py
-</td>
-<td style="text-align:left;">
-errored
-</td>
-<td style="text-align:left;">
-FileNotFoundError
-</td>
-<td style="text-align:right;">
-0.7
+1.2
 </td>
 </tr>
 <tr>
@@ -59627,7 +59483,7 @@ errored
 runtime
 </td>
 <td style="text-align:right;">
-1.9
+2.3
 </td>
 </tr>
 <tr>
@@ -59641,7 +59497,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-2.3
+4.3
 </td>
 </tr>
 <tr>
@@ -59655,7 +59511,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-1.4
+2.1
 </td>
 </tr>
 <tr>
@@ -59669,7 +59525,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-1.4
+1.6
 </td>
 </tr>
 <tr>
@@ -59683,7 +59539,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-0.6
+0.9
 </td>
 </tr>
 <tr>
@@ -59697,7 +59553,7 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-1.3
+1.7
 </td>
 </tr>
 <tr>
@@ -59711,35 +59567,20 @@ errored
 FileNotFoundError
 </td>
 <td style="text-align:right;">
-1.2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-verify_package.py
-</td>
-<td style="text-align:left;">
-errored
-</td>
-<td style="text-align:left;">
-runtime
-</td>
-<td style="text-align:right;">
-0.3
+1.9
 </td>
 </tr>
 </tbody>
 </table>
-</div>
 <p><em>Expand a row below to see the output each script
 produced.</em></p>
 <div class="callout-tip" title="Output — rebuild_rc19.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 165, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 157, in &lt;module&gt;
     if __name__==&#39;__main__&#39;: main()
                              ^^^^^^
-  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 67, in main
+  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 59, in main
     assert hashlib.sha256(pdf.read_bytes()).hexdigest()==PDF_SHA256, &#39;Official PDF changed; re-verify source and chart transcription before analysis.&#39;
                           ^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1050, in read_bytes
@@ -59753,12 +59594,12 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — st034_rotation.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/rotation/st034_rotation.py&quot;, line 94, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/rotation/st034_rotation.py&quot;, line 73, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/rotation/st034_rotation.py&quot;, line 51, in main
+  File &quot;/sandbox/reproducibility-package/analysis/rotation/st034_rotation.py&quot;, line 30, in main
     df = load()
          ^^^^^^
-  File &quot;/sandbox/reproducibility-package/analysis/rotation/st034_rotation.py&quot;, line 46, in load
+  File &quot;/sandbox/reproducibility-package/analysis/rotation/st034_rotation.py&quot;, line 25, in load
     df = pd.read_csv(STUDENT_FILE, usecols=[&quot;CNT&quot;, *ITEMS])
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py&quot;, line 1026, in read_csv
@@ -59776,7 +59617,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
   File &quot;/usr/local/lib/python3.11/site-packages/pandas/io/common.py&quot;, line 873, in get_handle
     handle = open(
              ^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: &#39;&lt;local path, not redistributed&gt;&#39;</code></pre>
+FileNotFoundError: [Errno 2] No such file or directory: &#39;not redistributed&#39;</code></pre>
 </div>
 <div class="callout-tip" title="Output — adjacent_family_check.py (ran_ok)" collapse="true">
 <p><strong>Output (stdout):</strong></p>
@@ -59810,36 +59651,19 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;&lt;local path, not
 <div class="callout-tip" title="Output — build_audit.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/communication/build_audit.py&quot;, line 17, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/communication/build_audit.py&quot;, line 14, in &lt;module&gt;
     shutil.copyfile(rc, SRC / &quot;RC-T.pdf&quot;)
   File &quot;/usr/local/lib/python3.11/shutil.py&quot;, line 256, in copyfile
     with open(src, &#39;rb&#39;) as fsrc:
          ^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducibility-package/analysis/rc19/inputs/rc19-official-2025.pdf&#39;</code></pre>
 </div>
-<div class="callout-tip" title="Output — build_documents.py (errored)" collapse="true">
-<p><strong>Output (stdout):</strong></p>
-<pre><code>/sandbox/reproducibility-package/submission/manuscript.docx
-/sandbox/reproducibility-package/submission/supplement.docx</code></pre>
-<p><strong>Messages / errors (stderr):</strong></p>
-<pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/build/build_documents.py&quot;, line 104, in &lt;module&gt;
-    source=(BUILD/(name+&#39;.md&#39;)).read_text(encoding=&#39;utf-8&#39;)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1058, in read_text
-    with self.open(mode=&#39;r&#39;, encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducibility-package/build/title-page.md&#39;</code></pre>
-</div>
 <div class="callout-tip" title="Output — effective_weights.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/rc19/effective_weights.py&quot;, line 63, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/rc19/effective_weights.py&quot;, line 47, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/rc19/effective_weights.py&quot;, line 31, in main
+  File &quot;/sandbox/reproducibility-package/analysis/rc19/effective_weights.py&quot;, line 15, in main
     vals = pd.read_csv(HERE / &quot;inputs&quot; / &quot;indicator-values-rounded.csv&quot;)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/site-packages/pandas/io/parsers/readers.py&quot;, line 1026, in read_csv
@@ -59862,30 +59686,20 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — fetch_inputs.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/ghsi/fetch_inputs.py&quot;, line 51, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/ghsi/fetch_inputs.py&quot;, line 46, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/ghsi/fetch_inputs.py&quot;, line 30, in main
+  File &quot;/sandbox/reproducibility-package/analysis/ghsi/fetch_inputs.py&quot;, line 25, in main
     raise FileNotFoundError(str(path) + &quot;; use --download-missing to restore public inputs&quot;)
 FileNotFoundError: /sandbox/reproducibility-package/analysis/ghsi/inputs/2019_original_model.zip; use --download-missing to restore public inputs</code></pre>
-</div>
-<div class="callout-tip" title="Output — freeze_lineage.py (errored)" collapse="true">
-<p><strong>Messages / errors (stderr):</strong></p>
-<pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/pisa/freeze_lineage.py&quot;, line 23, in &lt;module&gt;
-    shutil.copyfile(source,ROOT/&#39;inputs&#39;/name)
-  File &quot;/usr/local/lib/python3.11/shutil.py&quot;, line 256, in copyfile
-    with open(src, &#39;rb&#39;) as fsrc:
-         ^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: &#39;/PISA Deep-Dive/analysis/out/HANDOVER_pisa2022_math_means_se.csv&#39;</code></pre>
 </div>
 <div class="callout-tip" title="Output — run_all.py (errored)" collapse="true">
 <p><strong>Output (stdout):</strong></p>
 <pre><code>Running rc19/rebuild_rc19.py
 Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 165, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 157, in &lt;module&gt;
     if __name__==&#39;__main__&#39;: main()
                              ^^^^^^
-  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 67, in main
+  File &quot;/sandbox/reproducibility-package/analysis/rc19/rebuild_rc19.py&quot;, line 59, in main
     assert hashlib.sha256(pdf.read_bytes()).hexdigest()==PDF_SHA256, &#39;Official PDF changed; re-verify source and chart transcription before analysis.&#39;
                           ^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1050, in read_bytes
@@ -59899,9 +59713,9 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — run_ghsi.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/ghsi/run_ghsi.py&quot;, line 220, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/ghsi/run_ghsi.py&quot;, line 213, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/ghsi/run_ghsi.py&quot;, line 144, in main
+  File &quot;/sandbox/reproducibility-package/analysis/ghsi/run_ghsi.py&quot;, line 137, in main
     assert hashlib.sha256(p.read_bytes()).hexdigest() == src[&quot;sha256&quot;], p
                           ^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1050, in read_bytes
@@ -59915,9 +59729,9 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — run_whr.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/whr/run_whr.py&quot;, line 131, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/whr/run_whr.py&quot;, line 126, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/whr/run_whr.py&quot;, line 48, in main
+  File &quot;/sandbox/reproducibility-package/analysis/whr/run_whr.py&quot;, line 43, in main
     assert hashlib.sha256(path.read_bytes()).hexdigest() == src[&quot;sha256&quot;], path
                           ^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1050, in read_bytes
@@ -59931,9 +59745,9 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — bootstrap_displacement.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/whr/bootstrap_displacement.py&quot;, line 74, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/whr/bootstrap_displacement.py&quot;, line 59, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/whr/bootstrap_displacement.py&quot;, line 31, in main
+  File &quot;/sandbox/reproducibility-package/analysis/whr/bootstrap_displacement.py&quot;, line 16, in main
     fig = pd.read_excel(HERE / &quot;inputs&quot; / &quot;WHR24_Data_Figure_2.1.xls&quot;)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/site-packages/pandas/io/excel/_base.py&quot;, line 495, in read_excel
@@ -59953,12 +59767,12 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — vintage_counts.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/hlo/vintage_counts.py&quot;, line 96, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/hlo/vintage_counts.py&quot;, line 79, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/hlo/vintage_counts.py&quot;, line 44, in main
+  File &quot;/sandbox/reproducibility-package/analysis/hlo/vintage_counts.py&quot;, line 27, in main
     data = load_rows()
            ^^^^^^^^^^^
-  File &quot;/sandbox/reproducibility-package/analysis/hlo/vintage_counts.py&quot;, line 35, in load_rows
+  File &quot;/sandbox/reproducibility-package/analysis/hlo/vintage_counts.py&quot;, line 18, in load_rows
     wb = openpyxl.load_workbook(INPUT, read_only=True, data_only=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/site-packages/openpyxl/reader/excel.py&quot;, line 346, in load_workbook
@@ -59978,10 +59792,10 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — rebuild_bli.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/bli/rebuild_bli.py&quot;, line 156, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/bli/rebuild_bli.py&quot;, line 150, in &lt;module&gt;
     if __name__==&#39;__main__&#39;: main()
                              ^^^^^^
-  File &quot;/sandbox/reproducibility-package/analysis/bli/rebuild_bli.py&quot;, line 100, in main
+  File &quot;/sandbox/reproducibility-package/analysis/bli/rebuild_bli.py&quot;, line 94, in main
     sources=json.loads((INPUT/&#39;source-register.json&#39;).read_text())
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1058, in read_text
@@ -59995,12 +59809,12 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
 <div class="callout-tip" title="Output — run_case.py (errored)" collapse="true">
 <p><strong>Messages / errors (stderr):</strong></p>
 <pre><code>Traceback (most recent call last):
-  File &quot;/sandbox/reproducibility-package/analysis/pisa/run_case.py&quot;, line 267, in &lt;module&gt;
+  File &quot;/sandbox/reproducibility-package/analysis/pisa/run_case.py&quot;, line 262, in &lt;module&gt;
     main()
-  File &quot;/sandbox/reproducibility-package/analysis/pisa/run_case.py&quot;, line 118, in main
+  File &quot;/sandbox/reproducibility-package/analysis/pisa/run_case.py&quot;, line 113, in main
     assert sha256(ROOT/source[&#39;local_path&#39;]) == source[&#39;sha256&#39;], source[&#39;local_path&#39;]
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/sandbox/reproducibility-package/analysis/pisa/run_case.py&quot;, line 27, in sha256
+  File &quot;/sandbox/reproducibility-package/analysis/pisa/run_case.py&quot;, line 22, in sha256
     with Path(path).open(&quot;rb&quot;) as f:
          ^^^^^^^^^^^^^^^^^^^^^
   File &quot;/usr/local/lib/python3.11/pathlib.py&quot;, line 1044, in open
@@ -60008,14 +59822,9 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducib
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: &#39;/sandbox/reproducibility-package/analysis/pisa/inputs/OECD_PISA2022_VolI_AnnexB1_Chapter2.xlsx&#39;</code></pre>
 </div>
-<div class="callout-tip" title="Output — verify_package.py (errored)" collapse="true">
-<p><strong>Messages / errors (stderr):</strong></p>
-<pre><code>REFERENCE GATE: engine not found at /tmp/.claude/skills/reference-check/scripts/refcheck.py; set REFCHECK_ENGINE or pass --skip-references (recorded)</code></pre>
-</div>
 <p>Dependencies were installed into a throwaway library before running
-(<code>pip install</code>): 8 succeeded, 0 failed. lxml, numpy,
-openpyxl, pandas, pypdf, pyreadstat, python-docx, scipy were
-installed.</p>
+(<code>pip install</code>): 7 succeeded, 0 failed. lxml, numpy,
+openpyxl, pandas, pypdf, pyreadstat, scipy were installed.</p>
 <h4 id="duplicate-files-across-repo-mirrors">Duplicate files across repo
 mirrors</h4>
 <p>1 file is byte-identical to another file already in the run (the
@@ -60041,35 +59850,18 @@ files and empty folders are marked.</p>
 │   │   │   │   ├── dominance-matrix.csv                        📊 data          ex1
 │   │   │   │   ├── official-default-score-benchmark.csv        📊 data          ex1
 │   │   │   │   └── verified-winning-weights.csv                📊 data          ex1
-│   │   │   ├── artifact-manifest.json                          📊 data          ex1
 │   │   │   ├── case_results.json                               📊 data          ex1
-│   │   │   ├── case-findings.md                                📖 documentation ex1
 │   │   │   └── rebuild_bli.py                                  💻 code          ex1
 │   │   ├── communication/
-│   │   │   ├── units/
-│   │   │   │   ├── BL-P.txt                                    📖 documentation ex1
-│   │   │   │   ├── GH-P.txt                                    📖 documentation ex1
-│   │   │   │   ├── GH-T.txt                                    📖 documentation ex1
-│   │   │   │   ├── PI-P.txt                                    📖 documentation ex1
-│   │   │   │   ├── PI-T.txt                                    📖 documentation ex1
-│   │   │   │   ├── RC-P.txt                                    📖 documentation ex1
-│   │   │   │   ├── RC-T.txt                                    📖 documentation ex1
-│   │   │   │   ├── WH-D.txt                                    📖 documentation ex1
-│   │   │   │   ├── WH-P.txt                                    📖 documentation ex1
-│   │   │   │   └── WH-T.txt                                    📖 documentation ex1
 │   │   │   ├── build_audit.py                                  💻 code          ex1
 │   │   │   ├── case_results.json                               📊 data          ex1
 │   │   │   ├── coding-decisions.json                           📊 data          ex1
 │   │   │   ├── coding.csv                                      📊 data          ex1
 │   │   │   ├── collect_documents.py                            💻 code          ex1
-│   │   │   ├── file_inventory.json                             📊 data          ex1
-│   │   │   ├── manuscript-handoff.json                         📊 data          ex1
-│   │   │   ├── output_checksums.json                           📊 data          ex1
 │   │   │   ├── protocol.md                                     📖 documentation ex1
 │   │   │   ├── retrieval-register.json                         📊 data          ex1
 │   │   │   ├── source_register.json                            📊 data          ex1
-│   │   │   ├── supplement-table.md                             📖 documentation ex1
-│   │   │   └── verification.json                               📊 data          ex1
+│   │   │   └── supplement-table.md                             📖 documentation ex1
 │   │   ├── ghsi/
 │   │   │   ├── tables/
 │   │   │   │   ├── original_2019_benchmark.csv                 📊 data          ex1
@@ -60078,14 +59870,10 @@ files and empty folders are marked.</p>
 │   │   │   │   ├── vintage_comparison_195.csv                  📊 data          ex1
 │   │   │   │   └── weight_vintages.csv                         📊 data          ex1
 │   │   │   ├── case_results.json                               📊 data          ex1
-│   │   │   ├── case-findings.md                                📖 documentation ex1
 │   │   │   ├── fetch_inputs.py                                 💻 code          ex1
-│   │   │   ├── file_inventory.json                             📊 data          ex1
-│   │   │   ├── output_checksums.json                           📊 data          ex1
 │   │   │   ├── requirements.txt                                💻 code          ex1
 │   │   │   ├── run_ghsi.py                                     💻 code          ex1
-│   │   │   ├── source_register.json                            📊 data          ex1
-│   │   │   └── verification.json                               📊 data          ex1
+│   │   │   └── source_register.json                            📊 data          ex1
 │   │   ├── hlo/
 │   │   │   ├── tables/
 │   │   │   │   └── pisa_math_latest_vintage.csv                📊 data          ex1
@@ -60095,9 +59883,7 @@ files and empty folders are marked.</p>
 │   │   │   ├── adjacent_family_check.py                        💻 code          ex1
 │   │   │   ├── adjacent_family.json                            📊 data          ex1
 │   │   │   ├── case_results.json                               📊 data          ex1
-│   │   │   ├── case-findings.md                                📖 documentation ex1
 │   │   │   ├── country_rank_results.csv                        📊 data          ex1
-│   │   │   ├── freeze_lineage.py                               💻 code          ex1
 │   │   │   ├── pairwise_contrasts.csv                          📊 data          ex1
 │   │   │   ├── rank_probability_distribution.csv               📊 data          ex1
 │   │   │   ├── README.md                                       📄 readme
@@ -60126,9 +59912,7 @@ files and empty folders are marked.</p>
 │   │   │   │   ├── rounded-drop-one-summary.csv                📊 data          ex1
 │   │   │   │   ├── rounded-reconstruction.csv                  📊 data          ex1
 │   │   │   │   └── rounding-scenarios.csv                      📊 data          ex1
-│   │   │   ├── artifact-manifest.json                          📊 data          ex1
 │   │   │   ├── case_results.json                               📊 data          ex1
-│   │   │   ├── case-findings.md                                📖 documentation ex1
 │   │   │   ├── effective_weights.json                          📊 data          ex1
 │   │   │   ├── effective_weights.py                            💻 code          ex1
 │   │   │   └── rebuild_rc19.py                                 💻 code          ex1
@@ -60149,35 +59933,14 @@ files and empty folders are marked.</p>
 │   │   │   ├── bootstrap_displacement.json                     📊 data          ex1
 │   │   │   ├── bootstrap_displacement.py                       💻 code          ex1
 │   │   │   ├── case_results.json                               📊 data          ex1
-│   │   │   ├── case-findings.md                                📖 documentation ex1
 │   │   │   ├── fetch_inputs.py                                 💻 code          ex1
-│   │   │   ├── file_inventory.json                             📊 data          ex1
-│   │   │   ├── output_checksums.json                           📊 data          ex1
 │   │   │   ├── requirements.txt                                💻 code          ex1
 │   │   │   ├── run_whr.py                                      💻 code          ex1
-│   │   │   ├── source_register.json                            📊 data          ex1
-│   │   │   └── verification.json                               📊 data          ex1
+│   │   │   └── source_register.json                            📊 data          ex1
 │   │   ├── claim-register.json                                 📊 data          ex1
-│   │   ├── rerun-log.json                                      📊 data          ex1
 │   │   ├── results.json                                        📊 data          ex1
 │   │   └── run_all.py                                          💻 code          ex1
-│   ├── build/
-│   │   ├── audit-blocks.json                                   📊 data          ex1
-│   │   ├── build_documents.py                                  💻 code          ex1
-│   │   ├── case-blocks.json                                    📊 data          ex1
-│   │   ├── citation-check.json                                 📊 data          ex1
-│   │   ├── manuscript.md                                       📖 documentation ex1
-│   │   ├── references.json                                     📊 data          ex1
-│   │   ├── supplement.md                                       📖 documentation ex1
-│   │   ├── verification.json                                   📊 data          ex1
-│   │   ├── verify_package.py                                   💻 code          ex1
-│   │   └── word-counts.json                                    📊 data          ex1
-│   ├── submission/
-│   │   ├── supplement.docx                                     📖 documentation ex1
-│   │   └── supplement.pdf                                      📖 documentation ex1
-│   ├── DEPOSIT-README.md                                       📄 readme
 │   └── requirements.txt                                        💻 code          ex1
-├── DEPOSIT-README.md                                           📄 readme
 └── supplement.pdf                                              📖 documentation ex1</code></pre>
 </div>
 <h2 id="more-detail">More detail</h2>
@@ -60336,16 +60099,16 @@ Archives
 zenodo
 </td>
 <td style="text-align:right;">
-126
+83
 </td>
 <td style="text-align:right;">
-79
+60
 </td>
 <td style="text-align:right;">
-22
+19
 </td>
 <td style="text-align:right;">
-3
+1
 </td>
 <td style="text-align:right;">
 0
@@ -60382,48 +60145,6 @@ Type
 </td>
 <td style="text-align:left;">
 342 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-<a href="https://zenodo.org/api/records/24792207/files/DEPOSIT-README.md/content" target="_blank">DEPOSIT-README.md</a>
-</td>
-<td style="text-align:left;">
-10.9 kB
-</td>
-<td style="text-align:left;">
-readme
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-artifact-manifest.json
-</td>
-<td style="text-align:left;">
-3.5 kB
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-7.3 kB
 </td>
 <td style="text-align:left;">
 text
@@ -60507,7 +60228,7 @@ data
 rebuild_bli.py
 </td>
 <td style="text-align:left;">
-13.4 kB
+12.2 kB
 </td>
 <td style="text-align:left;">
 code
@@ -60535,7 +60256,7 @@ data
 build_audit.py
 </td>
 <td style="text-align:left;">
-8.4 kB
+8.1 kB
 </td>
 <td style="text-align:left;">
 code
@@ -60591,7 +60312,7 @@ data
 collect_documents.py
 </td>
 <td style="text-align:left;">
-5.9 kB
+5.6 kB
 </td>
 <td style="text-align:left;">
 code
@@ -60602,52 +60323,10 @@ code
 <a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
 </td>
 <td style="text-align:left;">
-file_inventory.json
-</td>
-<td style="text-align:left;">
-5.3 kB
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-manuscript-handoff.json
-</td>
-<td style="text-align:left;">
-3.5 kB
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-output_checksums.json
-</td>
-<td style="text-align:left;">
-277 B
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
 protocol.md
 </td>
 <td style="text-align:left;">
-6.4 kB
+6.3 kB
 </td>
 <td style="text-align:left;">
 text
@@ -60675,7 +60354,7 @@ data
 source_register.json
 </td>
 <td style="text-align:left;">
-21.6 kB
+21.2 kB
 </td>
 <td style="text-align:left;">
 data
@@ -60690,174 +60369,6 @@ supplement-table.md
 </td>
 <td style="text-align:left;">
 3.6 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-BL-P.txt
-</td>
-<td style="text-align:left;">
-4.3 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-GH-P.txt
-</td>
-<td style="text-align:left;">
-9 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-GH-T.txt
-</td>
-<td style="text-align:left;">
-7.1 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-PI-P.txt
-</td>
-<td style="text-align:left;">
-6.5 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-PI-T.txt
-</td>
-<td style="text-align:left;">
-3.3 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-RC-P.txt
-</td>
-<td style="text-align:left;">
-5.5 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-RC-T.txt
-</td>
-<td style="text-align:left;">
-5.4 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-WH-D.txt
-</td>
-<td style="text-align:left;">
-7.6 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-WH-P.txt
-</td>
-<td style="text-align:left;">
-7.3 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-WH-T.txt
-</td>
-<td style="text-align:left;">
-10.6 kB
-</td>
-<td style="text-align:left;">
-text
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-verification.json
-</td>
-<td style="text-align:left;">
-408 B
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-5.6 kB
 </td>
 <td style="text-align:left;">
 text
@@ -60885,38 +60396,10 @@ data
 fetch_inputs.py
 </td>
 <td style="text-align:left;">
-2.2 kB
+1.9 kB
 </td>
 <td style="text-align:left;">
 code
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-file_inventory.json
-</td>
-<td style="text-align:left;">
-2.8 kB
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-output_checksums.json
-</td>
-<td style="text-align:left;">
-724 B
-</td>
-<td style="text-align:left;">
-data
 </td>
 </tr>
 <tr>
@@ -60941,7 +60424,7 @@ text
 run_ghsi.py
 </td>
 <td style="text-align:left;">
-16.6 kB
+15.5 kB
 </td>
 <td style="text-align:left;">
 code
@@ -61036,20 +60519,6 @@ data
 <a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
 </td>
 <td style="text-align:left;">
-verification.json
-</td>
-<td style="text-align:left;">
-298 B
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
 case_results.json
 </td>
 <td style="text-align:left;">
@@ -61081,7 +60550,7 @@ data
 vintage_counts.py
 </td>
 <td style="text-align:left;">
-4.7 kB
+3.5 kB
 </td>
 <td style="text-align:left;">
 code
@@ -61109,24 +60578,10 @@ data
 adjacent_family_check.py
 </td>
 <td style="text-align:left;">
-2.3 kB
+1.5 kB
 </td>
 <td style="text-align:left;">
 code
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-10.4 kB
-</td>
-<td style="text-align:left;">
-text
 </td>
 </tr>
 <tr>
@@ -61155,20 +60610,6 @@ country_rank_results.csv
 </td>
 <td style="text-align:left;">
 data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-freeze_lineage.py
-</td>
-<td style="text-align:left;">
-3.9 kB
-</td>
-<td style="text-align:left;">
-code
 </td>
 </tr>
 <tr>
@@ -61207,7 +60648,7 @@ data
 README.md
 </td>
 <td style="text-align:left;">
-7.2 kB
+6.6 kB
 </td>
 <td style="text-align:left;">
 text
@@ -61221,7 +60662,7 @@ text
 run_case.py
 </td>
 <td style="text-align:left;">
-17 kB
+16.6 kB
 </td>
 <td style="text-align:left;">
 code
@@ -61263,7 +60704,7 @@ data
 source-register.json
 </td>
 <td style="text-align:left;">
-4 kB
+3.4 kB
 </td>
 <td style="text-align:left;">
 data
@@ -61291,38 +60732,10 @@ data
 verify_microdata.R
 </td>
 <td style="text-align:left;">
-1.6 kB
+1.4 kB
 </td>
 <td style="text-align:left;">
 code
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-artifact-manifest.json
-</td>
-<td style="text-align:left;">
-7.3 kB
-</td>
-<td style="text-align:left;">
-data
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-7.2 kB
-</td>
-<td style="text-align:left;">
-text
 </td>
 </tr>
 <tr>
@@ -61361,7 +60774,7 @@ data
 effective_weights.py
 </td>
 <td style="text-align:left;">
-3.2 kB
+2 kB
 </td>
 <td style="text-align:left;">
 code
@@ -61613,24 +61026,10 @@ data
 rebuild_rc19.py
 </td>
 <td style="text-align:left;">
-14.3 kB
+13.2 kB
 </td>
 <td style="text-align:left;">
 code
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
-</td>
-<td style="text-align:left;">
-rerun-log.json
-</td>
-<td style="text-align:left;">
-19.8 kB
-</td>
-<td style="text-align:left;">
-data
 </td>
 </tr>
 <tr>
@@ -61669,7 +61068,7 @@ data
 st034_rotation.py
 </td>
 <td style="text-align:left;">
-4.7 kB
+3 kB
 </td>
 <td style="text-align:left;">
 code
@@ -61711,7 +61110,7 @@ data
 run_all.py
 </td>
 <td style="text-align:left;">
-921 B
+838 B
 </td>
 <td style="text-align:left;">
 code
@@ -61739,7 +61138,7 @@ data
 source-register.json
 </td>
 <td style="text-align:left;">
-7.6 kB
+7.3 kB
 </td>
 <td style="text-align:left;">
 data
@@ -61767,20 +61166,145 @@ data
 bootstrap_displacement.py
 </td>
 <td style="text-align:left;">
-3.9 kB
+2.7 kB
 </td>
 <td style="text-align:left;">
 code
 </td>
 </tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+case_results.json
+</td>
+<td style="text-align:left;">
+8.9 kB
+</td>
+<td style="text-align:left;">
+data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+fetch_inputs.py
+</td>
+<td style="text-align:left;">
+1.9 kB
+</td>
+<td style="text-align:left;">
+code
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+requirements.txt
+</td>
+<td style="text-align:left;">
+59 B
+</td>
+<td style="text-align:left;">
+text
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+run_whr.py
+</td>
+<td style="text-align:left;">
+8.1 kB
+</td>
+<td style="text-align:left;">
+code
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+source_register.json
+</td>
+<td style="text-align:left;">
+1.8 kB
+</td>
+<td style="text-align:left;">
+data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+aligned_country_rankings.csv
+</td>
+<td style="text-align:left;">
+12.1 kB
+</td>
+<td style="text-align:left;">
+data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+construct_comparisons.csv
+</td>
+<td style="text-align:left;">
+418 B
+</td>
+<td style="text-align:left;">
+data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+selected_countries.csv
+</td>
+<td style="text-align:left;">
+1.1 kB
+</td>
+<td style="text-align:left;">
+data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.22712424" class="uri">https://doi.org/10.5281/zenodo.22712424</a>
+</td>
+<td style="text-align:left;">
+requirements.txt
+</td>
+<td style="text-align:left;">
+109 B
+</td>
+<td style="text-align:left;">
+text
+</td>
+</tr>
 </tbody>
 </table>
 </div>
-<p><em>Showing the first 100 of 126 rows.</em></p>
 <p>README files were found in all repositories.</p>
 <h4 id="file-classification">File Classification</h4>
 <div class="callout-note" title="See how every file was classified and grouped" collapse="true">
-<p><strong>code</strong> (22 files)</p>
+<p><strong>code</strong> (19 files)</p>
 <div style="max-height:28em;overflow:auto;">
 <table class="dt-static">
 <thead>
@@ -61883,17 +61407,6 @@ ex1
 </td>
 <td style="text-align:left;">
 reproducibility-package.zip/analysis/pisa/adjacent_family_check.py
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-freeze_lineage.py
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/pisa/freeze_lineage.py
 </td>
 </tr>
 <tr>
@@ -62008,28 +61521,6 @@ reproducibility-package.zip/analysis/whr/run_whr.py
 </tr>
 <tr>
 <td style="text-align:left;">
-build_documents.py
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/build_documents.py
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-verify_package.py
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/verify_package.py
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 requirements.txt
 </td>
 <td style="text-align:left;">
@@ -62042,7 +61533,7 @@ reproducibility-package.zip/requirements.txt
 </tbody>
 </table>
 </div>
-<p><strong>data</strong> (79 files)</p>
+<p><strong>data</strong> (60 files)</p>
 <div style="max-height:28em;overflow:auto;">
 <table class="dt-static">
 <thead>
@@ -62059,17 +61550,6 @@ Path
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-artifact-manifest.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/bli/artifact-manifest.json
-</td>
-</tr>
 <tr>
 <td style="text-align:left;">
 case_results.json
@@ -62171,39 +61651,6 @@ reproducibility-package.zip/analysis/communication/coding.csv
 </tr>
 <tr>
 <td style="text-align:left;">
-file_inventory.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/file_inventory.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-manuscript-handoff.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/manuscript-handoff.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-output_checksums.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/output_checksums.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 retrieval-register.json
 </td>
 <td style="text-align:left;">
@@ -62226,17 +61673,6 @@ reproducibility-package.zip/analysis/communication/source_register.json
 </tr>
 <tr>
 <td style="text-align:left;">
-verification.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/verification.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 case_results.json
 </td>
 <td style="text-align:left;">
@@ -62244,28 +61680,6 @@ ex1
 </td>
 <td style="text-align:left;">
 reproducibility-package.zip/analysis/ghsi/case_results.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-file_inventory.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/ghsi/file_inventory.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-output_checksums.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/ghsi/output_checksums.json
 </td>
 </tr>
 <tr>
@@ -62332,17 +61746,6 @@ ex1
 </td>
 <td style="text-align:left;">
 reproducibility-package.zip/analysis/ghsi/tables/weight_vintages.csv
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-verification.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/ghsi/verification.json
 </td>
 </tr>
 <tr>
@@ -62464,17 +61867,6 @@ ex1
 </td>
 <td style="text-align:left;">
 reproducibility-package.zip/analysis/pisa/source_validation.csv
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-artifact-manifest.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/rc19/artifact-manifest.json
 </td>
 </tr>
 <tr>
@@ -62688,17 +62080,6 @@ reproducibility-package.zip/analysis/rc19/outputs/rounding-scenarios.csv
 </tr>
 <tr>
 <td style="text-align:left;">
-rerun-log.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/rerun-log.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 results.json
 </td>
 <td style="text-align:left;">
@@ -62787,28 +62168,6 @@ reproducibility-package.zip/analysis/whr/case_results.json
 </tr>
 <tr>
 <td style="text-align:left;">
-file_inventory.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/whr/file_inventory.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-output_checksums.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/whr/output_checksums.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 source_register.json
 </td>
 <td style="text-align:left;">
@@ -62851,88 +62210,10 @@ ex1
 reproducibility-package.zip/analysis/whr/tables/selected_countries.csv
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-verification.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/whr/verification.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-audit-blocks.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/audit-blocks.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-case-blocks.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/case-blocks.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-citation-check.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/citation-check.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-references.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/references.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-verification.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/verification.json
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-word-counts.json
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/word-counts.json
-</td>
-</tr>
 </tbody>
 </table>
 </div>
-<p><strong>documentation</strong> (25 files)</p>
-<div style="max-height:28em;overflow:auto;">
+<p><strong>documentation</strong> (4 files)</p>
 <table class="dt-static">
 <thead>
 <tr>
@@ -62961,28 +62242,6 @@ supplement.pdf
 </tr>
 <tr>
 <td style="text-align:left;">
-DEPOSIT-README.md
-</td>
-<td style="text-align:left;">
-—
-</td>
-<td style="text-align:left;">
-DEPOSIT-README.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/bli/case-findings.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 protocol.md
 </td>
 <td style="text-align:left;">
@@ -63005,138 +62264,6 @@ reproducibility-package.zip/analysis/communication/supplement-table.md
 </tr>
 <tr>
 <td style="text-align:left;">
-BL-P.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/BL-P.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GH-P.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/GH-P.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GH-T.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/GH-T.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-PI-P.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/PI-P.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-PI-T.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/PI-T.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-RC-P.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/RC-P.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-RC-T.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/RC-T.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WH-D.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/WH-D.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WH-P.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/WH-P.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WH-T.txt
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/communication/units/WH-T.txt
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/ghsi/case-findings.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/pisa/case-findings.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
 README.md
 </td>
 <td style="text-align:left;">
@@ -63146,86 +62273,8 @@ README.md
 reproducibility-package.zip/analysis/pisa/README.md
 </td>
 </tr>
-<tr>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/rc19/case-findings.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-case-findings.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/analysis/whr/case-findings.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-manuscript.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/manuscript.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-supplement.md
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/build/supplement.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-DEPOSIT-README.md
-</td>
-<td style="text-align:left;">
-—
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/DEPOSIT-README.md
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-supplement.docx
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/submission/supplement.docx
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-supplement.pdf
-</td>
-<td style="text-align:left;">
-ex1
-</td>
-<td style="text-align:left;">
-reproducibility-package.zip/submission/supplement.pdf
-</td>
-</tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </details>
