@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: “The Tech is Easy. It’s Those Other Pieces”:
+How Civic Tech Builders of Digital Infrastructure Collaborate with
+Government and Shape Administrative Burdens</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+“The Tech is Easy. It’s Those Other Pieces”: How Civic Tech Builders of
+Digital Infrastructure Collaborate with Government and Shape
+Administrative Burdens
+</p>
+<p class="meta">
+2026-12-07 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, and it has an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Interviews were collected from November 2023 to April 2024.</p>
+</blockquote>
+<blockquote>
+<p>Interviews lasted from 40 minutes to 1 hour and were recorded with
+participants’ consent.</p>
+</blockquote>
+<blockquote>
+<p>Twentyfour interviews were conducted for the Minnesota case.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>Interview questions were approved by the Institutional Review Board
+at the authors’ university.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 50 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 50 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 50 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>This article considers a mechanism through which technology affects administrative burdens by examining collaborative processes between third-party actors and government agencies. We conceptualize one role third-party actors can play to reduce burdens, which is as &quot;builders&quot; of digital infrastructure through which public services are provided. In two case studies, we examine how private and non-profit civic tech organizations helped two American state governments rebuild their digital safety net infrastructure. For governments that seek to reduce burdens and improve service provision, civic tech builders can mitigate the challenges arising from principal-agent problem, since they are driven by a pro-social motivation toward public interest goals. But our case studies reveal that goal alignment is not enough. As newcomers, civic tech organizations also need to build relational models of contracting by learning how to collaborate with government.</p>
+<h3>Introduction</h3>
+<p>How administrative burdens arise, and what might be done to reduce them is a central concern in administrative burden research (Herd and Moynihan, 2018; Benish et al. 2024). A growing literature explores the role of third parties in this process to either reduce or worsen burdens, roles such as helpers, advocates, messengers and service providers (Tiggelaar and George 2025, see also Herd and Moynihan 2018, 37-39). In this article, we identify another role, which is that of the builder of service infrastructure. Specifically, we focus on the role of civic tech organizations as builders and explore how they reduce administrative burden and build government capacity through technology.</p>
+<p>Civic tech for government is defined as a movement that applies technology, data, and human-centered design to improve policy implementation, often with a prosocial motivation (Moynihan 2026). Civic tech communities both within and outside of the government, such as Code for America, US Digital Service, and 18F, have actively participated in public service delivery, such as the healthcare.gov rescue effort, and the IRS Direct File program (Moynihan, Herd and Xu 2026). The emergence of civic tech offers an alternative form of third-party support to build digital infrastructure, one which is focused on burden reduction and increasing access to public services. Governments often rely on third party contractors to manage their digital infrastructure through which services are delivered -and burdens experienced. The resulting digital infrastructure often falls short of expectations, costing too much, taking too long to build or modify, and working poorly (Pahlka 2023). These problems may reflect a political economy of technology procurement, characterized by information asymmetry about the product, and a lack of goal alignment between the state and for-profit consultants. The nonprofit and public interest firms that we examine are driven by the goal of making the social safety net accessible. Therefore, they have a closer goal alignment with governments aiming to improve public services and reduce administrative burden, which can mitigate the challenges arise from principal-agent problems. The role of third parties as builders adds to our understanding of the relationship between government capacity and burdens (Perales-Fernandez 2025).</p>
+<p>Drawing from 33 in-depth interviews with states, a tribal nation, county government officials, as well as civic tech staff, we analyze two exploratory case studies of government collaboration with civic tech to reduce administrative burden in the safety net systems of two American state governments. In doing so, we make the following contributions. First, we conceptualize and describe civic tech as builders of digital infrastructure in government collaboration which reshapes administrative burdens. As we describe in the next section, the concept of third parties as infrastructure &quot;builders&quot; is new to the administrative burden literature.</p>
+<p>The civic tech community provides such an example, though one that is largely overlooked in public administration scholarship. Our findings suggest that organizational characteristics and approaches of actors involved in the policy implementation process, specifically, their goal alignment with government agencies and human-centered design, can contribute to burden reduction through shaping digital infrastructure. Our second contribution is to document the particular role of civic tech outsiders collaborating with government. Although civic tech, like traditional vendors, offer their expertise and technical skills to develop and deliver products, they go beyond product delivery to reduce administrative burden for citizens and bureaucrats and to build government capacity. What the cases reveal is that civic tech third parties featured goal alignment but also had to master relational contracting with governments, including developing basic collaborative skills even as they work in time-limited engagements. Evidence from our cases informs a framework of what factors facilitated and challenge this collaboration. Civic tech collaborations with government benefit not just from shared goals but also require certain operational practices. The collaborations were more successful in cases where the civic tech organizations established credibility with government partners, enjoyed leadership support, and built relationships and trust. On the other hand, some factors made collaborations more difficult, such as multiple stakeholders with veto power, the web of policy and legal details and constraints civic tech actors struggled to master, and the associated risk aversion to innovations by government partners.</p>
+<h3>Third Parties as Builders</h3>
+<p>Research on administrative burden examines the barriers the public experiences when accessing social benefits and public services (Benish et al. 2024; Herd and Moynihan 2018; Barnes 2021), and various ways governments can reduce administrative burden (Benish et al. 2024; Linos, Quan, and Kirkman 2020; Kim et al. 2025). While most research focuses on the effects of policy level changes and government behaviors, third parties, as important actors delivering and providing services, remain understudied on their role in affecting administrative burden (Halling and Baekgaard 2024).</p>
+<p>Third parties, such as nonprofit organizations, can play a variety of roles in the process of either increasing or reducing administrative burden (Tiggelaar and George 2025; Benish et al. 2024; Herd and Moynihan 2018; Nisar 2018). Previous literature has explored several types of roles, identified in Table 1. Provide services directly to individuals, buffering or increasing burdens. Advocates Advocates to government on the value of making services more or less accessible by altering burdens. Messengers Convey information to affected groups about how to access services, their value, who is eligible etc. Builders Build and maintain digital public infrastructure that people encounter in their interactions with policy implementation.</p>
+<p>As helpers, third parties can help people by acting as assistants or navigators through complex systems (Tiggelaar and George 2025). Such help can be voluntary, reflective of shared social ties or solidary networks. For example, veteran&#x27;s groups help members access benefits (Keiser and Miller 2010). Take-up agents also help clients receive welfare benefits (Holler and Benish 2022). They may also be paid professionals, such as healthcare navigators, or tax preparers (Herd and Moynihan 2018). Second, third parties can be service providers as nongovernmental contractors, and in doing so can make services more or less accessible through discretionary actions; indeed, they typically have fewer constraints on engaging in the use of burdens relative to public providers. In this role, third parties may also be targeted by burdens (Herd and Moynihan 2025). For example, Yu (2023) describes how immigration lawyers were targeted by the government with new administrative demands as part of an effort to make them less effective. Third, third parties can be advocates or political stakeholders, lobbying to change the structure of burdens embedded in policies. While advocacy groups will often seek to reduce burdens on those they represent, in some cases they may also advocate against burden reduction, as the tax preparation industry has done (Moynihan, Herd and Xu 2026). As messengers, third parties can reduce learning costs about services by conveying information or increase learning costs by sharing misinformation (Heinrich 2016). In their role of messengers, they can also alter psychological costs by converting messages of deservingness and inclusion, or by conveying stigmatizing messages. In some cases, such roles overlap. For example, Tiggelaar and George (2025) find that volunteer helpers can also be policy advocates.</p>
+<p>We consider one previously unexamined role of third parties in relation to burdens, which is as builders. By builders, we mean the actors who design and maintain the digital infrastructure through which citizens access public services. Historically, such a role is easy to overlook. Even if third-parties built bricks-and-mortar infrastructure of, for example, a welfare office, this likely had limited effect on the burdens experienced by clients who entered that office and encountered a street level bureaucrat. As government shifts toward digital service delivery, the design and maintenance of the digital infrastructure become more important, because this architecture inherently affects the experience of policy implementation and the associated degree of burdens.</p>
+<p>Digital infrastructure is more than the equivalent of a physical architecture -it is also the manifestation of the administrative process that individuals directly experience (Peeters 2023; Peeters and Widlak 2023). The design of digital infrastructure should not be thought of as a technical activity in the service of policy implementation; it is itself a venue of policy implementation, one especially consequential for understanding administrative burdens (Moynihan et al. 2025). Design choices around the accessibility of digital systems therefore have consequential effects on the burdens experienced, no less than choices around policy or discretionary choices by street-level bureaucrats.</p>
+<p>Precisely because it is often viewed only as a technical task, rather than as an aspect of policy implementation, the design of digital infrastructure is one that governments often rely on external actors to complete. In the case of social services, third party actors often build the digital infrastructure of the application portal where applicants submit and check the status of their applications and where caseworkers process the claims. This includes the client-facing components of these infrastructures -websites, application forms, apps -as well as back-end processes, relating to data management and information processing.</p>
+<p>The digital infrastructure of service provision matters a great deal to the potential for burdens (Peeters 2023). Digital systems can influence frontline workers and citizen engagement with the government (Møller 2025), especially in safety net programs. In the case of the state government unemployment insurance systems, another safety net program, greater use of information and communication technology-based automation could lead to more administrative errors (Young et al. 2024). The rebuild of a state government&#x27;s welfare application process by IBM led to significantly greater burdens for clients (Wu and Meyer 2023). In other words, the capacity and motivation of the third-party actor may have a strong material impact on the design of the digital infrastructure and the degree of burden they impose. In this article, we consider a type of contracting scenario, where organizations&#x27; motivations and approaches may alter the nature of the third-party relationship with government and reduce burden.</p>
+<h3>Civic Tech as a Government Collaborator</h3>
+<p>The dynamics of how tech engages with government varies by setting, reflecting broader societal forces, such as private sector tech capacity and philanthropy, and ideological positions on state capacity investments versus contracting (Moynihan 2026). Our discussion focuses on the US setting, where the civic tech movement emerged in the early years of the 21 st century, driven by technologists who believed in public service and projects of civic improvement, but were working outside government (Harrell 2020; Pahlka 2023; Schrock 2024). Civic tech values include equity and inclusion, as well as work practices centered on rapid iteration and humancentered design. Over time, more civic technologists formed organizations, and some began to work directly with or in government, reflecting a theory of change that evolved from a belief that facilitating transparency (through open data and code sharing) would lead to change, to one that recognized that to create long-standing and consequential improvements of public services required direct engagement with government (Moynihan 2026). Civic tech includes both nonprofit and private organizations, while some also have become embedded in government, with civic technologists jumping between these different sectors. Based on the Civic Tech Field Guide, there are about 4086 projects and initiatives and about 715 civic tech organizations in the U.S. included in this registry working on projects that improves public&#x27;s access to public services (Civic Tech Field Guide, n.d.).</p>
+<p>Our focus is on two of the largest civic tech organizations, Code for America (CfA) and Nava. Nonprofit organizations and public interest corporations offer an alternative to market and government in service delivery but can also partner directly with government in contractual roles (Salamon 1987). CfA is the largest and oldest civic tech nonprofit organization, making it an obvious organization to study to understand civic tech. Their funding model of philanthropic fundraising allows them to offer services to the government for free. This removes the profit incentive, though they retain strong funding incentives to demonstrate progress to donors. CfA has built a reputation for digital innovation. Their work explicitly prioritizes reducing burdens in the safety net in different ways, reflecting the challenges that lower-income Americans faced accessing programs they were eligible for, but which featured significant procedural requirements to access that is less present in countries with universal welfare states. For example, they built the GetCalFresh app that became the primary way that residents in California applied for the Supplemental Nutrition Assistance Program benefits (Moynihan et al. 2022), and tax applications to help people claim credits (Moynihan, Herd and Xu 2026). They also work directly with government to improve outreach and engagement. For example, they reduced learning costs by partnering with local governments to communicate better about how to manage administrative checkpoints (Kim et al. 2025).</p>
+<p>The second organization we study is Nava, a public interest corporation working on digital services with federal agencies, such as the Department of Veterans Affairs and Center for Medicare and Medicaid Services, as well as with state and local government to improve access to public services. Its mission focuses on building government capacity and improving government services for the public. In 2018, Nava partnered with CfA and Center on Budget and Policy Priorities and worked with five states to improve their eligibility systems for their safety net programs (Wood 2018). Nava&#x27;s funding primarily comes from billing for their time and work to government clients, and the company has grown dramatically, making it the largest private civic tech organization.</p>
+<p>The design of the approach by civic tech organizations like CfA and Nava reflected some implicit hypotheses, and modes of operation, that are relevant to existing research. First, much of the causal logic for better outcomes articulated by civic tech organizations mirrored public administration theories on the significant effects of administrative burdens in limiting access to social services (Pahlka 2023; Schrock 2024). Civic tech assumes that better use of data, design and technology could significantly reduce burdens on clients. Second, rather than changing policy, CfA sought to improve policy implementation and improve government capacity (Pahlka 2023). This reflected an assumption that governments lacked internal capacity to lead such change, giving outside actors an opportunity to disrupt existing modes of service delivery. CfA and Nava&#x27;s approach also contrasted with what they saw as traditional for-profit vendors&#x27; approach, which was to effectively replace government capacity needs with indefinite contracts that left government dependent on vendors. For example, Liss and Pradhan (2024) describe how most US states rely upon private vendors to run key parts of their safety net system even when those vendors have a record of poor performance and high costs. Clarke (2020) notes that &quot;many governments signed onto long-term &quot;legacy&quot; contracts for ineffective services offered at inflated prices&quot; creating an incentive for in-housing tech services. Burton (2025) describes vendor capture of government tech systems as arising from multiple processes: technological capture, where the vendor controls the system, and the government lacks the ability to monitor its operation; intellectual capture, where the government lacks staff who could effectively manage complex tech products, and psychological capture, where government cannot imagine working without specific vendors, or the broader vendor framework. Such vendors have incentives to oppose the building of internal tech capacity in government that threatens their business model (Moynihan, Herd and Xu 2026).</p>
+<p>Although civic tech has worked with government in many policy areas, we lack research evidence on their collaborations with government. Such research is relevant given an interest in alternative arrangements to facilitate technological innovation in public services and improve the quality of services that do not rely exclusively on profit-seeking contractors, discussed next.</p>
+<h3>Collaboration Challenges and Opportunities</h3>
+<p>How might civic tech engage with government as third parties? The classic contract model assumes contractors are motivated by extrinsic incentives; they also seek to establish niches within the public sector that allows them to maintain profitable relationships with government (Casady, Petersen and Brogaard 2023; Pahlka 2023; Mazzucato and Collington 2023). A basic principal-agent model framing emphasizes how agents&#x27; goals may not align with principals (Brown, Potoski and Van Slyke 2006). Agents may also be able to exploit information asymmetry, an especially large risk in technology contracting, where the government struggles to clearly specify needs or assess the quality of the product. While such negative principal-agent dynamics do not characterize every government technology contract, they have encouraged the search for alternative dynamics, where the contractor and government are aligned on shared goals. We offer evidence of such dynamics in our article. The case studies suggest that goal alignment is not enough; relational contracts also matter.</p>
+<p>Relational contracts have been defined as &quot;informal agreements and unwritten codes of conduct that powerfully affect the behaviors of individuals within firms&quot; (Baker, Gibbons and Murphy 2002, 39). They rest upon shared goals and values, organizational and interpersonal levels of trust, and relationship building, and can occur within or across organizations (Jeffries and Reed 2000; Baker, Gibbons and Murphy 2002; Brown, Potoski and Van Slyke 2006; Warsen 2023; Brogaard et al. 2025). When applied across organizations, as we do here, relational contracting describes partnerships that are at the intersection of contracting and collaboration (Milward and Provan 2006). In contracting, civic tech organizations share similar goals and values with the government agencies, which can improve the efficiency and quality of the collaboration (Brown, Potoski and Van Slyke 2006; Warsen 2023). At the same time, civic tech organizations may lack the familiarity with the agency and its practices when compared to legacy vendors. Indeed, consulting firms will hire former government employees to secure closer relational ties with government (Lee and Kingsley 2009). Other tactics to ensure continuity is to design infrastructure where the state cannot effectively manage the program without the vendor.</p>
+<p>Thus, relational contracting can co-exist alongside arrangements where agents exploit their relationships with principals and can facilitate such exploitation. In fact, relational connections help explain why governments might stick with familiar but underperforming contractors, in a domain where performance is often hard to objectively determine (Bertelli and Smith 2010), and where state actors lack the capacity to closely monitor the quality of delivery.</p>
+<p>For a newcomer firm, simply having goal alignment is not enough. They must also build relational contracting skills to facilitate collaboration. Previous literature has explored multiple aspects that are important for managing collaborative partnerships. Prior research emphasizes mutual trust, understanding and shared visions between different actors in the collaboration (Emerson, Nabatchi, and Balogh, 2012; Siddiki et al. 2017; Ansell and Gash 2008; Silvia 2011; Klievink, Bharosa, and Tan 2015). Leadership support can help improve the success of partnerships (Brogaard 2017; 2021; Brinkman et al. 2023). During the collaboration process, for instance, goal congruence and coordination between public and private organizations are especially important for the creation and implementation of the innovations (Brogaard 2021). A higher level of trust between public and nonprofit organizations and interpersonal trust also helps the organizations to be more accepting to innovations and taking risks and can be a necessary condition for successful innovation (Brogaard 2021; Brogaard 2017; Verhoest et al. 2023).</p>
+<p>A systematic review of digitally-induced change in government by Haug, Dan and Mergel (2023) identifies the critical role of collaboration with external stakeholders, noting that such change is characterized by multi-actor constellations. Civic tech organizations are one of those external stakeholders. In the findings section, we examine the collaboration challenge from their perspective, as well as the government counterparts that engage with them.</p>
+<h3>Methods and Data</h3>
+<p>To explore the question of how the government collaborates with civic tech organizations and to identify the factors contributing to its success, this article uses a qualitative approach, focusing on two case studies. Our case selection followed a Most Different Systems design, where the cases differ on background characteristics but share key organizational similarity and both achieved successful collaboration with government (Lijphart 1971). Table 2 presents the key differences and similarities between the two cases. Our primary interest is in the way civic tech organizations can operate as builders of administrative systems, thereby reducing burdens, and therefore we sought cases where a) states were changing their digital infrastructure in some way, and b) working with civic tech firms to do so. CfA&#x27;s collaboration with Minnesota was one such example and serves as the primary case from which we developed the framework based on the observed patterns. We then focused on a secondary confirming case (George and Bennett 2005; Gerring 2007), Massachusetts&#x27; collaboration with Nava. We selected this case due to the differences between the civic tech organizations and the nature of the collaborations to test if the factors hold in a distinct civic tech context. In both cases, the civic tech organizations started working on the projects from the very beginning. Having variations among cases in cross-case comparisons can also help improve the external validity and generalizability of the findings on the factors that influence adoption and collaboration (Yin 2018). We collected data via interviews and recruited interview participants via purposive sampling and snowball sampling, an approach that reflected the need to discover which administrative actors were involved in the process. Interview questions were approved by the Institutional Review Board at the authors&#x27; university. Interviews were collected from November 2023 to April 2024. Interviews lasted from 40 minutes to 1 hour and were recorded with participants&#x27; consent. We used Nvivo 14 to conduct analysis. While interview questions were semi-structured, asking about the process of the partnership, the themes that emerged followed an abductive approach. There were in total 33 interviews included for this study. A full list of the interview participants and their role in the organizations is included in the Appendix. Twentyfour interviews were conducted for the Minnesota case. These include interviews with CfA employees, state officials such as the state agency managers, managers, directors, and workers from three counties in Minnesota, and one tribal nation. For the Massachusetts case, we conducted a total of nine interviews, including state managers and Nava employees. We tailored interview questions based on participants&#x27; positions and their involvement in the collaboration (for the interview questions, see the Appendix). Since we collected data on the Nava case as a confirming case and as the collaboration between Nava and Massachusetts is still ongoing, the volume of available information about outcomes is less, even though the patterns observed do follow the CfA case. We conducted analysis through three iterative stages across both cases (Hsieh and Shannon 2005) and applied an abductive logic where we move between data and theory (Fairfield and Charman 2019). We first conducted a round of descriptive coding to identify the stages of the collaboration between civic tech with the government agencies, including the key steps of the collaboration and decision-making processes. We then conducted analytical coding to identify factors that are associated with collaboration, including those factors leading to and challenging the collaboration. The final round of theme development was based on the literatures such as administrative burden, relational contracting theory, and collaboration theory to better understand the patterns and factors emerging from the first two stages. For example, we relied on relational contracting and collaboration literature to interpret the importance of trust, credibility, and leadership support as factors contribute to successful collaborations. Through an iterative process, we conducted several rounds of analytical coding and theme generation with findings from the Minnesota case informing the analysis of the Massachusetts case (Fairfield and Charman 2019). The full analysis process is included in the Appendices section. We selected quotes that can represent the patterns and themes that occur consistently across both cases. The factors and themes of collaboration generated from the analysis are included in the Appendix.</p>
+<h3>Case 1: The State of Minnesota and Safety Net Program</h3>
+<p>Our first case is set in Minnesota. Minnesota has county-administered social safety net programs.</p>
+<p>An online application named ApplyMN was available for social benefits but underutilized due to the complexity of the online application and the availability of in-person applications. In early 2020, the Department of Human Services (DHS) of Minnesota partnered with CfA to improve their digital applications. The result was MNbenefits, an integrated benefits application that includes nine social safety net programs ranging from food, cash, child support, and healthcare.</p>
+<p>Overall, the individuals we interviewed viewed the case as a successful intervention. The Although the collaboration between Nava and Massachusetts is still ongoing, the interviews suggest it has been successful. Nava&#x27;s work on Massachusetts PFML focuses on the application programming interface (API), documentation, and automating intermittent leave reporting (Bursa et al. 2024; van Ter Sluis et al. 2025). With Nava&#x27;s work on connecting application processing system to the call center system, the amount of call time that applicants experience was reduced (Bursa et al. 2024). The services are more accessible for clients and also reduced burden for the staff (Bursa et al. 2024). The automation effort in reporting intermittent leave led to 65% reduction in call center volume, saving about 763 hours per month for DFML staff (van Ter Sluis et al. 2025). In fiscal year 2021, DFML approved 43,440 applications within the first six months of the implementation (DFML 2021). From July 2022 to June 2023, about $800 million of benefits were distributed to about 140,000 claimants (Bursa et al. 2024).</p>
+<p>Minnesota and Maryland later contracted with Nava to build their PFML system, implying that other states see their work with Massachusetts as successful.</p>
+<h3>Findings</h3>
+<p>We organize our findings along three main themes (see Table 3). The first provides evidence of goal alignment between governments and civic tech, centered on reducing burdens and expanding access to the public. This alignment was demonstrated in efforts by civic tech to help government build its capacity and apply operational practices like human-centered design that centered on the needs of users. Second, we identify evidence around relationship building practices, and third, around managing collaboration challenges, consistent with a relational contracting approach.</p>
+<h3>Builders with A Burden Mindset</h3>
+<p>Interview participants, especially those from state and county level agencies, talked about how civic tech collaborators acted as builders to reduce administrative burden. In the context of safety net programs, they can build and maintain information systems such as application portals and back-end processing systems with a user-centered focus. While any tech vendor could play such a role, what distinguishes civic tech is their primary focus on building with burden reduction in mind through human-centered design A county IT staffer discussed how CfA changed system logic and applied user-centered design to reduce compliance and psychological cost for applicants, in contrast to the previous online application, ApplyMN, which was described as &quot;just like filling out a form online&quot;, while</p>
+<p>MNbenefits has &quot;taken a lot of guesswork out&quot; for the applicants (MN, County level product owner). &quot;When residents are applying for these programs, they&#x27;re generally in a somewhat of a state of distress. They need help. So any reduction in the stress of applying for programs is a big goal of the state of Minnesota&quot; (MN, County level product owner).</p>
+<p>To achieve that, MNbenefits combined both design and digital elements. The emphasis on simplicity in user design meant that the site was accessible in Spanish and for people who did not feel confident about their technology skills. Feedback from citizens further suggests these effects in burden reduction, &quot;We hear from the people who use it that they find it very, very easy to use, like just consistently, including groups that many folks think or assume would have struggled with technology&quot; (MN, County manager).</p>
+<p>Similar findings also occur in the Massachusetts case. A state employee who worked with Nava also emphasized human-centered design, including the language availability and system design, reduced costs for users, rather than simply building a system. &quot;It&#x27;s just not purely building a system for the sake of building a system. They [Nava] always want to make sure that from a user experience standpoint, that the user of a system can really have a good experience, that the content, like the language, everything that is displayed, the design, the words that are used, is all very consumable by the user&quot;. (MA, State staff) Civic technologists, as builders, also prioritized reducing burdens on street-level bureaucrats. A county manager discussed how CfA included document uploading pathways to improve caseworkers&#x27; workflow.</p>
+<p>&quot;… now have a way to get them in MNbenefits, documents and applications uploaded directly into the system [county&#x27;s data management system]. So that has been a huge timesaver for us&quot; (MN, County manager).</p>
+<p>The Massachusetts case also indicates a similar approach to reduce potential administrative burden for other workers in the future. One of the executives at Nava talked about building human centered infrastructure to prepare for future works, &quot;I&#x27;d love to picture one of our awesome practitioners…He&#x27;s creating documentation for the next developer who picks it up that lets him know or lets the developer know, what was I doing? What was I thinking at the time that I shipped this code? So that when they pick it up to do the next infrastructure effort, they don&#x27;t have to do a lot of guesswork and forensics all the way through&quot;. (MA, Nava executive)</p>
+<p>As the above comment indicates, civic technologists see burden reduction and the ability of state officials to build capacity to manage digital infrastructure as connected issues. That is, reducing administrative burden for both citizens and street-level bureaucrats help with capacity building in government organizations over time. In the following sections, we will dive into each aspect.</p>
+<h3>Capacity Building</h3>
+<p>Government capacity shapes the administrative burdens that both bureaucrats and clients experience (Perales-Fernandez 2025). Prior research has identified four important dimensions of government capacity, financial capacity, administrative capacity, information technology, and infrastructure, on agency performance and policy implementation (Hou, Moynihan, and Ingraham 2002; Koerner and Johnston 2021). As builders, civic technologists can help address the issue of lack of IT capacity that county governments face. At the same time, states also need adequate levels of capacity to maintain the system and learn from this partnership, meaning that lack of capacity can also be a stumbling block to collaboration and implementation of innovations across several dimensions. First, lack of infrastructure can slow the speed of designing and implementing innovations. A CfA staffer noted that the government lacked tools to enable system improvement, such as A/B testing, which can allow them to quickly test different approaches to effectively reduce burdens. Public employees also have limited access to such tools or lack of training in their use, and so are reliant on private vendors to answer such questions using systems that are not designed to easily reveal such information. Second, limited administrative capacity can affect the implementation of innovations, but technology can help change that. A CfA staffer talked about the issue of lack of personnel and heavy workloads in government but also noted how technology innovations can resolve the issue, &quot;Technology is really good at a lot of the stuff that your staff is spending a ton of time at&quot; (MN, CfA staffer). Third, financial capacity can be a further barrier to innovations. Limitations to budget can shape the implementation. A state manager discussed budget constraints became a challenge factor when it comes to innovations: &quot;It&#x27;s all about our budget and the priorities…We just don&#x27;t have the funding for that…Sometimes some feedback I&#x27;ve gotten…is, that is building us a Cadillac, and we just need a Honda&quot; (MA, State manager). Collaborations, especially with civic technologists, can help the government address the issue with lack of capacity by building internal capacity through not only offering professional knowledge, but also bringing long-term impacts to the internal structures and work processes.</p>
+<p>Since the start of the collaboration with the state of Minnesota, CfA organized biweekly workgroups to collect feedback from counties and tribal nations and listen to their experience.</p>
+<p>This shaped their priorities while working on the product. A state official talked about the longterm benefits of this practice, an example of how civic tech can bring impact to government capacity.</p>
+<p>&quot;After they handed off the product to the state, we kept that workgroup going…The transition of being able to take the product on and maintain a clear and consistent vision for how we continue to iterate and improve on it&quot; (MN, State official).</p>
+<p>Collaboration also leads to changes within internal government structures that may improve government capacity to deliver services. For example, the collaboration with CfA led to the creation of new work teams in Minnesota: a product team to manage and revise MNbenefits, and teams that focus on client and caseworker experience. A similar pattern also occurs in the Massachusetts case. A state level director at the Massachusetts PFML program described how collaboration with Nava helped them improve capacity, a view which was not offered by other traditional vendors.</p>
+<p>&quot;We constantly talked about capacity development within the state, …what are the functions that should be supported by the state rather than a vendor? And how do we build people up to be able to provide those functions over time? It was unique because most vendors don&#x27;t have that conversation&quot; (MA, State level director).</p>
+<p>Taken together, these findings from both cases illustrate the role of civic tech as builders at the collaboration with government. Civic tech organizations not only focused on building products and systems, but also actively engaged in efforts helping the government develop organizational structures and processes that allow the government to operate and manage the systems independently on a long-term basis.</p>
+<h3>Shared Goals and Operational Practices</h3>
+<p>In this section, we identify and outline two key aspects that differentiate civic tech from traditional vendors: goal alignment and operational approach. Both are important to civic tech serving as builders in collaborating with government.</p>
+<p>Goal alignment helps resolve the principal-agent problem that often occurs in managing contractors (Jeffries and Reed 2000). A state official emphasized that compared to other vendors, CfA was motivated to improve public access to social services rather than the business process of program implementation. This aligns with the goals of government to improve policy outcomes for citizens. A county manager in Minnesota also described how CfA stood out: &quot;They had a North Star that they talked about, which is that it had to be better for residents and no worse for the county folks&quot; (MN, County manager).</p>
+<p>A similar pattern also occurred in the Massachusetts case. A state manager discussed Nava being mission-driven which helps foster close collaborative relationships.</p>
+<p>&quot;I think they only do government stuff. I think that they have a culture of mission driven which aligns obviously with what we&#x27;re doing&quot; (MA, State manager).</p>
+<p>However, interview participants stressed that goal alignment alone does not lead to collaboration success, the operational approach that civic tech organizations adopted is also important. A critique of traditional vendors from the interviews is that they rely on a &quot;waterfall&quot; model where they build a pre-specified product rather than respond to evolving needs (Pahlka 2023). Civic tech, on the other hand, applied an approach more aligned with &quot;agile&quot; -adapting to user feedback and changing needs (Whitford 2020; Mergel 2024). While traditional vendor models might have high specificity on products (often generating less than optimal outcomes), the goal alignment between government and civic tech enabled flexibility on what the product would look like. This flexibility, in turn, facilitated an iterative human-centered design approach discussed earlier. A Massachusetts state official emphasized how Nava&#x27;s human-centered practices would reduce problems for the state in the long run.</p>
+<p>&quot;I think having that approach really helps because it saves us a lot of time down the road. Where if you don&#x27;t get that input from the users, then you will have to end up changing it or modifying it. So we try to, or Nava tries to get as much information upfront as possible before actually building out the actual system&quot; (MA, State official).</p>
+<p>In short, operational practices like human-centered design made the goal alignment between principal and agent more tangible to the principal, allowing them to observe how the agent&#x27;s practices centered on citizen needs rather than simply fulfilling a contract, a shared goal between the two. In our cases, these two key aspects distinguished collaboration with civic tech from traditional government-contractor relationships and allow civic tech to serve as effective builders.</p>
+<h3>Relationship Building Factors</h3>
+<p>Although civic technologists are generally newcomers to a particular government project, both cases in this study demonstrate that they focus on building relationships with government partners. In both cases, three relational factors emerged as leading to successful collaboration, including establishing credibility, winning leadership support, and building trust. These factors serve as important dimensions of relationship building.</p>
+<h3>Establishing Credibility</h3>
+<p>Credibility can be particularly important for managing relational contracts (Bertelli and Smith 2010). Prior ties and experiences can help establish credibility and facilitate further collaborations (Warsen 2023). For civic tech entering government collaborations as relative &quot;newcomers&quot;, being able to build on previous positive interactions provides the basis for a positive working relationship to overcome potential skepticisms. In the Minnesota case, CfA had previously worked with Minnesota before MNbenefits on building &quot;an award-winning pandemic EBT application&quot; (MN, State official). This experience helped build further collaboration.</p>
+<p>&quot;I think [it] really helped maybe calm some of the uneasiness that comes or maybe skepticism that would come with an external vendor that approached us to do something&quot; (MN, State official).</p>
+<p>In addition, CfA&#x27;s broader track record with other states also helped establish its credibility.</p>
+<p>Another state official discussed CfA&#x27;s prior work in California and how it also helped inform the design of MNbenefits.</p>
+<p>&quot;They also have brought a lot of experiences from their work with previous states. I know their work with California and GetCalFresh was a huge area of kind of motivation or inspiration, I guess you would say, for how MNbenefits was designed&quot; (MN, State official).</p>
+<p>The civic tech side emphasized the value of having a concrete plan and demonstrating quick wins to establish credibility.</p>
+<p>&quot;Small changes start the ball rolling and when you can show wins with those really small changes. Then you have a lot of emotional goodwill for bigger, harder things later from the same group of people&quot; (MN, CfA staffer).</p>
+<p>Similar to the Minnesota case, despite the differences in contract model and program, Nava also noticed the potential hesitancy and used similar strategies. Interviews indicate that the establishment of credibility can be important for collaboration and innovations. A Nava staffer talked about their approaches, including showing small-wins and maintaining transparency: &quot;Let&#x27;s be exceptionally transparent about where we are with all of the work and the conversations and the planning. … We&#x27;re also happy to put time on the calendar to really walk you through what we&#x27;ve just delivered to you&quot; (MA, Nava staffer).</p>
+<h3>Winning Leadership Support</h3>
+<p>Leadership support is critical for any sort of public management reform, including those relying on collaboration (Brogaard 2021). Having leadership support and &quot;conveners&quot; from the government side can be crucial for collaborations (Susha et al. 2023). Leadership can improve the quality of collaboration by fostering trust and facilitating communications (Warsen 2023). In the two cases we examine, leadership support operates on two aspects, helping initiate the collaboration and removing barriers during the collaboration.</p>
+<p>In the Minnesota case, a CfA staffer highlighted the importance of the leadership support in the process of getting the contract, but also in providing local knowledge for how to engage with stakeholders: &quot;He [a state official] was really the critical person to maneuver all the stakeholders to say yes to a partnership to sign a contract and things like that&quot; (MN, CfA staffer).</p>
+<p>Leadership support was also critical for untying administrative knots that inevitably arose during the collaboration: &quot;I think Minnesota had great leadership… folks that were willing to kind of knock down some of the barriers of like, &#x27;OK, this is the way things work now.&#x27; But does it need to be that way? Is there something we can change? … [state officials] who were incredible advocates and just really saying, &#x27;oh, you&#x27;re hitting a blocker, let&#x27;s go figure out how to unblock that&#x27;&quot; (MN, CfA staffer).</p>
+<p>Leadership support was also important for the successful collaboration between Nava and Massachusetts and the innovations in the service delivery process. Interviews with a Nava staffer emphasized the value of a strong leadership team on the government side: &quot;They care a lot about their end users as many government employees do.</p>
+<p>And they are just great at executing…they are a very strong leadership team&quot; (MA, Nava staffer).</p>
+<h3>Building Trust</h3>
+<p>Trust is the lifeblood of collaboration, and especially crucial to establish in new or oneoff partnerships, where prior interaction is limited. In both cases, civic tech actors emphasized building trust with government partners, from the leadership level to the street-level caseworkers.</p>
+<p>A CfA staffer talked about the relational contacts and their approaches to build trust: &quot;Being able to say, &#x27;We&#x27;ve talked to the people that you serve that you want to help.</p>
+<p>And we&#x27;ve talked to your staff who you&#x27;re really concerned about impacting and they&#x27;re down.&#x27; That makes a lot of difference&quot; (MN, CfA staffer).</p>
+<p>Interviews with government and tribal nation staff echoed these findings. A county staff member talked about how CfA kept government staff informed in the process of product development and providing support along the way.</p>
+<p>&quot;They kept us in the loop of changes…of what to expect, when to expect it...they had wonderful people worked with us, asked us our questions…It was a lot of brainstorming…a lot of helpfulness&quot; (MN, County staffer).</p>
+<p>County directors and managers similarly stressed the importance of building relationships and trust. A county director discussed how CfA fostered a comfortable environment for counties to ask questions and provide feedback, an aspect beyond product delivery.</p>
+<p>&quot;It isn&#x27;t just focused on delivering a product...it&#x27;s focused on building those relationships and looking for potential partners to do pilot work and get those feedback…And through those relationships that feeling a comfort level to reach out and just have a quick conversation&quot; (MN, County director).</p>
+<p>Trust building also extended to relationships with tribal nations. A tribal nation manager talked about their experience engaging with CfA, which helped build relationships.</p>
+<p>&quot;I think everyone came to the table with a lot of, just an open mind and understanding that they weren&#x27;t the experts in their service population and how things needed to go. They really came to the table understanding that they were going to learn&quot; (MN, Tribal nation manager).</p>
+<p>The Massachusetts case confirms this pattern. A Nava staffer described trust as an element delivered through performance, &quot;Over time we&#x27;ve earned the trust, and they trust that we can deliver&quot; (MA, Nava staffer). Another Nava staffer talked about their approach and the importance of building trust during the collaborations. This suggests that, in addition to organizational trust, interpersonal trust is another important dimension of the relationship building (Jeffries and Reed 2000).</p>
+<p>&quot;I think trust is really important and being successful... I personally find that connecting with people as human beings helps in building trust and building rapport&quot; (MA, Nava staffer).</p>
+<p>Although the two cases differ in organizational structure, contract, level of government participation, and program scope, both identified these three factors as important elements leading to successful collaborations. Moreover, government partners in both cases also recognize the effects of these factors in their collaborations. In the next sections, we discuss the findings on the collaboration challenge factors.</p>
+<h3>Collaboration Challenge Factors</h3>
+<p>In the two cases we studied, civic tech organizations and their government partners experienced challenges that had to be overcome or managed to enable successful collaboration.</p>
+<p>Three challenge factors emerged from both cases: balancing stakeholders, managing risk aversion, and policy complexity.</p>
+<h3>Balancing Stakeholders</h3>
+<p>Government programs usually involve many stakeholders who may have different interests and priorities. Balancing stakeholders with different values and preferences can bring challenges to collaborations (Brown, Potoski, and Van Slyke 2006). In the Minnesota case, MNbenefits, as a county administered program, required understanding multiple intergovernmental programs, as well as working with state, counties, and tribal nations. The multiplicity of stakeholders added complexity to collaboration and may have effects on efficiency.</p>
+<p>&quot;They&#x27;re getting a lot of input from a lot of different stakeholders... But then the more time it takes to sort through all that input and integrate it, you&#x27;re not actually delivering anything during that time, you&#x27;re listening and synthesizing and not actually doing the work&quot; (MN, County manager).</p>
+<p>The Massachusetts case also has consistent findings. A state staff member mentioned the challenges with data sharing and implementation among departments and how these factors could ultimately impose administrative burden on the public: &quot;Whenever there&#x27;s an integration, there&#x27;s always challenges from a legal standpoint like data exchange and data sharing and then obviously the actual engineering implementation work&quot; (MA, State staff).</p>
+<h3>Managing Risk Aversion</h3>
+<p>One of the biggest challenges that innovators face is a fear of change, which might be driven by concerns with not being able to overcome stakeholder opposition, data privacy, or institutional accountability. In the Minnesota case, a county manager discussed privacy concerns around data usage, including objections from privacy advocates: &quot;Minnesota has a reputation of some of the…most conservative outlooks on data practices…that is one of the biggest concerns&quot; (MN, County manager).</p>
+<p>Risk aversion reinforces the status quo, and multiple layers of governments add extra veto points to change.</p>
+<p>Similar to the findings from the Minnesota case, a Nava staffer talked about the layers of concerns, including data security, fraud prevention, and financial management, and risk aversion.</p>
+<p>&quot;Making sure that we are keeping constituents&#x27; data safe and secure, …that there are no cases of fraud or mismanagement of funds, …that teams are lean enough so that there isn&#x27;t like financial load…things that you think about that are not uncommon to the government space&quot; (MA, Nava staffer).</p>
+<h3>&quot;A Web of Policies&quot;: Policy Complexity</h3>
+<p>Designers who work on digital infrastructure are typically not working from a blank slate.</p>
+<p>For example, they often have to manage &quot;digital layering&quot; of systems that are built upon each other and cannot be removed (Møller 2025). The complexity of the policy domain and accompanying rules also increases learning costs on the part of the digital builder. In both cases, civic technologists found that having deep knowledge of the policy domain they are building products for can improve collaboration successes. Such policies can be both complex and contradictory and impose constraints that must be addressed. The effect is to discourage changes.</p>
+<p>In the Minnesota case, existing policies were a structural challenge to innovations.</p>
+<p>&quot;We have just a web of policy that a system cannot function based on our policies because we have too many&quot; (MN, County manager).</p>
+<p>Several state, county, and CfA staff talked about the minimum requirement imposed by federal policies to collect information from applicants, which makes application processes more burdensome. A CfA staffer described the complexity of policies as &quot;like hundreds of pages of stacked policy. There&#x27;s conflicting policy from all these different agencies&quot; (MN, CfA staffer).</p>
+<p>Approval processes can be further challenging. A CfA staffer also talked about the &quot;endless challenges&quot; that policies and approval processes may bring before conducting user research: &quot;There&#x27;s often a series of policies and processes that you have to get signed, like endless approvals in order to actually get in touch with the client. Maybe that takes you six months in order to get that approved.&quot; (MN, CfA staffer).</p>
+<p>The Massachusetts case also indicates that having different policy design and implementation at various levels of government can make it harder for government to adopt innovations.</p>
+<p>&quot;It really comes down to, do you have buy-in kind of all the way up the stack for achieving what you want in the way you want to do it. And if you don&#x27;t, then you&#x27;re gonna hit friction that either gonna slow things down or is gonna grind things to a halt&quot; (MA, Nava staffer).</p>
+<h3>Discussion and Conclusion</h3>
+<p>This article considers the role of third parties as &quot;builders&quot; of digital infrastructure for government by using empirical evidence of civic tech collaborations with government to improve access to safety net programs. We find that civic tech can serve as builders that reduce administrative burden. In our cases, unlike traditional vendors, civic tech delivers more than the product itself, they help government expand its capacity and reduce administrative burden for both citizens and frontline bureaucrats. These two cases offer important insights, particularly on the effects of partnering with organizations that align with government goals and implement human-centered design approaches to innovate in providing public services.</p>
+<p>Our article makes several contributions to the public management literature. There are obvious limitations to our case. We only study partnerships with two civic tech organizations. Although the two collaborations differ in several aspects, the two organizations cannot fully capture the civic tech field. Moreover, both cases were relatively successful. There is an intrinsic value in studying both positive and negative instrumental cases of digital intervention (Peeters 2023). We cannot generalize that all such civic tech engagements with the government will be as successful. That is not our purpose. Instead, we have two different goals.</p>
+<p>First, we seek to understand what made the engagement successful. This will allow future work to compare if the presence of those variables exists in other settings with different outcomes.</p>
+<p>This does not mean that this theory will always work, or work in the same way in other settings.</p>
+<p>Instead, it provides a stock of knowledge of practices that plausibly improve this type of collaboration. Second, the cases serve as a proof of concept for the theory of change. The implication is that a different political economy of digital innovation, one not as reliant on traditional for-profit vendors, is plausible for government. Civic tech as a movement is premised on the idea of pursuing public service goals (Harrell 2020; Moynihan 2024; Pahlka 2023). This should resolve the potential for goal misalignment between government and civic tech innovators. One clear lesson of the case is that government officials observed and appreciated civic technologists&#x27; sincere interest in generating better outcomes for the public. This made it easier for those officials to build trust-based relationships and manage the challenges that inevitably arose in pursuing innovations. Put another way, the logic for collaboration was not anchored by contracts and enlightened self-interest, but by a credible commitment to a shared and motivating goal.</p>
+<p>Another limitation is generalizability. Our study focuses on two state governments in one large country, the United States. Government motivations about burden reduction vary (Herd and Moynihan 2018), and governments not committed to reducing burdens are unlikely to select civic tech organizations that hold such goals. Further, the relationship between government and tech providers and the preexisting conditions such as technology infrastructure could also vary in other settings and should not be assumed to generalize. In addition, both cases in this study are focused on public benefits programs while civic tech also participates in other policy domains. In the United States, the civic tech field is relatively small compared to traditional vendors. While it has also grown dramatically in the last 15 years, its ability to expand depends upon multiple factors, such as the policy complexity they face, the embeddedness of existing contractors, the presence of civic tech officials inside government, and the resulting a willingness to look beyond traditional for-profit vendors, which is often discouraged by existing procurement and contracting processes.</p>
+<p>What unites the civic tech field is an ethos of using technology for good. One obvious research question that follows is how this ethos combines with organizational form. Our findings offer preliminary evidence that for profit and nonprofit civic tech firms operate in similar ways.</p>
+<p>For example, Nava officials viewed themselves as having more in common with the nonprofit civic tech field than for-profit tech vendors. A related structural question is whether it is possible to embed civic tech organizations and values within government. For example, the US Digital Service and 18F were two federal units where members identified as civic tech (Schrock 2024), but who were ultimately eliminated from government under the second Trump administration (Moynihan 2026). While such country-specific dynamics will not generalize to elsewhere, all countries rely on technology, including as a tool to manage citizen-state interactions including administrative burdens. In this context, the role of third-party actors as builders of tech infrastructure is of broad interest, and the challenges and opportunities we detail in the case are likely to reoccur to varying degrees in other settings. While the role of builder in our study only captures civic tech organizations&#x27; involvement in digital infrastructure, future research can examine how third-parties, as builders, contribute to burden reduction through other work.</p>
+<p>Our cases also generate practical implications. The success of these collaborations was not driven by the digital skills of the vendors. While technology skills of both civic tech organizations set a foundation for building partnerships with government agencies, the ability to manage the partnership was also important. As one interviewee put it: &quot;The tech is easy. It&#x27;s those other pieces&quot; (MN, CfA manager). Building the skills to work in the environment of government -which for many working in civic tech is experienced as slow, rule-bound, and riskaverse -is crucial to their potential impact. The relative success of CfA and Nava reflects a longer period of experimentation and failure. CfA initially focused on volunteer brigades but pivoted to partnering with government when this approach was not generating sufficient change (Moynihan 2026; Schrock 2024). Learning to understand and work with both government processes and employees did not come overnight. Just as their for-profit traditional counterparts have developed specific modes of working with government, the potential for civic tech leading innovation depends not just on their technological skills, but also on their relational contracting skills. Table 3: Factors and Themes of Collaboration Theme Sub-theme Codes Total MN MA Goal alignment: builder with a burden mindset Capacity building • Capacity gaps and needs • Infrastructure 22 (67%) 15 (63%) 7 (78%) Shared goals • Sharing goals • Seeing the needs of the applicants 13 (39%) 11 (46%) 2 (22%) Operational practices • Agile • Human centered design 28 (85%) 20 (83%) 8 (89%)</p>
+<p>Interview Participant 28 MA PFML Nava program manager Interview Participant 29 MA PFML Nava product manager Interview Participant 30 MA PFML Nava software engineer Interview Participant 31 MA PFML Nava lead Interview Participant 32 MA PFML Nava executive Interview Participant 33 MA PFML State level lead</p>
+<p>Code for America. n.d. &quot;Building Government Capacity in Minnesota.&quot; Code for America. https://codeforamerica.org/success-stories/building-government-capacity-in-minnesota/#impact. Code for America. n.d. &quot;2025 Impact Report.&quot; Code for America. https://codeforamerica.org/impact/2025/</p>
+<h3>Declaration of Generative AI Use</h3>
+<p>During the preparation of this manuscript, the authors used Claude Sonnet 5 to check grammar. The authors carefully reviewed and edited the output.</p>
+<h3>Appendices</h3>
+<p>List 1: Sample Interview Questions for the Minnesota Case • Questions for County Level Officials • How long have you been at your position?</p>
+<p>Could you describe your work a bit? • Can you describe your perceptions of Code for America? • How did you first engage with CFA? • How would you compare MNbenefits to before and after CFA was involved? What changed as a result of CFA&#x27;s involvement? • How would you describe the collaboration or partnership with CFA? What did you work on with them? What worked well or not? What changed? • Did your goals align when the collaboration first started? • How does the collaboration with CFA change your work? Does it bring out any organizational changes (i.e. culture, procedures etc.)? • Did the change help your work in any ways? • Does it help your county to be more open about adopting new technology innovations? • How did the relationship with CFA and your government work? What went well and what didn&#x27;t? What factors allowed it to succeed? • CFA handed off the MNbenefits in June 2022. How is the development so far after the transition? What do you foresee the future? • We are interested in how the work done on MNbenefit might have made ex parte more feasible. Was there a relationship between the two? Were government officials more likely to trust CfA with the ex parte project because of MNbenefit? We welcome any insights into how you think the two might be connected. • Do state and county officials have the resources they need to adopt technological innovations? What barriers do you face? • Questions for State Level Officials • How would you compare MNbenefits to before and after CFA was involved? What changed as a result of CFA&#x27;s involvement? • Can you describe your perceptions of Code for America? • How did you first engage with CFA? • If relevant, how would you describe the collaboration or partnership with CFA? • How did the relationship with CFA and your government work? What went well and what didn&#x27;t? What factors allowed it to succeed? • Can you give an example of adopting a new technology innovation from CFA, what was the process of it? • Are there examples of aspects of MNbenefits that were not adopted? If so, why? • What factors influence the decision on whether to adopt an innovation or not? • When you are trying to make a change to a process, who are the stakeholders you work with? • CFA handed off the MNbenefits in June 2022. How is the development so far after the transition? What do you foresee the future? • County Workers • Can you describe your perceptions of Code for America • How would you compare MNbenefits to before and after CFA was involved? What changed as a result of CFA&#x27;s involvement? • How did using MNbenefits affect your work? Can you think of ways it changed how you managed claims? • CFA handed off the MNbenefits in June 2022. How is the development so far after the transition? What do you foresee the future? • CfA • How did you approach the project of working with Minnesota? How much did you know about what you wanted to do beforehand? • How did the relationship with state and local governments work? What went well and what didn&#x27;t? What factors allowed it to succeed? • What are the values of CFA? How do they differ from those of the government? • What motivates you to continue developing and improving the system? • What were the goals behind the work on MNbenefits? How does it differ/similar to the other platforms that CFA developed, such as GetCalFresh and GetYourRefund? • How would you describe the collaboration or partnership with the government? • Can you give me examples of one positive and one negative partnership? • What are ways that you and your team encouraged government adoption of innovations? • How did your interactions with state and county level officials differ from those with case workers? • CFA handed off the MNbenefits in June 2022. How is the development so far after the transition? What do you foresee the future? • What barriers do you think people working in state government might have when it comes to developing and implementing innovations? List 2: Sample Interview Questions for the Massachusetts Case • Questions for State Level Officials • How long have you been at your position? Could you describe your work a bit? • How would you compare PFML to before and after Nava was involved? What changed as a result of Nava&#x27;s involvement? • Can you describe your perceptions of Nava? • How did you first engage with Nava? • If relevant, how would you describe the collaboration or partnership with Nava? • Can you give an example of adopting a new technology innovation from Nava, what was the process of it?</p>
+<p>• Are there examples of aspects of PFML that were not adopted? If so, why?</p>
+<p>• What factors influence the decision on whether to adopt an innovation or not?</p>
+<p>• When you are trying to make a change to a process, who are the stakeholders you work with?</p>
+<p>• The transition from building to maintenance/support.</p>
+<p>• Infrastructure wise, it transitioned from Nava to other vendors in 2022.</p>
+<p>• What do you foresee the future of the PFML?</p>
+<p>• Nava • How long have you been at your position? Could you describe your work a bit? • How did you approach the project of working with MA? How much did you know about what you wanted to do beforehand?-the prototype that your team made to win the bid • How did the relationship with state and local governments work? What went well and what didn&#x27;t? What factors allowed it to succeed?</p>
+<p>• What are the values of Nava? How do they differ from those of the government?</p>
+<p>• What motivates you to continue developing and improving the system?</p>
+<p>• What were the goals behind the work on PFML? How does it differ/similar to the other projects that Nava developed?</p>
+<p>• How would you describe the collaboration or partnership with the government?</p>
+<p>• Can you give me examples of one positive and one negative partnership?</p>
+<p>• What are ways that you and your team encouraged government adoption of innovations? Building trust • How did your interactions with state and county level officials differ from those with case workers?</p>
+<p>• The transition from building the product to maintenance/support.</p>
+<p>• Infrastructure wise, it transitioned from Nava to other vendors in 2022.</p>
+<p>• What do you foresee the future of the PFML? • What barriers do you think people working in state government might have when it comes to developing and implementing innovations?</p>
+<p>Table 1: Description of Interview Participants Interview Participant Case Role When Engaged in the Program • Iterative process and testings Relationship building Establishing credibility • Showing examples • Building credibility 12 (36%) 10 (42%) 2 (22%) Leadership support • Management support 11 (33%) 9 (38%) 2 (22%) Building relationship and trust • Trust and respect • Building relationships 18 (55%) 12 (50%) 6 (67%) Collaboration Challenges Managing stakeholders • Balancing stakeholders • Ecosystem of vendors 10 (30%) 5 (21%) 5 (56%) Risk aversion • Risk aversion • Conservative culture • Path dependent 14 (42%) 10 (42%) 4 (44%) A web of policies • Restrictions and complexity with policy • Procurement • Red tape 14 (42%) 10 (42%) 4 (44%)</p>
+<h3>References</h3>
+<p>Ansell, Chris, and Alison Gash. 2008. &quot;Collaborative Governance in Theory and Practice.&quot; Journal of Public Administration Research and Theory 18(4): 543-71.</p>
+<p>Baker, George, Robert Gibbons, and Kevin J. Murphy. 2002. &quot;Relational Contracts and the Theory of the Firm.&quot; The Quarterly Journal of Economics 117(1): 39-84.</p>
+<p>Barnes, Carolyn Y. 2021. &quot;&#x27;It Takes a While to Get Used To&#x27;: The Costs of Redeeming Public Benefits.&quot; Journal of Public Administration Research and Theory 31(2): 295-310.</p>
+<p>Benish, Avishai, Noam Tarshish, Roni Holler, and John Gal. 2024. &quot;Types of Administrative Burden Reduction Strategies: Who, What, and How.&quot; Journal of Public Administration Research and Theory 34(3): 349-358.</p>
+<p>Bertelli, Anthony, and Craig Smith. 2010. &quot;Relational Contracting and Network Management.&quot; Journal of Public Administration Research and Theory 20(Supplement 1): i21-40.</p>
+<p>Brinkman, Geert, Arwin van Buuren, William Voorberg, and Mieke van der Bijl-Brouwer. 2023. &quot;Making Way for Design Thinking in the Public Sector: A Taxonomy of Strategies.&quot; Policy Design and Practice 6(3): 241-265.</p>
+<p>Brogaard, Lena. 2017. &quot;The Impact of Innovation Training on Successful Outcomes in Public- Private Partnerships.&quot; Public Management Review 19(8): 1184-1205.</p>
+<p>Brogaard, Lena. 2021. &quot;Innovative Outcomes in Public-Private Innovation Partnerships: A Systematic Review of Empirical Evidence and Current Challenges.&quot; Public Management Review 23(1): 135-57.</p>
+<p>Brogaard, Lena, Trevor Brown, Ole Helby Petersen, and Matthew Potoski. 2025. &quot;Human Resources for Public Sector Contracting: An Education and Training Perspective for Formal and Relational Management.&quot; International Journal of Commerce and Contracting 9(3-4): 93-111.</p>
+<p>Brown, Trevor L., Matthew Potoski, and David M. Van Slyke. 2006. &quot;Managing Public Service Contracts: Aligning Values, Institutions, and Markets.&quot; Public Administration Review 66(3): 323-31.</p>
+<p>Bursa, James, Tanner Doshier, Jillian Theil, and Kira Leadholm. 2024. &quot;Case Study: Building a Flexible Paid Family and Medical Leave Program with API Technology.&quot; Nava PBC. https://www.navapbc.com/case-studies/api-paid-family-medical-leave.</p>
+<p>Burton, Matthew. 2025. &quot;Vendor Capture and the Limits of Fast Government Reform.&quot; Niskanen Center. https://www.niskanencenter.org/vendor-capture-and-the-limits-of-fast-government- reform/.</p>
+<p>Casady, Carter B., Ole Helby Petersen, and Lena Brogaard. 2023. &quot;Public Procurement Failure: The Role of Transaction Costs and Government Capacity in Procurement Cancellations.&quot; Public Management Review. Advance online publication. https://www.tandfonline.com/doi/full/10.1080/14719037.2023.2231945.</p>
+<p>Clarke, Amanda. 2020. &quot;Digital Government Units: What Are They, and What Do They Mean for Digital Era Public Management Renewal?&quot; International Public Management Journal 23(3): 358-79. Civic Tech Field Guide. N.d. https://app.civictech.guide DFML (Department of Paid Family and Medical Leave). 2022. FY2021 Annual Report for the Massachusetts Paid Family and Medical Leave. Massachusetts Executive Office of Labor and Workforce Development. https://www.mass.gov/doc/fy2021-dfml-annual-report/download.</p>
+<p>Emerson, Kirk, Tina Nabatchi, and Stephen Balogh. 2012. &quot;An Integrative Framework for Collaborative Governance.&quot; Journal of Public Administration Research and Theory 22 (1): 1- 29.</p>
+<p>George, Alexander L., and Andrew Bennett. 2005. Case Studies and Theory Development in the Social Sciences. Cambridge, MA: MIT Press.</p>
+<p>Jeffries, Frank L., and Richard Reed. 2000. &quot;Trust and Adaptation in Relational Contracting.&quot; The Academy of Management Review 25 (4): 873.</p>
+<p>Harrell, Cyd. 2020. A Civic Technologist&#x27;s Practice Guide. San Francisco: Five Seven Five Books.</p>
+<p>Halling, Aske, and Martin Baekgaard. 2024. &quot;Administrative Burden in Citizen-State Interactions: A Systematic Literature Review.&quot; Journal of Public Administration Research and Theory 34(2): 180-95.</p>
+<p>Haug, Nathalie, Sorin Dan, and Ines Mergel. 2023. &quot;Digitally-Induced Change in the Public Sector: A Systematic Review and Research Agenda.&quot; Public Management Review 26(7): 1963- 1987.</p>
+<p>Heinrich, Carolyn J. 2016. &quot;The Bite of Administrative Burden: A Theoretical and Empirical Investigation.&quot; Journal of Public Administration Research and Theory 26(3): 403-420.</p>
+<p>Herd, Pamela, and Donald Moynihan. 2018. Administrative Burden: Policymaking by Other Means. New York: Russell Sage Foundation.</p>
+<p>Herd, Pamela, and Donald Moynihan. 2025. &quot;Gendered Administrative Burden: Regulating Gendered Bodies, Labor, and Identity.&quot; Journal of Public Administration Research and Theory 35 (1): 45-57.</p>
+<p>Holler, Roni, and Avishai Benish. 2022. &quot;Into the Promised Land: Modelling the Role of Take- Up Agents in Realising Welfare Rights.&quot; Social Policy and Society 21(2): 157-71.</p>
+<p>Hou, Yilin, Donald P. Moynihan, and Patricia Wallace Ingraham. 2003. &quot;Capacity, Management, and Performance: Exploring the Links.&quot; The American Review of Public Administration 33(3): 295-315.</p>
+<p>Keiser, Lael R., and Susan M. Miller. 2010. &quot;The Impact of Organized Interests on Eligibility Determination: The Case of Veterans&#x27; Disability Compensation.&quot; Journal of Public Administration Research and Theory 20(2): 505-31.</p>
+<p>Kim, Jae Yeon, Pamela Herd, Sebastian Jilke, Donald Moynihan, and Kerry Rodden. 2025. &quot;Administrative Checkpoints, Burdens and Human-Centered Design: Increasing Interview Access to Raise SNAP Participation.&quot; Journal of Policy Analysis and Management 44(4): 1153- 1170.</p>
+<p>Klievink, Bram, Nitesh Bharosa, and Yao-Hua Tan. 2016. &quot;The Collaborative Realization of Public Values and Business Goals: Governance and Infrastructure of Public-Private Information Platforms.&quot; Government Information Quarterly 33(1): 67-79.</p>
+<p>Koerner, Aeric A. H., and Jocelyn M. Johnston. 2022. &quot;Linking Organizational Capacity and Performance: The Case of Probation and Medicaid Reform in California Counties.&quot; Journal of Public Administration Research and Theory 32(4): 702-716.</p>
+<p>Lee, Sooho, and Gordon Kingsley. 2009. &quot;The Impact of Relational Factors on Contracting Management in Public Organizations.&quot; Review of Public Personnel Administration 29(3): 270- 292.</p>
+<p>Lijphart, Arend. 1971. &quot;Comparative Politics and the Comparative Method.&quot; American Political Science Review 65(3): 682-693.</p>
+<p>Linos, Elizabeth, Lisa Quan, and Elspeth Kirkman. 2020. &quot;Nudging Early Reduces Administrative Burden: Three Field Experiments to Improve Code Enforcement.&quot; Journal of Policy Analysis and Management 39(1): 243-265.</p>
+<p>Liss, Samantha, and Rachana Pradhan. 2024. &quot;Errors in Deloitte-Run Medicaid Systems Can Cost Millions and Take Years to Fix.&quot; KFF Health News, September</p>
+<p>Mergel, Ines. 2024. &quot;Social Affordances of Agile Governance.&quot; Public Administration Review 84(5): 932-47.</p>
+<p>Milward, H. Brinton, and Keith G. Provan. 2006. A Manager&#x27;s Guide to Choosing and Using Collaborative Networks. Vol. 8. Washington, DC: IBM Center for the Business of Government.</p>
+<p>Mitchell, Sophia M. 2024. History of Paid Leave in the United States. Washington, DC: US Department of Labor, Women&#x27;s Bureau. https://www.dol.gov/sites/dolgov/files/WB/HistoryOfPaidLleaveUS.pdf.</p>
+<p>Møller, Anne Mette. 2025. &quot;Inside the Digital State: Frontline Work in the Context of Digital Layering.&quot; Journal of Public Administration Research and Theory 35(2): 133-147.</p>
+<p>Moynihan, Donald P., Pamela Herd and Xiaoyang Xu. &quot;Public Interest Capacity: The Case of Direct File&quot; In Press. Public Administration Review. https://doi.org/10.1111/puar.70224</p>
+<p>Moynihan, Donald, Eric Giannella, Pamela Herd, and Julie Sutherland. 2022. &quot;Matching to Categories: Learning and Compliance Costs in Administrative Processes.&quot; Journal of Public Administration Research and Theory 32(4): 750-764.</p>
+<p>Moynihan, Donald, Morten Hybschmann, Kathryn Gimborys, Scott Loudin, and Will McClellan. 2025. &quot;Digital Administrative Burdens and Clawback Logics: The Australian Robodebt Scheme.&quot; Perspectives on Public Management and Governance 8(4): 187-194.</p>
+<p>Moynihan, Donald. 2026. &quot;From Civic Tech to DOGE: The Role of Tech Movements in the American Administrative State.&quot; Public Administration, September 15. https://doi.org/10.1111/padm.70094.</p>
+<p>Nava. n.d. &quot;Our Story: From Crisis Response to Long-Term Change.&quot; Nava PBC. https://www.navapbc.com/story.</p>
+<p>Nava. n.d. &quot;Public Benefit Report 2025.&quot; Nava. https://www.navapbc.com/public-benefit- reports/2025/methodology#nj-claimant-experiences</p>
+<p>Nisar, Muhammad A. 2018. &quot;Children of a Lesser God: Administrative Burden and Social Equity in Citizen-State Interactions.&quot; Journal of Public Administration Research and Theory 28 (1): 104-19.</p>
+<p>Pahlka, Jennifer. 2023. Recoding America: Why Government Is Failing the Digital Age and How We Can Do Better. New York: Macmillan.</p>
+<p>Peeters, Rik, and Arjan Widlak. 2023. &quot;Administrative Exclusion in the Infrastructure-Level Bureaucracy: The Case of the Dutch Daycare Benefit Scandal.&quot; Public Administration Review 83(4): 863-877.</p>
+<p>Peeters, Rik. 2023. &quot;Digital Administrative Burdens: An Agenda for Analyzing the Citizen Experience of Digital Bureaucratic Encounters.&quot; Perspectives on Public Management and Governance 6(1): 7-13.</p>
+<p>Perales-Fernandez, Fabiola. 2025. &quot;Exploring the Influence of Administrative Capacities on Administrative Burdens.&quot; Journal of Public Administration Research and Theory 35(3): 352- 366.</p>
+<p>Salamon, Lester M. 1987. &quot;Of Market Failure, Voluntary Failure, and Third-Party Government: Toward a Theory of Government-Nonprofit Relations in the Modern Welfare State.&quot; Journal of Voluntary Action Research 16(1-2): 29-49.</p>
+<p>Schrock, Aure. 2024. Politics Recoded: The Infrastructural Organizing of Code for America. Cambridge, MA: MIT Press.</p>
+<p>Schuilenburg, Marc, and Rik Peeters. 2021. The Algorithmic Society: Technology, Power, and Knowledge. Routledge Studies in Crime, Security and Justice. New York: Routledge.</p>
+<p>Siddiki, Saba, Jangmin Kim, and William D. Leach. 2017. &quot;Diversity, Trust, and Social Learning in Collaborative Governance.&quot; Public Administration Review 77(6): 863-74.</p>
+<p>Silvia, Chris. 2011. &quot;Collaborative Governance Concepts for Successful Network Leadership.&quot; State and Local Government Review 43(1): 66-71.</p>
+<p>Susha, Iryna, Tijs van den Broek, Anne-Fleur van Veenstra, and Johan Linåker. 2023. &quot;An Ecosystem Perspective on Developing Data Collaboratives for Addressing Societal Issues: The Role of Conveners.&quot; Government Information Quarterly 40(1): 101763.</p>
+<p>Tiggelaar, Maria, and Bert George. 2025. &quot;No Two-Party Game: How Third-Sector Organizations Alter Administrative Burden and Improve Social Equity.&quot; Public Management Review 27(2): 473-494.</p>
+<p>Van Ter Sluis, Aisha, Claudia Wynn, Jackie English-Martin, Kira Leadholm. 2025. &quot;Automating how people report intermittent PFML leave.&quot; October 22. https://www.navapbc.com/case- studies/automating-report-intermittent-pfml-leave</p>
+<p>Verhoest, Koen, Chesney Callens, Erik Hans Klijn, Lena Brogaard, Jaime García-Rayado, and Steven Nõmmik. 2024. &quot;Designing Cross-Sector Collaboration to Foster Technological Innovation: Empirical Insights from eHealth Partnerships in Five Countries.&quot; Public Administration Review 84(6): 1200-1217.</p>
+<p>Warsen, Rianne. 2023. &quot;Relational Quality in Public-Private Partnerships: Understanding Social Relationships in Contract-Based Exchanges.&quot; International Journal of Public Sector Management 36(2): 171-89.</p>
+<p>Whitford, Andrew B. 2020. Transforming How Government Operates: Four Methods of Change. Washington, DC: IBM Center for the Business of Government.</p>
+<p>Wood, Colin. 2018. &quot;Five States to Modernize Eligibility Systems in New Pilot Partnership.&quot; StateScoop, June 18. https://statescoop.com/five-states-to-modernize-eligibility-systems-in-new- pilot-partnership/.</p>
+<p>Wu, Derek, and Bruce D. Meyer. 2023. &quot;Certification and Recertification in Welfare Programs: What Happens When Automation Goes Wrong?&quot; Working Paper 31437. Cambridge, MA: National Bureau of Economic Research.</p>
+<p>Yin, Robert K. 2018. Case Study Research and Design: Design and Methods. 6th ed. Los Angeles: SAGE.</p>
+<p>Young, Matthew, Mallory Compton, Justin Bullock, and Robert Greer. 2024. &quot;Complexity, Errors, and Administrative Burdens.&quot; Public Management Review 26 (10): 2847-67.</p>
+<p>Yu, Lilly. 2023. &quot;Third-Party Brokers: How Administrative Burdens on Nonprofit Attorneys Worsen Immigrant Legal Inequality.&quot; RSF: The Russell Sage Foundation Journal of the Social Sciences 9(4): 133-153.</p>
+<p>digital predecessor to MNbenefits, ApplyMN, represented &quot;less than 10% of applications&quot;, said one state official, and the experience was often &quot;just an electronic version of the paper form essentially&quot; (MN, State official). ApplyMN was not mobile friendly and took more than 1 hour for applicants to complete the application (Code for America n.d.). To process applications submitted through ApplyMN, caseworkers were printing out the applications, using the paper application to translate the ApplyMN applications, and then manually putting them into the computer system (MN case, county level manager). This process created administrative burdens for both applicants and caseworkers. MNbenefits took CfA&#x27;s skills in building intuitive user interfaces, promising an application process that could be completed in about less than 15 minutes on average (Code for America n.d.). After an applicant submitted their application via MNbenefits, &quot;it could be in front of somebody&#x27;s eyes within 30 minutes. …Everything is in a digital format at that point. No paper, no printing&quot; (MN, County Product Owner). It also recognized a great deal of redundancy in requiring people to complete multiple forms with similar questions for safety net benefits with overlapping criteria and saw better integration of application forms to reduce burdens. The intervention also sought to make the application process digital and user-friendly. Within two years of the launch of MNbenefits, an estimated 275,000 people accessed $100 million in public benefits (Code for America n.d.).Case 2: The Commonwealth of Massachusetts and Paid Family Medical Leave ProgramThe second case is the collaboration between Massachusetts and Nava for the Paid Family Medical Leave Program (PFML). Massachusetts enacted their PFML in 2018 and started payments in 2021 (DFML 2021; Mitchell 2024), working with Nava from the beginning. The Massachusetts Department of Family and Medical Leave (DFML) oversees the implementation of the PFML.</p>
+<p>First, we contribute to the literature on administrative burden by examining burden reduction and the role of third-parties. Our case studies indicate that civic tech can serve as builders who use technology to reduce administrative burden. This insight has broad relevance, since third parties are often centrally involved in building and maintaining the digital public infrastructure that the public interacts with, with clear implications for the administrative burdens they experience. Furthermore, we contribute to the literature on digital public infrastructure by demonstrating the design choices and systems that civic tech builds can reduce administrative burden for citizens when they interact with digital government systems. In other words, third-parties are not the same in terms of their effects on burdens. This also extends the existing literature on digital burdens, which has raised concerns about whether technology can effectively reduce burden(Peeters 2023; Schuilenburg and Peeters 2021). Third, our article bridges the administrative burden literature with relational contracting literature. We demonstrate the role of goal alignment and organizational practices in successful collaborations and their effects on burden reduction.While prior literature on administrative burden explored ways to reduce burden through policy design and implementation, our study shows that organizational characteristics and practices can also contribute to that effort. Our analysis also contributes to the technology contracting and relational contracting literatures, illustrating how newcomer third-party organizations like civic tech need to develop relational contracting skills to build successful collaborations and implement innovations, including the ability to manage the institutional and administrative dimensions of the collaboration.</p>
+<p>Table 1: How Third Parties Can Affect Burdens</p>
+<p>Table 2: Key Differences and Similarities of the Two Cases</p>
+<p>Table 3: Summary of the Themes and Factors that Influence Civic Tech-Government Collaboration</p>
+<p>Table 2 : Analysis Steps Author team review preliminary codes and discuss factors and patterns across two cases 6Direct content analysis: applying the theory of administrative burden, relational contracting theory, and public management into the interpretation of the findings 7 Iterative revision of codes and themes, consolidate codes into the thematic framework</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
