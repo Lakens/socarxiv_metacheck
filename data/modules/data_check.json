@@ -40,7 +40,8 @@
   "uv4bs_v7",
   "uw845_v2",
   "vn76j_v1",
-  "vpeuh_v1"
+  "vpeuh_v1",
+  "vuk8x_v2"
  ],
  "papers": [
   {
@@ -3757,6 +3758,251 @@
      "column": "scope",
      "label": "Free-text (may hold PII)",
      "detail": "Free-text column (median 124 characters, 100% distinct, 10% written in the first person) may contain names or other personal detail. Review before sharing."
+    }
+   ]
+  },
+  {
+   "id": "vuk8x_v2",
+   "title": "Political Violence and Family Bereavement in Gaza, 2000-2025",
+   "url": "https://osf.io/preprints/socarxiv/vuk8x_v2/",
+   "published": "2026-12-04T10:17:13.915441",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 245 files: 159 data, 31 code, 6 documentation, 1 materials, 48 output.\n-  We found 158 tabular data files and extracted 1673 columns from 156 of them.\n-  We grouped the files into 1 study group (ex1), plus 3 collection-level files (README/ro-crate metadata).\n-  1 file read as a table but is not a usable rectangular dataset (WPP2024_mx1_famine.csv: the file has no data rows or columns). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: WPP2024_mx1_famine.csv. We ran automated data-quality checks on 1673 columns; 35 columns have at least one potential issue (20 columns with numeric values stored as text; 8 columns whose name contains file-illegal characters or is excessively long; 4 columns with leading/trailing whitespace; 2 columns whose name suggests personal information; 1 column with inconsistent category casing; 1 column with no observed values (entirely empty)). We detected demographic columns for Age, Gender. 2 of 7 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "Female TFR (shown on Figures)",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"…\""
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "Mean age at childbearing (shown on Figures)",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"…\""
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "Male TFR (shown on Figures)",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"…\""
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "Mean age at fatherhood (shown on Figures)",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"…\""
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% children <5 (or births) with missing information on father's age at birth",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"…\""
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% children <5 (or births) with missing information on father's age at birth",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"<\"); a length of 75 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A n…"
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% of children <5 whose father is deceased",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"<\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% of children <5 with unknown survival status for father",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"<\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% of children <5 with father alive not in the household",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"<\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% of children <5 with father alive in the household",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"<\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "% of children <5 with father living abroad",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"<\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": "Full name of the data source",
+     "label": "Personal info (column name)",
+     "detail": "Column name suggests personal information (matched: fullname). Review before sharing."
+    },
+    {
+     "file": "WB_sex_ratio_birth.csv",
+     "column": "2025",
+     "label": "Empty column",
+     "detail": "Column is empty: all 266 values are missing."
+    },
+    {
+     "file": "btselem_palestinians_killed_by_israeli_fcs.xlsx",
+     "column": "Notes",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Shot in the head by Israeli security forces during the Return Protests near the Gaza perimeter fence, east of the city of Rafah; thousands took part in the protests. During the protest, some of the demonstrators torched tires and threw stones at Israeli security f…"
+    },
+    {
+     "file": "GMS_at_risk_apr_18_2025.rds",
+     "column": "AgeGr",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \" 0-4\", \" 5-11\""
+    },
+    {
+     "file": "GMS_at_risk_apr_18_2025.rds",
+     "column": "AgeSex",
+     "label": "Whitespace",
+     "detail": "4 values with leading/trailing whitespace: \" 0-4 Female\", \" 5-11 Male\", \" 5-11 Female\", \" 0-4 Male\""
+    },
+    {
+     "file": "Population_Gaza_IDB_2023.xlsx",
+     "column": "Country/Area Name",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Population_Gaza_IDB_2023.xlsx",
+     "column": "GROUP",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"100+\""
+    },
+    {
+     "file": "TFR.csv",
+     "column": "year",
+     "label": "Numeric as text",
+     "detail": "Column is 90% numeric but 6 values cannot be parsed: \"2004-2006\", \"2019-2020\", \"2019-2021\", \"2019-2022\", \"2017-2019\", \"1999-2003\""
+    },
+    {
+     "file": "moh-names_airwars_260317.csv",
+     "column": "National ID",
+     "label": "Personal info (column name)",
+     "detail": "Column name suggests personal information (matched: nationalid). Review before sharing."
+    },
+    {
+     "file": "moh-names_airwars_260317.csv",
+     "column": "Name (Arabic)",
+     "label": "Whitespace",
+     "detail": "16 values with leading/trailing whitespace: \"ايه نمر محمد شنشير \", \" كامل محمد عبدالله درويش\", \" ختام شعبان أحمد خليل\", \" رامي مطيع عبد العزيز الصوري\", \"عادل حسين محمد أبو شنب \", \"يوسف فؤاد محمد أبو عشيبة \", \"محمد ابراهيم محمد شباكي \", \"محمد حسين سلمى ابو قبلان \", \" إيلاف مؤمن عزات المناعمه\", \" أحم…"
+    },
+    {
+     "file": "moh-names_airwars_260317.csv",
+     "column": "Lists",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \" 12\", \" 11, 12\", \" 11\""
+    },
+    {
+     "file": "WPP2024_LT1_crises_free.csv",
+     "column": "Period",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 3 values cannot be parsed: \"2020-2021\", \"2020-2022\", \"2020-2023\""
+    },
+    {
+     "file": "draws_deaths_by_year_combined_rho1.csv",
+     "column": "year",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"2023-2025\""
+    },
+    {
+     "file": "draws_deaths_by_year_jamaluddine_rho1.csv",
+     "column": "year",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"2023-2025\""
+    },
+    {
+     "file": "draws_deaths_by_year_spagat_rho1.csv",
+     "column": "year",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"2023-2025\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "Cumulative prevalence of conflict bereavement (% of the population), reported toll, kappa = 1.2. Main: hybrid kinship run plus depletion (the estimates). Full model: all-cause kinship run, no depletion. Diff.: Main minus Full model, in percentage points.",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"); a length of 254 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A …"
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...2",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Main\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...3",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Full model\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Diff.\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Main\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Full model\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Diff.\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Main\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Full model\""
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Diff.\""
+    },
+    {
+     "file": "A. Estimates of male and female fertility.xlsx",
+     "column": null,
+     "label": "Explanation",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": null,
+     "label": "Depletion sensitivity",
+     "detail": "3 merged ranges (B2:D2, E2:G2, H2:J2) break the rectangular grid."
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": null,
+     "label": "Depletion sensitivity",
+     "detail": "9 columns are empty or have a blank header."
     }
    ]
   }
