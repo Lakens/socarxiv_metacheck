@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Diagnosing Conflicts of Interest in Public
+Administration: A Systematic Mapping Study of Institutional Capacities
+for Sustainable Digital Governance</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Diagnosing Conflicts of Interest in Public Administration: A Systematic
+Mapping Study of Institutional Capacities for Sustainable Digital
+Governance
+</p>
+<p class="meta">
+2026-12-08 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to analyse data about people, but we could not tell
+where the data came from. If the authors collected them, or obtained
+records for this study, an ethics statement is needed. If they come from
+an open resource such as UK Biobank or NHANES, it is not. We found no
+ethics statement.</p>
+<p>We based this on: a named study, survey or cohort.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 56 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 56 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 56 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Conflicts of interest threaten the sustainability of public institutions: they can compromise, or appear to compromise, the impartiality of administrative decisions, weaken citizens&#x27; trust, affect the responsible use of public resources, and erode transparency and accountability. This study presents a systematic mapping of 62 studies published between January 2021 and May 2026 on the detection, assessment, monitoring, and management of conflicts of interest in public-sector organizations, selected from 830 records through a documented multi-stage procedure, with independent double coding of about 20% of the studies. The results reveal a highly fragmented field, dominated by descriptive, normative, and qualitative studies, with limited development of operational, auditable, and technologically supported diagnostic mechanisms. The predominance of qualitative methods is driven largely by the 31 health-related studies, whereas formal modelling is the most frequent methodology among the other 31. Relational analysis and explicit decision traceability remain especially underused, while most proposals address interest disclosure, regulation, risk assessment, or oversight in isolation. These findings characterize the indexed academic literature rather than the practices of public institutions, and most of the evidence they rest on is qualitative, documentary, or based on formal models rather than on evaluations of effectiveness. As a separate, conceptual contribution, the article presents diagnosis as a multidimensional administrative capacity composed of relational visibility, decisional traceability, graduated risk assessment, and proportional institutional response. This research agenda has not been implemented or empirically validated; comparative validation across institutional, sectoral, and national contexts is needed to assess whether digitally supported diagnostic capacities contribute to Sustainable Development Goal (SDG) 16 and sustainable digital governance.</p>
+<h3>1 Introduction</h3>
+<p>Conflict of interest is one of the main challenges to public integrity, as it can compromise, or appear to compromise, the impartiality of decisions adopted by state bodies. In public administration, conflicts of interest should not be understood exclusively as individual ethical failures or direct manifestations of corruption. Recent literature conceives them as conditions of institutional risk in which secondary interests may interfere with the objective fulfillment of public responsibilities (Chimonas et al., 2021; Nauryzbek and Bokayev, 2025; Tellis et al., 2025). This perspective is particularly relevant because it supports a preventive logic that identifies risks before they translate into administrative harm, decision capture, or loss of citizen trust.</p>
+<p>The sustainability of public institutions depends not solely on service continuity or efficient resource management, but also on the legitimacy, impartiality, and traceability of their decisions (Armstrong and Li, 2022). Conflicts of interest are thus a risk to sustainable governance: they can weaken citizen trust, affect the equitable allocation of public resources, and reduce institutions&#x27; capacity to fulfill their long-term objectives (Walls et al., 2022). Diagnostic capacities supported by digital procedures can contribute to Sustainable Development Goal (SDG) 16, particularly to effective, accountable, and transparent institutions (Hochstetter et al., 2023; Hochstetter-Diez et al., 2023).</p>
+<p>Over the past decades, transparency, accountability, and public integrity have become central to institutional strengthening reforms. In response to corruption, administrative opacity, and interest capture, governments have promoted active transparency, lobbying regulation, interest declarations, public auditing, and e-government (Crepaz and Arikan, 2024; Laboutková et al., 2025; Melo-Silva et al., 2021; Ulucanlar et al., 2023). These initiatives have significantly increased the information available on procurement, benefit allocation, administrative authorizations, and other procedures. In parallel, the digital transformation of the state has generated a growing volume of data that opens opportunities for detecting, monitoring, and assessing conflict-of-interest risks. However, existing research is scattered across transparency, governance, auditing, risk assessment, influence analysis, public-private partnerships, and digital oversight (Ali et al., 2022; Carriedo et al., 2024; Geys et al., 2024; Zhang et al., 2025), and the available knowledge shows significant conceptual and methodological fragmentation.</p>
+<p>Despite significant progress, these approaches tend to be developed independently (Chimonas et al., 2021; Mialon et al., 2022), with limited integration between relational analysis, decision traceability, risk assessment, and institutional response mechanisms. A structured overview of recent research is therefore needed to understand how conflicts of interest are currently diagnosed within public procedures, to guide future research, and to support more effective solutions for public integrity.</p>
+<p>The specific research problem is that it remains unclear how, and to what extent, current scientific literature articulates relational analysis of actors, decision traceability, graduated risk assessment, and proportional institutional response into a coherent diagnostic capacity for conflicts of interest in public administration, rather than treating them as separate lines of inquiry.</p>
+<p>Without such an articulated capacity, public institutions lack an evidence-based reference for moving from declaration-centered, reactive controls toward preventive and auditable diagnostic mechanisms. This gap, rather than the general relevance of conflicts of interest to public integrity, is the specific problem this systematic mapping is designed to characterize. The four dimensions are used as sensitizing concepts drawn from the background literature, that is, as a lens for reading the corpus rather than as hypotheses to be confirmed. Accordingly, the selection criteria were defined independently of any diagnostic model, and the technology and methodology categories were obtained by grouping the descriptions extracted from each study, so that the mapping can also report patterns not anticipated by these dimensions.</p>
+<p>The objective of this study is to systematically analyze how recent scientific literature conceptualizes and operationalizes the diagnosis of conflicts of interest in public administration, examining the institutional capacities, analytical methods, technological tools, and gaps that condition the identification, assessment, and management of these risks. The results characterize the current state of knowledge and support a conceptual basis for moving from reactive mechanisms centered on interest declaration toward preventive, explainable, and auditable diagnostic capacities.</p>
+<p>The study makes five contributions. First, it presents a systematic mapping based on a final corpus of 62 indexed articles published between January 2021 and May 2026, selected and classified through a documented and reproducible procedure that includes an independent reliability check of the coding. Second, it identifies and organizes the main institutional capacities, analytical methodologies, and technological tools. Third, it identifies the gaps that limit the integration of the four dimensions. Fourth, it proposes a conceptual basis for understanding conflict-of-interest diagnosis as a multidimensional administrative capacity. Finally, it derives a research agenda for developing institutional diagnostic capacities, including a conceptual specification of the dimensions that a future Conflict-of-Interest Diagnostic Model (MDCI, from its Spanish name) would need to operationalize, and articulates a theoretically grounded expectation, to be tested empirically, about how such capacities could support SDG 16 and the long-term legitimacy of public institutions.</p>
+<p>The following sections present the conceptual background, previous reviews, methods, results organized around four research questions (RQs), the research agenda, the discussion, and the conclusions.</p>
+<h3>2 Background</h3>
+<h3>2.1 Conflicts of interest and public integrity</h3>
+<p>The understanding of conflict of interest has evolved from a focus on individual ethics toward perspectives that consider it an institutional risk: situations in which secondary interests may influence, or be perceived as influencing, decisions that should be based exclusively on the public interest (Chimonas et al., 2021; Nauryzbek and Bokayev, 2025; Tellis et al., 2025). Attention has thus shifted from sanctioning conduct toward the early identification of risk factors.</p>
+<p>Throughout this article, diagnosis is the umbrella construct for the institutional capacity to identify, characterize, and respond to conflict-of-interest risk; detection, assessment, and monitoring denote specific stages within it (respectively, identifying a potential conflict, estimating its severity, and observing it over time); and management denotes the institutional response adopted once a risk has been assessed.</p>
+<p>Recent studies address conflicts of interest in public policy formulation, regulatory bodies, public-private partnerships, government advisory committees, and public health systems (Carriedo et al., 2024; Mialon et al., 2022; Randle et al., 2024). They show that financial, political, professional, and institutional factors can affect the legitimacy and credibility of public decisions, but their concentration in specific sectors makes findings difficult to transfer. Comparative evidence illustrates the same pattern of institutional risk. Nauryzbek and Bokayev (2025) show that, in Kazakhstan, formal regulation without enforcement and monitoring capacities only partially contains the risk. Tellis et al. (2025) similarly conclude that legal instruments alone are insufficient absent institutional mechanisms capable of verifying compliance. These findings support the premise adopted here: conflict-of-interest risk is better understood as a property of institutional design and administrative capacity than as an attribute of individual conduct.</p>
+<h3>2.2 Transparency, accountability, and public governance</h3>
+<p>Transparency is recognized as one of the most relevant mechanisms for strengthening citizen trust and reducing corruption risks, and is closely linked to accountability, access to information, and institutional governance (Crepaz and Arikan, 2024; Laboutková et al., 2025). E-government has increased information availability and improved the traceability of administrative actions.</p>
+<p>Several models, metrics, and instruments assess transparency in electronic procedures, particularly public procurement (Hochstetter et al., 2021 (Hochstetter et al., , 2022 (Hochstetter et al., , 2023), but they are generally oriented toward information availability and regulatory compliance and do not explicitly address conflictof-interest diagnosis.</p>
+<p>Moreover, the effects of transparency on institutional trust are not automatic. Crepaz and Arikan (2024) provide experimental evidence that transparency regulation influences political trust and perceived corruption only under specific conditions related to how information is communicated and perceived, rather than as a direct consequence of disclosure. Transparency instruments are thus a necessary but not sufficient condition for conflict-of-interest diagnosis, since they document the existence of information without necessarily assessing its relational or risk dimensions, a gap this study addresses directly.</p>
+<h3>2.3 Risk assessment in the public sector</h3>
+<p>Risk assessment is widely used in auditing, compliance, internal control, and organizational management to identify situations that could affect institutional objectives and establish mitigation appropriate to their criticality. Governmental frameworks exist for transparency, cybersecurity, digital government, and organizational capacities (Hochstetter-Diez et al., 2023). They typically rely on probability-impact matrices, criticality scoring, or periodic audit cycles that rank heterogeneous vulnerabilities using a common metric. Conflicts of interest, however, are rarely a specific category of analysis and are addressed mainly through mandatory declarations, regulatory restrictions, or subsequent audits. This asymmetry is noteworthy because the infrastructure for graduated assessment (criticality scales, prioritization criteria, escalation rules) is already well established in adjacent domains.</p>
+<p>What is largely missing, and what this mapping investigates, is its adaptation to the relational and procedural features of conflict-of-interest risk, rather than the development of riskassessment methods from scratch, together with the opportunities for integration with other analytical techniques.</p>
+<h3>2.4 Relational analysis and decision traceability</h3>
+<p>Relational analysis has gained relevance in research on governance, political influence, regulatory capture, and interest representation. Influence processes rarely occur in isolation; they develop through complex networks of individuals, organizations, interest groups, and public institutions (Cetthakrikul et al., 2021; Mirza and Munir, 2023; Ulucanlar et al., 2023; Wahnschafft et al., 2024). Mirza and Munir (2023) show how institutional fragmentation in Pakistan&#x27;s healthtaxes regime creates opportunity structures that allow conflicting interests to operate across formally separate regulatory bodies. Cetthakrikul et al. (2021) trace how baby-food companies in Thailand combine direct lobbying with indirect channels (research funding, advisory committees, and framing of public narratives) to shape policy. Relational influence is thus rarely reducible to a single dyadic relationship, which is why network-based rather than case-by-case approaches are increasingly favored.</p>
+<p>Decision traceability, in turn, seeks to reconstruct the sequence of events, background information, documents, and actors in an administrative procedure, facilitating auditing, explainability, and accountability. Although both lines have grown, they tend to develop independently, and studies integrating relational analysis, procedural reconstruction, and risk assessment remain scarce.</p>
+<h3>2.5 Research gap</h3>
+<p>Progress in transparency, governance, auditing, risk assessment, and relational analysis is distributed across disciplines and contexts. Existing studies focus on particular dimensions, such as disclosure, lobbying regulation, auditing, or monitoring of relationships, so there is limited integrated understanding of how conflicts of interest are detected, assessed, and managed in public procedures. This justifies a systematic review that identifies the main research lines, methodological approaches, technologies, and gaps, and guides progress toward more integrated diagnostic approaches.</p>
+<h3>3 Related work</h3>
+<p>This section examines previous systematic reviews, scoping studies, and bibliometric analyses on conflicts of interest, corporate influence, transparency, and governance that frame the present mapping. Eleven review studies were retrieved by the search strategy described in the Methods, excluded from the corpus of primary studies at the eligibility stage because of their design (Figure 1), and are discussed here instead. Table 1 summarizes them by scope, study type, analytical dimension, and sector or context. Three convergences emerge. First, conflicts of interest operate through complex networks of institutional and private actors, and disclosure policies alone cannot guarantee their effective detection and management. Second, the gap between normative design and practical implementation is the main risk vector in public integrity systems. Third, the broadest-scope studies agree that digitalization offers an unprecedented opportunity to incorporate traceability and relational analysis systematically.</p>
+<p>However, none of the eleven reviews offers an integrated solution articulating relational analysis of actors, objective traceability of administrative decisions, quantitative risk assessment, and recommendation of proportional institutional actions. This observation is limited to the reviewed evidence and is not a categorical claim about the entire literature. It motivates examining, in the primary literature, whether and how these dimensions are combined. The question is treated as open: the mapping was designed to describe the state of the primary literature, whatever its relationship to an integrated diagnostic approach turned out to be.</p>
+<h3>4 Materials and methods</h3>
+<p>The study adapts the Systematic Mapping Study method, which provides a structured overview of scientific production through systematic search, selection, classification, and analysis, and is well suited to identifying predominant thematic lines and knowledge gaps (Petersen et al., 2008).</p>
+<p>Two complementary figures describe the process. Figure 1 represents the operational flow: following the structure of the PRISMA 2020 flow diagram, it documents which records were processed and how many were discarded at each stage, supporting traceability and reproducibility.</p>
+<p>Figure 2 represents the conceptual process according to the framework of Vásquez et al. (2021), from the formulation of objectives to the construction of the map, situating the selection</p>
+<h3>4.1 A. Objectives and research questions</h3>
+<p>The purpose is to identify how recent literature addresses the institutional capacities required for conflict-of-interest diagnosis in the public service, focusing on relationships between actors and the traceability of decisions in electronic public procedures, and to assess to what extent existing approaches address detection, assessment, traceability, and proportional administrative action in an integrated way. These dimensions, taken from the background literature as sensitizing concepts, guided the research questions (Table 2) but were not used as selection criteria; the answers to RQ2 and RQ3 rely on categories obtained by grouping the tool and method descriptions extracted from each study (Supplementary Table S1).</p>
+<p>Table 2: Research questions applied.</p>
+<h3>Research Question Motivation</h3>
+<p>RQ1: How many of the selected documents present proposals related to the detection, assessment, or diagnosis of conflicts of interest in the public sector?</p>
+<p>Identifying the documents that present proposals directly linked to conflict-of-interest diagnosis constitutes the first step toward answering the subsequent questions and characterizing the maturity of the field, that is, the balance between descriptive analyses and operational proposals.</p>
+<p>RQ2: What technologies and support tools are commonly used for the detection and assessment of conflicts of interest in public organizations, and what is their frequency of adoption relative to studies that rely on no formal technology?</p>
+<p>Identifying the support technologies used, and how often each family of technologies is adopted relative to normative or purely qualitative approaches, makes it possible to characterize the current level of technological maturity in the field. This descriptive evidence, rather than a causal assessment of effectiveness, indicates which technical resources are already available in the literature and which remain scarce.</p>
+<p>RQ3: What analysis methodologies predominate among the selected articles, what are their main characteristics, and to what extent do they include relational-analysis and decision-traceability methods?</p>
+<p>Identifying and analyzing the most widely used methodologies makes it possible to understand standard practices in industry and academic research. Knowing their characteristics makes it possible to determine which are transferable to the context of administrative electronic procedures.</p>
+<p>RQ4: How many of the selected articles focus on the analysis of inconsistencies, integration gaps, or the absence of proportionality between the detected risk level and the administrative actions adopted?</p>
+<p>Understanding the solutions and contributions of the different articles provides a broader perspective on the different ways of addressing conflict-of-interest risk management, thereby identifying the gaps that the literature itself reports in the management of conflict-of-interest risk.</p>
+<h3>4.2 B. Search string</h3>
+<p>The string was built as a Boolean concept-block strategy rather than as a clinical PICO (Population, Intervention, Comparison, and Outcomes) structure, which does not fit a mapping study without a comparison or outcome of interest. Three blocks were combined with AND: a diagnostic-action block (the intervention), a phenomenon block (conflict of interest and its synonyms), and a setting block (the population, restricted to government and public-sector organizations), as shown in Table 3.</p>
+<p>Detection, assessment, and monitoring are treated as near-synonyms only for search-recall purposes, given their interchangeable use in the literature.</p>
+<p>Management (for example, preventive measures, recusal, divestment, reassignment, or sanction) lies downstream of diagnosis; management studies are within scope because the proportionality between assessed risk and response is the point at which the two connect.</p>
+<p>The string is deliberately compact. Broader terms such as corruption, integrity, lobbying, procurement, disclosure, or regulatory capture were not added as standalone alternatives because they designate a much broader literature in which conflict of interest is frequently not the object of analysis, and would have reduced precision without improving coverage of diagnosis studies.</p>
+<p>The phenomenon block instead uses &quot;conflict of interest&quot; and its lexical variants, the term used by the legal and institutional frameworks that regulate the phenomenon. Consequently, studies addressing related phenomena exclusively through terms such as revolving door or lobbying may not have been retrieved; this trade-off is discussed as a limitation.</p>
+<p>Table 3: Search string applied.</p>
+<h3>Element Description</h3>
+<h3>Main concepts</h3>
+<p>Detection, auditing, assessment, identification, monitoring, conflict of interest, competing interests, government, public sector, public administration, public governance.</p>
+<p>Term groups (detect OR audit* OR assess* OR identif* OR evaluat* OR monitor*), (&quot;conflict* of interest&quot; OR &quot;competing interest*&quot; OR &quot;interest conflict*&quot; OR &quot;conflict* interest*&quot;), (government OR &quot;public sector&quot; OR &quot;public administration&quot; OR &quot;public organization*&quot; OR &quot;public institution*&quot; OR &quot;public governance&quot;) Search string (detect OR audit* OR assess* OR identif* OR evaluat* OR monitor*) AND (&quot;conflict* of interest&quot; OR &quot;competing interest*&quot; OR &quot;interest conflict*&quot; OR &quot;conflict* interest*&quot;) AND (government OR &quot;public sector&quot; OR &quot;public administration&quot; OR &quot;public organization*&quot; OR &quot;public institution*&quot; OR &quot;public governance&quot;)</p>
+<p>Table 4: Search strings applied in each database.</p>
+<h3>Database Search expression</h3>
+<p>Scopus TITLE-ABS-KEY((detect OR audit* OR assess* OR identif* OR evaluat* OR monitor*) AND (&quot;conflict* of interest&quot; OR &quot;competing interest*&quot; OR &quot;interest conflict*&quot; OR &quot;conflict* interest*&quot;) AND (government OR &quot;public sector&quot; OR &quot;public administration&quot; OR &quot;public organization*&quot; OR &quot;public institution*&quot; OR &quot;public governance&quot;))</p>
+<h3>Web of Science</h3>
+<p>TS=((detect OR audit* OR assess* OR identif* OR evaluat* OR monitor*) AND (&quot;conflict* of interest&quot; OR &quot;competing interest*&quot; OR &quot;interest conflict*&quot; OR &quot;conflict* interest*&quot;) AND (government OR &quot;public sector&quot; OR &quot;public administration&quot; OR &quot;public organization*&quot; OR &quot;public institution*&quot; OR &quot;public governance&quot;)) (detect OR audit* OR assess* OR identif* OR evaluat* OR monitor*) AND (&quot;conflict* of interest&quot; OR &quot;competing interest*&quot; OR &quot;interest conflict*&quot; OR &quot;conflict* interest*&quot;) AND (government OR &quot;public sector&quot; OR &quot;public administration&quot; OR &quot;public organization*&quot; OR &quot;public institution*&quot; OR &quot;public governance&quot;) (detect OR audit* OR assess* OR identif* OR evaluat* OR monitor*) AND (&quot;conflict* of interest&quot; OR &quot;competing interest*&quot; OR &quot;interest conflict*&quot; OR &quot;conflict* interest*&quot;) AND (government OR &quot;public sector&quot; OR &quot;public administration&quot; OR &quot;public organization*&quot; OR &quot;public institution*&quot; OR &quot;public governance&quot;)</p>
+<h3>4.3 C. Data extraction</h3>
+<p>Four databases were searched: Scopus, Web of Science, ACM Digital Library, and Wiley Online Library, using the expressions in</p>
+<p>Table 4. Scopus and Web of Science jointly index the vast majority of peer-reviewed journals in public administration, governance, and social sciences; ACM and Wiley were added to capture computing-and technology-oriented venues. IEEE Xplore, SpringerLink, and ScienceDirect were not queried directly because their coverage substantially overlaps with Scopus and Web of Science and access constraints did not allow their systematic inclusion within the study&#x27;s timeframe. This restriction is acknowledged as a limitation. The initial search, on 6 February 2026, retrieved 823 records (Scopus, 474; Web of Science, 331; Wiley, 12; ACM, 6). An update search with the same expressions, on 20 July 2026, retrieved 7 additional records published in 2026 (Scopus, 4; Web of Science, 3), for a total of 830. Both were restricted to publications from January 2021 onward. The upper boundary, May 2026, corresponds to the most recent publication date among the included studies (online publication on 11 May 2026), not to the search date. Publication years are those recorded by the databases, which correspond to the volume year; one study published online in April 2025 and assigned to a 2026 volume is therefore counted under 2026. The precision of the search was improved by specific criteria applied to titles, abstracts, introductions, and conclusions.</p>
+<p>English was selected as the predominant language of the indexed journals, and Spanish as the working language of the research team and of a substantial part of the public-administration literature on Latin America, a region of direct interest for the future empirical phase. The effect of this restriction was limited: only 1 of the 413 reports assessed for eligibility was excluded because its full text was not available in either language (recorded as Portuguese), and all 62 included studies are written in English. It remains a potential source of language bias.</p>
+<h3>4.4 D. Inclusion and exclusion criteria</h3>
+<p>The 2021-2026 window was chosen deliberately. Conflicts of interest, corporate influence, and public-integrity mechanisms have been studied for decades, a trajectory acknowledged through the reviews discussed above. This mapping, however, focuses on the diagnostic use of digital and data-driven mechanisms, namely relational analysis, decision traceability, and technologically supported risk assessment, whose relevance intensified after 2020-2021, when the accelerated digitalization of public procedures associated with the global health crisis generated substantially more electronic administrative data. The window captures the literature most directly informative for this orientation, at the acknowledged cost of excluding earlier foundational contributions.</p>
+<p>The criteria are listed in Table 5.</p>
+<p>Because the studies originate from markedly diverse sectors, comparability was explicitly assessed rather than assumed. For each candidate, the coder evaluated whether its analytical mechanism (e.g. a relational-network technique, risk-scoring instrument, traceability procedure, or disclosure-monitoring mechanism) was described in sufficient methodological detail to be conceptually transferable to electronic administrative procedures, independently of its sector.</p>
+<p>Articles inseparable from a sector-specific arrangement (e.g. a clinical-trial disclosure protocol with no generalizable structural component) were excluded. The author responsible for the classification made this assessment. No quantitative comparability metric was computed, which is a limitation.</p>
+<p>Operationally, a study was transferable when (i) it examined conflict of interest, or a closely related integrity risk such as undue influence or lack of impartiality, in relation to a decision, policy, regulatory, advisory, or oversight process in which public bodies or officials participate; and (ii) its mechanism (a disclosure rule, indicator, scoring instrument, relational technique, or procedural safeguard) could be described without reference to clinical or biomedical content.</p>
+<p>Health-sector studies were therefore retained when they analyzed how governments, public agencies, or public health bodies manage conflicts of interest (for example, in parliamentary inquiries, policy consultations, or regulatory processes), and excluded when conflict of interest was only a clinical or editorial concern. Exclusions for lack of scope and of transferability were recorded jointly (Supplementary Table S3), so separate counts cannot be reported. The definition was subsequently applied again to all included studies, and four that did not meet condition (i) or (ii), because conflict of interest appeared only as a clinical, editorial, or research-ethics concern, were excluded (Figure 1). Because 31 of the 62 included studies originate in health-related settings, a sensitivity analysis is reported in the Results.</p>
+<h3>4.5 E. Search execution</h3>
+<p>The 830 exported records were merged into a single spreadsheet, and 299 duplicates were identified and removed manually by sorting by title and DOI and comparing metadata, leaving 531.</p>
+<p>Review of titles, abstracts, and introductions excluded 118, and 413 reports were retained for eligibility assessment. At this stage, the abstract and introduction were reassessed, and the complete text was read whenever relevance could not be determined with certainty; not every excluded report was therefore read in full.</p>
+<p>In total, 351 reports were excluded at eligibility (Figure 1; Supplementary Table S3). Most (295) addressed conflict of interest, transparency, or public-sector governance only tangentially (for example, health, food, or environmental policy studies in which the public sector was contextual background) or did not meet the transferability conditions; 147 of these were excluded after reassessing the abstract and introduction and 148 after full-text reading. A further 39 were not accessible, 1 was not available in English or Spanish, 11 were review studies, 1 was a professional newsletter, and 4 were excluded when the transferability criterion was applied consistently to the whole corpus. Sixty-two articles were retained (Table 6). Use covers the application of previously established resources, tools, methodologies, knowledge, or technologies to detect or manage conflicts of interest in public entities. Approach covers proposals, implementations, or models focused on conflict-of-interest diagnosis in public-sector organizations. These dimensions are not mutually exclusive: an article may be classified in more than one, so sums may exceed 62 and percentages, computed over the 62 studies, do not add up to 100%. The mutually exclusive profile of combinations is therefore also reported. Four thematic attributes were also coded across all studies, characterizing the type of contribution documented and not restricted to Approach studies: Evaluation (21), Model (11), Framework (6), and Scoreboard (6). Multiple attributes may be recorded for one article; the 44 occurrences should therefore not be interpreted as counts of unique articles or as subdivisions of the 15 Approach articles.</p>
+<p>One author classified all 62 studies using the operational definitions above. Ambiguities were decided on the article&#x27;s central contribution: describing or comparing evidence (Analysis), proposing or implementing an instrument (Approach), or applying established tools (Use). Because a single author performed the classification, this design does not quantify the extent to which independent coders would converge.</p>
+<p>Reliability was therefore assessed through independent double coding of a random sample of 14 studies drawn before the final corpus was established; the 12 that remained in the corpus (19.4%) are reported. The operational definitions were first consolidated into a codebook (Supplementary Table S2), and a second coder, different from the author who classified the corpus and blind to the final classification, coded the studies from their title, journal, year, and abstract. Agreement was almost perfect for the RQ2 technology family (91.7%; κ = 0.89) and substantial for the RQ3 methodology family (83.3%; κ = 0.77). For the binary RQ4 gap indicator it reached 91.7%; κ was not estimated because the original coding showed no variation in the subsample. Agreement was lower for study type (58.3%; κ = 0.21), primarily due to the boundary of the Use category; findings based on it are interpreted cautiously, as indicative of the general structure of the corpus rather than as precise estimates. Metadata and all codes are provided in Supplementary Table S1.</p>
+<p>No formal risk-of-bias or quality-scoring instrument was applied. Guidelines treat quality assessment as optional in mapping studies, whose purpose is to describe a field rather than to estimate the effect of an intervention (Petersen et al., 2015), and no single instrument is applicable to the corpus&#x27;s qualitative, quantitative, documentary, and modelling designs. To avoid giving the same weight to different kinds of evidence, the studies were grouped by the type of evidence they produce using the RQ3 methodology family, and the conclusions are qualified accordingly.</p>
+<h3>4.7 G. Map construction</h3>
+<p>The map organizes the 62 articles by study type, thematic category, and temporal distribution (2021-2026), providing a visual representation from which patterns, trends, and gaps can be identified.</p>
+<h3>5 Results</h3>
+<p>The final corpus of 62 articles was retrieved from Scopus (49), Web of Science (11), Wiley Online Library (1), and ACM Digital Library (1). Descriptive results are presented first, as a global characterization of the corpus, followed by the answers to the four research questions, a sensitivity analysis examining whether these depend on the health-related studies, and a characterization of the type of evidence on which they rest.</p>
+<h3>5.1 Overview of the corpus</h3>
+<p>Figure 3 presents the structural distribution of the corpus. Descriptive or normative studies (Analysis) account for 54 of the 62 articles (87.1%), propositional contributions (Approach) for 15 (24.2%), and practical implementations (Use) for 7 (11.3%). Counting each study once (Table 7), purely analytical studies make up 41 of the 62 articles (66.1%), whereas studies whose only contribution is a proposal (3) or an application (5) are rare; the remaining 13 combine analysis with a proposal or an application. The central axis of the map lists the four thematic attributes and two categories that received no study (operational web applications and digital tools, and other approaches). The left block crosses them with study type, reflecting methodological maturity, and the right block with year of publication; bubble size is proportional to the number of articles.</p>
+<p>The predominance of Analysis throughout the period is consistent with a pattern characteristic of emerging fields, in which the systematization of evidence and normative analysis precede operational proposals. It suggests that the field has not yet overcome the stage of conceptual consolidation that precedes the systematic development of intervention instruments. The relative scarcity of Approach and Use contributions reflects the gap between accumulated knowledge and the capacity to translate it into operational, executable, and auditable tools. Given the lower agreement for study type, mainly on the Use label, these proportions indicate the general balance of the corpus rather than precise estimates; the number of Use studies is likely to be a conservative count.</p>
+<p>Figure 4 shows the 44 thematic coding occurrences: Evaluation (21; 47.7%), Model (11; 25.0%), Framework (6; 13.6%), and Scoreboard (6; 13.6%). They describe the prevalence of attributes across the entire corpus, not the distribution of the 15 Approach studies. Assessment-related contributions are prominent, whereas integrative models, frameworks, and scoreboards are less frequent.</p>
+<h3>5.2 Studies presenting proposals (Approach)</h3>
+<p>To avoid a selection that depends on the authors&#x27; judgment, Table 8 lists every study meeting an explicit criterion, the Approach code, and describes each contribution as reported by its authors.</p>
+<p>Classification Dimension Years 3 9 18 2 4 4 7 4 3 5 8 2 1 2 5 1 1 4 6 1 1 2 2 2 6 1 2 1 1 1 Evaluation 3.95% 11.84% 23.68% 3.23% 6.45% 6.45% 11.29% 6.45% Model 3.95% 6.58% 10.53% 3.23% 1.61% 3.23% 8.06% 1.61% Operational web applications and digital tools (0 articles) Framework 1.32% 5.26% 7.89% 1.61% 1.61% 3.23% 3.23% Scoreboard 2.63% 7.89% 1.61% 3.23% 1.61% 1.61% 1.61% Other approaches (0 articles) Use 7 (9.21%) Approach 15 (19.74%) Analysis 54 (71.05%) 2021 8 (12.90%) 2022 12 (19.35%) 2023 10 (16.13%) 2024 11 (17.74%) 2025 17 (27.42%) 2026 4 (6.45%) Policy mapping and interviews on how governments, academia, and civil society respond to corporate influence across the policy cycle in five Latin American countries, with policy directions.</p>
+<h3>No specific technology / Qualitative</h3>
+<p>The 15 proposals are heterogeneous. Only two address public procurement or public-private partnership procedures directly (Zhang, 2022; Zhang et al., 2025), and only one applies dataintensive techniques (Zhang et al., 2025). Most are evaluation frameworks, indices, or methods for assessing policies and disclosures (Mialon et al., 2022; Laboutková et al., 2025; Bhat et al., 2026; Rodriguez-Garcia, 2026), and seven originate in health, food, or nutrition policy settings.</p>
+<p>None combines relational analysis of actors, traceability of administrative decisions, graduated risk assessment, and proportional institutional response within a single instrument.</p>
+<h3>5.3 Temporal evolution of scientific production</h3>
+<p>Scopus is the main source (79.0% of the corpus; Figure 5), reflecting its weight in the interdisciplinary coverage of social sciences, public administration, and information systems. The annual series is irregular rather than monotonically increasing: 8 studies in 2021, 12 in 2022, 10 in 2023, 11 in 2024, 17 in 2025, and 4 in the first five months of 2026. The single 2025 peak does not establish a sustained growth trend, and possible explanations, such as the increased availability of electronic administrative data, cannot be tested with a corpus of this size and are not interpreted causally. The 2026 publications suggest that the field maintains an active pace.</p>
+<h3>5.4 RQ1: Detection, assessment, or diagnostic proposals</h3>
+<p>Fifteen articles (24.2%) present proposals directly linked to conflict-of-interest diagnosis in public organizations: production is predominantly descriptive or normative, without operational instruments for systematic detection. Figure 6 crosses study type with document type. Journal articles account for 60 of the 62 studies; only two conference papers were retrieved, one Analysis and one Approach. The figure mainly shows that the corpus is formed almost exclusively by journal publications; it does not allow conclusions about the publication culture of the field, especially because conference-oriented databases such as IEEE Xplore were not queried. Table 9 describes the four thematic attributes.</p>
+<p>The typological dimension reveals a field in a stage of conceptual maturation: research interest is sustained, but operational, executable, and auditable instruments remain notably scarce, pointing to a relevant research space still to be explored.</p>
+<h3>5.5 RQ2: Technologies and support tools</h3>
+<p>Each article was assigned to a single main technological category based on its predominant tool (Figure 7; Table 10). Network/relational analysis includes only studies that applied a relational technique as part of their methodology: a constructed network of actors, participatory actor mapping, or an influence-mapping method among factors. AI/Big Data groups the two studies in which these technologies are the central tool, either applied (Zhang et al., 2025) or analyzed for their legal and ethical implications (Doverspike et al., 2025); articles mentioning AI or network analysis only as a future direction were classified under their predominant category. Most notably, 23 articles (37.1%) use no specific technology, relying solely on normative reviews or qualitative analyses. This points to a significant gap between the complexity of the problem, whose multidimensional nature would require integrated technical solutions, and the tools available in the literature. Quantitative and decision models (10) and structured frameworks and methods (9) stand out, followed by indices and evaluation frameworks (7) and software or data tools (6), the latter mainly disclosure and payment databases and survey-experiment platforms.</p>
+<p>AI or big data (2) and network or relational analysis (4) remain incipient, which is striking given their high transferability to conflict-of-interest diagnosis: the former for automatically detecting anomalous patterns, the latter for mapping opaque relationships.</p>
+<p>A central paradox emerges: while the problem requires multidimensional solutions, a large share of the studies opt for normative or analytical approaches without formal technological support. This opens space for proposals combining relational analysis, quantitative assessment, and procedural traceability within a single instrument.</p>
+<p>Table 10: Categories of technologies and support tools identified in the corpus.</p>
+<h3>Category n Description Associated References</h3>
+<p>No specific technology 23 Documentary, legal, qualitative, or conceptual work without a formal analytical or computational tool. (Eryanto et al., 2022; Barsukova and Denisova-Schmidt, 2022; Kolomoiets et al., 2025; Randle et al., 2024) Quantitative / decision models 10 Regression and econometric models, MCDM, evolutionary games, optimization, and systemic models to quantify risks and interest relationships. (Peng et al., 2025; Nasri et al., 2022; Ali et al., 2022; Geys et al., 2024; Nauryzbek and Bokayev, 2025) Structured frameworks / methods 9 Non-numerical analytical or evaluation frameworks that guide the assessment of capacities, integrity, or corporate influence. (Mialon et al., 2022; Levis et al., 2024; Tellis et al., 2025; Rodriguez-Garcia, 2026) Indices / evaluation frameworks 7 Indices, scorecards, and indicator catalogues used or built to rate entities, policies, or registers. (Laboutková et al., 2025; Lacy-Nichols et al., 2025; Bechoux et al., 2021; Bhat et al., 2026) Software / data tools 6 Disclosure and payment databases, survey-experiment platforms, and qualitative-analysis software. (Murayama, 2025; Mamada et al., 2023; Crepaz and Arikan, 2024; Weitzel and Kirchler, 2023) Network / relational analysis 4 Social network analysis, participatory actor mapping, and influence-mapping methods among actors or factors.</p>
+<p>( Melo-Silva et al., 2021; Schuster and Mossig, 2025; Tebbutt et al., 2021; Zhang, 2022) AI / Big Data 2 Big-data processing applied to procurement supervision, and analysis of AI-based decision tools. (Zhang et al., 2025; Doverspike et al., 2025) Other 1 Tools not fitting the previous categories (a conceptual model of corporate political activity). (Backholer et al., 2024) Note: Each article was assigned to its main technological category; the categories are mutually exclusive and the sum of frequencies equals 62. Agreement on this dimension in the double-coded subsample was 91.7% (κ = 0.89).</p>
+<h3>5.6 RQ3: Analysis methodologies, relational analysis, and decision traceability</h3>
+<p>Each article was assigned to a single main methodological category (Figure 8; Table 11). Qualitative methodologies (18), quantitative and empirical analyses (13), and documentary/legal analyses (11) predominate. The weight of qualitative and documentary approaches in a field aiming at systemic diagnosis indicates that the literature has favored interpretive understanding (actor perceptions, regulatory frameworks, case studies) over formal methods enabling replicable and auditable detection. This is consistent with the predominance of Analysis: such methodologies are best suited to normative synthesis but prove insufficient to operationalize diagnosis.</p>
+<p>Formal modelling ( 9) is less frequent, and methodologies formally dedicated to relational analysis are marginal (3). No study has the reconstruction of administrative case files or decision sequences as its main methodology; decision traceability appears as a concern or recommendation, not as an applied method. The joint marginality of relational analysis and decision traceability is a central finding. Among the 62 articles, none articulates them within a single instrument applied to electronic public procedures, a methodological gap with direct implications for more comprehensive diagnostic approaches.</p>
+<h3>5.7 RQ4: Inconsistencies, integration gaps, and proportionality</h3>
+<p>Fifty-six of the 62 articles (90.3%) identify normative gaps or institutional integration failures in conflict-of-interest management. This figure reflects a binary, article-level coding of whether an article reports at least one gap, inconsistency, or integration failure (Supplementary Table S1). In the reliability check, the two codings coincided in 11 of the 12 studies (91.7%). The five Table 11: Analysis methodologies identified in the corpus, with their main characteristics and references.</p>
+<h3>Methodology n Main Characteristics References</h3>
+<p>Qualitative (interviews / thematic) 18 Interviews, focus groups, thematic analysis, and qualitative case studies on perceptions, barriers, and practices related to conflicts of interest. (Eryanto et al., 2022; Severi and Hawkins, 2024; Levis et al., 2024; Villalobos-Perez et al., 2026) Quantitative / empirical 13 Cross-sectional, observational, survey, and experimental analyses that measure the prevalence, perception, or effects of conflicts of interest. (Geys et al., 2024; Mamada et al., 2023; Crepaz and Arikan, 2024; Nauryzbek and Bokayev, 2025) Documentary / legal analysis 11 Analysis of norms, laws, interest declarations, and institutional documents to assess regulatory compliance and coherence. (Tellis et al., 2025; Kolomoiets et al., 2025; Randle et al., 2024; Mirza and Munir, 2023) Modelling / formal methods 9 Formal or mathematical modelling, including MCDM, evolutionary games, optimization, and data-driven early-warning models. (Peng et al., 2025; Haoyang et al., 2022; Nasri et al., 2022; Zhang, 2022; Zhang et al., 2025) Other 7 Indicator-based evaluations, conceptual analyses, and critical or ethnographic case studies. (Laboutková et al., 2025; Lacy-Nichols et al., 2025; Doverspike et al., 2025; Armstrong and Li, 2022) Relational / network analysis 3 Network analysis of actors and participatory mapping to identify non-explicit links between actors and processes. (Melo-Silva et al., 2021; Schuster and Mossig, 2025; Tebbutt et al., 2021) Methodological proposal / validation 1 Development and validation of a new method for evaluating government efforts. (Mialon et al., 2022) Note: Each article was classified according to its main methodology; the categories are mutually exclusive and the sum of frequencies equals 62.</p>
+<p>Agreement on this dimension in the double-coded subsample was 83.3% (κ = 0.77). No study was assigned to a decision-traceability methodology.</p>
+<p>categories in Table 12 were derived from a qualitative reading of the 56 articles and describe recurring types of gap, illustrated with representative references. They are not a multi-label classification: an article may touch on more than one, and determining which would require an additional, dedicated coding pass that was not undertaken.</p>
+<p>The gaps are transversal: they are not isolated failures but a systemic fragmentation that limits the integrated management of conflict-of-interest risk in public procedures. No study among the 62 simultaneously integrates relational analysis of actors, objective traceability of administrative decisions, quantitative risk assessment, and proportional institutional response. This observation is bounded by the search strategy, databases, and time frame, and is not a categorical claim that no such study exists in the broader literature. Observed consistently across the four research questions, it suggests an integration gap that opens space for more comprehensive diagnostic approaches.</p>
+<h3>5.8 Sensitivity analysis: Health-related studies</h3>
+<p>Thirty-one studies (50.0%) originate in health-related settings (public health policy, health services, the pharmaceutical and medical device industries, tobacco, alcohol, and food and nutrition policy), retained because they analyze how public bodies manage conflicts of interest. The main indicators were therefore recomputed for the 31 studies from other settings (procurement, publicprivate partnerships, civil service, regulation, lobbying, environmental and resource governance) (Table 13; Supplementary Table S1).</p>
+<p>Three results are robust to excluding the health-related studies: the predominance of Analysis and low share of Approach and Use (RQ1); the large share of studies without a specific technology (RQ2); and the absence of decision-traceability methods and of studies integrating the four dimensions (RQ3 and RQ4). One is not: the predominance of qualitative methods is driven by the health-related studies. In the non-health subset, formal modelling is the most frequent methodology (22.6%) and qualitative methods fall to 16.1%. All studies applying network or relational analysis or AI and big data, and most applying quantitative models, belong to that subset. The profile of the field therefore differs by sector: health-related studies rely mainly on qualitative, documentary, and disclosure-based approaches, whereas studies on procurement, partnerships, and regulation make greater use of formal and relational techniques, although still in small numbers.</p>
+<h3>5.9 Nature of the evidence base</h3>
+<p>Because the frequencies above count each study once regardless of design, Table 14 groups the 62 studies by the type of evidence they produce and what it can and cannot support. All were published in indexed, peer-reviewed journals or conference proceedings.</p>
+<p>Three implications follow. First, slightly more than half of the corpus produces empirical primary data, but from specific countries, sectors, and bodies, and most of it qualitative; these data document practices and failures rather than measure the frequency of conflicts or the perfor-Table 12: Main inconsistencies and gaps identified in the corpus, with their proposed solution approaches.</p>
+<h3>Type of Gap / Inconsistency Description Proposed Solution / References</h3>
+<h3>Disciplinary and institutional fragmentation</h3>
+<p>Relational-analysis, decision-traceability, risk-assessment, and institutional-response approaches are developed independently, and regulatory responsibilities are dispersed across bodies, without integration into a common framework.</p>
+<p>Proposal of integrative diagnostic models that articulate multiple analytical dimensions. (Mirza and Munir, 2023; Mialon et al., 2022) Absence of proportionality</p>
+<p>The literature documents risks but rarely prescribes administrative actions graduated to the detected risk level; the institutional response tends to be binary (sanction or no action).</p>
+<p>Incorporation of scoring matrices with escalated action recommendations. (Nauryzbek and Bokayev, 2025; Peng et al., 2025)</p>
+<h3>Opacity in interest declarations</h3>
+<p>Interest declarations present inconsistencies, omissions, or lack of updates, hindering the detection of potential conflicts by control mechanisms.</p>
+<p>Alert systems based on inconsistency or absence of declared data. (Randle et al., 2024; Lacy-Nichols et al., 2025; Murayama, 2025) Absence of procedural traceability</p>
+<p>Studies report that the processes through which evidence, interests, and actors enter public decisions are not systematically documented, which prevents reconstructing the sequence of decisions and actors involved in a case file.</p>
+<p>Electronic case-file traceability models with logging of influence points. (Laboutková et al., 2025; Willis, 2024) Lack of operational tools Most propositional proposals (Approach) remain at abstract conceptual or methodological levels; none of the included studies reports a deployable, openly available software tool for conflict diagnosis.</p>
+<p>Development of executable, auditable, and explainable instruments oriented toward the public sector. (Zhang et al., 2025; Mialon et al., 2022) Table 13: Sensitivity analysis: main indicators for the full corpus, the non-health studies, and the health-related studies.</p>
+<p>Indicator Full Corpus (n = 62) Non-Health (n = 31) Health (n = 31) Analysis (RQ1) 54 (87.1%) 27 (87.1%) 27 (87.1%) Approach (RQ1) 15 (24.2%) 8 (25.8%) 7 (22.6%) Use (RQ1) 7 (11.3%) 4 (12.9%) 3 (9.7%) No specific technology (RQ2) 23 (37.1%) 11 (35.5%) 12 (38.7%) Quantitative / decision models (RQ2) 10 (16.1%) 8 (25.8%) 2 (6.5%) Network / relational analysis (RQ2) 4 (6.5%) 4 (12.9%) 0 (0.0%) AI / Big Data (RQ2) 2 (3.2%) 2 (6.5%) 0 (0.0%) Qualitative (RQ3) 18 (29.0%) 5 (16.1%) 13 (41.9%) Documentary / legal (RQ3) 11 (17.7%) 4 (12.9%) 7 (22.6%) Modelling / formal methods (RQ3) 9 (14.5%) 7 (22.6%) 2 (6.5%) Relational / network analysis (RQ3) 3 (4.8%) 3 (9.7%) 0 (0.0%) Decision traceability (RQ3) 0 0 0 Reports a gap (RQ4) 56 (90.3%) 27 (87.1%) 29 (93.5%) mance of controls across administrations. Second, the coding scheme did not assess effectiveness, and the corpus offers little basis for doing so: the 15 proposals are presented as frameworks, indices, models, or evaluation methods, applied in some cases to one or a few settings, rather than as comparative evaluations. The mapping can describe how approaches differ in design, data requirements, and scope, but not rank them by effectiveness. Third, the RQ4 finding does not depend on a single type of evidence: gaps are reported by all the documentary (11/11), modelling (9/9), quantitative (13/13), and relational (3/3) studies, 13 of the 18 qualitative studies, and 7 of the remaining 8. Conclusions about fragmentation and missing integration thus rest on convergent evidence, whereas those about technological underdevelopment describe what the academic literature reports and not the tools that public institutions may use without publishing them. Table 15 synthesizes the findings.</p>
+<h3>6 Research agenda derived from the mapping</h3>
+<p>This section translates the findings into a research agenda. It is a conceptual framework and not a validated model: none of its elements was implemented or tested. Its purpose is to state, in a form that future empirical work can examine, what the evidence suggests about the components a conflict-of-interest diagnostic capacity would need.</p>
+<p>Conflict-of-interest diagnosis cannot rely solely on normative frameworks or formal declarations: the corpus documents recurrent under-reporting and opacity in declarations, and most studies analyze disclosure, regulation, risk, or oversight separately. The mapping suggests that a diagnostic capacity would require relational analysis, decision traceability, and graduated risk assessment to be combined within a single instrument, with institutional proportionality as an integral part of the process. Integrating these dimensions could facilitate the transition from reactive mechanisms, centered on sanction or mere declaration, toward preventive, explainable, and auditable ones.</p>
+<p>Within the 62 studies, none integrates these dimensions in electronic administrative procedures, relational techniques appear in only four, and none applies decision traceability as a main method. The agenda therefore proposes the future development of the MDCI, whose conceptual specification (Table 16) indicates, for each dimension, the motivating evidence, candidate indicators, possible operationalization, and the institutional-sustainability outcome to be measured.</p>
+<p>The indicators and rules are candidates to be refined and tested in Phases 2 and 3; they are not derived from an empirical calibration. Two features follow directly from the mapping. First, because formal and relational techniques concentrate in procurement, partnership, and regulatory settings, whereas health-related studies rely mainly on disclosure and documentary approaches, the agenda takes electronic procurement and award procedures as the initial application domain, where relational and procedural data are more likely to be available. Second, because the corpus includes no deployable tool, the agenda prioritizes explainability: each risk score should be traceable to the indicators and weights that produced it, so that officials can understand and contest each assessment.</p>
+<p>Implementation would depend on requirements that the mapping identifies but does not resolve. In terms of data, it would require structured interest declarations, company, beneficialownership, and lobbying registers linkable to them through shared identifiers, and procurement systems that record events with timestamps and responsible officials. In legal and organizational terms, it would require an explicit legal basis for linking personal data, compatible with data-protection rules; a unit with the analytical capacity to review alerts and the authority to apply the responses; and procedures that allow officials to know and contest a risk assessment.</p>
+<p>A pilot could compare procedures with and without the diagnostic capacity, or before and after its introduction, using the outcomes in Table 16 together with operating cost and the rate of false alerts. These are conditions to be examined in Phases 2 and 3, not established operational evidence; Phase 2 would assess the extent to which they are met in the institutions studied.</p>
+<p>The proposed design has three phases (Figure 9). Phase 1, the systematic mapping presented here, explores the challenges and integration gaps and provides the evidence base summarized in Table 16. Phase 2 will empirically validate these gaps, and identify possible additional ones, through interviews or surveys of public officials involved in procurement, award, or oversight procedures, and will assess the availability and quality of the data required by the candidate indicators. Phase 3 will develop the MDCI, identifying relational risk indicators, decisional traceability criteria, and proportional response levels, and will implement and evaluate it iteratively in at least one pilot institutional context to ensure that explainability, auditability, and proportionality objectives are met. The sustainability outcomes in Table 16 will serve as evaluation indicators, so that the expected contribution to accountable and transparent institutions (SDG 16) can be tested rather than assumed.</p>
+<h3>7 Discussion</h3>
+<p>This mapping characterized how recent literature conceptualizes and operationalizes the diagnosis of conflicts of interest in public administration, with particular attention to electronic public procedures. The findings are discussed below in relation to previous reviews, methodological implications, limitations, future research, and institutional sustainability.</p>
+<h3>7.1 Comparison with previous review literature</h3>
+<p>The findings are consistent with previous reviews. Chimonas et al. (2021) already noted the insufficiency and incoherence of control frameworks and the multiplicity of channels through which conflict of interest operates; this mapping extends that finding to electronic public procedures. Ismail et al. (2025) found that undetected conflicts systematically weaken policy implementation, converging with the RQ4 findings on the absence of traceability and proportionality.</p>
+<p>Unlike reviews focused on specific domains (Hulse et al., 2021; Widyastuti et al., 2025), this study addresses diagnosis transversally across public administration, identifying gaps common to multiple institutional contexts.</p>
+<h3>7.2 Methodological implications</h3>
+<p>Relational analysis and decision traceability, although known separately, have not been articulated into a single instrument applied to electronic public procedures. Future designs could benefit from explicitly combining both with quantitative risk-assessment metrics. The uniform categorization also captures the predominant methodologies clearly, and the high agreement for the technology and methodology families (κ = 0.89 and κ = 0.77) supports its reliability.</p>
+<h3>7.3 Sectoral heterogeneity of the field</h3>
+<p>The sensitivity analysis adds a finding not anticipated by the framing dimensions. Half of the corpus originates in health-related settings and relies mainly on qualitative, documentary, and disclosure-based approaches, while all the studies applying relational analysis or AI and big data, and most of those applying formal models, address procurement, partnerships, regulation, or resource governance. The general conclusion that qualitative methods dominate is therefore partly an effect of the sectoral composition of the literature. This is consistent with the review literature, in which six of the eleven reviews in Table 1 address health or biomedical settings, and suggests that methodological transfer between sectors (for example, applying disclosure monitoring to procurement, or relational techniques to health regulation) is itself a relevant line of research.</p>
+<h3>7.4 Why the gaps persist and where each approach applies</h3>
+<p>The results allow a tentative explanation of why the integration gap persists, which future studies should examine directly. First, relational analysis and decision traceability depend on data that many administrations do not hold in a linkable form: structured declarations, company and ownership registers with shared identifiers, and event logs of electronic case files. Consistently, relational, formal, and data-intensive techniques concentrate in procurement and partnership settings (Zhang, 2022; Zhang et al., 2025), where structured transactional records exist, whereas health-related studies work mainly with disclosure databases and policy documents (Murayama, 2025; Randle et al., 2024). Second, legal, public-health, and public-administration scholarship accounts for most of the corpus, and only one study was retrieved from a computing library, which limits exchange between those who analyze the institutional problem and those who develop analytical tools. Third, proposals are rarely evaluated against alternatives, so little accumulated evidence guides institutions in choosing or combining mechanisms.</p>
+<p>These factors also suggest the conditions under which each approach is applicable. Relational and formal techniques require structured, interoperable records and the legal authority to link them, more likely in electronic procurement systems; disclosure analysis and documentary review are applicable wherever a declaration regime exists, even with unstructured data; and qualitative approaches remain necessary where data are scarce or influence is informal. These explanations are interpretations of the mapped evidence, not results tested in this study.</p>
+<h3>7.5 Contribution of the study</h3>
+<p>The four framing dimensions are not new: each is established in the literature. The contribution lies elsewhere. First, the study provides systematic evidence on the extent to which they are combined, showing that none of the 62 studies integrates them and that relational and traceability methods are the least developed. Second, it documents that the field&#x27;s methodological profile differs by sector, an unanticipated pattern. Third, the research agenda links each dimension to the gap that motivates it and specifies candidate indicators, a proportionality rule, and testable outcomes. Its originality relative to existing integrity frameworks is therefore limited to articulating known components into a single diagnostic capacity with an explicit link between assessed risk and institutional response; whether this improves on current practice is an empirical question that the agenda poses but does not answer.</p>
+<h3>7.6 Relationship between the mapping and the research agenda</h3>
+<p>Three design choices limit the risk that the agenda shaped the mapping: the eligibility criteria and transferability conditions do not refer to any diagnostic model; the RQ2 and RQ3 categories were obtained by grouping the extracted descriptions, and their reliability was checked independently; and the proposals presented were selected through an explicit criterion rather than for their fit with the four dimensions. These dimensions were nonetheless used to formulate the research questions, so the mapping is better suited to establishing whether they are present and combined than to discovering entirely different conceptualizations of diagnosis.</p>
+<h3>7.7 Threats to validity and limitations</h3>
+<p>The results should be interpreted taking into account limitations inherent to the design.</p>
+<h3>7.8 Implications for future research</h3>
+<p>First, approaches integrating relational analysis, decision traceability, and quantitative risk assessment in electronic public procedures constitute an open methodological field, motivated by the gaps across the four RQs. Second, artificial intelligence and network analysis, currently underrepresented, are a highly relevant direction for technological innovation as diagnostic support. Third, comparative empirical validation across institutional, sectoral, and national contexts would determine the transferability and robustness of diagnostic instruments. Fourth, replications could extend the search string to related integrity terms, include grey literature and additional databases, and apply independent full-text double coding to the entire corpus, allowing the RQ4 indicator in particular to be estimated more precisely.</p>
+<h3>7.9 Institutional sustainability and SDG 16</h3>
+<p>The disciplinary fragmentation, lack of proportionality between risk and response, structural opacity of interest declarations, and scarce procedural traceability identified here are not merely methodological limitations of the literature. If left unaddressed, they weaken the legitimacy of public institutions, erode citizen trust, and compromise the responsible use of public resources in the long term. It is therefore theoretically reasonable to expect that preventive, explainable, and auditable diagnostic capacities would contribute to SDG 16, concerning effective, accountable, and inclusive institutions. This is an expectation grounded in the documented gaps, not an empirically demonstrated effect; Table 16 identifies the indicators through which it could be tested.</p>
+<p>Digitalization, far from being an end in itself, represents a concrete pathway toward sustainable digital governance, insofar as it makes the criteria underlying public decisions observable and auditable.</p>
+<p>Each dimension could contribute through a distinct mechanism, which future work should test.</p>
+<p>Relational visibility, by making networks of actors and interests explicit, reduces the likelihood that undisclosed relationships silently erode impartiality over successive administrative cycles, protecting the long-term legitimacy on which public trust depends. Decisional traceability, by documenting the actors, evidence, and criteria behind a resolution, converts accountability from a retrospective, case-by-case exercise into a standing organizational capacity that persists across changes in personnel and administration, a condition for sustaining accountable institutions over time rather than only at isolated points of scrutiny. Graduated risk assessment allocates oversight resources proportionally to risk, supporting the sustained use of limited administrative and auditing capacity rather than a uniform, resource-intensive control regime that is difficult to sustain at scale. Proportional institutional response calibrates administrative action to risk severity, sustaining the perceived fairness and legitimacy of control and reducing both underenforcement, which erodes deterrence, and disproportionate enforcement, which erodes trust.</p>
+<p>Together, these mechanisms reframe diagnosis not as an isolated compliance exercise but as a standing institutional capacity that could sustain SDG 16 outcomes; the outcomes in Table 16 allow them to be evaluated rather than assumed.</p>
+<h3>8 Conclusions</h3>
+<p>Conflict of interest in the public service is widely recognized in recent literature, although addressed predominantly from descriptive, normative, and sectoral perspectives. The 62 articles published between January 2021 and May 2026 prioritize understanding the problem (its dimen-sions, actors, risk factors, and regulatory frameworks) over developing operational, auditable diagnostic instruments applicable to electronic procedures in the public sector.</p>
+<p>Five persistent and transversal gaps were found. First, disciplinary fragmentation prevents the integration of relational-analysis, decision-traceability, risk-assessment, and institutionalresponse approaches into a common framework. Second, proportionality between documented risk and recommended actions is absent, since most studies identify risks without prescribing graduated responses. Third, the structural opacity of interest declarations hinders the systematic detection of potential conflicts. Fourth, procedural traceability mechanisms that would allow the auditable reconstruction of decisions and actors in a public case file are scarce. Fifth, operational tools are lacking: most proposals remain at conceptual or methodological levels, and none of the included studies reports a deployable, openly available software tool. Fiftysix of the 62 studies (90.3%) report at least one normative or institutional integration gap, an indicator with 91.7% agreement in the reliability check; this binary finding does not establish that each study identifies all of these gap types. The field is also sectorally heterogeneous: half of the studies come from health-related settings, which explains most of the predominance of qualitative methods, whereas formal and relational techniques concentrate in procurement, partnership, and regulatory studies.</p>
+<p>These findings describe the indexed academic literature; they rest mainly on qualitative, documentary, and modelling evidence, and do not establish how conflict-of-interest controls are implemented in public institutions or how effective the different approaches are.</p>
+<p>This integration gap supports the relevance of exploring more comprehensive diagnostic approaches. Designing instruments that articulate relational analysis, decision traceability, quantitative risk assessment, and proportional institutional response is a research direction motivated by the evidence presented. The feasibility, effectiveness, and acceptability of any such proposal, in its institutional, legal, and technical dimensions, should be the subject of future empirical studies in real e-government contexts. The research agenda specifies candidate indicators, decision rules, and sustainability outcomes for that validation; its contribution to SDG 16 remains a theoretically grounded expectation until such evidence is available.</p>
+<h3>Acknowledgments:</h3>
+<p>The authors acknowledge the support of the Research Direction of Universidad de La Frontera through Research Project PAT22-0005.</p>
+<h3>References</h3>
+<p>Ali, B. M., Andersson, M. G., van den Borne, B. H. P., Focker, M., and van der Fels-Klerx, H. J. (2022). Multi-criteria decision analysis in food safety risk management: The case of dioxins in Baltic fish. Foods, 11(7):1059.</p>
+<p>Alves, J. M., Fache, L., Souza, F. N. d. S., Bergiante, N. C. R., Silva, F. G., Belderrain, M. C. N., Spuhler, D., Schwaninger, M., and Meierhofer, R. (2026). Water governance in the Tocantins-Araguaia Hydrographic Region: Assessing viability using a participatory systemic approach. PLOS Water, 5(5):e0000381.</p>
+<p>Armstrong, A. and Li, Y. (2022). Governance and sustainability in local government. Aus- tralasian Business, Accounting and Finance Journal, 16(2):12-31.</p>
+<p>Backholer, K., Huse, O., Brooks, R., Martino, F., Chung, A., Zorbas, C., Driessen, C., Sartori, A., and Browne, J. (2024). The rise and fall of the Queensland Government policy to restrict unhealthy food and alcohol advertising on publicly owned assets. Australian and New Zealand Journal of Public Health, 48(3):100148.</p>
+<p>Barsukova, S. and Denisova-Schmidt, E. (2022). Double standards as modus operandi: Mixing business and politics in Russia. Europe-Asia Studies, 74(6):990-1005.</p>
+<p>Bechoux, L., De Vleeschouwer, O., Vanheuverzwijn, C., Verhegghen, F., Detiffe, A., Colle, F., Fallon, C., and Thoreau, F. (2021). Conflict of interest policies at Belgian medical faculties: Cross-sectional study indicates little oversight. PLOS ONE, 16(2):e0245736.</p>
+<p>Bhat, S., Shenoy, D. A., Wojtara, M., Kainrath, A., Sonfist, O., Faulkner, J., Wang, B., Wilson, L., and Anderson, T. S. (2026). Changes in U.S. medical school conflict of interest policies from 2014 to 2023. PLOS ONE, 21(3):e0344046.</p>
+<p>Braslavets, Y. and Kapitanets, S. (2026). European standards of fair competition in public administration of Ukraine. Baltic Journal of Economic Studies, 12(1):248-255.</p>
+<p>Carriedo, A., Ojeda, E., Crosbie, E., and Mialon, M. (2024). Public-private partnerships in Mexico: Implications of engaging with the food and beverage industry for public health nutrition. International Journal of Health Policy and Management, 13:8008.</p>
+<p>Cetthakrikul, N., Baker, P., Banwell, C., Kelly, M., and Smith, J. (2021). Corporate political activity of baby food companies in Thailand. International Breastfeeding Journal, 16(1):94.</p>
+<p>Chimonas, S., Mamoor, M., Zimbalist, S. A., Barrow, B., Bach, P. B., and Korenstein, D. (2021). Mapping conflict of interests: scoping review. BMJ, 375:e066576.</p>
+<p>Crepaz, M. and Arikan, G. (2024). The effects of transparency regulation on political trust and perceived corruption: Evidence from a survey experiment. Regulation &amp; Governance, 18(3):896-913.</p>
+<p>Doverspike, D., Arthur, W., and Miguel, R. (2025). Legal, professional, and ethical issues in identifying bias in artificial intelligence-based personnel selection. Consulting Psychology Journal, 77(2):142-154.</p>
+<p>Eryanto, D., van Eeden Jones, I., and Lasthuizen, K. (2022). The troubling impact of po- litical interference in Indonesian public sector institutions on ethical leadership credibility. International Journal of Public Leadership, 18(4):319-336.</p>
+<p>Gandhi, P., Tangamornsuksan, W., Couban, R., Guyatt, G., Steele, C., and Marras, C. (2025). Adherence of clinical practice guidelines for oropharyngeal dysphagia in Parkinson disease to trustworthy standards: A systematic survey. Dysphagia, 40(3):576-587.</p>
+<p>Geys, B., Murdoch, Z., and Sørensen, R. J. (2024). Public employees as elected politicians: Assessing direct and indirect substantive effects of passive representation. The Journal of Politics, 86(1):170-182.</p>
+<p>Haoyang, W., Lei, G., and Ying, J. (2022). The predicament of clean energy technology promo- tion in China in the carbon neutrality context: Lessons from China&#x27;s environmental regulation policies from the perspective of the evolutionary game theory. Energy Reports, 8:4706-4723.</p>
+<p>Hochstetter, J., Diaz, J., Dieguez, M., Espinosa, R., Arango, J., and Cares, C. (2022). Assessing transparency in egovernment electronic processes. IEEE Access, 10:3074-3087.</p>
+<p>Hochstetter, J., Vairetti, C., Cares, C., Ojeda, M. G., and Maldonado, S. (2021). A transparency maturity model for government software tenders. IEEE Access, 9:45668-45682.</p>
+<p>Hochstetter, J., Vásquez, F., Diéguez, M., Bustamante, A., and Arango-López, J. (2023). Trans- parency and e-government in electronic public procurement as sustainable development. Sus- tainability, 15(5):4672.</p>
+<p>Hochstetter-Diez, J., Diéguez-Rebolledo, M., Fenner-López, J., and Cachero, C. (2023). AIM Triad: A prioritization strategy for public institutions to improve information security matu- rity. Applied Sciences, 13(14):8339.</p>
+<p>Hulse, E., Atun, R., McPake, B., and Lee, J. (2021). Use of social impact bonds in financing health systems responses to non-communicable diseases: Scoping review. BMJ Global Health, 6(3):e004127.</p>
+<p>Ismail, A., Mathauer, I., Akweongo, P., Bolivar-Vargas, M., Desai, S., Raharja, D., Ogundimu, M., Stojisavljevic, S., De Allegri, M., and Shroff, Z. (2025). Making health insurance responsive to citizens: Learning from six low-income and middle-income countries. BMJ Global Health, 7(Suppl 6):e018176.</p>
+<p>Kolomoiets, T., Fedchyshyn, S., and Rokicka-Murszewska, K. (2025). Economic and legal as- pects of restrictions on civil servants&#x27; political party membership in Ukraine and Poland: a comparative study. Baltic Journal of Economic Studies, 11(3):371-380.</p>
+<p>Laboutková, Š., Šimral, V., and Vymětal, P. (2025). Beyond lobbying regulation: the advantages of a broader approach to implementing and evaluating transparent lobbying rules. Interest Groups &amp; Advocacy, 14(3):194-218.</p>
+<p>Lacy-Nichols, J., Baradar, H., Crosbie, E., and Cullerton, K. (2025). Lobbying in the shadows: A comparative analysis of government lobbyist registers. The Milbank Quarterly, 103(3):857- 882.</p>
+<p>Levis, C., Mejía Toro, C., Patiño, S. R. G., Villalobos-Daniel, V. E., Spinillo, C., and Gomes, F. d. S. (2024). Building capacity and advancing regulatory measures to improve food envi- ronments in the Region of the Americas. Nutrients, 16(8):1202.</p>
+<p>Løvhaug, A. L., Garnweidner-Holme, L., Abel, M. H., Kvalem, H. E., Lund-Iversen, K., Meltzer, H. M., Olsen, H. F., Terragni, L., and Helleve, A. (2025). Managing engagement among public, private and civil society actors participating in NewTools: a research partnership on food profiling. Public Health Nutrition, 28(1):e116.</p>
+<p>Mamada, H., Murayama, A., Ozaki, A., Hashimoto, T., Saito, H., Sawano, T., Yamashita, E., Bhandari, D., Shrestha, S., and Tanimoto, T. (2023). Observational study of financial and non-financial conflicts of interest among the Japanese government advisory board members concerning coronavirus disease 2019. Medicine, 102(4):e32776.</p>
+<p>Melo-Silva, G., Lourenço, R. L., and Angotti, M. (2021). Public-private partnerships: ad- ministrative modernization and economic relationships immersed in conflicts of interest and corruption. Revista de Administração Pública, 55(3):538-558.</p>
+<p>Mialon, M., Bertscher, A., Bero, L., and Vandevijvere, S. (2022). Proposed methods for evalu- ating efforts made by governments to prevent and mitigate corporate influence and conflicts of interest in public health policy. HRB Open Research, 5:41.</p>
+<p>Mirza, Z. and Munir, D. (2023). Conflicting interests, institutional fragmentation and opportu- nity structures: an analysis of political institutions and the health taxes regime in Pakistan. BMJ Global Health, 8(Suppl 8):e012045.</p>
+<p>Miti, M. and Bërdica, F. (2026). Ethics, an article in the law or individual behaviour? An overview of the legal framework in Albania on the prevention of conflicts of interest during the exercise of the public sector functions. Theoretical and Practical Research in Economic Fields, 17(1):210-221.</p>
+<p>Murayama, A. (2025). Cross-sectional analysis of research and non-research payments from the medical device industry to healthcare professionals and organisations in Japan in 2022. Journal of Evaluation in Clinical Practice, 31(2):e70066.</p>
+<p>Nasri, S. A., Safaie, N., Sarabi, A., Eghbali, A., and Barkhordari, G. (2022). Performance evaluation of ICT companies using hybrid MCDM method in Iran. Mathematical Problems in Engineering, 2022:1-13.</p>
+<p>Nauryzbek, M. and Bokayev, B. (2025). Navigating conflict of interest in public service: lessons from Kazakhstan. Frontiers in Political Science, 7:1640250.</p>
+<p>Pacheco, R. L., Latorraca, C. O. C., Martimbianco, A. L. C., Miranda, E., Fontes, L. E. S., Nunan, D., and Riera, R. (2022). Adherence to conflicts of interest policy in Cochrane reviews where authors are also editorial board members: A cross-sectional analysis. Research Synthesis Methods, 13(1):6-11.</p>
+<p>Peng, L., Yu, W., Zhang, K., and He, R. (2025). The dilemma of water audit system for Chinese enterprises under information asymmetry: A study based on a three-party evolutionary game. Sustainability, 17(22):9971.</p>
+<p>Petersen, K., Feldt, R., Mujtaba, S., and Mattsson, M. (2008). Systematic mapping studies in software engineering. In Proceedings of the 12th International Conference on Evaluation and Assessment in Software Engineering (EASE 2008), pages 1-10, Swindon, UK. BCS Learning &amp; Development Ltd.</p>
+<p>Petersen, K., Vakkalanka, S., and Kuzniarz, L. (2015). Guidelines for conducting systematic mapping studies in software engineering: An update. Information and Software Technology, 64:1-18.</p>
+<p>Randle, M., Mintzes, B., McCarthy, S., Pitt, H., and Thomas, S. (2024). Conflicts of interest in submissions and testimonies to an Australian parliamentary inquiry on menopause. Health Promotion International, 39(6):daae150.</p>
+<p>Rodriguez-Garcia, G. (2026). How do government integrity policies affect corruption risks in political parties? Evidence for Latin America. Public Integrity, 28(1):133-147.</p>
+<p>Santoso, B. J., Surono, A., Hamid, A., and Toha, K. (2026). Reconstruction of business compe- tition supervision in Indonesia: Analysis of article 86m of law no. 1 of 2025. Acta Innovations, 59(1):156-167.</p>
+<p>Schuster, D. and Mossig, I. (2025). Multistakeholder initiatives and sustainability? A gover- nance analysis using the German Initiative on Sustainable Cocoa (GISCO) as a case study. Environmental Management, 75(3):490-504.</p>
+<p>Severi, K. and Hawkins, B. (2024). Policy actors&#x27; perceptions of conflicts of interest and alcohol industry engagement in UK policy processes. International Journal of Health Policy and Management, 13:8068.</p>
+<p>Soleimani, N., Ghoshouni, H., Mostafavi, H., Modiri, M., Attar, M., and Mousavi, S. (2023). Addressing conflicts of interest regarding the vaccine in infectious disease outbreaks based on good governance for health approach: a policy brief. BMC Health Services Research, 23(1):1028.</p>
+<p>Talmor, I. (2022). Solving the problem of maximizing diversity in public sector teams. Socio- Economic Planning Sciences, 81:101191.</p>
+<p>Tebbutt, C. A., Devisscher, T., Obando-Cabrera, L., Gutiérrez García, G. A., Meza Elizalde, M. C., Armenteras, D., and Oliveras Menor, I. (2021). Participatory mapping reveals so- cioeconomic drivers of forest fires in protected areas of the post-conflict Colombian Amazon. People and Nature, 3(4):811-826.</p>
+<p>Tellis, S., Pidbereznykh, I., Derevianko, S., Kachmar, B., and Zlyvko, S. (2025). Legal mech- anisms for preventing conflict of interest in civil service in the context of anti-corruption legislation. Veredas do Direito, 22(3):e223626.</p>
+<p>Ulucanlar, S., Lauber, K., Fabbri, A., Hawkins, B., Mialon, M., Hancock, L., Tangcharoen- sathien, V., and Gilmore, A. B. (2023). Corporate political activity: Taxonomies and model of corporate influence on public policy. International Journal of Health Policy and Manage- ment, 12:7292.</p>
+<p>Vásquez, F., Cravero, A., Castro, M., and Acevedo, P. (2021). Decision support system devel- opment of wildland fire: A systematic mapping. Forests, 12(7):943.</p>
+<p>Villalobos-Perez, A., Lara-Mejia, V., Theodore, F. L., and Tolentino-Mayo, L. (2026). Corporate influence on food and nutrition policies in Latin America and the Caribbean: key determinants and policy directions. Globalization and Health, 22(1):41.</p>
+<p>Wahnschafft, S., Spiller, A., and Graciano, B. A. (2024). How can advocates leverage power to advance comprehensive regulation on ultra-processed foods? Learning from advocate experi- ence in Argentina. Globalization and Health, 20(1):68.</p>
+<p>Walls, H., Hawkins, B., and Durrance-Bagale, A. (2022). Local government stakeholder percep- tions of legitimacy and conflict of interest: The alcohol industry and the &quot;Drink Free Days&quot; campaign in England. International Journal of Health Policy and Management, 11(8):1505- 1513.</p>
+<p>Weitzel, U. and Kirchler, M. (2023). The banker&#x27;s oath and financial advice. Journal of Banking &amp; Finance, 148:106750.</p>
+<p>Widyastuti, A., Wiryono, S., and Nainggolan, Y. (2025). Political connections and M&amp;As outcomes: Bibliometric analysis and research agenda. Scientific Annals of Economics and Business, 72(3):375-401.</p>
+<p>Willis, R. (2024). Use of evidence and expertise in UK climate governance: The case of the Cumbrian Coal Mine. UCL Open Environment, 6(1).</p>
+<p>Zhang, H., Wen, Z., and Sang, Y. (2025). Research on big data-driven bid evaluation supervision in construction projects. In Proceedings of the 2025 International Conference on Artificial Intelligence and Smart Manufacturing, pages 215-219. ACM.</p>
+<p>Zhang, Y. (2022). Research on the identification model of interest conflict influencing factors in PPP projects construction of smart city. Alexandria Engineering Journal, 61(12):12689-12698.</p>
+<p>within a recognized and transferable methodological framework. The process comprises seven sequential phases: (A) objectives and research questions, (B) search string, (C) data extraction, (D) inclusion and exclusion criteria, (E) search execution, (F) classification scheme, and (G) map construction.</p>
+<p>Figure1: Flow of the corpus selection process, following the stages of the PRISMA 2020 flow diagram: records identified in the initial and update searches, deduplication, screening on title, abstract and introduction, eligibility assessment with exclusion reasons, and final selection of the 62 included studies.</p>
+<p>Following Vásquez et al. (2021) (Figure2), articles were classified by publication year and by three dimensions. Analysis covers analyses and comparisons of the literature on conflict of interest, institutional transparency, decision traceability, and risk assessment in public organizations.</p>
+<p>Figure 2: Conceptual process of the systematic mapping, from the definition of objectives to the construction of the map, adapted from Vásquez et al. (2021). This figure complements Figure 1, which shows the operational flow of corpus selection.</p>
+<p>Figure3: Systematic map of thematic distribution and study typology (January 2021-May 2026; n = 62). Percentages in the left block are computed over the 76 study-type assignments and those in the right block over the 62 studies; because dimensions and attributes are multi-label, counts are not additive across rows or columns.</p>
+<p>Figure4: Distribution of thematic coding occurrences across the 62 included studies (January 2021-May 2026). Multiple coding yields 44 occurrences across four attributes; occurrences are not counts of distinct studies.</p>
+<p>Figure 5: Temporal evolution of publications by database (January 2021-May 2026; the 2026 value covers five months only).</p>
+<p>Figure 6: Distribution of publications by typological dimension and document type (n = 62; dimensions are not mutually exclusive).</p>
+<p>Figure 7: Technologies and support tools identified in the corpus (n = 62; mutually exclusive categories).</p>
+<p>Figure 8: Predominant analysis methodologies in the corpus (n = 62; mutually exclusive categories).</p>
+<p>Figure 9: Design of the proposed research.</p>
+<p>Restricting the corpus to four databases, two languages, and January 2021-May 2026 may have excluded relevant contributions. The language effect appears limited in the screened records (1 of 413 reports), but languages such as Portuguese or Chinese are underrepresented in the databases, and non-indexed national literatures were not covered. The compact search string favors precision over recall: studies using only terms such as lobbying, revolving door, or regulatory capture may not have been retrieved, and the counts describe the literature that explicitly frames its object as conflict of interest. The 2021 lower bound excludes foundational contributions on conflictof-interest theory, corporate-influence typologies, and public-integrity regulation, which remain relevant and are partially incorporated through the reviews, several of which cover longer time spans.A single author classified the corpus and assessed transferability, which may introduce individual bias. The reliability check covered 12 studies, relied on abstracts rather than full texts, and was performed by a member of the research team who also contributed to other stages of the study, so it does not replace independent external coding of the full corpus. Agreement was almost perfect for the technology family, substantial for the methodology family, and high in percentage terms for the RQ4 indicator (91.7%), but lower for study type (κ = 0.21, with 58.3% agreement), mainly because of the boundary between Analysis and Use. Exclusions for scope and transferability were recorded jointly; when the operational definition was applied consistently, four previously included studies did not meet it, indicating that the original transferability judgments were somewhat lenient. The 90.3% reported for RQ4 is a binary indicator rather than a tally of the five gap types, and its kappa could not be estimated because all sampled studies carried the same original code; distinguishing single-from multiple-gap articles is left for future replications.Excluding grey literature (technical reports, government documents, institutional standards) limits the perspective on practical implementation and may underestimate the operational proposals available outside academic circuits. The findings should therefore be read as characteristics of the indexed academic literature and not as evidence about the mechanisms actually implemented by public institutions: the scarcity of relational, traceability, or data-intensive tools in the corpus does not establish their absence from administrative practice. Finally, no formal quality or risk-of-bias appraisal was applied; the design-based grouping of the studies makes the type of evidence explicit but does not grade the rigor of individual studies.</p>
+<p>Table 1: Summary of related review studies.</p>
+<p>Table 5: Inclusion and exclusion criteria.</p>
+<p>Table 6: Sources used for the automated search and articles included in the final selection.</p>
+<p>Table 7: Mutually exclusive profile of study-type combinations (n = 62).</p>
+<p>Table 8: Studies classified as Approach (n = 15), their main contributions, and their RQ2/RQ3 families.</p>
+<p>Table 9: Qualitative characterization of thematic attributes across the included studies.</p>
+<p>Table 14: Type of evidence produced by the included studies (n = 62), grouped by RQ3 methodology family, and scope of the claims each type can support.</p>
+<p>Table 16: Conceptual specification of the dimensions of the proposed MDCI (research agenda; not implemented or validated).</p>
+<p>Table 15: Synthesis of findings by research question.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
