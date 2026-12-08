@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: (no title found in the file)</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+(no title found in the file)
+</p>
+<p class="meta">
+2026-12-08 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Repository Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</li>
+<li>The paper links to a file-sharing service (Google Drive), which is
+not a repository; share data and code in a stable repository such as
+Zenodo.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+<h4 id="file-sharing-services">File-sharing services</h4>
+<p>The paper links to a file-sharing service (Google Drive: <a href="https://docs.google.com/document/d/143tA8XVh7de9MD2GBiKQ3BcMFqeonlqx7EsoIy_olfQ/edit?tab=t.0" class="uri">https://docs.google.com/document/d/143tA8XVh7de9MD2GBiKQ3BcMFqeonlqx7EsoIy_olfQ/edit?tab=t.0</a>).
+Such services are not repositories: files can be changed or deleted at
+any time, they get no DOI, and the link stops working when the account
+is closed. Share data and code in a stable repository such as
+Zenodo.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found no method part, no sample description and no
+statistical results, and at most one sign that the authors collected
+data), so we do not expect an ethics statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 44 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 44 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 44 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>1 Introduction</h3>
+<p>In recent years, the EU&#x27;s legislative bodies have reiterated that a European digital transformation should foster citizen agency and participation in the digital public space, with particular attention to the needs of underrepresented communities (e.g., European Declaration on Digital Rights 2023; Statement on Inclusive and Sustainable AI 2025). In these discussions, civil society organisations are often viewed as critical political stakeholders that can bridge the gap between citizens and decision-makers (Kohler-Koch, 2009). On paper, legal instruments central to Europe&#x27;s digital shift, such as the Digital Services Act (DSA) and the Artificial Intelligence Act (AI Act), encourage civil society organisations (CSOs) to engage in various digital governance issues (Papaevangelou, 2025; Correia de Carvalho &amp; Griffin, 2026). In practice, digital rights organisations criticise existing frameworks for both omitting key elements and providing insufficient institutional support for CSOs to strengthen their effective engagement (EDRI and AI coalition partners, 2024). For example, the final version of the AI Act dropped CSOs&#x27; mandatory involvement in fundamental rights impact assessment. Meanwhile, more recent initiatives, such as the 2025 AI Continent Action Plan and the newly proposed Cloud and AI Development Act (2026), understate the political importance of civil society altogether. This contribution critically examines how the EU&#x27;s digital policy agenda affords civil society political power. It does so by investigating how civil society&#x27;s participation in AI debates is structured. More specifically, this paper argues that, under current regulatory dynamics, the breadth and scope of civil society&#x27;s counterpower are threatened. This diminishing democratic weight stems from two interconnected legislative and political forces. First, as society is increasingly pushed toward datafication and digitalisation, measurable and quantifiable information has become the default political language. Consequently, the visible or legible has been promoted as having greater political force than other forms of knowledge, undermining civil society&#x27;s access to alternative forms of political resistance, participation, and communication. Second, digital laws institutionalise, but do not necessarily strengthen, civil society&#x27;s presence as a participatory, political partner. Even when CSOs are formally included in decision-making structures for the development and implementation of AI, these discussions are more likely to reinforce the state capitalist status quo. Under this logic, tech companies can further solidify society&#x27;s reliance on their technologies and expertise. The result is a reinforcing loop in which more digitisation translates into greater power to the measurable. To reclaim civil society&#x27;s counterpower, this paper explores two countermovements. First, drawing on Édouard Glissant&#x27;s poetics of relation (Glissant, 1990 (Glissant, /2010)), I argue for reappraising opacity to counter the myopic perspective of data-centric politics. Second, inspired by Clare Birchall&#x27;s radical secrecy and research on the Commons (De Angelis, 2003; Terzis, 2023; Verdegem, 2024), I suggest that a political discourse on data and data infrastructures rooted in communal governance and solidarity can strengthen the participatory and communicative dimensions of civil society. By combining both movements, civil society can reclaim its power to decide &quot;the goals and modalities of social production&quot; (De Angelis, 2003). However, it should do so while considering the virtues of opacity so it does not undermine its own counterpower when it must weigh in on processes of datafication.</p>
+<h3>2 Civil Society as a Political Counterpower</h3>
+<p>Following Iris Marion Young, this paper understands civil society as the voluntary associations that emerge from people&#x27;s &quot;everyday lives and activities of communities of interest.&quot; Broadly understood, civil society comprises a heterogeneous collection of organisations. Civil society organisations (CSOs) may be a church community, a sports association, a labour union, a group of video game enthusiasts, digital rights organisations or soup kitchens. The activities civil society engages in differ from those performed by state and economic actors. The state concerns &quot;activities and institutions of legal regulation, enforcement backed by coercion, legislatively mandated coordination and public services, along with the managerial and technical apparatus necessary to carry out these functions effectively.&quot; The economy comprises the provision of goods and services by private enterprises based on market-and profit-oriented logics. Civil society associations are &quot;not organised towards the objectives of making profit and enlarging market shares (Young, 2002b, p. 158)&quot;, but are more concerned with the production of social wealth. Importantly, the grassroots and bottom-up nature of these communal initiatives gives people the awareness of, as well as space and freedom to voice, &quot;experiences and perception [s] that cannot be spoken in prevailing terms of political discourse.&quot; In turn, this knowledge-building process can be harnessed to &quot;expose injustice in state and economic power and make the exercise of power more accountable (Young, 2002a, p. 155).&quot; For example, in the town of Marana, residents rallied together to resist the building of a data centre. Their concerns targeted both the economic project&#x27;s environmental impact and the local government&#x27;s lack of transparency (Wang, 2026).</p>
+<p>Self-organisation and public participation are two aspects of civil society (Young, 2002a). The selforganisation component &quot;refers to the way associations and social movements develop forms of communicative interaction that support identities, expand participatory possibilities, and create networks of solidarity (Young, 2002b, p. 164).&quot; Civil society&#x27;s public dimension captures those associational activities aimed to &quot;influence or reform state or corporate policies and practices (Young, 2002b, p. 164).&quot; According to Young, civil society may therefore also &quot;deepen democracy by multiplying fora and aspects in which people are represented in public discussion, and by activities that make public officials and powerful private actors accountable (Young, 2002b, p. 164).&quot; In the EU&#x27;s civic space, digital rights organisations like EDRI and AccessNow fulfil a public, watchdog role. Campaigns like Reclaim Your Face (against the use of biometric mass surveillance technologies) and Abolish Frontex (dismantling the border-industrial process) are multi-group initiatives that pressure EU legislators to reconsider rolling out technologies at odds with people&#x27;s fundamental rights. In June 2026, 59 civil society organisations signed an open letter to the European Commission against its simplification agenda. It was believed that the &quot;Simpler, Clearer, and Better Enforced EU Rulebook&quot; would be &quot;unacceptable from a democratic perspective, not in line with the EU&#x27;s civil society strategy, and create a hierarchy of stakeholders, as they confer advantages on companies at the expense of the public and the economy as a whole.&quot; 2 Seeing their role in EU policy-making being restricted, CSOs decide to fight back.</p>
+<p>Although civil society is separate from the state and the market, the three interact within the public sphere. In our case, civil society may function as an oppositional force that anchors the economy and state and holds them accountable (Young, 2002b, p. 180). While opposition and accountability characterise a healthy public sphere, state institutions nonetheless have a critical, facilitating role (Young, 2002b, p. 174). More specifically, the state has &quot;unique capacities for coordination, regulation, and administration&quot; that can empower civil society. In this regard, &quot;the general idea of linking civic institutions more directly to state institutions in formal processes of decision-making, representation, and review may help us to conceptualise how strong states can be better used for promoting ends of democracy, justice, and well-being (Young, 2002b, p. 194).&quot; Seen in this light, digital EU law has acknowledged the democratic function of civil society organisations. CSOs are recognised for being &quot;closest to the populations on the ground and thus best placed to know their needs.&quot; 3 Unsurprisingly, CSOs are also positioned as preferred societal stakeholders in legal instruments covering technology&#x27;s impact on democratic and societal values.</p>
+<p>At the same time, State institutions can be scrutinised for how well they incorporate civil society perspectives as a democratic factor. Focusing on civil society&#x27;s presence in the public sphere, we can identify (at least) two questions to assess existing state governance frameworks and their ability to empower civil society to address injustice with political effect. First, we can interrogate the institutional spaces afforded to civil society actors: when and under what conditions are the experiences and opinions of civil society (organisations) heard and seen? Second, as part of the articulation process, what epistemic conditions are imposed onto those experiences and opinions: what type of experiences are heard and seen? Importantly, the latter question concerns not only the knowledge that feeds into the decision-making process, but more generally which forms of knowledge can surface within associational life. Answering these questions lets us assess the constraints and risks civil society organisations face within the political process. Indeed, as Young 2 https://corporateeurope.org/en/2026/06/slide-away-better-regulation-not-progress-towards-it. Social movements do not need to enter the public sphere, however: some organisations offer spaces for those who share interests or affinities, while others provide goods and services, like food, shelter, or therapy, on a not-for-profit basis. Still, dialogue with these organisations must also exist to help communicate the experiences articulated within them. 3 https://international-partnerships.ec.europa.eu/policies/peace-and-governance/civil-society_en notes, &quot;whenever procedures are created to link state and civil society for purposes of policy-making, implementation, or evaluation, these procedures risk becoming another layer of bureaucracy disciplining citizens or insulating them from influencing the process (Young, 2002b, p. 195).&quot;</p>
+<h3>3 The European Digital Transformation: Datafication and Institutionalisation</h3>
+<p>This Section assesses how the regulatory dynamics underlying the EU&#x27;s digital agenda, including its embrace of AI, shape civil society&#x27;s participation and articulation mechanisms. Admittedly, civil society&#x27;s political power does not depend solely on these regulatory dynamics. Opposition takes many forms. Sometimes, opposition strategies are legal, such as strategic lawsuits. At other times, democratic counterpower is exercised through extra-legal means, as in protests. However, the regulatory dynamics shaping the EU&#x27;s digital agenda also affect civil society&#x27;s capacity to mobilise and organise itself both in and before entering the public sphere.</p>
+<p>This paper discusses two dynamics: datafication and institutionalisation. First, in its digital decade plan and associated investment strategies, the EU has affirmed its commitment to a society-wide roll-out of datafication technologies. Following French collective Tiqqun, this choice imposes &quot;cybernetics as a new technology of government (Tiqqun, 2001).&quot; The cybernetic hypothesis &quot;proposes to conceive biological, physical, and social behaviours as something integrally programmed and re-programmable (Tiqqun, 2001, p. 5).&quot; Data controllers collect, structure and parse people&#x27;s information, looking for patterns in their behaviours and environments that they can act upon. Social phenomena like fraud or radicalisation are becoming predictable states, inferred from pre-determined and evolving data points. Second, this paper examines the political conditions under which CSOs can engage with data governance. For this paper, I focus on the legal mandate CSOs have been afforded under the DSA, AI Act and CADA. While civil society&#x27;s participation in political decision-making could potentially counteract the pitfalls of such a cybernetic shift, civil society initiatives face various epistemic and socio-economic constraints within these institutional frameworks that limit the effectiveness of their political engagement. Still, the EU legislator can claim that CSOs are involved. I will first explain how the EU legitimises and envisages a future where datafication reigns supreme (Section 3.1), and its consequences, before engaging with civil society&#x27;s institutional embedding (Section 3.2) within current data laws.</p>
+<h3>3.1 Datafication</h3>
+<h3>3.1.1 EU Policy and the Cybernetic Turn</h3>
+<p>Society&#x27;s datafication is a political project. The digitalisation of public services (State) and businesses (Economy) are identified as two of the Digital Decade&#x27;s four cardinal points, alongside the digital upskilling of citizens and professionals and the creation of secure and sustainable infrastructures. 4 Civil society&#x27;s opponents then become digitised public and market-driven enterprises. The embrace of all things datadriven is also evident in analyses of the legal instruments and strategic communications that shape the EU&#x27;s Digital Acquis, including the AI Act 5 , the DSA 6 , Apply AI 7 and AI Continent Strategies 8 , and, more recently, the Cloud and AI Development Act 9 . The EU&#x27;s digital strategy thus embraces the cybernetic turn (Tiqqun, 2001) or dataism (Dijck, 2014). In essence, the importance policymakers afford to data-and AI-powered technologies reveals a belief that &quot;human behaviour can be objectively and accurately quantified, understood and predicted through data (Dijck, 2014; Haggart &amp; Tusikov, 2023, p. 110).&quot;</p>
+<p>The AI Act embodies dataism on a sectoral and local level. Admittedly, the AI Act does demonstrate some caution. While it claims that &quot;by improving prediction, optimising operations and resource allocation, and personalising digital solutions available for individuals and organisations, the use of AI can provide key competitive advantages to undertakings and support socially and environmentally beneficial outcomes&quot;, it nonetheless concedes that &quot;AI may generate risks and cause harm to public interests and fundamental rights that are protected by Union law.&quot; 10 Despite these warnings, critical social sectors like education, employment, and access to essential private and public services can be, and are currently being, automated, provided providers and deployers create and implement these systems with fundamental rights in mind. 11 And while profiling citizens, which typically entails measuring and scoring them, is sufficient to render automated decision-making high-risk, the epistemic assumptions that undergird &quot;dataism&quot; have faced little pushback. 12 In recent years, the EU&#x27;s promotional rhetoric regarding AI has only gotten stronger. The Apply AI Strategy opens as follows: &quot;Artificial Intelligence (&#x27;AI&#x27;) is advancing at an unprecedented pace with capabilities that promise to reshape entire industries and the public sector.&quot; 13 Businesses too should adapt. On its GenAI4EU landing page, the Commission notes how the initiative &quot;aims to increase the adoption of AI among EU companies, which currently stands at just 13.5%.&quot; 14 The AI Continent Plan claims that AI &quot;has just begun […] helping to tackle some of the most pressing challenges of our times.&quot; 15 In this future, AIdriven technologies may hold even greater political power, moving beyond the local to the societal. Enter digital twins and simulations, which can run &#x27;what-if&#x27; scenarios in virtual environments. Flagship initiatives comprise Destination Earth and the Digital Twin Ocean. Though AI&#x27;s potential to help process and parse massive amounts of scientific data can be argued for, one should remain sceptical when AI models are relied on to simulate human behaviour and characteristics to help decide social and economic policies. In 2023, Wired reported on the UN&#x27;s hiring of CulturePulse. CulturePulse&#x27;s mission was &quot;to understand, analyse, and get insights into implementing policies and communication strategies&quot; in the &quot;Israel-Palestinian&quot; conflict. Though its creators do not claim their tool will solve the &quot;problem&quot;, the ambitions are not modest either: &quot;These models are entire artificial societies, with thousands or millions of simulated adaptive artificially intelligent agents that are networked with each other, and they are designed in a way that is more psychologically realistic and more sociologically realistic (Gilbert, 2023).&quot; Initially modelled to capture the 5 Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance) (hereafter AI Act) 6 Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a Single Market For Digital Services and amending Directive 2000/31/EC (Digital Services Act) (Text with EEA relevance) (hereafter DSA) 7 Communication from the Commission to the European Parliament and the Council: Apply AI Strategy; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025DC0723 8 Communication from the Commission to the European Parliament, the Council, the European Economic and Social Committee and the Committee of the Regions: AI Continent Action Plan; https://eur-lex.europa.eu/legal-content/EN/TXT/?</p>
+<p>uri=celex:52025DC0165 9 Proposal for a Regulation of the European Parliament and of the Council establishing a framework of measures for strengthening Europe&#x27;s Cloud and AI ecosystem (Cloud and AI Development Act) (Hereafter CADA). 10 Recitals 4 and 5 of the AI Act. 11 On the lack of CSO engagement as part of these processes, see Section 3.2.12 Yet, as Section 3.2 hopes to demonstrate, this choice does entail certain risks. 13 Apply AI Strategy, introduction, p. 2.14 Ibid. 15 AI Continent Action Plan, introduction, p. 1.</p>
+<p>socio-econological components of the region, if expanded, the project could potentially indicate to the UN &quot;how the virtual society would react to changes in economic prosperity, heightened security, changing political influences, and a range of other parameters (Gilbert, 2023).&quot; In an earlier project, Culture Pulse tried to &quot;understand what was driving the people of Northern Ireland to engage in violence against their neighbours (Gilbert, 2023).&quot; While the creators -&#x27;to their credit&#x27;? -believe that &quot;the collection of firsthand information&quot;, that is, talk to people, is key to these projects&#x27; success, the overall communication around these projects is both cynical and aggravating. In their Wired interview, co-founder Justin Lane notes how the UN approached Culture Pulse as &quot;There [was] no more low-hanging fruit in that situation (tensions between Palestinians and Israelis)&quot; and that &quot;They (the UN) needed to try something that was new and innovative, something that was really thinking outside of the box yet still really addressing the root issues of the problem.&quot; While I do not want to discard the societal value simulations may produce outright, how about this for a change: why not have Israel respect international law and be held accountable for the apartheid regime it has maintained for decades? These examples show that governments and supranational organisations not only see artificial scenarios as a policy route worth exploring, but worse, as an avenue to explore before taking concrete measures that are known and available. And underlying it all is a belief that complex social processes can be predicted once reduced to measurable, processable data points.</p>
+<p>While automated decision-making systems and simulations represent the &quot;immaterial&quot; dimension of AI, their potential can only materialise if there is sufficient room to store and process data. Hence, when policymakers decide to follow the dataism logic, investments in data centres and compute power must follow. This reasoning is visible in the EU&#x27;s proposal for a framework strengthening Europe&#x27;s cloud and AI ecosystem, the so-called Cloud and AI Development Act (CADA, which proclaims: &quot;by enabling faster innovation, greater efficiency and smarter decision-making, AI contributes to substantial economic, environmental and societal gains and is a fundamental driver of competitiveness.&quot; 16 Should CADA be adopted as it is currently proposed, Cloud and AI Leadership initiatives shall &quot;pursue the general objective of promoting research and innovation activities and achieving large-scale capacity throughout the Union&#x27;s cloud and AI ecosystem.&quot; 17 Unfortunately, the EU&#x27;s logic may be a vicious circle. As governments increase investments in large-scale, material AI infrastructures, they will further incentivise AI uptake to secure a return on investment (and vice versa). In fact, this investment loop is self-ordained. The CADA positions its leadership initiatives as responses to growing demand for AI. 18 Simultaneously, the CADA calls for these initiatives to stimulate and promote cloud and AI technologies in both the public and private sectors. 19 Europe&#x27;s cybernetic or dataist turn catalyses society&#x27;s digital transformation. Increasingly, the everyday (e.g., shopping and travel) and critical services (e.g., essential public and private facilities) are moving online. Importantly, this process of digitisation has become increasingly participatory in the sense that &quot;the optimisation of service delivery involves an increased delegation of tasks from organisations to citizens, users and consumers: the functioning of digital services depends on users installing and updating apps, filling online forms, generating by-product data through transactions, as they go about their daily lives (Marres et al., 2025, p. 4).&quot; Seemingly mundane activities have become &quot;scripted […] into the provision of and access to essential services, and through these, into the coordination of social and public life (Marres et al., 2025, p. 4).&quot; Beyond the data citizens (un)knowingly provide through existing private and public services, people may also be encouraged to freely donate their data to enable novel forms of public and private decisionmaking (Birchall, 2021, p. 12). Beyond enabling mass surveillance and the associated social categorisation of people, society&#x27;s datafication has also introduced and amplified new dependencies. As context-free data has come to represent knowledge, tech companies have positioned themselves as experts across a spectrum of social activities they have little affinity with: in smart environments, Big Tech actors, like Microsoft, suddenly become city planners; digital school platforms, like Canvas, present themselves as pedagogical experts; etc. (Haggart &amp; Tusikov, 2023, p. 127). Within these complex socio-technical ecosystems, public 16 Recital 1 CADA. 17 Article 3, § 1 CADA. 18 Article 3, § 1, (b) CADA. 19 Article 3, § 1, (c) CADA.</p>
+<p>and private institutions may also strategically obscure their own accountability. Technological opacity creates information asymmetries (Marres et al., 2025, p. 15). Code is law, but citizens often do not know the values that shape their digital environments. Similarly, people are typically not informed when the software that underpins it all is altered. Moreover, if people&#x27;s actions, once translated into data, co-mediate their and others&#x27; digital living spheres, those who hold the power to datafy can claim shared responsibility for bad outcomes. The silver lining, Marres and others note, could be that citizens, once they acknowledge their own agency and necessity, will have greater motivation to mobilise themselves collectively and, where needed, publicly contest digital infrastructures (Marres et al., 2025).&quot;</p>
+<h3>3.1.2 The Limits of Data as Representation</h3>
+<p>Even if citizens and communities gain greater political agency, the trend of datafication should be met with caution. More specifically, political choices that support the roll-out of AI risk creating an epistemic barrier that forecloses alternative regulatory imaginaries. In the following, I explore three interconnected dynamics that highlight the limitations and consequences of using data to structure and understand the world. More specifically, datafication is a political project that a) decontextualises social situations and knowledge systems, b) vulnerabilises and exposes people, and c) transforms social and political discourse. The problem is not that data cannot legitimately inform decision-making (they can!), nor that a future of all things automated is immanent. Rather, I am concerned that, even under conditions of increased participation through data, the epistemic logic that dataism presupposes constrains people&#x27;s vocabulary and grammar to the measurable and quantifiable. Moreover, if the world&#x27;s problems become defined through the latter logic, it is bound to miss and omit important sources of information from entering our political imaginaries. Even more so, it makes it more difficult for these alternative ways of knowing to enter political spaces.</p>
+<h3>3.1.2.1 Data Decontextualises</h3>
+<p>It is often assumed that complex social and political problems can a) be easily translated into formalised affairs and b) once framed as such, solved through technological interventions. For example, the AI Act positions fairness metrics and debiasing mechanisms as regulatory strategies to combat discrimination within algorithms. 20 However, those by-design techniques alone cannot address the complex, societal challenge that racism poses (Birhane, 2021). A fairness metric may ensure that an automated hiring system achieves parity between men and women or people of different skin tones. Nevertheless, it does not address the systemic disadvantage women and people of colour may face in the job market. The intervention targets discrimination between people who were successful enough to reach the application stage. It does not target the social and economic conditions underlying histories of disadvantage in the job market. Discrimination in the job market is systemic and stems from various social structures. The fix technological solutions offer is often only partial. An overt reliance on dataism and technosolutionism risks rendering invisible the contextual factors that matter for decision-making and for formulating policy interventions that address the root of the problem.</p>
+<p>The universal language of data obscures knowledges that may be experienced as local, situated and embodied (Haraway, 1988). For example, women and people of colour face micro-aggressions on the job market that cannot be captured or monitored by automated systems. Some knowledge systems do not lend themselves to datafication as easily, nor is their datafication warranted. Or, in an attempt to rationalise or formalise the experiences they represent, we lose depth. In a critique of Generative AI, Dennison notes the strong connection between regional language and locale ecologies: &quot;Because plant species are often regionally specific or ecologically unique, knowledge of these plants becomes equally localised.&quot; He continues, &quot;When 20 Article 10 AI Act details the full scope of data and data governance strategies technology providers must put in place. In addition to making the &quot;relevant&quot; design choices, they should also ensure data is sufficiently representative. However, as discussed below, when representation is sought through data, it gives technology actors a legal ground to collect more data. In other words: people&#x27;s protection against discrimination mandates the imposition of privacyinvasive measures. Moreover, the data that are collected for protective purposes may, at a later stage, be abused for discriminatory purposes.</p>
+<p>a language becomes marginalised, the plant knowledge embedded within it often disappears as well (Dennison, 2025).&quot; In this case, the dominance of English underpinning AI systems comes at the cost of Indigenous knowledge. However, viewing the world through the lens of data may have similar effects. In healthcare, we may come to understand what chronic pain is, but not necessarily what it is like to live with chronic pain. In a similar vein, Manders-Huits notes how profiling simplifies the individual in a manner that lacks &quot;the first-person, self-informative perspective of the individual regarding her (moral) identity, the perspective in which she sees herself in light of her ambitions, motivations, desires, life plan, and so on (Manders-Huits, 2010, p. 52).&quot; Rather than offering contextual understanding, objects, people, and experiences are reduced to enable their control in economic and political terms (Haraway, 1988, p. 592).foot_1</p>
+<h3>3.1.2.2 Data Vulnerabilises and Exposes</h3>
+<p>To some extent, one could attempt to capture situated, local or alternative knowledge through data. Under the right circumstances, datafication efforts can support cultural preservation or digital self-determination. 22According to the United Nations Permanent Forum on Indigenous Issues, many Indigenous languages face extinction, threatening people&#x27;s identity and knowledge systems. 23 In this context, some groups have begun collecting and recording their language and building speech-to-text recognition systems to facilitate transcription (Rainie et al., 2019; Coffey, 2021). These efforts are important and valuable. At the same time, doing so under the belief that data can fully capture cultures&#x27; nuances and context is misguided. Moreover, alternate forms of knowing risk becoming subject to the extractive, surveillant, and vulnerablising logics on which Western data science is built (Gebru &amp; Torres, 2024). We may over-expose vulnerable populations (Young, 1990; Naudts, 2024). For example, when we want to optimise welfare allocation via automated systems but define optimisation as reducing fraud, it affects the type and amount of information we expect potential welfare recipients to provide to governments.</p>
+<p>At the same time, the application of labels and analytical categories on social groups, such as &quot;likely to commit fraud&quot;, may &quot;freeze a subject&#x27;s identity or experience into something imposed, normative, moralised, or misleading (Pandiani et al., 2026).&quot; The labels we use to categorise objects into processable entities impose a particular way of ordering or seeing the world onto them (Crawford, 2021, p. 138). Those categories not only affect how we structure decisions, but also how people view themselves. Drawing from Ian Hacking, Manders-Huits notes how people &quot;implicitly shape their (moral) identities according to the possibilities and constraints offered by available labels, i.e. categories, profiles, attributed identifications (Manders-Huits, 2010, p. 53).&quot; Put differently, labels are co-constitutive, not descriptive. For instance, if a person discovers their government perceives their profile as that of someone more likely to commit welfare fraud, it is not unlikely they will behave differently. They might try to act in ways they believe would decrease suspicion from the government. Alternatively, they might experience their interactions with caseworkers as taking place under an atmosphere of distrust. Likewise, within the binary mindset, it invisibilises, or renders deviant, the experience of trans-and gender-non-conforming persons (Crawford, 2021). In this context, situated knowledges can be positioned against the rationality of dataism: rather than a resource for &quot;objective&quot; knowledge, the object of knowledge is viewed as an actor whose agency cannot be closed off in binaries (Haraway, 1988, p. 592).</p>
+<p>As a political project, society&#x27;s datafication also mandates transparent publics, which negates the political and persuasive force carried by invisibilities, including local, situated, and embodied knowledges.</p>
+<p>Transparency can be imposed, as in extractive surveillance practices, but it can also be promoted. Citizens may be encouraged to donate their data proactively to help inform future policy decisions. Though this proactive incorporation of citizens, some argue, may facilitate the democratisation and contestation of technology (Marres et al., 2025), transparency-centric governance models are a double-edged sword. Yes, transparency may unearth invisibilities that need mending (See also Section 4). At the same time, transparency presupposes the availability of information, excluding from the decision-making process data that is not available or cannot be made available. The latter notion includes the aforementioned local and situated knowledges that are less quantifiable or measurable. However, favouring transparency also affects people&#x27;s ability to participate in political processes. Historical underrepresentation of certain social groups is reflected in legacy data sets, which would give their data less political weight if the latter becomes our default decisional currency. At the same time, certain actors, like political dissidents or sex workers, might not want to share information with governments. These actors, though relevant to a well-functioning democracy, are pushed further to the fringes.</p>
+<h3>3.1.2.3 Data Transforms Social and Political Processes</h3>
+<p>When integrated within our social fabric, datafication has broader transformative effects. Consider how the AI Act legitimises the use of motion recognition. According to the AI Act, these systems have &quot;the purpose of identifying or inferring emotions or intentions of natural persons based on their biometric data.&quot; 24 These emotions and intentions include &quot;happiness, sadness, anger, surprise, disgust, embarrassment, excitement, shame, contempt, satisfaction and amusement.&quot; 25 The monitoring of facial expressions, like a frown or smile, does not constitute emotion recognition unless &quot;used for identifying or inferring emotions.&quot; 26 These technologies have been critiqued as having pseudo-scientific foundations and, consequently, a dubious track record of delivering results (Crawford, 2021; McStay, 2023; Pandiani et al., 2026). While the AI Act bans emotion recognition in the workplace and education, the EU legislator does not question the technology&#x27;s foundations. Instead, this technology can be legitimately used in other vulnerable areas such as law enforcement and border control. Even if we grant tech developers the benefit of the doubt and concede that one day we could measure and quantify emotions, the question remains whether these technologies would support human flourishing and what that would look like (Pandiani et al., 2026). For instance, would we want our emotions commodified and part of smartwatch health-insurance tracking apps? Likewise, if an emotion like happiness can be traced, would it encourage further governance surveillance; could we foresee a future where happiness levels collected via wearables inform government policies?</p>
+<p>In normalising the datafication of our surroundings, non-quantifiable information may moreover lose its political relevance. That does not mean that alternative forms of knowing will be lost to time -though that certainly is a possibility. Oral traditions and situated knowledge may very well survive. Rather, as a nondefault language of seeing the world, the insights these forms of knowledge want to convey may have a harder time being heard and listened to. In their research on civil society engagement, de Carvalho and Griffin observe how the European Commission tends to favour quantitative studies concerning platform harm over qualitative, anecdotal evidence. As the authors rightfully note, &quot;privileging large-scale quantitative studies over other forms of research can obscure particular experiences and local variations (Correia de Carvalho &amp; Griffin, 2026, p. 14).&quot; Qualitative studies and powerful anecdotes also convey affected communities&#x27; experiences. Likewise, known social issues, such as gender-based violence, may lack quantitative evidence due to underreporting, but that does not make their existence less real. This input risks being sidelined by quantifiable logic. Admittedly, &quot;anecdotal stories and personal experiences were still useful to educate the public,&quot; but &quot;such experiences must generally be backed up by quantitative research and/or technical legal arguments&quot; to be taken seriously (Correia de Carvalho &amp; Griffin, 2026, p. 50). Similarly, Papaevangelou found that policymakers largely ignored the qualitative component of people&#x27;s feedback in Commission consultations, such as responses to open-ended questions (Papaevangelou, 2023).</p>
+<p>The political shift toward data has dual consequences. In their attempt to expose injustice, civil groups may anticipate this trend and opt to pre-emptively translate the problems their members face into measurable, quantifiable information. However, in doing so, they simultaneously downrank the persuasive, political force non-quantifiable evidence may have. 24 Recital 18 AI Act. 25 Ibid. 26 Ibid.</p>
+<h3>3.2 The Institutionalisation of Civil Society: Multi-Stakeholderism</h3>
+<p>While viewing policies through data risks obscuring alternative forms of knowledge, one could argue that, if sufficiently empowered, civil society could influence datafication trends, or at least make its voice heard regardless. At first glance, the European Union does appear to recognise civil society as a significant political actor within its Digital Acquis. On closer inspection, CSOs&#x27; influence remains limited: they may participate formally, but not substantively. More specifically, beyond the Commission&#x27;s apparent preference for quantitative evidence, CSOs face socio-economic inequalities that undermine their political clout within the governance mechanisms they are meant to be part of. Additionally, their expertise is insufficiently considered throughout the entire AI pipeline.</p>
+<p>Recognising that regulating digital environments is a complex endeavour, the EU&#x27;s Digital Acquis is characterised by its appeal to multi-stakeholderism (Papaevangelou, 2025). At various intervention points, EU law foresees the input of various societal stakeholders, promising more &quot;democratic and cooperative governance configurations (Papaevangelou, 2025).&quot; Consider two key instruments that shape people&#x27;s digital environments: the AI Act and the DSA. Within the AI Act, civil society, alongside other stakeholders, is identified as a relevant actor in the creation of harmonised standards for high-risk systems 27 ; the design of a code of practice for general-purpose AI 28 , participation in regulatory sandboxes 29 , advising the AI Board and Commission, 30 and aiding in the drawing up of voluntary codes of conduct for AI systems 31 . The DSA affords civil society organisations similar positions. Here, civil society is a partner in drawing up voluntary standards and codes of conduct on recommender systems 32 , systemic risk mitigation 33 , online advertising 34 , and accessibility measures 35 , as well as in drafting crisis protocols for public security or health. 36 Upon closer analysis however, civil society&#x27;s involvement is framed rather narrowly (See also Tables 1 and 2). First, when analysing the law&#x27;s language, we see CSOs framed as following, rather than taking initiative. Second, civil society&#x27;s involvement is often facultative rather than mandatory. Finally, when input is requested, it is often framed restrictively. For instance, Article 45 DSA stipulates that the Commission may invite CSOs to participate in drawing up codes of conduct on risk mitigation measures. The Commission initiates the drafting process. CSOs may be invited to discuss mitigation strategies. However, in doing so, CSOs may be excluded from providing input in the equally important process of risk definition. Likewise, digital rights organisations ECNL, Liberties and European Civic Forum have criticised the AI Act&#x27;s removal of the need to consult affected persons and civil society as part of the impact assessment framework. 37 In the case of platform governance, Siapera and Farries note how &#x27;civil society is caught up in the contradictory position of ensuring that these concerns are articulated so that policymakers and platforms act on them, but in doing so they uphold the main parameters of this model of governance that has delegated to them effectively the role of sustaining digital rights without any resources and without a mechanism for reaching consensus among their diverse positions and interests (Siapera &amp; Farries, 2025).&quot;</p>
+<p>Even worse, unlike the AI Act and DSA, the CADA proposal barely mentions the critical input civil society stakeholders could provide. 38 The CADA foresees (among other things) creating Cloud and AI Leadership Initiatives to boost growth and demand for data centres, cloud capacity, and AI. Underlying the initiatives is a series of &quot;grand challenges,&quot; such as the environmental sustainability of data centres, the building of cloud 27 Article 40 AI Act 28 Article 56 AI act 29 Article 58 AI Act 30 Article 67 AI Act 31 Article 95 AI Act 32 Article 44 DSA 33 Article 45 DSA 34 Article 46 DSA 35 Article 47 DSA 36 Article 48 DSA 37 https://ecnl.org/news/packed-loopholes-why-ai-act-fails-protect-civic-space-and-rule-law 38 Except noting that as part of the CADA&#x27;s draft process, civil society stakeholders were consulted.</p>
+<p>The challenges, however, do not end there. Suppose CSOs do find greater representation in AI governance. Without structural support measures, these organisations would still lack the socio-economic resources to ensure their political equality. In their report on civil society representation in the DSA&#x27;s systemic risk framework, de Carvalho and Griffin identify three types of barriers civil society organisations face: challenges of a) distribution (a lack of material resources, such as human capital or travel budget, to participate in consultations; b) representation (e.g., a lack of access to (in)formal spaces of influence); and c) recognition (e.g., civil society&#x27;s topics of concern do not match the Commission&#x27;s political priorities (Correia de Carvalho &amp; Griffin, 2026). 43 Additionally, digital laws may give the wrong impression that civil society organisations are a homogeneous bloc that can counterbalance the profit-oriented ambitions of tech actors in the EU market. Civil society, however, covers a diverse range of interests, resources, and expertise. The political dialogue is therefore not between profit and the public-rather, between profit and various public interests. Even if civil society organisations were to rally around one ambition (e.g., combat deregulation), doing so might entail prioritising shared needs, which risks flattening the diversity of perspectives found on the margins (Young, 2002b).</p>
+<h3>4 An Alternative Pathway: Opacity and Commons</h3>
+<p>This paper argues that civil society&#x27;s function as a democratic counterpower depends on its ability to participate as political equals in governance frameworks and to voice people&#x27;s opinions and experiences fully. Currently, civil society is constrained in exposing injustice in two ways. First, as governments increasingly promote society&#x27;s datafication through (material) investment and transparency initiatives, it risks promoting the quantifiable as the de facto political language. Second, despite their recognition as important societal stakeholders in governance discussions, CSOs participate under conditions of structural political inequality. Moreover, some findings suggest that, to participate, these organisations must also adopt a political rhetoric adapted to this process of datafication.</p>
+<p>What then is the alternative? This Section argues for a two-level intervention. On the level of articulation, it calls for a reappraisal of the non-quantifiable, including the invisible, within political discourse (Glissant, 1990 (Glissant, /2010;; Haraway, 1988). On the level of participation and inspired by Birchall and authors on the Commons, it seeks refuge in communal governance as an alternative to current multi-stakeholderism (Birchall, 2021; Ostrom, 1990; Terzis, 2023; Verdegem, 2024). Communal governance should be found outside current political structures, as the latter reinforce the political status-quo. Moreover, because datafication itself, once in place, risks undermining civil society&#x27;s counterpower, CSOs should have a role in governance before these decisions are made. Within this communal structure, openness, measurability, and opacity are not antithetical. Instead, opacity itself becomes a commons that must be governed within data structures. 43 The study was based on a qualitative, empirical investigation based on a focus group workshop with 14 civil society actors complemented with 21 semi-structured interviews. 4.1 A Right to Opacity 4.1.1 Against invisibility?</p>
+<p>When we think of opacity and invisibility as notions associated with political agency, we typically see them as signifiers of political inequality and, hence, something we should try to avoid and correct. This reaction is often justified. We rightfully condemn the lack of diversity in AI-related research and industries, as homogeneity creates blind spots. We cannot understand technology&#x27;s social impact without incorporating affected users&#x27; perspectives. AI systems built on unrepresentative data will also deliver biased results.</p>
+<p>As social invisibilities translate to technological invisibilities, a default inference may therefore be that nobody, including disadvantaged and marginalised communities, will be left behind as long as their needs and interests are visible and legible. Visibility signals inclusion; invisibility signals exclusion (Alloa, 2023). Invisibility is, as Bettivia notes, a discursive tool of power (Bettivia, 2019) which can be harnessed alongside multiple dimensions. Applied to datafication, governments and private actors can choose which data best suit their interests and, therefore, which data to make invisible. For example, tech actors benefit from a world where societal issues and their solutions are measurable, as it lets them position themselves as experts in these domains. Once stripped from social context, certain ills, like racism, can also be reframed as technological glitches that can be solved through design interventions (Birhane, 2021). At the same time, the power those who can datafy wield may also leave invisible existing power structures: &quot;whiteness, maleness, heteronormativity, and Eurocentrism are allowed to go unnamed and are implicitly assumed as standard (Bettivia, 2019).&quot; Here, invisibility plays a paradoxical role: algorithms render the experiences of social, cultural, and economic minorities invisible (Naudts, 2024), while those with power and privilege simultaneously hide the power dynamics that reinforce such inequality. People&#x27;s data can be harnessed for extractive purposes. Although one could claim that everyone is vulnerable to surveillance capitalism (Zuboff, 2019; Helberger et al., 2022), historically, the burden that system imposes on society has been disproportionately carried by invisibilised and marginalised groups (Naudts, 2024). Hence, visibility as a policy strategy -especially under the guise of &quot;we need more data&quot; -must be approached with due caution.</p>
+<p>Now, the issues stemming from people&#x27;s underrepresentation within society&#x27;s data infrastructures can be resolved through increased visibility or awareness. With sufficient caution, visibilising strategies, including datafication, need not be vilified. D&#x27;Ignazio and Klein note &quot;the process of converting qualitative experience into data can be empowering, and even has the potential to be healing (D&#x27;Ignazio &amp; F. Klein, 2020, p. 3).&quot;</p>
+<p>In their work on Data Feminism, the authors highlight the &quot;Make the Breast Pump Not Suck&quot; hackathon. This hackathon illustrates the emancipatory power of civil society: &quot;participants [were] sharing stories in a space that was (temporarily) free of the stigma surrounding breastfeeding (D&#x27;Ignazio &amp; F. Klein, 2020, p. 25).&quot; The common experiences and patterns shared could function as data &quot;to demand more from breast pump makers, from workplaces, and from society, to help transform the self-blame that women often experience as a result of difficulties with birth and breastfeeding (D&#x27;Ignazio &amp; F. Klein, 2020, p. 25).&quot; In their account of their hackathon experiences, the authors also highlight how building trust and representative communities is often a work in progress. Their first iteration, for instance, did too little to address the class and race inequities present in maternal care. The second workshop was more successful in this regard, but &quot;it was the result of over a year of relationship building and identity work on the part of the organisers with our community partners (D&#x27;Ignazio &amp; F. Klein, 2020, p. 26).&quot; D&#x27;Ignazio and Klein also recognise the limitations of counting methods, including their inability to capture the full complexity of people&#x27;s intersecting identities. Still, the voluntary, grassroots nature of these events highlighted the political guidance affected communities can provide (D&#x27;Ignazio &amp; F. Klein, 2020, p. 26). In their description, one can see the value of communal governance strategies. Rather than performative and formal, community participation was substantive (Sloane et al., 2022).</p>
+<p>The measurable objectivity dataism offers is not a transcendental vision of limits and responsibilities (Haraway, 1988). If data&#x27;s rational gaze presents the world as something humans can control, the alternative may be a vision in which vegetation, landforms, and animals are recognised as exercising dominion over us (Quijida, 2022). From this perspective, natural minerals may not be approached as resources whose extraction we can maximise within the confines of global sustainability goals, but as what we need to be self-sufficient (Nullmeier &amp; Schramme, 2026). Paola Torres Núñez del Prado, for instance, is an artist and researcher who explores the Khipu&#x27;s transformative power. The Khipu is an Andean knowledge system based on textiles. Knots and ropes represent and store memories. Her work demonstrates the existence and power of non-Western forms of data storage and processing. In its tactility, the Khipu introduces intimacy: &quot;Rubbing, pulling, stretching, caressing and knotting are concepts that go beyond what is commonly used when it comes to the design of human-computer interfaces, for example: by the devices developed by the Technokhipukamayoqs, inspired by the textile instrument, the same discipline, that of design of interfaces, is being reformulated.&quot; 44 If we recognise the situated nature of knowledge, we might better understand the necessity of contestation and (de)construction mechanisms (Haraway, 1988, p. 585). Put differently, we should value people&#x27;s attempts to render the experiences of the subjugated articulable. To understand that the lens imposed by automation is a partial perspective that can -and should-be contrasted with our lived experiences. Such understanding can also be reflected in law; when the Finnish non-discrimination and equality tribunal fined the Svea Ekonomi AB for using statistical credit scoring methods, part of their argument was that &quot;formal and abstract statistical credit data&quot; was favoured over an &quot;individualised assessment of the [applicant&#x27;s] financial standing&quot;.foot_5</p>
+<h3>4.1.2 For Invisibility!</h3>
+<p>While invisibility often serves as an important proxy for structural inequalities, it does not necessarily reflect political acquiescence (Lipari, 2010; Smith et al., 2018). In this regard, prioritising visibility as a default &quot;inclusion&quot; strategy risks undermining invisibility&#x27;s political power. Scholars have identified how individuals and social groups strategically deploy invisibility to escape and resist discriminatory institutionalisations of voice and identity. (Lollar, 2015; Smith et al., 2018; Bettivia, 2019; Alloa, 2023). The Algerian revolution offers a striking example of how (in)visibilities can be harnessed. During the French occupation, women revolutionaries veiled and unveiled themselves strategically to escape French colonial scrutiny (Fanon, 2003; Villegas, 2010), a strategy masterfully translated to the silver screen in Gillo Pontecorvo&#x27;s cinematic coupde-force, The Battle of Algiers. Initially, authorities could not search veiled women. Both unrecognisable and untouchable, the veil could hide arms and messages. As the struggle evolved and earlier strategies stopped working, Algerian women unveiled themselves and dressed in their colonisers&#x27; fashion. Now mistaken for French, they could continue smuggling arms and messages across security posts. In the early 2000s, French anarchist collective Tiqqun embraced the &quot;haze&quot; or &quot;fog&quot; as that which &quot;makes revolt possible&quot;, a disruption mechanic against the &quot;tyranny of transparency&quot;: in a world structured on rendering information legible and processable, disruption should target the dividing line between the visible and invisible, that is, that which makes it difficult to assess what counts as actionable events or information (Tiqqun, 2001, p. 49).</p>
+<p>Glitch feminists explore how the &quot;in-between&quot; within traditional dichotomies, including the virtual and the real, the gender binary, and the (in)visible, may offer &quot;new possibilities of being and becoming manifest&quot; (Russell, 2020). One notable example in Russell&#x27;s Glitch Manifesto is the story of the American artist, American Artist. Though this nom de plume was initially intended to navigate online spaces anonymously, the name change had a more profound impact on the discoverability of Artist&#x27;s art (Russell, 2020, p. 84). Before AI overviews, searching for the generic &quot;American artists&quot; on popular search engines would not surface names like Pollock, Warhol, or Rothko. Instead, they would display Artist&#x27;s works first: &quot;In this way, Artist gently subverts and challenges a canon, with the presence of their name in the company of a mastery recognised by art history, standing as a durational performance that is virally, algorithmically enacted through their avatar, without the artist&#x27;s physical self ever even being present (Russell, 2020, p. 85).&quot; One could frame Artist&#x27;s actions in terms of their strategic (in)visibility. Paradoxically, their online anonymity translates to hypervisibility. These accounts show how political agency can be found beyond what is immediately perceptible.</p>
+<h3>4.1.3 For opacity?</h3>
+<p>In all aforementioned cases, invisibility carries an instrumental political function: it is used as a strategy to expose a particular injustice. Invisibility, however, may also carry a political value in and of itself. Perhaps no author captured this political force as well as Martinican poet and philosopher Édouard Glissant. In the Poetics of Relation, and his essay &quot;For Opacity&quot; in particular, Glissant critiques the logics of transparency that often underpin Western thought. &quot;If we examine the process of &#x27;understanding&#x27; people and ideas from [the latter&#x27;s perspective]&quot;, Glissant notes, &quot;we discover that its basis is this requirement for transparency (Glissant, 1990 (Glissant, /2010, p. 190), p. 190).&quot; Moreover, Glissant observes how the Western approach to transparency functions as a precondition for acceptance. To accept a person or social group as a political Other, we must know who they are, what values they represent. Not knowing renders the Other deviant or suspicious. This relationality toward the Other, Glissant notes, is not only about understanding, but also about comparing people and situations to a dominant norm: &quot;In order to understand and thus accept you, 1 have to measure your solidity with the ideal scale providing me with grounds to make comparisons and, perhaps, judgments (Glissant, 1990 (Glissant, /2010, p. 190), p. 190).&quot;</p>
+<p>Much like datafication, Glissant saw how transparency was used to surface difference from the norm and, through comparison with that norm, squash, rather than embrace, difference. To compare is to categorise. Categorisation, however, seldom aims to differentiate between equals. Instead, categorisation often entails creating moral hierarchies (Viljoen, 2021; Naudts, 2023). This happens when automated profiling techniques depart from a presumption of suspicion: what criteria make up a radical or fraudster? As soon as we divide the world into classes and boxes, everything that does not neatly fit within those schemas appears deviant within the system. The system cannot compute what it cannot recognise, so the unrecognisable must be faulty (Danaher, 2016). Understanding thus mandates reduction (Glissant, 1990 (Glissant, /2010, p. 190), p. 190). Though cryptic (and open to various interpretations), Glissant&#x27;s positioning of opacity as an antidote to transparency has inspired others working on the invasive nature of our datafied State (Birchall, 2021; Sundén, 2024).</p>
+<p>According to Glissant, a right to opacity is the &quot;real foundation of Relation, in freedoms.&quot;</p>
+<p>On the surface, Glissant&#x27;s right to opacity can be interpreted as the right to be free from surveillance. In this regard, the right to opacity could be likened to protective mechanisms in EU privacy and data protection law, including the right not to be subject to automated decision-making, or the proposed rights to disconnect or not be disturbed. However, Glissant&#x27;s writings could be interpreted with greater normative depth. For one, the aforementioned legal provisions do not sufficiently contest datafication outright. In contemporary societies, profiling practices are the default. The ability to live a non-profiled life is too often the exception; it is not given, but must be claimed. If opacity concerns the right not to be reduced, it positions the nonprofiled individual as the natural state. The opaque individual is opaque because they are free from reductive algorithmic classification and abstraction acts. Consequently, the opaque individual is also free from extraction. They remain unknown to others and, if so desired, to themselves. This reflects the dynamic nominalism Manders-Huits warns against: rather than having people co-constituted by profiling practices, they shall not &quot;become cornered in any essence (Glissant, 1990 (Glissant, /2010, p. 192), p. 192).&quot; Though one could read these facets of opacity as reflecting ideal states of informational self-determination, Glissant&#x27;s right to opacity also carries democratic implications. Opacity, he notes, &quot;is the most perennial guarantee of participation and confluence (Glissant, 1990 (Glissant, /2010, p. 191), p. 191).&quot; Bettivia sees the right to opacity as power over opacity: &quot;who can claim opacity, or a sort of invisibility, and whom has it thrust upon them (Bettivia, 2019).&quot;</p>
+<p>In our digital societies, the means of knowledge production, dissemination and application are controlled by those entities, whether private or public, that hold the power to datafy (Naudts, 2024). Under current socio-economic and political conditions, governments and tech actors decide whose data is collected, captured, and abstracted, hollowing out civil society organisations&#x27; position as a counterpower. As noted above, those with power often enter the logics under which they impose datafication. In this context, opacity makes way for radical equality: a person&#x27;s position in the world is not determined by their being known by others; each person is accepted and can participate on their own terms. Birchall notes that &quot;secrecy can open us to the affects, experiences, and transformations that non-positive forms of knowledge (or nonknowledge) can set in motion (Birchall, 2021, p. 173).&quot; The mutual recognition of each other&#x27;s opacity is to be solidarious. Opacity, Glissant concludes, is &quot;the thing that would bring us together forever and make us permanently distinctive. Widespread consent to specific opacities is the most straightforward equivalent of nonbarbarism (Glissant, 1990 (Glissant, /2010, p. 194), p. 194).&quot; Put differently, opacity is the precondition for equal societal recognition and participation. As such, Glissant&#x27;s words affect both the datafication process (we should not reduce) and the governmental process (we should cooperate from relationships of difference).</p>
+<p>Glissant&#x27;s account of opacity captures why communities&#x27; ability to govern their visibility has intrinsic and instrumental political value: by forcing people into logics of transparency and capturability, dataism risks limiting how people can give voice to the experiences and interests shared by their members. The right to opacity affirms people&#x27;s capacity to participate within social relationships with equal dignity, respect and recognition.</p>
+<h3>4.1.4 Translating Opacity and Transparency</h3>
+<p>Transparency and secrecy can facilitate difference. Sharing difference among community members can be a collective consciousness-raising exercise in response to experienced injustice. That freedom to share emerges when participants accept difference. Put differently, members of (oppressed) political groups give expression to the nonbelonging or otherness they share (Birchall, 2021, p. 170). In recognising their social powerlessness, Young believes, a community will see the possibility of acting collectively (Young, 1994, p. 91). At the same time, a well-functioning, inclusive democracy attends to difference, that is, the &quot;social relations that differently position people and condition their experiences, opportunities, and knowledge of the society (Young, 2002b, p. 83).&quot; Allowing these differences to surface can &quot;correct biases derived from the dominance of partial perspective over the definition of problems or their possible solutions (Young, 2002b, p. 83). Datafication, however, encroaches on the political space of difference. First, it forces people into structures that impose visibility. It is a social process that simultaneously exposes and reduces the self, limiting people&#x27;s freedom to be themselves, including their freedom to remain unknown to themselves. Second, it imposes a transcendental language on people that undermines context and difference. Moreover, it risks establishing hierarchies between those who fit and those who do not fit the rules and language of datafication. Data production, Viljoen notes, &quot;produces winners and losers (Viljoen, 2021, p. 583).&quot; In sum, datafication limits people&#x27;s capacity to autonomously govern, both alone and together with others, under what conditions they want to voice and share their experiences and surface injustice. Datafication maximises transparency and obscures opacity.</p>
+<h3>4.2 Commons</h3>
+<p>Both transparency and opacity shape people and their political action, and both are needed to surface injustice. We therefore should not sacrifice one over the other (Birchall, 2021). The final question, then, is: under what governance conditions can opacity and transparency be reconciled, while correcting for the political limitations imposed by the status-quo? In the following Section, the commons is explored as a collective pathway against cybernetic capitalism and the excesses of datafication. Rather than offer a concrete, institutional ruleset, it outlines why thinking in terms of a commons can open up legal imaginaries.</p>
+<h3>4.2.1 The Commons and the Status-Quo</h3>
+<p>In thinking about alternative governance mechanisms, an analysis of and response to the status-quo can be a good point of departure. First, the multi-stakeholder mechanisms of current digital instruments, in both their language and practical implementation, insufficiently support civil society&#x27;s ability to exercise counterpower. Given the EU&#x27;s market-oriented origins and its embrace of &quot;bigger is better&quot; narratives, it appears implausible -though not necessarily impossible -to expect that current legal instruments can be reformed to facilitate civil society&#x27;s effective political engagement. Second, those same instruments that limit civil society&#x27;s counterpower at the institutional level also legitimise and impose on society a logic of datafication and transparency that favours legibility and quantifiability at the expense of opacity. The latter risks limiting civil society&#x27;s capacity to express and voice opinions outside dominant political discourse. Moreover, data-driven automation, and the decisions that underpin it, also affect people&#x27;s substantive freedoms and fundamental rights more directly. In an automated welfare state, opaque systems mediate people&#x27;s social and economic opportunities. Additionally, the material infrastructures that make automation possible, such as data centres and compute, have environmental and social impacts on their surroundings, including water and noise pollution. Society&#x27;s turn toward the cybernetic thus conditions people&#x27;s and communities&#x27; &quot;options for action&quot; in a threefold manner (Young, 2002b, p. 23). Given this social impact, discussions and decisions about when, and under what conditions, datafication is desirable gain normative legitimacy only if civil society&#x27;s diverse interests are sufficiently represented and supported. Under the EU&#x27;s performative endorsements of &quot;inclusive AI&quot;, however, such representation may never emerge as marketoriented objectives currently prevail within its supranational, command-based institutions.</p>
+<p>The commons has long been positioned as a third pathway alongside market-and state-based governance structures (Ducuing, 2025; Ostrom, 1990). Generally speaking, the commons refers to a process of &quot;pooling resources in common and reproducing the communal relations around these productive processes (Broumas, 2017).&quot; This governance over resources is based on the cooperation between and selforganisation of (Ostrom, 1990; Kioupkiolis, 2022; van Maanen et al., 2024; Ducuing, 2025, p. 87) communities who &quot;collectively and sustainably&quot; (van Maanen et al., 2024) decide upon the &quot;goals and modalities of social production (De Angelis, 2003).&quot; Though one could approach the commons as an institutional structure only, it often emerges as a social project against political struggles (De Angelis, 2003, p. 7).&quot; In the abstract, this struggle typically concerns society&#x27;s capitalist drift toward profit-seeking, commodification, and privatisation (Webster, 2026). The commons counterproposes &quot;alternative, noncommodified means to fulfil social needs, e.g., to obtain social wealth and to organise social production (De Angelis, 2003).&quot; Applied to datafication, a commons approach may thus on the one hand acknowledge that data-driven technologies can produce social wealth, but on the other hand recognise that the possibility to create this wealth is endangered when the material resources, infrastructures, software, data, and expertise surrounding them become enclosed and monopolised (Terzis, 2023; Verdegem, 2024; Ducuing, 2025). Importantly, the commons underscores the virtues we associate with civil society. It too promotes a bottomup approach based on &quot;mutual aid, solidarity, and practices of human exchange that are not reduced by market form (De Angelis, 2003).&quot; In fact, the commons often emerges as a social innovation from civil society&#x27;s associational activities (Young, 2002a; De Angelis, 2017).</p>
+<p>Community networks, like the German Freifunk and Catalan Guifi.net, are &quot;IP-based networks that are built, owned, and operated by citizens in a participatory and open manner, are a successful example of digital infrastructure managed as open commons (Baig et al., 2018, p. 868).&quot; Likewise, the Brazilian Banco Palmas initiative offers a community-led alternative to prevailing financial structures. Their banking model was adopted by others to &quot;restructure poor and peripheral local communities (Fare et al., 2013).&quot; 46 Strategies to boost the neighbourhood&#x27;s economy included allocating microcredit to foster local entrepreneurship and community-led financial intermediaries and transactions (Fare et al., 2013, p. 4). At a later stage, a community-based currency was even introduced, which &quot;on the one hand, it strengthens the links between neighbourhood stakeholders and, on the other hand, it mobilises them around a common project.&quot; As a political imaginary, the commons dares to ask what alternative data futures could emerge if people would cooperate with one another as political equals to generate collective, rather than profit-driven, benefits. These other worlds are difficult, but not impossible to imagine.</p>
+<h3>4.2.2 The Commons, Transparency and Opacity</h3>
+<p>By centring the community, the commons positions, more so than the alternatives, from the outset, how sharing experiences may be an integral mechanism for producing social solidarity and collective action in decision-making. Unlike the EU&#x27;s multi-stakeholder mechanisms, collective rather than market-oriented interests can prevail. As a relational endeavour, it encourages participants to think of the whole, rather than one&#x27;s own individuality and interests. Each participant must therefore also be recognised for its difference.</p>
+<p>People and communities represent a social node that &quot;&#x27;knows&#x27; of different ways to do things within its lifeworld (De Angelis, 2003, p. 2).&quot; In this regard, the commons may establish a new type of community between its participants, namely, a community of people who share and recognise each other&#x27;s &quot;nonbelonging and otherness (Birchall, 2021, p. 170).&quot; The commons, thus concludes Birchall, is radical exactly because it forces one &quot;to face otherness (Birchall, 2021, p. 170).&quot; Moreover, in understanding this otherness, transparency can help. More specifically, in public debate, people must share their experiences. Without it, people would not be aware of the particular injustice certain groups face. Still, that sharing may also happen outside formal decision-making structures, as in protests and revolts.</p>
+<p>However, as explained in Section 3, emphasising the political importance of sharing should not come at the cost of opacity. At this point, it is best to distinguish between two levels of community-seeking knowledge.</p>
+<p>On the one hand, people belong to various communities through their associational life. On the other hand, people may come together in a political structure that is based on a shared language of cooperation toward a collective benefit. A commons based on opacity understands that people&#x27;s surroundings and interactions within their associational environments affect what experiences they make (in)visible, when and how. This freedom in interaction helps them define, for themselves and with others, what a collective benefit could look like. Otherwise put, when people come together in associational spaces rooted in relationships of equal dignity, respect, and (shared) difference, they can better identify, articulate, and communicate shared experiences and struggles. People thus find political power in the associational spaces that comprise civil society. In this context, sharing experience, though an act of transparency, remains important for generating the social solidarity and consciousness-raising necessary to mobilise collective action (Young, 1994). That possibility of exploring and communicating difference would be threatened if the end-goal pursued within a commons were full transparency or imposed sharing. A common approach toward datafication rooted in opacity would recognise that datafication undermines &quot;vital opportunities to explore forms of knowledge that do not conform to revelatory logic (Birchall, 2021, p. 173).&quot; Because &quot;secrecy can open us to the affects, experiences, and transformations that nonpositive forms of knowledge (or nonknowledge) can set in motion&quot;, it too must be treated as a &quot;common resource&quot; that must be governed collectively and sustainably (Birchall, 2021, p. 173). To reconcile opacity with transparency, the communal decision-making process should thus carefully consider the &quot;particular shape, place, and role sharing is given in any society (Birchall, 2021, p. 168).&quot; And in digital societies, that sharing is co-constituted by datafication practices.</p>
+<p>In sum, to discuss when, and under what conditions, datafication is necessary and appropriate, we need mechanisms of representation and participation. Interests must be voiced and heard to be considered. At the same time, individuals and communities should have a right to opacity as a precondition for developing and translating accounts of injustice into counterpower. 47 If data infrastructures were commoned, the decision &quot;for which purpose?&quot; cannot entail unbridled datafication. Unbridled datafication would harm the collective in two key ways: by limiting people&#x27;s capacity to define how technologies may create social value, it also constrains their capacity to contest competing visions. In other words, the resulting structure would once again preclude the emergence of narratives that fall outside the prevailing political discourse. At the same time, in an alternative digital future, datafication could still be valued as a collective action mechanism. As D&#x27;Ignazio and Klein conclude: &quot;counting is always complicated, but undertaken deliberately, tailored to specific goals, and with issues of privacy and potential harms always in mind, counting can be used to support accountability-as one method, among many, of working toward a larger goal (D&#x27;Ignazio &amp; F. Klein, 2020, p. 27).&quot;</p>
+<h3>4.2.3 A Commons Approach to Datafication: Examples from Practice</h3>
+<p>One community-led project that reconciled transparency with secrecy was the decentralised, privacypreserving proximity tracing system DP3T. The system was built in such a way that it could detect who had been in proximity with COVID-19 positive individuals without revealing the contact&#x27;s identity or whereabouts (Troncoso et al., 2020).&quot; The system could generate social wealth through data without exposing individuals to surveillance practices. For Terzis, the project &quot;challenges paternalistic assumptions and predictions about individuals&#x27; lack of incentives and capacity to engage in the management of infocomputational resources at a global scale and offers us a valuable precedent to build upon (Terzis, 2023, p. 613).&quot; While community-led, the system depended on collaboration with Google and Apple, whose computational infrastructures were necessary to ensure society-wide uptake (Terzis, 2023). In other words, the promise of producing social wealth in anonymity required citizens to engage with economic, surveillance-capitalist actors. This observation underscores the challenge ahead: while exemplary and praiseworthy as a political project, the commons must go beyond the application level to succeed and target the broader infrastructures in which datafication processes are embedded.</p>
+<p>To illustrate how the limiting aspects of datafication are best addressed at the infrastructural level, and how a commoning approach should therefore also target the latter, consider data centre resistance once again. Across the globe, local communities rally against data centres because of their social and environmental impacts: straining power grids, draining and contaminating water supplies, and generating noise pollution (Taft, 2025). According to McQuillan, this antagonism makes data centres the &quot;Achilles&#x27; heel of the emerging techno-authoritarian order&quot; toward the &quot;de-automatisation of social relations and the disentangling of important decisions from AI&#x27;s reductive outputs (McQuillan, 2026, pp. 311-312).&quot; As the Data Center Working Group rightfully observes, not only do these data centre developments enclose and pollute people&#x27;s land, they also utilise computing power &quot;for products that everyday people do not want, such as data collection, manipulating our viewing and buying habits, targeted advertising, facial recognition, chatbots, and other tools that aim to replace people with grounded expertise (Data Center Working Group).&quot; 48 In this context, the struggle may be not only infrastructural but also global. In 2025, the Guardian reported how the Israeli government stored millions of hours of recorded telephone conversations between Palestinians on Microsoft servers in the Netherlands (Davies &amp; Abraham, 2025). The choice to host and store data that facilitates genocide is infrastructural and precedes the downstream use of those data for automated surveillance purposes. It goes without saying that it also makes Palestinians&#x27; associational life impossible. If the commons encourages us to confront otherness and difference, the latter case illustrates how such questions often have an infrastructural and global dimension.</p>
+<p>On measures that address datafication at the local level, Quinton and Stefani argue that workers and endusers should be able to disconnect from automated systems without adverse effects (Quinton &amp; Stefani, 2026, pp. 55-56). In this context, de-automation measures and non-digital alternatives would recognise that certain communities, such as people facing poverty or non-digital natives, may have a harder time accessing digitised and online networks. On public data availability, Rikap has proposed implementing &quot;statistical 2003, p. 12).&quot; Likewise, a commons should not be conflated with a &quot;common sense&quot; or &quot;consensus&quot; (Berlant, 2016), whose use evokes universality in a manner that renders away or makes suspicious difference as a political force, or believe it can appropriate difference as long as it serves a &quot;common&quot; goal (Young, 2002b; Mouffe, 2002). 48 See the Data Center Site Fight Guide: https://docs.google.com/document/d/143tA8XVh7de9MD2GBiKQ3BcMFqeonlqx7EsoIy_olfQ/edit?tab=t.0.</p>
+<p>sovereignty.&quot; Under this regime, governments would foresee the &quot;legal and political protection of free, public, and state-owned official statistics controlled by national statistical systems comprised of state institutions and users&#x27; consultative bodies (Rikap et al., n.d., p. 7).&quot; Following this paper&#x27;s proposal, a statistical sovereignty initiative could require consultative bodies to reflect on the virtues of opacity to help decide what data are needed, for which social goals, and for how long before they should be deleted.</p>
+<h3>4.2.4 Challenges ahead</h3>
+<p>Institutionally, a commons presupposes people&#x27;s ability to govern as political equals. Even with sufficient political goodwill, efforts to translate the ideal of the commons into the right institutions must consider the challenges historically faced by &quot;direct democracy, horizontality, participation and inclusiveness (De Angelis, 2003).&quot; For one, many people currently lack the socio-economic resources to associate and self-organise. Consequently, many communities identify and articulate their needs or struggles accurately. Second, communities may share struggles but experience them differently. Assuming social groups will share the same interests and worldviews is misguided (Fia &amp; Maanen, 2025). Even if common ground is found on one issue (e.g., we need to abandon Big Tech), disagreement may remain on another (e.g., we should divest from security-related). For instance, in developing and maintaining local cloud infrastructures, choices must be made about rules of conduct and control, as well as transparency and accountability, among others (Baig et al., 2018). Similarly, a public stack approach for smart cities or municipalities will require input from various citizens, social groups, and communities whose interests and needs are differently affected by planned digitisation efforts. As projects scale, &quot;nested&quot; governance strategies may become necessary to deal with issues as they emerge at various layers of the AI-value chain, including the application layer (See also Ostrom, 1990, p. 90). As a third element, cooperative governance strategies must thus find ways to deal with friction. Nevertheless, friction becomes much harder to manage as more groups become involved. Moreover, as projects scale, one can question whether the resulting governance framework is still sufficiently community-led to be called a commons (See also : Fia &amp; Maanen, 2025).</p>
+<p>Following De Angelis, we may envisage society-wide, public infrastructures governed not by a State as we know it today, but instead, by a &quot;community of communities&quot; (De Angelis, 2003, p. 13). The latter would only be possible, however, if it were based on a &quot;horizontal articulation of communities&quot;: &quot;the more real are the abilities and powers of communities to decide for themselves, the more real is the community that emerges out of their articulation (De Angelis, 2003, p. 13).&quot; Suppose we imagine a common public data superstructure, how should we envisage representation? Associations that emerge within civil society could help translate a given community&#x27;s particular interests. Once again, however, even if we assume struggles and experiences are shared, we should not assume people agree on their political solutions. How to then ensure their interests are best represented at the political level? And how to avoid multi-community structures stiffen to replicate the same ills current multi-stakeholder frameworks face (York, 2023, p. 162)? These are tough questions. Yet, as De Angelis observes, just like communities sustain the commons, the commons also sustain communities (De Angelis, 2003, p. 14). In this context, treating secrecy as a valued commons can help ensure that whatever decisions are made, they do not unjustly interfere with people&#x27;s capacity to organise themselves as soon as their viewpoints are insufficiently represented in the &quot;prevailing terms of political discourse (Young, 2002b, p. 155).&quot;</p>
+<p>Finally, the commons risks being approached as a performative endeavour. Community engagement, for example, can be superficial. People can be told they will be listened to, but not be granted any political agency in practice. In 2023, Amsterdam experimented with an algorithmic fraud detection system called Smart Check (Guo &amp; Braun, 2025). To avoid past mistakes, the city implemented several measures to ensure the profiling system was deployed fairly. One key safeguard was the city&#x27;s participation council comprised of &quot;benefits recipients, advocates, and other nongovernmental stakeholders who represent the interests of the people the system was designed to help.&quot; In essence, the participation council represented community interests. In an interview, one council member noted how the Smart Check idea was distrusted from the start and that &quot;everyone [in the council] was against it.&quot; The Council concluded that &quot;Since only around 3% of welfare benefit applications are fraudulent, […] using the algorithm was &#x27;disproportionate.&#x27;&quot; Although the system was ultimately discontinued after in-situ tests showed persistent biases, the Smart-Check case shows how community members can recognise the detrimental effects of datafication, but that such concerns are easily cast aside. In the same report, Smart Check&#x27;s project manager appeared dismissive of the Council&#x27;s intuitions: &quot;There was too much emotion in that group about the whole process of the social benefit system&quot; (Guo &amp; Braun, 2025).</p>
+<p>That said, even where resistance does not achieve its goals, it may still be successful. In Amsterdam&#x27;s case, the participation council&#x27;s input ultimately reduced the number of variables the city wanted to collect and calculate. As for data centre resistance, the US-based organisation Data Centre Watch observed that local opposition blocked or delayed $64 billion of data centre projects between May 2024 and March 2025.</p>
+<p>According to their research, &quot;Q1 2026 marked an unprecedented surge in blocked and delayed projects&quot;: &quot;At least 75 data centre projects worth approximately $130 billion were blocked or delayed in a single quarter -roughly matching the scale of all of 2025 in just three months.&quot; 49 Tech corporations have not stopped building data centres, but opposition is increasing, and the financial damage is not insubstantial either.</p>
+<h3>5 Conclusion</h3>
+<p>A thriving civil society gives communities space to reflect on and collectively articulate experienced injustice. In turn, this collective consciousness can be mobilised politically to hold state and market actors accountable. This paper examined how the EU&#x27;s digital policies affect political power within, and expressed through, civil society&#x27;s associational activities. This paper analysed two reinforcing regulatory trends that risk eroding civil society&#x27;s capacity to voice and express injustice: datafication and institutionalisation. Following the EU&#x27;s embrace of all things digital, data-driven technologies and data have been positioned as the dominant way to structure and understand our world. When we see the world and injustice primarily through a dataist lens, we impose a narrow epistemic frame on them. While data and digitisation initiatives can produce social wealth and help combat injustice, the cybernetic turn risks decontextualising social phenomena, rendering people vulnerable and exposed, and transforming public discourse. Society&#x27;s datafication downranks the political force of non-quantifiable information, situated knowledge, and the invisible. Although the EU&#x27;s Digital Acquis recognises civil society as a public watchdog, it fails to provide communities with the institutional, epistemic, social, and economic support needed to perform this function. Within EU law, civil society has an institutional presence primarily at the application level, rather than at the material and infrastructural level. Civil society&#x27;s power over the AI value chain is unevenly distributed. Moreover, when civil society is afforded a political role, it often takes a back seat to state and market actors. Furthermore, even when civil society organisations have been invited to the table, they often lack the social and economic resources to exercise meaningful counterpower. In sum, civil society&#x27;s means of articulating injustice are constrained, whereas the spaces within which it can do so are limited.</p>
+<p>In response to the challenges civil society faces, this paper calls for a reappraisal of opacity on the one hand and an exploration of communal governance strategies on the other. Drawing on Glissant, we can view opacity as a precondition for political equality and resistance on multiple levels. The right to remain unknown to ourselves and others both affirms and makes room for people&#x27;s right to be different, that is, to be accepted without having to be measured. Within communities, opacity affords secrecy; it lets people autonomously govern, alone and with others, when and how they share and surface injustice. Unchecked datafication interferes with these freedoms. It exposes as much as it imposes a categorising logic that undermines context and difference. Moreover, under current neoliberal conditions, the choices that determine what context, similarities, and differences matter often serve a dominant majority or profit-driven objectives. To break away from this cybernetic tyranny, we could seek refuge in communal governance structures, keeping in mind that people&#x27;s and communities&#x27; political interests are affected by choices and decisions throughout the entire AI value chain. Rather than preclude datafication altogether, we could thus consider commoning the material resources, infrastructures, software, data, and expertise needed for datafication to ensure that a select number of technological and profit-driven actors no longer decide the relationships and conditions shaped and defined by datafication. Instead, datafication projects, where necessary for creating social wealth, could be steered toward realising collective, human-centric, and sustainable interests rooted in mutual aid and solidarity. Such alternative futures are not impossible to imagine or create. Communities have succeeded, but often in the face of resistance, in creating grassroots infrastructures, technologies, or governance standards built on mutual respect, solidarity, and shared struggles. From data centre resistance to community-led language models, these initiatives offer inspiration. However, to ensure that commoning digital infrastructures does not deteriorate into performative multistakeholderism, and to allow participating communities to expose unjust governance practices, governance should preserve opacity. Unrestrained dataism harms communities because it limits people&#x27;s space in defining how technologies may (not) create social value. In turn, this limitation also affects their ability to challenge rival views. Put simply, commoning datafication entails commoning (in)visibilities.</p>
+<p>6 Acknowledgments Part of the research underlying this paper was performed during a research fellowship at the AI Policy Lab, Umeå University (Sweden). This fellowship was supported by the Knut and Alice Wallenberg Foundation. My paper benefited from interactions with colleagues and co-fellows at the AI Policy Lab, including Virginia Dignum, Jason Tucker, Viktoria Movchan, Tatjana Titareva, Tatyana Sarayeva, Petter Ericson, Rachele Carli, Bertilla Fabris, Hajar Salloum, Christopher Schwartz, Evå Marell-Olsson, Leila Methnani, Mattias Brännström, Cezara-Maria Pastrav and Paola Torres Núñez del Prado. I would also like to thank Karin Danielsson, Evelina Liliequist, Onur Kilic and Markus Naarttijärvi for their engagement with my research. I am grateful to Plixavra Vogiatzoglou for her feedback on early drafts. Likewise, my sincere gratitude goes out to the participants of the PLSC-E 2026 conference who commented on my draft, Catherine Jasserand and Tommaso Fia in particular. Finally, this publication was supported by the AI, Media &amp; Democracy Lab -Dutch Research Council Project number: NWA.1332.20.009.</p>
+<p>stacks, and the uptake of public sector AI. 39 The operational objectives these initiatives may pursue therefore range from reducing energy costs 40 to sharing public sector data. 41 These initiatives stand to impact citizens and local communities. Amid rising resistance to (large-scale) data centres, climate activists and local communities find allyship. Moreover, computing infrastructures like data centres, and the choices behind their creation, ultimately affect the critical societal functions AI systems and platforms perform. 42 Given the CADA&#x27;s remit, the lack of explicit references to civil society should therefore be considered as surprising. By barring civil society from participating at the infrastructural level, the choice to embrace AI and datafy remains unquestioned, despite its political ramifications; alternative futures of local and communal governance over AI are precluded. It appears, then, that the AI Act and DSA, with the multi-stakeholder safeguards they envisage, act as the CADA&#x27;s democratic failsafe: ensuring that, at the application level, civil society&#x27;s interests are well represented. As the above analysis demonstrates, that representation is lacking.</p>
+<h3>References</h3>
+<p>Alloa, E. (2023). Invisibility: From Discrimination to Resistance. Critical Horizons, 325-338.</p>
+<p>Baig, R., Freitag, F., &amp; Navarro, L. (2018). Cloudy in guifi.net: Establishing and sustaining a community cloud as open commons. Future Generation Computer Systems, 87, 868-887. https://doi.org/10.1016/j.future.2017.12.017</p>
+<p>Berlant, L. (2016). The commons: Infrastructures for troubling times*. Environment and Planning D: Society and Space, 34(3), 393-419. https://doi.org/10.1177/0263775816645989</p>
+<p>Bettivia, R. S. (2019). Seeing the Unseen: The Politics and Privileges of Invisibility and Opacity in the Digital Archive. Airing the Past: Inquiries into Digital Memories, 3.</p>
+<p>Birchall, C. (2021). Radical secrecy: The ends of transparency in datafied America. University of Minnesota Press.</p>
+<p>Birhane, A. (2021). Algorithmic injustice: A relational ethics approach. Patterns (New York, N.Y.), 2(2), 100205. https://doi.org/10.1016/j.patter.2021.100205</p>
+<p>Birhane, A., Isaac, W., Prabhakaran, V., Díaz, M., Elish, M. C., Gabriel, I., &amp; Mohamed, S. (2022). Power to the People? Opportunities and Challenges for Participatory AI. Equity and Access in Algorithms, Mechanisms, and Optimization, 1-8. https://doi.org/10.1145/3551624.3555290</p>
+<p>Broumas, A. (2017). Social Democratic and Critical Theories of the Intellectual Commons: A Critical Analysis. tripleC: Communication, Capitalism &amp; Critique. Open Access Journal for a Global Sustainable Information Society, 15(1), 100-126. https://doi.org/10.31269/triplec.v15i1.783</p>
+<p>Coffey, D. (2021, April 28). Māori are trying to save their language from Big Tech. Wired. https://www.wired.com/story/maori-language-tech/</p>
+<p>Correia de Carvalho, M., &amp; Griffin, R. (2026). Civil society participation and participatory justice in DSA systemic risk management. Risk Management, 64.</p>
+<p>Crawford, K. (2021). The Atlas of AI. Yale University Press. JSTOR. https://doi.org/10.2307/j.ctv1ghv45t</p>
+<p>Danaher, J. (2016). The Threat of Algocracy: Reality, Resistance and Accommodation. Philosophy and Technology, 29(3), 245-268. https://doi.org/10.1007/s13347-015-0211-1</p>
+<p>Davies, H., &amp; Abraham, Y. (2025, August 6). &#x27;A million calls an hour&#x27;: Israel relying on Microsoft cloud for expansive surveillance of Palestinians. The Guardian. https://www.theguardian.com/world/2025/aug/06/microsoft-israeli-military-palestinian-phone-calls- cloud</p>
+<p>De Angelis, M. (2003). Reflections on alternatives, commons and communities.</p>
+<p>De Angelis, M. (2017). Omnia Sunt Communia: On the Commons and the Transformation to Postcapitalism. https://uel-repository.worktribe.com/output/487276/omnia-sunt-communia-on-the-commons-and-the- transformation-to-postcapitalism</p>
+<p>Dennison, D. V. (2025, November 18). What AI doesn&#x27;t know: We could be creating a global &#x27;knowledge collapse&#x27;. The Guardian. https://www.theguardian.com/news/2025/nov/18/what-ai-doesnt-know-global- knowledge-collapse D&#x27;Ignazio, C., &amp; F. Klein, L. (2020).</p>
+<p>&quot;What Gets Counted Counts&quot;. Data Feminism. https://data- feminism.mitpress.mit.edu/pub/h1w0nbqp/release/3</p>
+<p>Dijck, J. van. (2014). Datafication, dataism and dataveillance: Big Data between scientific paradigm and ideology. Surveillance &amp; Society, 12(2), 197-208. https://doi.org/10.24908/ss.v12i2.4776</p>
+<p>Ducuing, C. (2025). Data commodification and the law: Navigating data markets and data protection. Intersentia.</p>
+<p>Fanon, F. (2003). Algeria Unveiled. In Decolonization. Routledge.</p>
+<p>Fare, M., de Freitas, C., &amp; Meyer, C. (n.d.). Community currencies in Brazilian community development banks: What role in territorial development? The case of Banco Palmas.</p>
+<p>Fare, M., Freitas, C. D., &amp; Meyer, C. (2013). Community currencies in Brazilian community development banks: What role in territorial development? The case of Banco Palmas. Internacional Conference on Social and Complementary Currencies, 2.</p>
+<p>Fia, T., &amp; Maanen, G. van. (2025). Through thick and thin: Data commons, community and the struggle for collective data governance. Technology and Regulation, 2025, 114-136. https://doi.org/10.71265/tk2x3d39</p>
+<p>Gebru, T., &amp; Torres, É. P. (2024). The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence. First Monday. https://doi.org/10.5210/fm.v29i4.13636</p>
+<p>Gilbert. (2023, November 2). The UN Hired an AI Company to Untangle the Israeli-Palestinian Crisis. Wired. https://www.wired.com/story/culturepulse-ai-israeli-palestinian-crisis/</p>
+<p>Glissant, É. (2010). Poetics of Relation. The University of Michigan Press. (Original work published 1990, Gallimard)</p>
+<p>Guo, E., &amp; Braun, J.-C. (2025). Inside Amsterdam&#x27;s high-stakes experiment to create fair welfare AI. MIT Technology Review. https://www.technologyreview.com/2025/06/11/1118233/amsterdam-fair-welfare-ai- discriminatory-algorithms-failure/</p>
+<p>Haggart, B., &amp; Tusikov, N. (2023). The New Knowledge: Information, Data and the Remaking of Global Power.</p>
+<p>Rowman &amp; Littlefield. https://rowman.com/ISBN/9781538160879/The-New-Knowledge-Information- Data-and-the-Remaking-of-Global-Power</p>
+<p>Haraway, D. (1988). Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective. Feminist Studies, 14(3), 575-599. https://doi.org/10.2307/3178066</p>
+<p>Kioupkiolis, A. (2022). Digital commons, the political and social change: Towards an integrated strategy of counter-hegemony furthering the commons. Ephemera, 22(2), 51-82.</p>
+<p>Kohler-Koch, B. (2009). The three worlds of European civil society-What role for civil society for what kind of Europe? Policy and Society, 28(1), 47-57. https://doi.org/10.1016/j.polsoc.2009.02.005</p>
+<p>Lipari, L. (2010). Listening, Thinking, Being. Communication Theory, 20(3), 348-362. https://doi.org/10.1111/j.1468-2885.2010.01366.x</p>
+<p>Lollar, K. (2015). Strategic Invisibility: Resisting the Inhospitable Dwelling Place. Review of Communication, 15(4), 298-315. https://doi.org/10.1080/15358593.2015.1116592</p>
+<p>Manders-Huits, N. (2010). Practical versus moral identities in identity management. Ethics and Information Technology, 12(1), 43-55. https://doi.org/10.1007/s10676-010-9216-8</p>
+<p>Marres, N., Winthereik, B. R., Fuster, G. G., Schneider, T., &amp; Dickel, S. (2025). Infrastructural Participation in Digital Societies: Challenges and Alternatives. Science &amp; Technology Studies. https://doi.org/10.23987/sts.143627</p>
+<p>McQuillan, D. (2026). AI Infrastructures, Total Mobilisation and Decomputing. In A. Mollen, F. Jansen, S. Kannengießer, &amp; J. Velkova (Eds), AI Infrastructures and Sustainability: Expanding Perspectives on Automation, Communication and Media (pp. 301-320). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-09748-4_14</p>
+<p>McStay, A. (2023). Automating Empathy: Decoding Technologies that Gauge Intimate Life. Oxford University Press. https://doi.org/10.1093/oso/9780197615546.001.0001</p>
+<p>Mouffe, C. (2002). Politics and passions: Introduction. https://doi.org/10.1177/019145370202800601</p>
+<p>Naudts. (2023). Fair or Unfair Differentiation? Reconsidering the Concept of Equality for the Regulation of Algorithmically Guided Decision-Making (Doctoral Dissertation).</p>
+<p>Naudts, L. (2024). The Digital Faces of Oppression and Domination: A Relational and Egalitarian Perspective on the Data-driven Society and its Regulation. Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency, FAccT &#x27;24, 701-712. https://doi.org/10.1145/3630106.3658934</p>
+<p>Nullmeier, F., &amp; Schramme, T. (2026). Sufficiency, Sufficientarianism, and Limits in the Context of Ecological Crisis. Ethics, Policy &amp; Environment, 29(3), 285-290. https://doi.org/10.1080/21550085.2026.2703470</p>
+<p>Ostrom, E. (1990). Governing the commons: The evolution of institutions for collective action. Cambridge University Press.</p>
+<p>Pandiani, D. S. M., Streefkerk, E., Naudts, L., &amp; Helm, P. (2026). From Vulnerable Data Subjects to Vulnerabilizing Data Practices: Navigating the Protection Paradox in AI-Based Analyses of Platformized Lives. Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency, 106-128. https://doi.org/10.1145/3805689.3806735</p>
+<p>Papaevangelou, C. (2023). The role of citizens in platform governance: A case study on public consultations regarding online content regulation in the European Union. Global Media and China, 8(1), 39- 56. Papaevangelou, C. (2025). Shared Responsibility, Unequal Power: Mapping the limitations of multi-stakeholderism in EU&#x27;s digital governance (Jbwau_v1). SocArXiv. https://doi.org/10.31235/osf.io/jbwau_v1</p>
+<p>Quijida, J. (2022, November 15). Do Mountains Have Souls? SAPIENS. https://www.sapiens.org/culture/new-animism/</p>
+<p>Quinton, S., &amp; Stefani, J.-B. (2026). Conviviality for Digital Degrowth. Philosophia Scientiæ. Travaux d&#x27;histoire et de Philosophie Des Sciences, (30-2), Article 30-2. https://doi.org/10.4000/16954</p>
+<p>Rainie, S. C., Kukutai, T., Walter, M., Figueroa-Rodríguez, O. L., Walker, J., &amp; Axelsson, P. (2019). Indigenous data sovereignty.</p>
+<p>Rikap, C., Durand, C., Paraná, E., Gerbaudo, P., &amp; Marx, P. (n.d.). A collective proposal by the Democratic and Ecological Digital Sovereignty Coalition.</p>
+<p>Russell, L. (2020). Glitch feminism: A manifesto. Verso.</p>
+<p>Siapera (Eugenia), &amp; Farries (Elizabeth). (2025, March 31). Platform governance and civil society organisations: Tensions between reform and revolution continuum [Info:eu-repo/semantics/article]. Alexander von Humboldt Institute for Internet and Society gGmbH. https://doi.org/10.14763/2025.1.2002</p>
+<p>Sloane, M., Moss, E., Awomolo, O., &amp; Forlano, L. (2022). Participation Is not a Design Fix for Machine Learning. Equity and Access in Algorithms, Mechanisms, and Optimization, 1-6. https://doi.org/10.1145/3551624.3555285</p>
+<p>Smith, W., Higgins, M., Kokkinidis, G., &amp; Parker, M. (2018). Becoming invisible: The ethics and politics of imperceptibility. Culture and Organization, 24(1), 54-73. https://doi.org/10.1080/14759551.2015.1110584</p>
+<p>Sundén, J. (2024). &quot;Digital kink obscurity: A sexual politics beyond visibility and comprehension&quot;. Sexualities, 27(8), 1461-1475. https://doi.org/10.1177/13634607221124401</p>
+<p>Taft, M. (2025, November 14). The Data Center Resistance Has Arrived. Wired. https://www.wired.com/story/the-data-center-resistance-has-arrived/</p>
+<p>Terzis, P. (2023). Building programmable commons. Law, Innovation and Technology, 15(2), 583-616. https://doi.org/10.1080/17579961.2023.2245676</p>
+<p>Tiqqun. (2001). The Cybernetic Hypothesis. https://theanarchistlibrary.org/library/tiqqun-the-cybernetic- hypothesis</p>
+<p>Troncoso, C., Payer, M., Hubaux, J.-P., Salathé, M., Larus, J., Bugnion, E., Lueks, W., Stadler, T., Pyrgelis, A., Antonioli, D., Barman, L., Chatel, S., Paterson, K., Čapkun, S., Basin, D., Beutel, J., Jackson, D., Roeschlin, M., Leu, P., … Pereira, J. (2020). Decentralized Privacy-Preserving Proximity Tracing (arXiv:2005.12273). arXiv. https://doi.org/10.48550/arXiv.2005.12273</p>
+<p>van Maanen, G., Ducuing, C., &amp; Fia, T. (2024). Data commons. Internet Policy Review. https://doi.org/10.14763/2024.2.1748</p>
+<p>Verdegem, P. (2024). Dismantling AI capitalism: The commons as an alternative to the power concentration of Big Tech. AI &amp; SOCIETY, 39(2), 727-737. https://doi.org/10.1007/s00146-022-01437-8</p>
+<p>Viljoen, S. (2021). A Relational Theory of Data Governance. The Yale Law Journal, 82.</p>
+<p>Villegas, F. J. (2010). CHAPTER SEVEN: Strategic In/Visibility and Undocumented Migrants. Counterpoints, 368, 147-170. JSTOR.</p>
+<p>Wang, C. (2026, September 15). They fought against datacenters. Now they are running for local offices. The Guardian. https://www.theguardian.com/us-news/2026/sep/15/datacenters-local-elections</p>
+<p>Webster, F. (2026). Information and Communications Technologies: Luddism Revisited. In Technocities. SAGE Publications Ltd. https://doi.org/10.4135/9781446279991.n4</p>
+<p>York, M. (2023). Love and revolution: A politics for the deep commons.</p>
+<p>Young, I. M. (1990). Justice and the Politics of Difference. Princeton University Press.</p>
+<p>Young, I. M. (1994). Punishment, Treatment, Empowerment: Three Approaches to Policy for Pregnant Addicts. Feminist Studies, 20(1), 33. https://doi.org/10.2307/3178429</p>
+<p>Young, I. M. (2002a). Civil Society and Its Limits. In I. M. Young, Inclusion and Democracy (1st edn, pp. 154-195). Oxford University PressOxford. https://doi.org/10.1093/0198297556.003.0006</p>
+<p>Young, I. M. (2002b). Democracy and Justice. In I. M. Young (Ed.), Inclusion and Democracy (p. 0). Oxford University Press. https://doi.org/10.1093/0198297556.003.0002</p>
+<p>Figure 1The argument in short</p>
+<p>Table 1 Civil Society Representation under the AI ActTable 2 Civil Society Representation under the DSA Commission, providers of VLOPs and VLOSEs, providers of other online platforms or search engines</p>
+<p>https://digital-strategy.ec.europa.eu/en/policies/digital-decade-policy-programme</p>
+<p>In reference to the work of Zoe Sofoulis.</p>
+<p>Though it&#x27;s often not hard to see how these initiatives, even if their origins are grass roots, can be coopted by commercial actors(Birhane et al., 2022).</p>
+<p>https://www.un.org/development/desa/indigenouspeoples/wp-content/uploads/sites/19/2018/04/Indigenous-Languages.pdf</p>
+<p>The Technokhipumancers&#x27;Neokhipukamayoq Manifesto. https://khipumantes.github.io/</p>
+<p>https://algorithmwatch.org/en/finnish-credit-score-ruling-raises-questions-about-discrimination-and-how-toavoid-it/; https://www.yvtltk.fi/app/uploads/sites/5/2026/02/Decision_YVTltk_xx16_2017_Multiple_discrimination_in_th e_assessment_of_creditworthiness2.pdf</p>
+<p>The initiative itself was designed &quot;on the basis of available information in the solidarity networks -without further research -on Grameen Bank&#x27;s activities in Bangladesh.&quot;(Fare et al., n.d., p. 4)</p>
+<p>This also counters De Angelis&#x27; proclamation that the fundamental aspiration of community is to &quot;want the wealth of localized knowledge and localized traditions to be available to all [and to ensure] trans-local human exchanges that enrich us all (Angelis,</p>
+<p>For more numeric details, see the reporting on Data Center Watch. https://www.datacenterwatch.org/q1-2026</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
