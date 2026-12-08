@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: A (Lottery) Ticket to the Middle Class: The
+Changing Structure of Downside Risk Among American College
+Graduates</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+A (Lottery) Ticket to the Middle Class: The Changing Structure of
+Downside Risk Among American College Graduates
+</p>
+<p class="meta">
+2026-12-08 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We found no imprecise <em>p</em> values, <em>p</em>-values of exactly
+zero or impossible <em>p</em> values out of 9 detected.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to analyse an open resource, which needs no ethics
+statement of its own.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Using Current Population Survey, Census, American Community Survey,
+and Longitudinal Employer-Household Dynamics administrative data between
+1950 and 2025, I show a novel social fact regarding the returns to a
+college degree.</p>
+</blockquote>
+<blockquote>
+<p>All samples are weighted with the appropriate individual survey
+weights provided by IPUMS or the NBER.</p>
+</blockquote>
+<blockquote>
+<p>In the 2009 -2024 American Community Survey, I use respondent field
+of study information.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 82 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 82 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 82 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>A college degree is widely viewed as a legitimate, formalized pathway that leads to middle class or more economic attainment. Yet while robust literatures show the economic payoffs to a college degree, few examine the extent to which college educated workers in fact attain middle class economic attainment. Using Current Population Survey, Census, American Community Survey, and Longitudinal Employer-Household Dynamics administrative data between 1950 and 2025, I show a novel social fact regarding the returns to a college degree. After decades of decline, the risk of college graduates falling into the bottom quartile of the earnings distribution has steadily risen for ¼ of a century. Previous theories only partially help explain the nature of this trend. I develop an explanation of structural decoupling. Whereas structural features of returns to education tended to work together to push college workers out of the bottom of the distribution in the 20 th century, structural effects now push in different directions. This paper provides a fundamental distributional dimension of returns to higher education, one which coexists with a rising educational premium and heterogenous returns to education. The findings of this paper reveal a core challenge faced by higher education in the 21 st century.</p>
+<p>A longstanding sociological insight of higher education is the social compact of a college degree&#x27;s economic payoff (Baker 2020; Blanden, Doepke, and Stuhler 2023; Geiger 2019; Hout 2012). The attainment of a college degree is expected to provide an institutionalized pathway to, at minimum, a secure middle-class position. While the college educated have been durably overrepresented in the ranks of top income earners (Autor 2019; Deming 2022; Hoffmann, Lee, and Lemieux 2020), membership among the pinnacle of the economic elite was neither an explicit nor a realistic bargain for higher education&#x27;s broad social legitimacy during the era of mass expansion in the 20 th and 21 st centuries. Instead, college education has been sold on the dual premises of middle-class economic attainment and a stable and secure economic life.</p>
+<p>Decades of research has shown this compact to hold for most of the post war period, and for most college graduates (Hout 2012). During this time, the college earning premium rapidly increased (Autor 2014 (Autor , 2019)), and while college earnings premiums have leveled off in the last decade (Heathcote, Perri, Giovanni L Violante, et al. 2023; Valletta 2018), stabilization occurred at twice the size of the premium that existed in the early 1970s. 1 Studies of economic insecurity and earnings trajectories have routinely documented more stable careers with more beneficial returns along steeper upward slopes following college degree attainment (Cheng 2021; Deming 2025; Liu and Nazareno 2019). And while the analysis of effect heterogeneity and selection into degrees among the college educated largely defines the approach of contemporary sociological stratification research (Brand 2023; Cheng et al. 2021; Xie, Brand, and Jann 2012), the most pessimistic findings show a college degree to have a slight negative payoff for some small subsamples of the college population (Henderson, Polachek, and Wang 2011). And so despite the litany of mean differences among college graduates based on (dis)advantage, opportunity, and preparation, the vast majority of studies find that a college degree pays. The debate largely occurs on the size and system of effect heterogeneity.</p>
+<p>At the same time, recent studies of higher education show it to be a key source of economic inequality (Heathcote, Perri, Giovanni L. Violante, et al. 2023). Labor economists describe educational attainment as responsible for anywhere between 1/3 to ½ of wage inequality, both inequality that occurs across educational attainment levels and inequality occurring within educational strata (Deming 2022; Hoffmann et al. 2020). Indeed, Heathcote et al find that educational attainment was responsible for upwards of ¾ of wage inequality growth since the 1970s (2023). In sociological research on intergenerational mobility, recent studies focusing on selection into higher education have raised more critical questions of the extent to which, or even whether, higher education can break the association between parent and child socioeconomic fortune (Zheng et al. 2026; Zhou 2019). While scholars debate how educational attainment causes inequality or whether it reflects broader stratification processes, few refute the general point that higher education and modern inequality trends are linked.</p>
+<p>If we consider these lines of research alongside one another, a novel question opens.</p>
+<p>Studies of conditional means invariably emphasize absolute earnings differences across education strata and across individuals within higher education by observable characteristics. 2Yet outearning a similar other by some amount based on some observed characteristic set says nothing about where one lands in the overall distribution of earnings. The question naturally arises: does the heterogeneity of conditional means scatter around an overall middle class or more landing spot, or does the variation of returns to a college degree shift some workers into the lower edges of the overall earnings distribution?</p>
+<p>With this refocus, I show that an unappreciated distributional risk has evolved since the early 2000s. In this paper, I demonstrate a social fact that can, and has, largely co-occurred with the overall growing beneficial economic consequences of a college degree. The last 25 years have witnessed an acceleration of college graduates experiencing unambiguously negative relative economic outcomes, disproportionate to the rise of the college educated population. The proportion of college graduates landing in the bottom quartile of the earnings distribution has increased substantially since 2000, outpacing the rate of college degree attainment. These trends occur among men and women, among White and Black workers, among younger and older workers, across fields of study, and across institutions with different typical returns.</p>
+<p>The rise of college workers in the bottom quartile of the earnings distribution presents some puzzles for established sociological theories of higher education and stratification. This transition coexists with a historically protective college earnings premium, the focus of modernization theory. Individual and institutional characteristics do not help explain the rise beginning in the 2000s, which aligns with the findings of negative selection studies. College expansion explains a large proportion of the change, but not through anticipated mechanisms.</p>
+<p>Expansion coincided with an increasingly protective earnings premium, and the rise of bottom quartile earnings occurred across age groups rather than primarily among young workers. And while labor market polarization has monotonically increased in its association with bottom quartile location, resulting in a reversal of association in recent years, the magnitude of this influence is modest.</p>
+<p>The combination of results does not allow for a straightforward mapping to expectations from four theoretical explanations used to motivate the current study. Yet neither do results necessarily challenge theoretical expectations, as many of the mechanisms suggested are found to occur in ways that are largely inconsequential for the rising downside risk observed. I propose that the totality of results can be understood through a concept of structural decoupling. The 20 th century was largely a time when one could reasonably infer movements of distributional trends from changes to the college premium. And this was a period where expansion, location, and shape effects were all either inconsequential or moved in the same direction. However, the 21 st century has proven to be a period where knowledge of college premiums and effect heterogeneity do not necessarily yield knowledge of distributional effects. And the 21 st century has witnessed expansion, location, and shape effects to row against one another in their influence on the risk of bottom quartile economic location. Thus, the structural features that affect the distributional location of college workers, once coupled together ennabling a tidy understanding of general upward economic attainment, have decoupled, resulting in rising economic risk and uncertainty.</p>
+<p>The current paper illustrates a profound shift in the logic of higher education&#x27;s link to economic attainment, one on the scale of the earnings premium and effect heterogeneity. Rising earnings premiums no longer shift the promise of education&#x27;s middle class payoff ever forward.</p>
+<p>In fact, other structural forces have crossed thresholds so that now college graduates face rising downside risk in the face of rising earnings premiums. Given the broad social and political legitimation that middle class economic attainment provided to higher education, these shifts represent a profound challenge for higher education institutions.</p>
+<h3>The Last Surviving Institutional Pipeline</h3>
+<p>Policymakers, stratification scholars, and the public generally understand a college degree to be a legitimate, formalized pathway that can be reasonably expected to lead to middle class or more economic attainment (Autor 2014; Deming 2022; Geiger 2019; Hout 2012; van de Werfhorst and Solga 2023). During the rise of higher education in the mid-20 th century, when a college degree transitioned from a mechanism of elite reproduction to mass educational attainment, educational credentials became &quot;the chief, and rapidly becoming the sole, legitimate factor on which to base social hierarchy&quot; (Baker 2020). Mass higher education was never able to guarantee entry into elite society, but it was widely understood to be a formalized system of training that could connect graduates to the newly developing complex system of white collar, administrative, professional, and managerial work that came to define the middle and upper portions of the postwar American economy (Geiger 2019; Jackson 2025; Lenski 1984).</p>
+<p>Other institutionalized systems of socioeconomic attainment decayed and atrophied during higher education&#x27;s ascent. Alternative pathways to the middle class once available to young Americans, such as apprenticeships, the family enterprise, internal job markets in large corporations (Davis 2016; Weil 2015), or union membership (Rosenfeld 2014; Stepan-Norris and Kerrissey 2023), shrunk through neglect and de-legitimation (Geiger 2019). The primacy of formal educational credentialing to regulate access to white collar and professional occupations often co-occurred with the explicit goals, actions, and outcomes of foreclosing the legitimacy of these other, often non-credentialed, pathways (Baker 2020; Lenski 1984). By the end of the 20 th century and the beginning of the 21st, higher education stood alone as the politically and culturally legitimized institutionalized route to achieve stable and secure middle class employment. And higher education delivered results. College has been wildly successful at living up to the promise of boosting the earnings of graduates (Hout 2012). The college wage premium increased rapidly from the 1950s through the 2010s, doubling from about 0.30 to about 0.60 log points from the 1980s to the early 2010s (Autor 2014; Torche 2023; Valletta 2018). From the 2010s onward, the college wage premium has stalled, but it did so at a historically highwater mark (Bengali, Valletta, and Zhao 2025). Education economists have thoroughly vetted the college wage premium across a variety of quasi-experimental conditions, settling on the claim that higher education indeed has a causal effect on earnings, above and beyond any potential signaling, background, or cultural capital mechanism that might explain away the earnings premium (Deming 2022; Londoño-Vélez et al. 2023; Mountjoy 2024; Smith, Goodman, and Hurwitz 2025). Indeed, recent studies of lifetime earnings by education strata show that those with a college degree earn an additional million dollars during their careers compared to similar workers without a degree (Kim, Tamborini, and Sakamoto 2015a; Miller 1960; Parolin and VanHeuvelen 2023; Tamborini, Kim, and Sakamoto 2015), a sum that easily outpaces the costs and debts associated with college admission.</p>
+<p>In fact, the college earnings premium is so well established that sociological research rarely questions it. Rather, the vast majority of research takes the college premium as an understood social fact and then injects question of heterogeneity, organized around the question of, &quot;for whom?&quot; Most sociological research on returns to higher education focus on effect heterogeneity and unequal returns surrounding the overall college earnings premium (Brand 2023; Cheng et al. 2021; Xie et al. 2012; Zhou 2019). Previous studies examine the role of institutional features, field of study, background characteristics, preparedness, and selection (Ciocca 2023; Kim, Tamborini, and Sakamoto 2015b; Kirkeboen, Leuven, and Mogstad 2016; Quadlin 2017a; Quadlin, Cohen, and VanHeuvelen 2021; Torche 2023). In general, while some spaces of college attainment have very low or negligible premiums, the variation found tends to be that of magnitude, not of presence or direction.</p>
+<h3>Conditional means don&#x27;t speak to relative positions</h3>
+<p>Although stratification and education research tends to find a system of positive associations in effect heterogeneity studies, these studies ultimately speak to issues of the absolute earnings returns associated with a college degree. They do not speak to the legitimating promise of higher education: that a college degree will connect graduates to at least a middle class economic position.</p>
+<p>While counterintuitive, studies of effect heterogeneity cannot speak to the relative positioning of college graduates in the overall earnings distribution (Handcock and Morris 1999; Jann 2021). To motivate this claim, consider the examples of two institutional features of the US labor markets: union membership and the attainment of an advanced degree. A similar proportion of the workforce has each, 11% and 15%, respectively. Each has a positive earnings premium. Studies of effect heterogeneity of each show a system of null to varying positive associations. Yet unions tend to reduce inequality, and advanced degrees tend to increase inequality (Firpo, Fortin, and Lemieux 2018; Western 2002). These contrasting effects are for two reasons. First, the greatest wage boosting effects for union members occurs among those at and just below median pay levels, with little influence on earnings of the highest earners (Rosenfeld 2019; VanHeuvelen 2023). A post-graduate degree, in contrast, does little at low end of the earnings distribution, but has extraordinarily large consequences for the highest earners (Firpo et al. 2018; Posselt and Grodsky 2017). Second, union members are most concentrated between the 50 th and 80 th earning percentiles, and few top earners are union members. Advanced degree holders, in contrast, are disproportionately concentrated above the 80 th earnings percentile. That is, union membership tends to locate workers into the middle of the earnings distribution, while advanced degrees tend to separate top earners further from the middle. Simply put, knowledge of earnings premiums do not necessarily provide knowledge of inequality effects.</p>
+<p>The conceptualization of absolute earnings advantages being distinct from relative position has recently gained traction in mobility studies. Bloome and Opacic highlighted a similar point; absolute mobility (the percent of children outearning parents) can mask important trends in relative mobility (the correlation of relative rank between parent and child) (2024), resulting in divergent conclusions about the state of fairness in intergenerational mobility trends.</p>
+<p>And of course, classic stratification theorists used the contrast of absolute and relative earnings locations to explain economic legitimation. Lenski described the tradeoff of absolute and relative economic gains among the economic elite in early and mid 20 th century (1984).</p>
+<p>Yet the responsibility of providing mass society middle class access brings new complications for higher education&#x27;s role in the labor market, a point that sociologists of education have highlighted across a number of histories of higher education (Baker 2020; Geiger 2019). Although society can, and has, become more prosperous with real increases in material wellbeing over time (Rosling, Rosling, and Rönnlund 2018), a substantial part of one&#x27;s economic location and self-perception is relational within one&#x27;s current society (Frank and Cook 2010).</p>
+<p>Indeed, many studies of wellbeing suggest that relational income comparisons are consequential for happiness, in contrast to absolute income levels (Alderson and Katz-Gerro 2016). Similarly, debates over poverty definitions pit those who conceive of poverty as rooted in one&#x27;s relational position to the typical in society (Brady 2019 (Brady , 2023) ) versus those who anchor absolute consumption bundles to some mid-20 th century level (Burkhauser et al. 2024; Meyer and Sullivan 2023). And studies of the takeoff of top corporate executive pay emphasize the importance of intragroup comparisons to justify and motivate leapfrogging pay (DiPrete, Eirich, and Pittinsky 2010). Material prosperity can increase, today&#x27;s college graduates might outearn graduates from several decades ago. Yet the relative postioning of a college graduate in the contemporary, total earnings distribution remains a key property of one&#x27;s economic position.</p>
+<p>Recent studies have raised questions about the capability for a college degree to provide a floor for graduates. For example, a recent Burning Glass report documented a rising rate of moderate and severe unemployment for college graduates (Hanson et al. 2024). Rothstein similarly documented the declining employment rates of college graduates following the Dot Com economic crash of the early 2000s (Rothstein 2023). Scheiber describes the qualitative experience of many low paid college educated workers who instead turned to labor organizing to achieve higher pay (Scheiber 2026), which necessarily requires some college workers to end up on the low end of the earnings distribution. And Ayala-Hurtado shows qualitative evidence of the self-understanding of precariously employed college graduates in the United States and Spain (Ayala-Hurtado 2025).</p>
+<h3>Theoretical Expectations</h3>
+<p>How would education-based economic attainment translate into changing distributional locations? In the following sections, I draw from major theoretical strands of education stratification research to develop distributional expectations.</p>
+<h3>Modernization</h3>
+<p>Our first expectation is developed from modernization theories (Blau and Duncan 1967; van de Werfhorst and Solga 2023). These optimistic theories consider heterogeneous returns to be a function of heterogenous skills, traits, and capabilities in response to labor market demand (Goldin and Katz 2008). This perspective emphasizes a few key principles. First, whatever restrictions that constrained the benefits of college to a select few have weakened and opened in recent decades, allowing for the benefits of college attainment to be achieved by a broader segment of the population (Marks 2013). Second, this perspective focuses on skills, capabilities, and development. College returns reflect the heterogeneity of skills and efforts developed in college, as well as the heterogeneity of educational capabilities brought in (Araki 2020; Autor 2019; Deming and Noray 2020). Third, these skills and efforts are rewarded in relation to the economic demands of the labor market, which are frequently driven by technological innovation and subsequent shifts in demand for workers with appropriate human capital (Autor 2014; Beaudry, Green, and Sand n.d.; Goldin and Katz 2008). 3 We might take the more optimistic account from this theory and consider heterogeneous returns to scatter around students with more or less relevant human capital development and capabilities, but with real human capital and capabilities brought into the labor market. The major source of heterogeneity would be top skilled graduates maximizing their returns in the labor market, with heterogeneity in skill development and background distributed around this overall advantage. As higher education opened and became more accessible to students, it is likely that more students with realized or potential capabilities entered into higher education. 3 During the era of educational expansion technological change has primarily driven demand for workers with high levels of human capital. Some of this demand growth is due to the technology itself, some is due to policies that privilege more educated workers, and some is due to class-based interests in the implementation of technology. There is no historical necessity for this form of demand to continue into the future.</p>
+<p>And it is highly unlikely that college expansion has done other than shift the gap in human capital and capabilities between college and noncollege workers further apart.</p>
+<p>Expectation 1: College Graduates are distributed primarily around top earnings deciles.</p>
+<p>College expansion results in greater concentration in top earnings deciles, without expansion of those in the bottom quartile.</p>
+<h3>Negative Selection</h3>
+<p>One of the most important lines of research on heterogeneous returns is negative selection (Brand 2023; Cheng et al. 2021; Xie et al. 2012). That is, lower propensity college students, or marginalized students, and students with lower odds of attending and completing higher education, tend to disproportionately gain economically from a college degree. Studies of negative selection are perhaps the most prominent extension beyond modernization theories, which challenge modernization theories by noting the lingering and new forms of importance of power differentials and differential treatment. While negative selection findings have been highly effective at challenging pessimistic expectations for the expansion of college in terms of overall earnings benefits, they leave open a set of contrasting possibilities for distributional changes.</p>
+<p>Negative selection would predict two changes depending on the magnitude of the uneven payoff in relation to the starting location of more marginal students. To begin, if the primary benefit of negative selection occurs in the distinctly high payoff, these findings would suggest a compression of college graduates in the earnings distribution. Highly paid college graduates simply end up in top percentiles of the earnings distribution, and any additional payoff does not move one in the relative ranking. But more marginal students who might otherwise be in lower earnings distributional placements would be pulled up closer to higher earning counterparts. In this way, there would be less inequality among college graduates clustered at top locations, without expansion in the bottom quartile.</p>
+<p>However, the compression effect depends critically on the comparison location of similar noncollege workers in the earnings distribution. Perhaps more marginal college graduates earn substantially more than similar noncollege workers. But, if those similar others are in very low earnings locations, such as the 10 th percentile, a very large college premium might do little to pull low propensity or marginalized students up towards other highly paid college graduates.</p>
+<p>What&#x27;s more, if similar marginalized and low propensity noncollege workers are moving down the earnings distribution, such relative position might overtake whatever college benefits can bring. Thus, negative selection might, counterintuitively, imply growing dispersion of college graduates, driven primarily by the expansion of college attainment to those who are more at risk and historically marginalized.</p>
+<p>Expectation 2a: Negative selection results in compression around top earnings deciles, driven by marginal students increasingly concentrated in top deciles. Expectation 2b: Negative selection results in a larger share of college graduates in lower earning deciles, driven by more marginal students in lower deciles.</p>
+<h3>Positional Goods</h3>
+<p>Some work conceptualizes education as a positional good (Bills 2003; Spence 1978). To be highly educated means to have more education than others. Highly educated can mean a high school degree in one historical era and a college degree in another. And so, education presents incoming young people a continually escalating and shifting arms race, in which supposed concrete anchors of achievement shift in their relative worth. Such positional implications often intersect with the critical theories discussed above. For example, effectively maintained inequality theory argues that those from higher socioeconomic origins often find opportunities to exploit within otherwise similar higher educational strata, resulting in greater economic opportunity and advantage. Canonical stratification research conceptualized a queueing model, whereby workers sorted from higher to lower status and paying jobs, assuming a relatively continuous distribution in the occupation structure (Horowitz 2018; Reskin and Roos 1990; Smith 1986; Thurow 1975). A positional approach would anticipate a gradational downward shift of college workers in the earning distribution as college education expands (Horowitz 2018).</p>
+<p>Critically, such queueing would presumably be driven by recent college entrants. College education has been shown to associate with rapid upward economic attainment during the life course. Thus, if distributional processes are mostly driven by positional mechanisms, we would expect younger workers to be gradationally moved down the earnings distribution as college attainment expands at a much greater rate than older workers.</p>
+<h3>Expectation 3a: College expansion is associated with college educated workers&#x27; sequential stepping down the earnings distribution.</h3>
+<p>Another focus of positional accounts is the influence of supply of college graduates on earnings premiums. Insofar as rising college expansion creates a Bachelor&#x27;s degree as a de facto norm or expectation for most white collar work, attainment of a Bachelor&#x27;s degree may degrade in its ability to provide an earnings premium (Araki and Kariya 2022). We would expect that the expansion of higher education would operate through a declining protection of earnings premium, shifting more workers into lower economic positions.</p>
+<h3>Expectation 3b: College expansion corresponds with declining protection of college earnings premiums keeping workers out of the bottom quartile.</h3>
+<h3>Labor Market Polarization</h3>
+<p>The expectations above are developed in relation to features of higher education specifically shaping the location of graduates in the earnings distribution. Alternatively, the labor market may be more consequential in locating graduates in the earnings distribution. One of the most wellestablished and consequential trends in the economy has been the polarization of the market, with the growth of lower earning and higher earnings jobs, and the middle hollowing out (Autor 2019; Cheng, Levine, and Martin-Caughey 2025; Dwyer and Wright 2019; Howell and Kalleberg 2019; VanHeuvelen and Copas 2019).</p>
+<p>In the early years of college expansion, education made markets (Baker 2020; Geiger 2019). Historians document that demand for college credentialed workers expanded in response to the growing supply of graduates. Employers restructured job requirements to absorb collegeeducated workers, as opposed to either education responding to pre-existing labor market demand or college workers downgrading their occupational attainment (Geiger 2019). Such labor market responsiveness was critical for establishing the labor market foundation of the mid-20 th century ascent of higher education. Yet in recent decades, the causal arrow has largely reversed.</p>
+<p>Higher education institutions largely take on the logic of the market (Berman 2011; Eaton 2022; Eaton et al. 2016), and graduates increasingly change their education to develop skills, signals, and connections to attain existing sets of labor market positions (Quadlin 2017b (Quadlin , 2020)).</p>
+<p>The labor market now shapes the distributional outcomes of college workers. Economists have highlighted the fundamental interconnection between higher education expansion and inequality. Labor economists describe educational attainment as responsible for anywhere between 1/3 to ½ of wage inequality, both inequality that occurs across educational attainment levels and inequality occurring within educational strata (Deming 2022; Hoffmann et al. 2020). Indeed, Heathcote et al find that educational attainment was responsible for upwards of ¾ of wage inequality growth since the 1970s (2023). Qualitatively, recent studies by Moss Pech (2025) And Streib (2023) show college graduates struggling to find existing slots of employment that have set pay and expectations, rather than employers re-crafting work to conform to the skill, capacities, and expectations of college graduates.</p>
+<p>Given that polarization is the shape of the process of modern inequality change, we might expect to see educational expansion feeding into polarization. Additionally, several studies from economics show that polarization helps explain the slowdown of the college wage premium, as the growth of lower earning work and the slow increase of college graduates into lower earning work slowed down the overall returns to college (Bengali et al. 2025; Valletta 2018). If the middle hollows out, those college graduates who unsuccessfully attain high pay might not slide down gradationally but fall to lower earnings levels.</p>
+<p>Expectation 4: College worker distributions follow labor market polarization: a growing share of college workers in top and bottom earnings deciles.</p>
+<p>Of note, the history of higher education&#x27;s economic compact and the theories discussed above suggest a coupling of structural factors during the early era of rising educational attainment and rising college premiums. In an era where educational expansion had robust federal support, where expansion had yet to produce a tipping point in which full middle class attainment could be reasonably expected, and in which the labor market both responded to higher education&#x27;s labor market expansion and had a multifaceted institutionalized system to keep polarization relatively low, one could reasonably consider a rising college premium and a greater shifting of workers into middle class or more attainment to operate in tandem.</p>
+<p>Yet there was no inherent reason why these structural features need move together. Indeed, education scholars have highlighted the many dimensions of fragmentation, risk, and discordance that have arisen in recent decades. Higher education lost centralized federal support and broader public trust. Costs shifted to individuals and markets demanded that students respond to market forces. This market meeting graduates was increasingly polarized and with fewer systems of institutional and organizational protection. System fragmentation produced wide institutional contexts with more or less support and connection to good jobs. And expansion marched forward, potentially straining the capacity for college degree holders to attain middle class economic positions en masse.</p>
+<p>It is highly unlikely that the structural forces identified in the theoretical mechanisms discussed above held together in an era of fragmentation and growing market logic. If the historical trends occurred as historians of higher education document, we should anticipate a process of decoupling of individual characteristics, college premiums, expansion, and polarization, along some timing and to some degree. And we should expect a misalignment of college premiums and distributional locations in an era of fragmentation, risk, and uncertainty.</p>
+<h3>Data</h3>
+<p>I use five main sources to account for distributional changes in the returns to a college degree. The sample construction used in this paper follows that of typical studies of wage earners and is applied across ASEC, MORG, Census, and ACS datasets.foot_4 I restrict samples to those employed, between ages 18 and 64, not self-employed, 6 and with a positive amount of earnings.</p>
+<p>All samples are weighted with the appropriate individual survey weights provided by IPUMS or the NBER.</p>
+<p>The PSEO sampling frame has a stringent criteria to be included in the employment and earnings data. Data come from those with a minimum of annual earnings equivalent to 35 hours per week, 50 weeks per year, at the federal minimum wage or above. Respondents must be employed for three quarters in the year to be included. Counts ultimately include earnings percentiles that are representative for 29,500,664 employed person-years between 2003 and 2022.</p>
+<p>Employment attachment by age and education merit special consideration.</p>
+<p>Nonemployment over 55 varies substantially by educational attainment, with this gap growing over time. Given that earnings tend to decline near retirement age, findings might partially reflect employment rates in older adulthood. I therefore examined results in three ways: (1) using all 18-64 ages (2) using prime-aged years 25-54 and (3) using prime-aged years for college graduates in reference to all workers aged 18-64, regardless of college attainment or not. Sample 3 provides the most conservative estimates, as it situates prime-aged college graduates against lower earning young low-educated adults and older adults who typically have around 4% lower earnings levels after age 54 relative to college graduates aged 50-54. However, no alternative conclusions were drawn across the three samples. I therefore present results using sample 1, as it provides the greatest breadth of potential workers and is straightforward in its conceptualization of college versus noncollege.</p>
+<p>Earnings are handled in in similar ways across datasets. Respondents with zero earnings are excluded from samples. Top coding is not consequential to this project, as the focus is on the bottom quartile. Yet to align with previous studies for descriptive results, I impute top-coded values using a Pareto distribution. In the CPS MORG, earnings are bottom-coded at the equivalent of half of the federal year-specific minimum wage value. In the CPS ASEC, Census, and ACS datasets, because earnings are computed from annual income, I do not bottom code low values, as they may reflect either low hourly wages or low weekly hours of work. Because bottom coding only applies to a small fraction of earners, decisions are not consequential for results. All earnings values are adjusted to 2025 levels using the personal consumption expenditure index from the Bureau of Economic Analysis. All inflation-adjusted values are then logged.</p>
+<p>The PSEO includes information on the 25 th , 50 th , and 75 th income percentiles of graduates, by institution, by degree level, by cohort, by years from graduation. I assume a log normal distribution of annual earnings and use the 25 th , 50 th , and 75 th percentiles to reconstruct the distributional shape of earnings for each higher education institution, at each 1, 5, and 10 years following graduation, for each cohort. I match each of these distributions to a specific year and then compute the proportion of PSEO workers below the year-specific aggregate 25 th earnings percentile measured using annual earnings from all 18-64 year olds from the CPS ASEC. I then compute the fraction of workers below the aggregate 25 th percentile using a cumulative density function. The result is a panel of higher education-specific proportions of workers in the bottom of the earnings distribution at various stages in their early careers.</p>
+<p>The primary treatment is having a Bachelor&#x27;s degree or more. I follow the coding scheme proposed by Furey to account for the coding change to the CPS coding change in 1992 (Furey 2021). Those with 16 years of education through 1991 are coded as having a Bachelor&#x27;s degree, and from 1992 onward provide information on whether they have a Bachelor&#x27;s degree or more directly. Those with an Associate&#x27;s degree are treated as not having a Bachelor&#x27;s degree to allow for consistent measurement. Those with 4 years of college or more or a Bachelor&#x27;s degree or more (1990 onward) in the Census or ACS are coded as having a Bachelor&#x27;s degree. Sensitivity analyses using waves 1992 forward including Associate&#x27;s degrees with Bachelor&#x27;s degrees do not change results presented below.</p>
+<p>The main focus of this project is to examine the returns to a Bachelor&#x27;s degree. Although it is intuitive to focus on those with a Bachelor&#x27;s degree only, I leave those with an advanced degree in the sample. Descriptive analysis of the CPS ASEC shows that the proportion of Bachelor degree holders with an advanced degree increased from about 20% to about 34% during its range of available years. Restricting the sample to those with only a Bachelor&#x27;s degree might introduce time-varying confounding of selection of high propensity earning graduates into advanced degrees, which might mechanically shift those with just a Bachelor&#x27;s degree into lower economic positions in recent years.</p>
+<p>Table 1 shows descriptive statistics for the main datasets of this study. We observe across the datasets a rise of college attainment, from around 12% in the 1950-1970 era to around 35% in the 21 st century, as well as a rise of the simple college earnings premium. In Census / ACS data, the log weekly earnings gap increased from about 0.58 in the 1950s -1970s to 0.73 in the 2005-2024 period, while the gap increased from about 0.50 to about 0.68 in the CPS ASEC and about 0.58 to about 0.66 in the CPS MORG. Appendix materials show quantile-specific college earnings premiums across main datasets. Unsurprisingly, we see larger premiums among higher earning respondents. Yet we also observe positive and rising college premiums across the entire earnings distribution over the last several decades.</p>
+<p>[Table 1 About Here]</p>
+<p>In the 2009 -2024 American Community Survey, I use respondent field of study information. I code fields into 52 categories following the recoding scheme by Kahn (Quadlin, VanHeuvelen, and Ahearn 2023).</p>
+<p>Counterfactual adjustments, discussed below, are based on a set of sociodemographic and economic characteristics: respondent&#x27;s sex, race/ethnicity (White, Black, Asian, other), Latino or Hispanic origin, age categories, marital status, parental status, whether the respondent has an advanced degree (when comparing Bachelor&#x27;s degree holders between years), work hours, (when available), state of residence, and metropolitan status.</p>
+<p>For the PSEO data, I construct institution-year measures of median earnings. I also use the degree level (Bachelor&#x27;s, Masters, Ph.D.) and years out of graduation (1, 5, and 10).</p>
+<h3>METHODS</h3>
+<h3>Relative Distributional Methods</h3>
+<p>Relative distribution methods were first introduced to a sociological audience by Handcock and Morris (Handcock and Morris 1999). This approach compares various properties of two distributions, enabling the analysis of the extent and the nature of their (non)overlap.</p>
+<p>Consider a reference continuous variable, Y, and a comparison continuous variable, X. We begin by constructing the relative rank values for Y, 𝑟𝑟 𝑌𝑌 (𝑦𝑦), based on the cumulative density function of Y, 𝐹𝐹 𝑌𝑌 (𝑦𝑦). 𝑟𝑟 𝑌𝑌 ranges between 0 and 1.</p>
+<p>We then construct a cumulative density function of reference variable X, 𝐹𝐹 𝑋𝑋 (𝑥𝑥), and compare its distribution to the relative ranks of Y. We end up with a relative cumulative density function, 𝐺𝐺(𝑟𝑟), which compares the ranks of the distribution of X relative to the distribution of Y.</p>
+<p>is the reverse of the cumulative density function. 7 And so, we ask about the cumulative density function in X up to some rank level, r, in variable Y. If the two distributions were identical, then values of G(r) exactly equal the rank values, 𝑟𝑟 𝑌𝑌 , at each value of X. The density function is obtained by taking the first derivative of G(r), and it can be written simply as: g(r) always has a positive value, integrates to one, and will equal one if X and Y have identical distributions.</p>
+<p>The density function can be interpreted in any number of ways, comparing the reference distribution at particular rank levels of the reference variable, examining the cumulative density of the comparison variable up to some location of the reference variable, constructing various measures of divergence between the two distributions, or collecting summary statistics of typical rank locations of the comparison variable against the reference variable.</p>
+<p>The estimand of the current paper is sub-middle class economic attainment. Such a theoretical target is somewhat fraught, as the concept of &quot;middle class&quot; is, at best, highly uncertain and multiple. I use the 25 th percentile of earnings distributions as a proxy measure for sub-middle class economic attainment. Earnings are perhaps the primary measure of the socioeconomic payoff of a college degree, and expected earnings are increasingly used by third party rankings and higher education institutions themselves are legitimators of higher education.</p>
+<p>I therefore examine cumulative density functions up to the 25 th earnings percentile. Landing in the bottom quartile of the earnings distribution represents an unambiguously negative labor market outcome for college graduates. And it represents a straightforward miss of middle class or more economic attainment.</p>
+<p>Density functions have two extensions that enable for more formalized analyses of the mechanisms that produce differences across distributions.</p>
+<p>First, the overall difference in distributions can be decomposed into two components: a location effect and a shape effect. The reference distribution can be shifted to sit on top of the comparison value: 𝑌𝑌 � is simply the reference distribution shifted by some measure of centrla tendency, 𝜇𝜇, such as the median.</p>
+<p>Location effects can be written as:</p>
+<p>That is: the ratio between the locally adjusted reference group and the unadjusted reference group. The shape effect can be written as:</p>
+<p>That is: the density function between comparison distribution, X, and the median centered distribution. For the comparison of overall distributions or for specific locations of the reference distribution, the product of Shape and Location recover the total effect, and thus analyses can identify the distributional source of the difference across reference and comparison distributions.</p>
+<p>Jann shows that the overall relative density can be decomposed exactly into location and shape components. However, the identity holds only when both components are evaluated at a common reference quantile. For the cumulative density used in this paper, which are composed sequentially, the components sum up to the overall effect only up to an interaction term.</p>
+<p>Inspection of the data used in this paper show that on average this increases the magnitude of the combination of location and shape effects by about 20%, or by an additional -0.02. To assess the contribution of location and shape effects to the overall effect, I therefore take the following steps. First, I estimate the relative CDF at the 25 th percentile for the unadjusted, locationadjusted, and shape-and scale-adjusted distributions, recovering the recentered influence To examine college expansion, I compute weights that hold the proportion of the sample&#x27;s college educated workforce constant at its baseline level. Weights are computed as:</p>
+<p>Where 𝜋𝜋 is the survey weight, subscript rw is the reweighted survey weight, o is the observed survey weight, b is the baseline to which college proportion is reweighted, and t is some forward survey wave. 𝜇𝜇 is the mean of the college educated group.</p>
+<p>The proportion of college graduates in pooled relative distribution models falling below the 25 th percentile can roughly be divvied up into expansion and distributional explanations as:</p>
+<p>The proportion of the composition and distributional change relative to the overall change, 𝐺𝐺 Δ , can be used as a representation of the importance of expansion to overall trends.</p>
+<h3>Results</h3>
+<h3>Descriptive Change</h3>
+<p>Figure the earnings distribution (left panel) and the proportion of college graduates who are in the bottom 25% (right panel). Trend lines are for logged weekly earnings from the CPS ASEC, logged hourly wages for the CPS MORG, and logged weekly earnings from the longform Census / ACS. Faint dashed lines show the imputed linear trend based on 1970 -2000 trendlines. [Figure 1 About Here]</p>
+<p>One observes a rise in the proportion of bottom 25% earners with a college degree over time. In the longer running Census and ASEC data, these proportions increased from about 4% in the 1950s and 1960 to about 9-10% in 1980. The rate of growth slowed in the next two decades, increasing to about 10% (wages) to 12.5% (annual incomes) by 2000. Between 2000 and 2024, the rate of growth increased substantially, to around 18 -20% across measures and datasets.</p>
+<p>Faint dashed lines show the simple linear trendline of the 1970 to 2000 period imputed forward, which would predict a rate of around 10% (wages) to about 15% (annual income). In total, the rate of the bottom quartile holding a college degree has increased fourfold in the last ¾ century, with rates roughly doubling since the early 2000s, and about five percentage points higher than late 20 th century trends would predict.</p>
+<p>Of course, college expansion complicates this picture. The right panel shows the percentage of college graduates who are in the bottom quartile of the earnings distribution.</p>
+<p>Between the late 1970s and the early 2000s, the proportion of college graduates in the bottom quartile declined across all measures, from between 14% (ASEC annual income) -10.5% (Census weekly earnings) to between 11% (ASEC income) to 9% (MORG wages).</p>
+<p>From the early 2000s onward, these declining trends reversed. ASEC annual incomes remained roughly flat, bouncing between 11% and 12%, while weekly earnings increased from around 9.5% to around 12%, and hourly wages increased from around 9% to around 11%.</p>
+<p>Although these increases are modest, it is useful to compare them against the simple linear trend from the preceding period of decline. Imputed trends predict declining levels of college graduates in the bottom quartiles at levels between 8% (MORG hourly wages and Census weekly earnings) and 9% (ASEC income). Thus, the current population of college graduates has around three to four percentage points more workers in the bottom quartile than would be expected from late 20 th century trends, and about 5 to 10 percentage points more of the bottom quartile is college educated than would be expected by late 20 th century trends.</p>
+<h3>Distributional Change</h3>
+<p>Next I consider the distributional change to lower end college graduate earnings.</p>
+<p>Figure 2 shows results from pooled samples of college and non-college workers, of the distributional effect of a college degree on location in the bottom 25% of the cumulative density function of the year-specific earnings distribution. One can observe a common trend across the datasets. Between the mid-1970s and the 2000s, the risk of bottom quartile location declined among college graduates, from about 0.11 -0.12 to around 0.09 -0.10. After this decline, the risk of bottom quartile location increased again, rising steadily to around 0.11 -0.12 in the mid 2020s. Notice that between the 1960s and the 1970s the risk of bottom quartile location increased at about the magnitude of the increase in the 2000s. It crested at a level around the time when stratification research focused on the significant problems of higher educated workers finding high quality work. Recent years have witnessed a return to these highwater mark levels.</p>
+<p>[Figure 2 About Here]</p>
+<h3>Compositional change</h3>
+<p>To what extent does the downward shift in college earnings attainment represent broad changes in the composition of the college educated workforce? Figure 3 shows observed trends in college educated workers&#x27; relative location in the earnings distribution compared the earliest observed baseline year in each dataset. The solid line with confidence intervals represents the observed relative change in the earnings distribution, while dashed black lines show a sequential building of counterfactually rebalanced trends, incorporating gender, age categories, demographics and family status, advanced degree, and geography into entropy balancing weights. Thus, dashed black lines indicate the expected trends of workers falling into the bottom 25% of the earnings distribution had certain sets of observed characteristics remained set at their baseline levels.</p>
+<p>To take a single example from results, we see that holding only gender to its baseline levels would produce lower rates of bottom 25% outcomes across datasets. In the MORG, this shifts the proportion in the bottom quartile down to around 0.18 compared to observed 0.20 in 2000, and in the ASEC the proportion shifts down from about 0.29 to about 0.26. Unsurprisingly, gender inequality has a steady presence across the period of study. Yet changes to gender composition as well as the gendered nature of pay does not contribute to the overall trends observed. Holding only age categories at their baseline level shifts the proportion in the bottom quartile up, from 0.19 to 0.22 in the MORG and 0.29 to 0.33 in the ASEC.</p>
+<p>[Figure 3 About Here]</p>
+<p>Yes more consequentially, whatever shift in levels across the combination of covariates is less consequential than the lack of adjustment to trends. Across all counterfactuals across all three datasets, we observe that compositional reweighting simply shifts the observed trend to higher or lower proportions. In no case is the trend of rising risk explained by changing compositional characteristics. That is: composition change has had the effect of shifting the magnitude of risk in any point in time, but change to the composition of the workforce has not meaningfully influenced the nonlinear change in risk over time. The rise of risk beginning in the early 2000s is not explained by changes to the characteristics of individual degree holders.</p>
+<p>Table 2 breaks apart the overall college graduate pool into distinct compositional groups: men and women, Black and White workers, and younger (25-35), middle (35-45) and older (45-55) age groups. Overall results from Figure 3 (red line) are then replicated across these groups.</p>
+<p>In the period of bottom quartile risk decline , we observe substantial group heterogeneity. Men&#x27;s results are inconsistent, with a modest decline, no change, and a modest rise across the datasets. However, women experienced substantial decline in bottom quartile risk, between -0.06 and -0.09. Similarly, the declining risk had an age gradient: younger workers had the largest decline, between -0.01 and -0.024, middle aged workers had smaller albeit detectable declines, and older workers had no change.</p>
+<p>[Table 2 About Here]</p>
+<p>In contrast, the rising risk of the 2000s was much more uniformly distributed. Men and women both had similar increases, between 0.001 and 0.002. Black workers tended to have about 0.01 to 0.02 higher increases, but the risks were shared across racial groups. And younger, middle, and older groups all experience increasing risks. While it appears that 35-45 year old workers had modest to no increases, this is somewhat an artifact of a delayed increase of risk for this group. Subsequent descriptive analysis shows this age group to have declining risk through the 2010s, then an increase of around 0.015 -0.02 between the early 2010s and 2025. Simply put, whereas the preceding decline of bottom quartile risk was concentrated among younger workers and women, the current rising risk is more evenly spread across key groups.</p>
+<h3>Field of Study</h3>
+<p>Field of study information is available from 2009 onward in the American Community Survey. Figure 4 shows counterfactual trends holding the distribution of 52 fields of study at its 2009 levels, alone as well as with the sequential addition of other covariates included in the above decomposition. Similar to earlier decomposition results, addition of field of study shifts the overall trendline by about 0.01, but does not help to explain the rising trend. For example, whereas the observed trend increases by about 0.027 between 2016 and 2024, counterfactual trends increase by about 0.024 and 0.029.</p>
+<p>[Figure 4 About Here]</p>
+<p>These findings coexist with the empirical trend of field being predictive of earnings, which are visualized in appendix materials. Fields of study vary substantially in their mean pay, by about 1 to 1.5 log points, and this variation straightforwardly with rates of workers in the bottom 25% of the earnings distribution, which varies between about 0.18 and 0.025. While risks and earnings are highly stratified across fields, fields generally experienced a rise in low earnings risk, rather than a sizeable takeoff among high risk or lower earning fields. Moreover, fields with high risks of bottom 25% earnings tend to be small, such as studio arts, clinical work, language and drama education, and special needs education. I found little descriptive evidence that lower paying fields grew at a faster rate than higher paying ones, which would reflect field of study&#x27;s contribution to growth in lower quartile earnings.</p>
+<h3>Institutions</h3>
+<p>Alternatively, the rise of bottom quartile earnings may occur among specific higher education institutions. I turn to LEHD PSEO data, which allows for an assessment of earnings across 552 institutions between 2002 and 2024.</p>
+<p>Figure 5 shows trends of the proportion of PSEO full time workers below the 25 th income percentile, defined with year-specific CPS ASEC distributions. As with the other datasets used in this study, we see an increase in bottom quartile location. Among workers five years post degree, the proportion increased from about 10% to about 13% between 2011 and 2022. Among those ten years post degree, the proportion increased from about 8.5% to just under 12%.</p>
+<p>[Figure 5 About Here]</p>
+<p>The right panel of Figure 5 shows year-specific associations between bottom quartile location and the median institution-specific earnings. Unsurprisingly, lower earning institutions have higher rates of bottom quartile earnings, between 15% and 25%, compared to higher earning institutions, between 5% and 10%. However, the upward trend is not driven by a disproportionate increase among lower earning institutions. Rather, the rising bottom quartile risk was experience roughly evenly, with a modestly larger increase among higher earning institutions. Nor was the overall rise driven by expansion of lower earning institutions. Appendix materials show distributions of worker counts by median earnings, and most expansion over this period occurred among middle-earning institutions.</p>
+<p>Table 3 shows average marginal effects from fractional logistic regression models predicting the proportion of workers by institution in the overall bottom earnings quartile defined by the CPS ASEC. As with the descriptive graphs, we observe an overall increase over time and lower risk among higher earnings institutions. However, interactions between time and institutional earnings, shown in the average marginal effects in the far right of table, show a flattening of institutional associations over time. Institutional marginal effects decline from about -0.09 in 2003 to about -0.02 in 2022. This flattening was driven by a larger increase in risk among higher earning institutions. Year marginal effects were around 0.002 in the lowest earning institutions but about 0.005 in the highest earning ones.</p>
+<p>[Table 3 About Here]</p>
+<p>The results in this section thus show that the overall rise of bottom quartile risk has been broadly shared across higher education institutions, with the rise occurring more so among higher earning institutions than lower earning ones. We do not observe overall trends being driven by a disproportionate rise of risk or enrollment among the institutions most at risk of bottom quartile location. These findings provide an institution-level support for the earlier findings, that overall results are not predominantly driven by the more microlevel characteristics of college workers.</p>
+<h3>Expansion</h3>
+<p>I next consider how expansion of the college educated workforce contributed to the rise of bottom quartile location. Figure 6 shows trends in differences of counterfactual simulations. For each dataset, we observe that the composition component increased by around 0.005 and 0.015 between the earliest wave and around 2000. After 2000, we observe a more rapid increase in the composition component, increasing to between 0.02 and 0.025. Simple linear extrapolations from the 1980 to 2000 period into the 21 st century shows around 0.005 higher composition contributions. In contrast, the distributional component declined sharply during the 20 th century, declining by between 0.03 and 0.04 by 2000. From 2000 onward, the contribution of the distributional component remained either constant (CPS ASEC) or else increased by about 0.005 (CPS MORG and Census / ACS).</p>
+<p>These changes post-2000 result in substantial changes to the nature of rising bottom quarile location. Table 4 shows the relative contribution of compositional and distributional components to overall change in the 1980 -2000 period and the 2000 -2025 period. Across the datasets, composition contributed -12% to -51% of the total change. That is, the rising contribution of composition pushed against the larger contribution of distributional change, so that the overall risk would have declined by about 0.04 to 0.008 more had the rate of college attainment remained at its baseline value. In the 2000-2025 period, composition contributed between 60% and 100% of the toal increase.</p>
+<p>[Table 4 About Here]</p>
+<p>At first blush, results in Table 4 would seem to suggest that the change in the 2000s is near-fully attributable to a composition explanation. However, the absolute magnitude of increase was only around 0.005 higher in the 2000-2025 period than in the preceding era. The generally consistent increase in composition contributions coincided with a stalling influence of the distributional component in the 21 st century. I therefore turn attention to shape and location effects in the next section.</p>
+<h3>Shape and Location</h3>
+<p>Figure 7 includes three panels. The left shows the location effect, relative to a 0.25 benchmark.</p>
+<p>The middle shows the same for shape effects. The right panel shows the contribution of the location effect to the overall divergence from the 0.25 benchmark.</p>
+<p>[Figure 7 About Here]</p>
+<p>Across the three datasets, we see that shape effects have, unsurprisingly, increased in magnitudes, from around -0.12 to -0.14 in the early 1980s to aroud -0.16 to -0.19 in the 2020s.</p>
+<p>Put substantively, the change to the college earnings premium over time has increasingly shifted college graduates out of the bottom quartile of the earnings distribution. The contribution of shape effects to lower quartile placement increased through the whole period. However, the rate of change slowed in the 2000s period, a change most easily seen in the MORG and the CENSUS/ACS data. For example, a simple linear trend from 1979-2000 in the MORG data would predict a location effect of around -0.22 in 205, about 0.04 points lower than the observed.</p>
+<p>In contrast, shape effects, or the distributional property of college graduates compared to noncollege graduates, has increased monotonically during this period, lost its influence on shifting college workers out of the bottom quartile. We observe a decline in magnitude from about -0.04 in 1970 to about 0 to 0.02 in the 2020s. Substantively put, the left tail of the earnings distribution was smaller among college workers compared to noncollege workers through the 20 th century, but it has grown among college workers, resulting in a larger shift of workers in the lower end of earnings.</p>
+<p>Appendix materials show measures of median relative polarization, an overall measure of inequality between reference and comparison groups that can be split into above-and belowmedian components, among college and non college workers. Whereas lower-end inequality has declined substantially among noncollege workers, it has steadily increased among college workers. In fact, whereas college workers consistently had less lower-end inequality through the 2010s, it has reached parity with noncollege worker lower-end inequality in recent years. Thus, college earnings distributions now have high rates of upper tail inequality, with college workers concentrated among the highest paid percentiles, as well as high relative lower tail inequality.</p>
+<p>In combination, these results show the rising importance of location effects for the shifting of college workers away from lower earnings locations. The right panel of Figure 7 shows that the share of the overall effect attributable to location effects has increased from around 70% in the 1970s to around 100% to 110% by the 2020s.</p>
+<p>These findings help demonstrate the nature of the early 2000s reversal of rising risk of negative outcomes for college workers. While the earnings premium itself has, if anything, become more effective at protecting workers from negative economic outcomes, the velocity of its acceleration of shifting workers out of the bottom quartile has slowed. Such a slowing of the protective effect of the college earnings premiums is especially consequential as it is no longer supported by additional features that previously protected college workers: a comparatively smaller share of the workforce and less lower-end inequality. Each of these features now work to push more college workers into the lower tail, despite the distinctly high protectiveness of the college premium.</p>
+<h3>Discussion and Conclusion</h3>
+<p>In this paper, I reveal an unappreciated fact about the nature of economic returns to a college degree. Returns to higher education have grown to historical highwater levels, with even lowerend college premiums rising to historically high levels in the 2010s. And while much research has focused on the stalling of the college premium in the last decade and a half, it stalled at unprecedented levels. Yet at the same time, a growing share of college educated workers fell into the bottom quartile of the earnings distribution. The risk of bottom quartile economic landing declined through the 20 th century, but reversed in the early 2000s. Indeed, today the risks for college graduates of bottom quartile location is as high as any time during the period under study. This growing risk represents a discordance with the implicit promise of middle class attainment that has historically buttressed the costs and funding that has enabled the mass expansion of higher education.</p>
+<p>Using Census, CPS, ACS, and LEHD data spanning between 1950 and 2024, I demonstrate this reversal of risk among college graduates. I then use a series of counterfactual and decomposition methods to identify the mechanisms and explanations for this reversal of rising low quartile risk.</p>
+<p>I motivated expectations for trends through four candidate theoretical explanations: modernization theory, negative selection, positional goods, and polarization. No candidate theory succeeds in explaining the observed trend, but a discussion of the partial overlaps and the misses helps to develop a synthesized theoretical explanation.</p>
+<p>To begin, the effects of modernization and negative selection coexist with the findings of this paper. The clearest outcome for modernization theory is the college earnings premium. And the current study affirms that both the college earnings premium grew over the studied period and its protection against workers falling to the bottom quartile has grown to historically unprecedented levels. Were we to end our story at conditional means and the influence of the earnings premiums, modernization theory would emerge as an unqualified success. And were we to focus only on the protective effect of the college earnings premium on keeping workers out of the bottom quartile, again we would find modernization theory explanations to hold well. And so, modernization theory excels in explaining the expansive and increasingly protective nature of overall economic returns to education. Yet it does not help us understand why bottom quartile risk co-expanded in the 2000s.</p>
+<p>Effect heterogeneity similarly coexists with the findings of the current study. One of the most compelling finding of this line of research is that the most marginal college student benefits the most economically from a college degree. On the one hand, studies of effect heterogeneity challenge the notion that college expansion will water down the pool of degree holders, with the most marginal tending to experience greatest economic failure rates. Were this the case, then individual characteristics associated with college expansion, the fields that tend to receive the most marginal, or the institutions that receive more marginal students would presumably help explain the rising economic risk. Similar to the skepticism that the effect heterogeneity casts on more negative predictions of college expansion driven by the individual characteristics of students, the current study simply cannot identify much meaningful input that changing individual characteristics provide to overall trends.</p>
+<p>And yet, a consideration of effect heterogeneity studies would imply that the most marginal would fall to the lower rungs of the earnings distribution of college graduates. These studies tend to compare otherwise similar workers based on background and preparedness, and the least prepared without and with a college degree each tend to earn the lowest amounts.</p>
+<p>Presumably, those college graduates receiving a disproportionate boost to earnings compared to the lowest earning noncollege worker would still have risk of falling into the bottom earning quartile level. Indeed, we see this with field and institution -as the lowest earning fields and institutions have distinctly high risks of low earning outcomes and yet converges modestly with the lowest earning institutions. These suggest that the expansion of downside risk occurs somewhat orthogonally to effect heterogeneity findings. The latter help explain the magnitude of benefits and risks of low pay, while downside risk highlights the expanding pool of workers falling into unambiguously negative relational economic positions.</p>
+<p>Studies conceptualizing higher education as a positional good initially seem to fare well, but a few puzzles remain. College expansion has a clear influence on the rise of workers in the bottom quartile, with around half of the observed change since 1980 attributable to the expansion of the labor force with a college degree. Yet the mechanisms of expansion do not easily align with queuing or with supply and demand explanations. Age is not a terribly good predictor of the rising risk. While the youngest led the declining risk in the 20 th century, the rise in the 2000s has occurred more uniformly across age groups. And an explanation of rising supply of college graduates weakening a demand-induced high return to education has difficult being reconciled with the fact that the protectiveness of college education&#x27;s location effect has increased to historically high levels through 2024. While the rate of this increase slowed in the 2000s, it increased nonetheless.</p>
+<p>Instead, expansion appears to influence the positional good of a college degree by shrinking the available stock of the workforce without a college degree. When a larger proportion of the workforce has a college degree or more, the share of workers with less than a college degree necessarily shrinks. Insofar as the promise of a middle class economic location implies being in the middle of higher and lower earners, and insofar as the top of the earnings distribution has historically been the location of higher and highly educated workers, college expansion likely shrinks, mechanically, the stock of the workforce that can exist below the middle. Thus, a college degree&#x27;s credentialing signal in itself may not be able to differentiate the middle and the bottom as well as it once did. Polarization explanations are straightforwardly supported, but polarization&#x27;s influence is smaller than either expansion or location effects. over the period of study, shape effects increased monotonically, flipping from becoming protective against to contributing to the rise of college workers in the bottom quartile. The change is relatively modest, from contributing about 20 to 30% of a college degree&#x27;s protection in the 1970s and 1980s to cutting against location effects by about 10% in the 2020s. This change can be explained by the shrinking low end inequality among noncollege workers during this period and the growing low end inequality among college workers.</p>
+<p>This leaves the question of where we stand. Given that all theories are somewhat, but not fully, supported, we need a theoretical reconciliation that remains attuned to the fact that all theories co-exist with the observed trend. I propose that these findings can be reconciled under an umbrella of structural decoupling. Since the 2000s, the college earnings premium has stood alone in increasing the protection of college workers against low quartile outcomes. Where once expansion did little to increase risk, it now rows successfully against the earnings premium. And where polarization once aligned with the earnings premium in reducing risk, it now cuts against it. In the pre-2000s era, when a shrinking share of the college educated workforce with at risk of low earnings, one could reasonably ignore distributional effects and focus more on the set of returns heterogeneity that existed within an overall beneficial set of outcomes. Yet now, these structural forces are unbundled, so that knowledge of one does not necessarily yield knowledge of another.</p>
+<p>Generally, these points highlight the precarious position that higher education finds itself in recent years. Higher education has largely become the sole institutionalized pathway to middle class economic attainment. Yet higher education is increasingly reactive to labor market conditions rather than crafting them. If the labor market is polarizing with a higher share of jobs either higher or lower paid, college graduates who fail to reach those &quot;good&quot; jobs will increasingly find themselves in &quot;bad&quot; rather than middle-income jobs. The qualitative account of Scheiber highlights this point, in which he follows many recent college graduates who became stuck in lower paying and low job quality service work (Scheiber 2026). And similar points regarding European job quality, rising underemployment risks, and rising unemployment risk have been highlighted in recent studies (Ayala-Hurtado 2025; Hanson et al. 2024; Horowitz 2018).</p>
+<p>At the same time, expansion&#x27;s influence highlights a critical point of the relational nature of pay, one that should not be ignored in future stratification and education research. Part of the meaning of one&#x27;s pay is necessarily relational. To be middle class is to be in the middle, which necessitates those earning less. Expansion necessarily increases the stock of workers with a degree, which reduces the proportion of less educated workers who can occupy the position below middle class. The implicit compact between college graduate and higher education strains under this reality of scale. With mass education fully underway for multiple decades, the promised and rising college premium now coexists with a rising relational risk.</p>
+<p>The idea of distributional properties of returns to higher education have been present in sociological inequality research. Beyond effect heterogeneity research, effectively maintained inequality theory has shown that social background can result in horizontal differentiation and, subsequently, different economic returns to higher education (Lucas 2001 (Lucas , 2017)). And research on the class ceiling showed different returns within occupation and within educational attainment based on socioeconomic origin (Friedman and Laurison 2020; Laurison and Friedman 2024). Yet one could easily construe such studies as consequential for landing in the 75 th versus 90 th income percentiles, both of which would represent generally desirable outcomes. The current study underscores the substantively meaningful reality of a change in losing out on higher education&#x27;s implicit economic promise.</p>
+<p>The current paper reveals a basic feature of the nature of returns to education, one that does not reduce to, but coexists alongside, other basic features of returns to education, such as the college earnings premium and the literature on effect heterogeneity. As discussed in the background, conditional returns to education do not necessarily provide knowledge or insight into distributional or inequality effects. That the rising downside of college degree economic returns has grown steadily for a quarter of a century but has yet to be addressed in the empirical literature illustrates the urgent need for stratification, inequality, and education scholars to complement their focus on typical returns with distributional analyses.</p>
+<h3>Work Cited</h3>
+<p>Aeppli, Clem, and Nathan Wilmers. Notes. Outcome is the modeled share of a program&#x27;s graduates whose 25th-percentile earnings fall below the national 25th percentile, estimated by fractional logit models. Average marginal effects are listed. Standard errors in parentheses * p &lt; .05, ** p &lt; .01, *** p &lt; .001 (two-tailed). Far right listing of models 4 and 5: average marginal effects of institutional earnings by year, or a one year increase among higher and lower earning institutions. Marginal effects are estimated from interaction models (4 and 5) Samples are from 2007 -2022 Post-Secondary Employment Outcomes (PSEO), an experimental tabulation from the Longitudinal Employer-Household Dynamic. Results are computed from 31 states and 529 higher education institutions, with data representing 29,500,664 full-time employed person-years. I assume a log normal distribution of annual earnings and use the 25 th , 50 th , and 75 th percentiles to reconstruct the distributional shape of earnings for each higher education institution, at each 1, 5, and 10 years following graduation, for each cohort. Year-specific 25 th percentiles are collected from total (full time or not) not-self employed annual earnings collected from the CPS ASEC. Shaded areas are 95% confidence intervals. Samples include all 1-, 5-, and 10-year post graduate earnings information.</p>
+<p>Tables and Figures</p>
+<h3>Figure 4: Counterfactual Simulations of Bottom Quartile Economic Location among College Graduates, by Field of Study</h3>
+<p>Samples include ages 18-64, not self-employed, non-zero earnings. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. American Community Survey uses annual waves from 2009-2024. Model estimation follows the same procedure described in Figure 3. Counterfactual characteristics are the same as in Figure 3, but with 52 field of study categories added to each counterfactual characteristics set. Red line is the observed trend. Shaded area is 95% confidence interval. Black dashed lines are counterfactual trends.</p>
+<h3>A Conceptual Description of Relative Distribution Methods Applied to Cumulative Density Functions</h3>
+<p>Relative distribution methods allow for the comparison of two distributions. This approach allows for a variety of distributional measures to compare, including the comparison of specific quantiles of a distribution, the different levels of polarization or dispersion between distributions, summary measures of relative ranks, and the relative cumulative distribution. For the current paper I focus on this latter measure.</p>
+<p>Let&#x27;s begin with a simple example: we have an outcome, Y, and two groups that are identically distributed. Then, let&#x27;s consider two distributions that are identical in their shape, but the comparison group has a higher mean. These distributions are visualized in the top row of the figure below.</p>
+<p>In the top left panel, you can see that the two distributions sit right on top of one another. In the top right panel, the group indicated by a red line has a higher overall mean, but the two distributions are otherwise similar.</p>
+<p>The vertical red line in each of the two top panels shows the location of the 25 th percentile of the black reference group. We can see that 25% of each distribution is below the red line in the top left panel, and that a much smaller portion of the red distribution is below the black distribution&#x27;s 25 th percentile in the top right panel.</p>
+<p>iii The bottom panels show on the x-axis the relative rank, r, of the black distributions above, and the y-axis shows G(r), or the proportion of the red comparison distributions that are up to the particular value of r in the black reference distribution.</p>
+<p>When the two distributions are identical, as in the left panels, r and G(r) are the same value. For the cumulative relative distribution, when r is 0.25, G(r) is 0.25 as well. In the bottom right panel, we see that G(r) is much lower, around 0.06, when r is 0.25. Substantively put, a smaller proportion of the red distribution have values that are at or below the 25 th percentile of the black distribution in the right panel than in the let panel.</p>
+<p>Of note: the differences in the 0.25 CDF across groups can occur through (1) the gap in the means across the two groups (2) the shape of the reference group and (3) the shape of the comparison group.</p>
+<h3>Pooled versus Non-Pooled</h3>
+<p>Notice that in the description above, we compare the proportion of the comparison group that falls below some portion of the reference group. We might therefore compare the proportion of college graduates who fall below the 25 th percentile of the noncollege earnings distribution. However, such a comparison may not adequately describe the shifting location of college graduates in the earnings distribution. Imagine a scenario where over time earnings becomes perfectly stratified by education, so that all noncollege workers earn less than all college workers. At the same time, the proportion of college graduates expands from 30% of the population to 95% of the population. Thus, using the methods above, we might observe an improvement in college graduates&#x27; earnings relative to noncollege graduates&#x27; earnings. But if we consider the proportion of the bottom quartile of the overall earnings distribution, it might be increasingly filled with college graduates (who admittedly outearn noncollege graduates, who are all in the bottom quartile).</p>
+<p>We can thus use college graduates as the comparison group, and the pooled sample as the reference group, with the pooled sample including both college graduates and noncollege graduates. The below figure compares pooled and non-pooled results.</p>
+<p>In the left panel, the red vertical line shows the non-pooled 25 th percentile, or the 25 th percentile of just the black distribution. The blue vertical line shows the 25 th percentile of the pooled sample, or the mixture of both the red and the black distributions. Since the red distribution has a higher mean, we unsurprisingly see that the blue line has a higher value than the red line. And we see that a larger proportion of the comparison group falls below the blue line than below the red line.</p>
+<p>In the next two panels, we see a lower value of G(r) at the 25 th cumulative percentile for the nonpooled sample, and a higher value of G(r) in the pooled sample. Thus, the non-pooled results describe the proportion of the red distribution falling below some level of the black distribution, while the pooled results describe the proportion of the red distribution falling below some level of the overall distribution that includes both black and red groups.</p>
+<h3>Location and Shape</h3>
+<p>The overall gaps described above can be decomposed into location and shape components. This decomposition is shown conceptually below.</p>
+<p>v Again, we have reference group (black line) and comparison group (red line). The two differ in both their medians and in the shape of their distributions. Location effects retain the median difference across the two distributions and applies the shape of the reference distribution to the comparison distribution. Shape effects center the distributions so that no difference in group medians exist. The remaining differences between the two distributions remain solely a function of the different shapes of the distributions. Relative distribution methods are then applied to the cumulative density function as described above.</p>
+<h3>References</h3>
+<p>Araki, Satoshi, and Takehiko Kariya. 2022. &quot;Credential Inflation and Decredentialization: Re- Examining the Mechanism of the Devaluation of Degrees.&quot; European Sociological Review 38(6):904-19. doi:10.1093/esr/jcac004.</p>
+<p>Autor, David. 2019. Work of the Past, Work of the Future. 25588. NBER Working Papers. National Bureau of Economic Research, Inc. https://ideas.repec.org/p/nbr/nberwo/25588.html.</p>
+<p>Autor, David H. 2014. &quot;Skills, Education, and the Rise of Earnings Inequality among the &#x27;Other 99 Percent.&#x27;&quot; Science 344(6186):843-51. doi:10.1126/science.1251868.</p>
+<p>Ayala-Hurtado, Elena. 2025. &quot;The Expectational Liminality of Insecure College Graduates.&quot; Sociology of Education 98(1):27-43.</p>
+<p>Baker, David. 2020. The Schooled Society: The Educational Transformation of Global Culture. Stanford University Press.</p>
+<p>Beaudry, Paul, David A. Green, and Benjamin M. Sand. n.d. &quot;The Great Reversal in the Demand for Skill and Cognitive Tasks.&quot;</p>
+<p>Bengali, Leila, Robert G. Valletta, and Cindy Zhao. 2025. Explaining Stagnation in the College Wage Premium. IZA Discussion Papers.</p>
+<p>Berman, Elizabeth Popp. 2011. &quot;Creating the Market University: How Academic Science Became an Economic Engine.&quot;</p>
+<p>Bills, David B. 2003. &quot;Credentials, Signals, and Screens: Explaining the Relationship between Schooling and Job Assignment.&quot; Review of Educational Research 73(4):441-69.</p>
+<p>Blanden, Jo, Matthias Doepke, and Jan Stuhler. 2023. &quot;Educational Inequality.&quot; Pp. 405-97 in Handbook of the Economics of Education. Vol. 6. Elsevier.</p>
+<p>Blau, Peter M., and Otis Dudley Duncan. 1967. The American Occupational Structure. New York: Wiley.</p>
+<p>Bloome, Deirdre, and Aleksei Opacic. 2024. &quot;Absolute Income Mobility Obscures Marginalized Children&#x27;s Disadvantages.&quot; Proceedings of the National Academy of Sciences 121(25):e2321418121.</p>
+<p>Brady, David. 2019. &quot;Theories of the Causes of Poverty.&quot; Annual Review of Sociology 45:155- 75.</p>
+<p>Brady, David. 2023. &quot;Poverty, Not the Poor.&quot; Science Advances 9(34):eadg1469.</p>
+<p>Brand, Jennie E. 2023. Overcoming the Odds: The Benefits of Completing College for Unlikely Graduates. Russell Sage Foundation.</p>
+<p>Brown, Phillip, Hugh Lauder, and David Ashton. 2010. The Global Auction: The Broken Promises of Education, Jobs, and Incomes. Oxford University Press.</p>
+<p>Burkhauser, Richard V., Kevin Corinth, James Elwell, and Jeff Larrimore. 2024. &quot;Evaluating the Success of the War on Poverty since 1963 Using an Absolute Full-Income Poverty Measure.&quot; Journal of Political Economy 132(1):1-47.</p>
+<p>Cengiz, Doruk, Arindrajit Dube, Attila Lindner, and Ben Zipperer. 2019. &quot;The Effect of Minimum Wages on Low-Wage Jobs*.&quot; The Quarterly Journal of Economics 134(3):1405-54. doi:10.1093/qje/qjz014.</p>
+<p>Cheng, Siwei. 2021. &quot;The Shifting Life Course Patterns of Wage Inequality.&quot; Social Forces 100(1):1-28. doi:10.1093/sf/soab003.</p>
+<p>Cheng, Siwei, Jennie E. Brand, Xiang Zhou, Yu Xie, and Michael Hout. 2021. &quot;Heterogeneous Returns to College over the Life Course.&quot; Science Advances 7(51):eabg7641.</p>
+<p>Cheng, Siwei, Andrew Levine, and Ananda Martin-Caughey. 2025. &quot;Using Relative Distribution Methods to Study Economic Polarization across Categories and Contexts.&quot; Sociological Methodology 55(1):91-120. doi:10.1177/00811750241260731.</p>
+<p>Ciocca, Eller Christina. 2023. &quot;What Makes a Quality College? Reexamining the Equalizing Potential of Higher Education in the United States1.&quot; American Journal of Sociology 129(3):637-714. doi:10.1086/727891.</p>
+<p>Davis, Gerald F. 2016. The Vanishing American Corporation: Navigating the Hazards of a New Economy. Vol. 16. Berrett-Koehler Publishers.</p>
+<p>Deming, David. 2025. &quot;Why Do Wages Grow Faster for Educated Workers?&quot; Journal of Labor Economics 737990. doi:10.1086/737990.</p>
+<p>Deming, David J. 2022. &quot;Four Facts about Human Capital.&quot; Journal of Economic Perspectives 36(3):75-102.</p>
+<p>Deming, David J., and Kadeem Noray. 2020. &quot;Earnings Dynamics, Changing Job Skills, and STEM Careers*.&quot; The Quarterly Journal of Economics 135(4):1965-2005. doi:10.1093/qje/qjaa021.</p>
+<p>DiPrete, Thomas A., Gregory M. Eirich, and Matthew Pittinsky. 2010. &quot;Compensation Benchmarking, Leapfrogs, and the Surge in Executive Pay.&quot; American Journal of Sociology 115(6):1671-1712.</p>
+<p>Dube, Arindrajit. 2019. &quot;Minimum Wages and the Distribution of Family Incomes.&quot; American Economic Journal: Applied Economics 11(4):268-304. doi:10.1257/app.20170085.</p>
+<p>Dwyer, Rachel E., and Erik Olin Wright. 2019. &quot;Low-Wage Job Growth, Polarization, and the Limits and Opportunities of the Service Economy.&quot; RSF: The Russell Sage Foundation Journal of the Social Sciences 5(4):56-76. doi:10.7758/RSF.2019.5.4.02.</p>
+<p>Eaton, Charlie. 2022. Bankers in the Ivory Tower: The Troubling Rise of Financiers in US Higher Education. University of Chicago Press.</p>
+<p>Eaton, Charlie, Jacob Habinek, Adam Goldstein, Cyrus Dioun, Daniela Garcia Santibanez Godoy, and Robert Osley-Thomas. 2016. &quot;The Financialization of U.S. Higher Education.&quot; Socio-Economic Review 14:507-35.</p>
+<p>Firpo, Sergio, Nicole Fortin, and Thomas Lemieux. 2018. &quot;Decomposing Wage Distributions Using Recentered Influence Function Regressions.&quot; Econometrics 6(2):28. doi:10.3390/econometrics6020028.</p>
+<p>Frank, Robert H., and Philip J. Cook. 2010. The Winner-Take-All Society: Why the Few at the Top Get so Much More than the Rest of Us. Random House.</p>
+<p>Friedman, Sam, and Daniel Laurison. 2020. The Class Ceiling: Why It Pays to Be Privileged. Oxford University Press.</p>
+<p>Furey, Jane. 2021. &quot;Relative to Whom? Comment on &#x27;Relative Education and the Advantage of a College Degree.&#x27;&quot; American Sociological Review 86(5):1000-1010. doi:10.1177/00031224211042326.</p>
+<p>Geiger, Roger L. 2019. &quot;American Higher Education since World War II: A History.&quot; Goldin, Claudia, and Lawrence F. Katz. 2008. &quot;The Race between Education and Technology.&quot; in The race between education and technology. harvard university press.</p>
+<p>Gomory, Henry, and Nathan Wilmers. 2025. &quot;How Employer Wage-Setting Shapes Working Poverty.&quot;</p>
+<p>Haapanala, Henri, Ive Marx, and Zachary Parolin. 2023. &quot;Decent Wage Floors in Europe: Does the Minimum Wage Directive Get It Right?&quot; Journal of European Social Policy 33(4):421-35. doi:10.1177/09589287231176977.</p>
+<p>Handcock, Mark S., and Martina Morris. 1999. Relative Distribution Methods in the Social Sciences. Springer.</p>
+<p>Hanson, Andrew, Carlo Salerno, Matthew Sigelman, Mels De Zeeuw, and Stephen Moret. 2024. &quot;Talent Disrupted: College Graduates, Underemployment, and the Way Forward.&quot; Strada Institute for the Future of Work &amp; Burning Glass Institute.</p>
+<p>Heathcote, Jonathan, Fabrizio Perri, Giovanni L Violante, and Lichen Zhang. 2023. &quot;More Unequal We Stand? Inequality Dynamics in the United States, 1967-2021.&quot; Review of Economic Dynamics 50:235-66.</p>
+<p>Heathcote, Jonathan, Fabrizio Perri, Giovanni L. Violante, and Lichen Zhang. 2023. &quot;More Unequal We Stand? Inequality Dynamics in the United States, 1967-2021.&quot; Review of Economic Dynamics 50:235-66. doi:10.1016/j.red.2023.07.014.</p>
+<p>Henderson, Daniel J., Solomon W. Polachek, and Le Wang. 2011. &quot;Heterogeneity in Schooling Rates of Return.&quot; Economics of Education Review 30(6):1202-14. doi:10.1016/j.econedurev.2011.05.002.</p>
+<p>Hoffmann, Florian, David S. Lee, and Thomas Lemieux. 2020. &quot;Growing Income Inequality in the United States and Other Advanced Economies.&quot; Journal of Economic Perspectives 34(4):52-78.</p>
+<p>Horowitz, Jonathan. 2018. &quot;Relative Education and the Advantage of a College Degree.&quot; American Sociological Review 83(4):771-801.</p>
+<p>Hout, Michael. 2012. &quot;Social and Economic Returns to College Education in the United States.&quot; Annual Review of Sociology 38(1):379-400. doi:10.1146/annurev.soc.012809.102503. Howelland Kalleberg.2019. &quot;Declining Job Quality in the United States: Explanations and Evidence.&quot; RSF: The Russell Sage Foundation Journal of the Social Sciences 5(4):1. doi:10.7758/rsf.2019.5.4.01.</p>
+<p>Jackson, Michelle. 2025. The Division of Rationalized Labor. Harvard University Press.</p>
+<p>Jann, Ben. 2021. &quot;Relative Distribution Analysis in Stata.&quot; The Stata Journal 21(4):885-951.</p>
+<p>Kim, ChangHwan, Christopher R. Tamborini, and Arthur Sakamoto. 2015a. &quot;Field of Study in College and Lifetime Earnings in the United States.&quot; Sociology of Education 88(4):320- 39. doi:10.1177/0038040715602132.</p>
+<p>Kim, ChangHwan, Christopher R. Tamborini, and Arthur Sakamoto. 2015b. &quot;Field of Study in College and Lifetime Earnings in the United States.&quot; Sociology of Education 88(4):320- 39. doi:10.1177/0038040715602132.</p>
+<p>Kirkeboen, Lars J., Edwin Leuven, and Magne Mogstad. 2016. &quot;Field of Study, Earnings, and Self-Selection*.&quot; The Quarterly Journal of Economics 131(3):1057-1111. doi:10.1093/qje/qjw019.</p>
+<p>Laurison, Daniel, and Sam Friedman. 2024. &quot;The Class Ceiling in the United States: Class- Origin Pay Penalties in Higher Professional and Managerial Occupations.&quot; Social Forces 103(1):22-44.</p>
+<p>Lenski, Gerhard Emmanuel. 1984. Power and Privilege: A Theory of Social Stratification. UNC Press Books.</p>
+<p>Liu, Cathy Yang, and Luísa Nazareno. 2019. &quot;The Changing Quality of Nonstandard Work Arrangements: Does Skill Matter?&quot; RSF: The Russell Sage Foundation Journal of the Social Sciences 5(4):104-28.</p>
+<p>Londoño-Vélez, Juliana, Catherine Rodriguez, Fabio Sanchez, and Luis E. Álvarez-Arango. 2023. Financial Aid and Upward Mobility: Evidence from Colombia&#x27;s Ser Pilo Paga. National Bureau of Economic Research.</p>
+<p>Lucas, Samuel R. 2001. &quot;Effectively Maintained Inequality: Education Transitions, Track Mobility, and Social Background Effects.&quot; American Journal of Sociology 106(6):1642- 90.</p>
+<p>Lucas, Samuel R. 2017. &quot;An Archaeology of Effectively Maintained Inequality Theory.&quot; American Behavioral Scientist 61(1):8-29.</p>
+<p>Marks, Gary N. 2013. Education, Social Background and Cognitive Ability: The Decline of the Social. Routledge.</p>
+<p>Meyer, Bruce D., and James X. Sullivan. 2023. &quot;Consumption and Income Inequality in the United States since the 1960s.&quot; Journal of Political Economy 131(2):247-84.</p>
+<p>Miller, Herman P. 1960. &quot;Annual and Lifetime Income in Relation to Education: 1939-1959.&quot; The American Economic Review 50(5):962-86.</p>
+<p>Moss-Pech, Corey. 2025. Major Trade-Offs: The Surprising Truths about College Majors &amp; Entry-Level Jobs. Univ of Chicago+ ORM.</p>
+<p>Mountjoy, Jack. 2024. Marginal Returns to Public Universities. National Bureau of Economic Research.</p>
+<p>Parolin, Zachary, Lukas Lehner, and Nathan Wilmers. 2025. &quot;Declining Earnings Inequality, Rising Income Inequality: What Explains Discordant Inequality Trends in the United States?&quot; Journal of Public Economics 244:105337.</p>
+<p>Parolin, Zachary, and Tom VanHeuvelen. 2023. &quot;The Cumulative Advantage of a Unionized Career for Lifetime Earnings.&quot; ILR Review 76(2):434-60.</p>
+<p>Posselt, Julie R., and Eric Grodsky. 2017. &quot;Graduate Education and Social Stratification.&quot; Annual Review of Sociology 43(Volume 43, 2017):353-78. doi:10.1146/annurev-soc-081715-074324.</p>
+<p>Quadlin, Natasha. 2017a. &quot;Funding Sources, Family Income, and Fields of Study in College.&quot; Social Forces 96(1):91-120.</p>
+<p>Quadlin, Natasha. 2017b. &quot;Funding Sources, Family Income, and Fields of Study in College.&quot; Social Forces 96(1):91-120.</p>
+<p>Quadlin, Natasha. 2020. &quot;From Major Preferences to Major Choices: Gender and Logics of Major Choice.&quot; Sociology of Education 93(2):91-109.</p>
+<p>Quadlin, Natasha, Emma D. Cohen, and Tom VanHeuvelen. 2021. &quot;Same Major, Same Economic Returns? College Selectivity and Earnings Inequality in Young Adulthood.&quot; Research in Social Stratification and Mobility 75:100647.</p>
+<p>Quadlin, Natasha, Tom VanHeuvelen, and Caitlin E. Ahearn. 2023. &quot;Higher Education and High- Wage Gender Inequality.&quot; Social Science Research 112:102873.</p>
+<p>Reskin, Barbara, and Patricia A. Roos. 1990. Job Queues, Gender Queues: Explaining Women&#x27;s Inroads into Male Occupations. Temple University Press.</p>
+<p>Rosenfeld, Jake. 2014. What Unions No Longer Do. Harvard University Press.</p>
+<p>Rosenfeld, Jake. 2019. &quot;US Labor Studies in the Twenty-First Century: Understanding Laborism Without Labor.&quot; Annual Review of Sociology 45(1):449-65. doi:10.1146/annurev-soc-073018-022559.</p>
+<p>Rosling, Hans, Ola Rosling, and Anna Rosling Rönnlund. 2018. Factfulness: Ten Reasons We&#x27;re Wrong about the World--and Why Things Are Better than You Think. Flatiron books.</p>
+<p>Rothstein, Jesse. 2023. &quot;The Lost Generation?: Labor Market Outcomes for Post-Great Recession Entrants.&quot; Journal of Human Resources 58(5):1452-79.</p>
+<p>Scheiber, Noam. 2026. Mutiny: The Rise and Revolt of the College-Educated Working Class. Farrar, Straus and Giroux.</p>
+<p>Smith, Herbert L. 1986. &quot;Overeducation and Underemployment: An Agnostic Review.&quot; Sociology of Education 85-99.</p>
+<p>Smith, Jonathan, Joshua Goodman, and Michael Hurwitz. 2025. &quot;The Economic Impact of Access to Public Four-Year Colleges.&quot; Journal of Human Resources.</p>
+<p>Spence, Michael. 1978. &quot;Job Market Signaling.&quot; Pp. 281-306 in Uncertainty in economics. Elsevier.</p>
+<p>Stepan-Norris, Judith, and Jasmine Kerrissey. 2023. Union Booms and Busts: The Ongoing Fight Over the US Labor Movement. Oxford University Press.</p>
+<p>Streib, Jessi. 2023. The Accidental Equalizer: How Luck Determines Pay after College. Chicago, IL: University of Chicago Press.</p>
+<p>Tamborini, Christopher R., ChangHwan Kim, and Arthur Sakamoto. 2015. &quot;Education and Lifetime Earnings in the United States.&quot; Demography 52(4):1383-1407. doi:10.1007/s13524-015-0407-0.</p>
+<p>Thurow, Lester C. 1975. &quot;Generating Inequality.&quot; (No Title).</p>
+<p>Torche, Florencia. 2023. &quot;The Role of Education in the Intergenerational Mobility Process: Lessons from the United States.&quot;</p>
+<p>Valletta, Robert G. 2018. &quot;Recent Flattening in the Higher Education Wage Premium: Polarization, Skill Downgrading, or Both?&quot; Pp. 313-42 in Education, skills, and technical change: Implications for future US GDP growth. University of Chicago Press.</p>
+<p>VanHeuvelen, Tom. 2023. &quot;The Right to Work and American Inequality.&quot; American Sociological Review 88(5):810-43.</p>
+<p>VanHeuvelen, Tom, and Katherine Copas. 2019. &quot;The Geography of Polarization, 1950 to 2015.&quot; RSF: The Russell Sage Foundation Journal of the Social Sciences 5(4):77-103. doi:10.7758/RSF.2019.5.4.03.</p>
+<p>Weil, David. 2015. &quot;The Fissured Workplace: Why Work Became so Bad for so Many and What Can Be Done to Improve It.&quot; in The fissured workplace. Harvard university press.</p>
+<p>van de Werfhorst, Herman G., and Heike Solga. 2023. &quot;Education and Stratification: Classical and Contemporary Questions and Research.&quot;</p>
+<p>Western, Bruce. 2002. &quot;The Impact of Incarceration on Wage Mobility and Inequality.&quot; American Sociological Review 67(4):526. doi:10.2307/3088944.</p>
+<p>Xie, Y., J. E. Brand, and B. Jann. 2012. &quot;Estimating Heterogeneous Treatment Effects with Observational Data.&quot; Sociological Methodology 42(1):314-47.</p>
+<p>Zheng, Haowen, Robert Andersen, Anders Holm, and Kristian Bernt Karlson. 2026. &quot;Is College Really &#x27;the&#x27; Equalizer? New Evidence Addressing Unobserved Selection.&quot; Sociological Science 13:242-72.</p>
+<p>Zhou, Xiang. 2019. &quot;Equalization or Selection? Reassessing the &#x27;Meritocratic Power&#x27; of a College Degree in Intergenerational Income Mobility.&quot; American Sociological Review 84(3):459-85.</p>
+<p>First, I use separately the ASEC and Monthly Outgoing Rotation Group (MORG) samples of the Current Population Survey. The ASEC is available from 1968 to 2025, while the MORG is available from 1979 to 2025.4 I verify and historically extend these analyses using a combination of the 1940 through 2000 longform decennial Censuses and the 2005 -2024 waves of the American Community Survey. Finally, I use data from the Post-Secondary Employment Outcomes (PSEO), an experimental tabulation from the Longitudinal Employer-Household Dynamics, as the CPS and Census/ACS do not have information on higher education institutions. The PSEO samples persons who receive a degree or certificate from a higher education institution in the PSEO sampling frame. Institutions transmit graduation information to the U.S. Census Bureau, which are then matched to LEHD earnings and employment data. The result is near full count information of earnings at 1, 5, and 10 years post graduation from 529 higher education institutions from 31 states.</p>
+<p>functions for each. Second, I express effects as deviations from 0.25, the value of distributional equality. Zero thus equals equality of college workers in the bottom quartile, and negative values indicate lower proportions of college workers in the bottom quartile. Third, I compute Shapley decompositions, averaging each component across the two sequential orderings. This approach results in a shape and location effect that combine to exactly the magnitude of the overall effect and do not privilege the decision to focus on either location or shape decomposition. Standard errors for all quantities follow from the delta method applied to the joint influence-function covariance.Second, reference distributions can be adjusted using covariate balancing, such as inverse probability weights or entropy balancing. Briefly, balancing takes a set of observed covariates and reweights the reference distribution in some capacity so that the means of these observed characteristics are the same. Approaches like inverse probability weighting use logistic regression to balance reference to comparison group. A problem with IPW weighting is that while mean balancing is achieved asymptotically, in practice means often remain unbalanced.Entropy balancing extends the IPW by first taking the goal of perfectly balanced means across observed covariates and then searching for weights that create such balance. While many such weight sets can produce perfectly balanced means, entropy balancing uses the weights that are as close to the original weights as possible. Substantively, entropy balancing operates similarly to the compositional component of Kitigawa-Oaxaca-Blinder decomposition analyses. Entropy balancing can be applied to the cumulative density function used to assess changes in the rate of lower earning college graduates, as well as to the location and shape decompositions.Compositional change among college graduates over time requires the comparison of college educated samples in two time periods. But absolute earnings levels, even when inflation adjusted, lose their relative rank in this comparison. I therefore first transform earnings levels in each year to their year-specific relative ranks and then estimate counterfactual simulations using only college graduates, using the 25 th relative percentile in the baseline year as the anchor for the cumulative distribution.</p>
+<p>Figure1shows descriptive trends in the rate of college graduates in the bottom 25% of</p>
+<p>The solid black line shows the overall change of observed minus baseline bottom 25% CDF proportions, or the observed trend. The short dashed red line shows the difference between the trend reweighted to baseline college proportion, minus the baseline bottom 25% CDF value (the component attributable to distributional properties). The long dashed blue line shows the difference between observed and reweighted bottom 25% CDF proportions (the component attributable to composition change). [Figure 6 About Here]</p>
+<p>At the same time, work by Wilmers, Parolin, and others highlight the role that minimum wage, state-specific wage legislation, and large corporate wage setting practices have done to pull up the bottom of the earnings distribution in the last 15 years (Aeppli and Wilmers 2022; Cengiz et al. 2019; Dube 2019; Gomory and Wilmers 2025; Haapanala, Marx, and Parolin 2023; Parolin, Lehner, and Wilmers 2025). There is thus likely less of a gap between the national wage floor that less educated workers may hit against and the modest earnings premium that low earning college graduates attain. With a shrinking proportion of lower educated workers, those college graduates who miss out on good paying jobs may structurally sit lower to the floor than in years past.</p>
+<p>2022. &quot;Rapid Wage Growth at the Bottom Has Offset Rising US Inequality.&quot; Proceedings of the National Academy of Sciences 119(42):e2204305119. Alderson, Arthur S., and Tally Katz-Gerro. 2016. &quot;Compared to Whom? Inequality, Social Comparison, and Happiness in the United States.&quot; Social Forces 95(1):25-54. Araki, Satoshi. 2020. &quot;Educational Expansion, Skills Diffusion, and the Economic Value of Credentials and Skills.&quot; American Sociological Review 85(1):128-75.</p>
+<p>Figure 1: Descriptive Change in Bottom Quartile Location among College Graduates Notes: Samples include ages 18-64, not self-employed, non-zero earnings. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024. Faint dashes lines are simple linear extrapolations of trends from 1980 -2000.</p>
+<p>Figure 3: Counterfactual Simulations of Bottom Quartile Economic Location among College Graduates Notes: Samples include ages 18-64, not self-employed, non-zero earnings, college workers only. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024. Model estimation takes two steps: (1) estimate pooled relative distribution summary models to collect college worker distributional locations relative to the entire year-specific earnings distribution, per year. (2) select college workers in baseline and comparison waves, estimate counterfactual models setting comparison wave demographic characteristics to baseline, using relative distribution models for location in bottom 25% using a cumulative density function. Red line is observed trend, shaded area is 95% confidence interval. Black dashed lines are trends from counterfactual models.</p>
+<p>Figure 5: Bottom Quartile Economic Location, Full-Time College Workers, by Higher Education Institution Notes: Samples are from 2007 -2022 Post-Secondary Employment Outcomes (PSEO), an experimental tabulation from the Longitudinal Employer-Household Dynamic. Results are computed from 31 states and 529 higher education institutions, with data representing 29,500,664 full-time employed person-years. I assume a log normal distribution of annual earnings and use the 25 th , 50 th , and 75 th percentiles to reconstruct the distributional shape of earnings for each higher education institution, at each 1, 5, and 10 years following graduation, for each cohort. Year-specific 25 th percentiles are collected from total (full time or not) not-self employed annual earnings collected from the CPS ASEC. Shaded areas are 95% confidence intervals. Right panel shows trends among workers five years post graduation. Similar results are found for workers ten years out of graduation.Earnings one year out of graduation have, unsurprisingly, much consistently higher probabilities of being in the bottom quartile.</p>
+<p>Figure 6: Change in Bottom Quartile Location by College Expansion Counterfactual Reweighting, 1950-2025 Notes: Samples include ages 18-64, not self-employed, non-zero earnings, college workers only. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024. Observed: year-specific results estimated from pooled relative distribution models predicting location in the bottom 25% using cumulative density function. Reweighted: using same relative distribution model, reweighted to baseline proportion of college workers. Baseline is the observed value from pooled realtive distribution models at baseline year. Lines indicate difference of these values at particular years.</p>
+<p>Figure 7: Shape and Location Shapley Decomposition of Bottom Quartile Economic Location, 1950 -2025 Notes: Samples include ages 18-64, not self-employed, non-zero earnings, college workers only. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024. Shapley decomposition: location and shape effects are estimated in sequential order each way (location first, and then shape first). The results are averaged and visualized in figure. Results are estimated from pooled relative distribution models predicting bottom 25% earnings location using cumulative density function. Share of location effect is the proportion of location effect over the total effect.</p>
+<p>Table 1: Descriptive StatisticsWeighted means of log real weekly earnings (2025 dollars, PCE); standard deviations in parentheses. Difference is college minus non-college. Samples include ages 18-64, not self-employed, non-zero earnings, college workers only. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024.</p>
+<p>Table 2: Change in Bottom 25% CDF by Individual CharacteristicsCell entries are the estimated change over the period; standard errors in parentheses. * p&lt;0.05, ** p&lt;0.01, *** p&lt;0.001 (two-tailed). Samples include ages 18-64, not self-employed, non-zero earnings, college workers only. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024. Models in separate rows restrict college group to the sub-group listed and estimate pooled relative distribution models comparing the college subgroup against the total sample using 25% cumulative density function.</p>
+<p>Table 3. Fractional logit models of the share of graduates earning below the national 25th percentile</p>
+<p>Table 4: Expansion ChangeCell entries are the estimated change over the period; standard errors in parentheses. * p&lt;0.05, ** p&lt;0.01, *** p&lt;0.001 (two-tailed). Samples include ages 18-64, not self-employed, non-zero earnings, college workers only. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024. Observed: year-specific results estimated from pooled relative distribution models predicting location in the bottom 25% using cumulative density function. Reweighted: using same relative distribution model, reweighted to baseline proportion of college workers. Baseline is the observed value from pooled realtive distribution models at baseline year. Differences are the subtraction of observed, reweighted, and/or baseline.</p>
+<p>Figure 2: Probability of Bottom Quartile Economic Location among College Graduates, 1950 -2025 Notes: Results estimated from relative distribution models that predict location in the bottom 25% of the earnings distribution using a cumulative density function as an outcome. Models are pooled, and so lines indicate the probability of college workers falling into overall bottom 25%. Shaded areas indicate 95% confidence intervals. Samples include ages 18-64, not self-employed, non-zero earnings. Outcomes are weekly earnings. Bottom 25% defined using entire sample of 18-64 not self-employed workers. CPS MORG uses waves 1978 -2025. CPS ASEC uses waves 1968-2025. Longform Census includes decennial waves from 1950-2000. American Community Survey uses annual waves from 2005-2024.</p>
+<p>Appendix Figure 1: Trends in Educational Attainment among 25-30 Year olds, CPS ASEC vii Appendix Figure 2: Adjusted College Premium over Time viii Appendix Figure 3: Trends in Quantile-Specific College Earnings Premiums from RIF Regressions Appendix Figure 4: Descriptive Change in Low Earnings among College Graduates x Appendix Figure 5a: Bottom Quartile Location by Field of Study mean Pay, over Time Source: PSEO xi Appendix Figure 5b. Counts of Graduates, by Median Institutional Earnings, by Year Source: PSEO xii Appendix Figure 6: Median Relative Polarization Change over Time, Separately by Educational Attainment xiii Appendix Figure 7: Median Relative Polarization, Education Comparison xiv Appendix Figure 8: Replication of Figure 1 with Just Advanced Degree Holders</p>
+<p>This aggregate trend cuts against stronger expectations of a collapse of college economic attainment in the face of globalization(Brown, Lauder, and Ashton</p>
+<p>2010).</p>
+<p>Of course, many of these earnings gaps are on logged outcomes, and so we observe effects like a 10% premium rather than a $20 premium. Both, however, are absolute in the sense that they emphasize higher earning levels relative to a baseline, rather than a location in the overall earnings distribution.</p>
+<p>IPUMS CPS MORG data are only available from 1981 onward. I collect the partially processed 1979 and 1980 MORG files from the NBER website and build on the coding procedures from the CEPR to harmonize these sources with the IPUMS CPS.</p>
+<p>Individual characteristics of PSEO respondents are not available, nor is self-employment information available.</p>
+<p>Self-employment earnings may introduce noise to estimates through greater volatility in any particular crosssectional wave. However, I replicate analyses with the self employed and do not change any substantive conclusion.</p>
+<p>It asks what the cumulative density value would be if we plug in some relative rank value between 0 and 1, such as 0.25.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
