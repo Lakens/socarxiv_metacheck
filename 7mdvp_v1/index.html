@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Anticipatory Capital Selection: Financial
+Recognition and the Making and Unmaking of Social Orders</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Anticipatory Capital Selection: Financial Recognition and the Making and
+Unmaking of Social Orders
+</p>
+<p class="meta">
+2026-12-09 · Metacheck 0.5.2.29
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a commentary), so we do not expect an ethics
+statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Recognition, I argue, runs through three orders: social, financial,
+institutional.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 58 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 58 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 58 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Capital is usually theorized either as a reader of fundamentals or as a disciplinarian of policy. This paper advances a third view. Where political, organizational, and territorial formations depend on externally allocated capital for their reproduction, capital-allocation actors can register shifts in the social legitimacy of those formations before law, policy, or official statistics do, and their anticipatory investment and withdrawal alter the formations&#x27; relative institutional capacities. Recognition, I argue, runs through three orders: social, financial, institutional. Financial recognition sits between the other two and can decide whether an emerging legitimacy is ever converted into institutional power, or whether a declining one collapses into material incapacity and abandonment. The mechanism has two faces: ascent, in which capital helps manufacture the legitimacy it claims only to detect, and abandonment, in which early exit hastens the disappearance of an order for which no successor exists. I specify microfoundations for capital&#x27;s informational edge, defend the claim that legitimacy is no &quot;shadow fundamental&quot; (it is endogenous to the readings of it, second-order, and a question of existence where fundamentals are a question of rank), theorize disagreement among capital fractions, state scope conditions and eleven falsifiable propositions, and use four documented cases as plausibility probes: the financing of Somaliland before recognition, elite capital flight in Lebanon&#x27;s 2019 collapse, the appraisal-driven abandonment of American urban neighbourhoods, and the Zambian Copperbelt after privatization. A fifth case, eastern Germany after unification, shows the mechanism blocked by a public backstop.</p>
+<h3>1 Introduction</h3>
+<p>In 1993, shortly after clan elders meeting at Borama had chosen Mohamed Ibrahim Egal to lead the selfdeclared Republic of Somaliland, a handful of merchants lent his government several million dollars. The sources disagree about the sum but not about what it bought: the demobilization of clan militias, the core of an army, and control of the port of Berbera (Phillips 2016; Eubank 2012). No state recognized the borrower.</p>
+<p>No court outside Somaliland would have enforced the debt. Thirty-two years later, in December 2025, Israel became the first member of the United Nations to recognize Somaliland as a state.</p>
+<p>In October 2019, as a cross-sectarian uprising against Lebanon&#x27;s political class filled the streets, the country&#x27;s banks shut their doors for about two weeks. When they reopened, ordinary depositors found their dollars held behind restrictions that no law had imposed. Money continued to leave for those with the connections to move it, enough that the central bank later asked banks to review transfers abroad by politically exposed persons (Reuters 2020). The state defaulted in March 2020. The official exchange rate stayed at the old peg until February 2023.1 In both sequences, holders of capital acted on something before the institutions charged with recognizing it did, and in both their action shaped what the institutions eventually found. The Somali merchants were not forecasting cash flows: there were no accounts to read. The Lebanese depositors who fled in the autumn of 2019 were not responding to new fiscal information: the country&#x27;s debt had been notorious for a decade.</p>
+<p>Nor was either group responding to a change in policy. They were reading something else, earlier than the institutions charged with reading it, and their reading had consequences that the institutions later recorded as facts.</p>
+<p>My answer is that they are reading legitimacy, understood sociologically as the degree to which relevant publics treat a formation as appropriate, dependable, or simply there to stay. And because the formations in question cannot reproduce themselves without externally allocated capital, the reading becomes a cause. I call this mechanism anticipatory capital selection: capital-allocation actors recognize emerging shifts in the social legitimacy of political, organizational, and territorial formations before those shifts are incorporated into formal institutional recognition or conventional economic indicators, and their anticipatory investment and withdrawal convert emerging legitimacy into institutional power and declining legitimacy into material incapacity and social abandonment.</p>
+<p>Put in one sentence, the claim I want to defend is this. Between social recognition and institutional recognition there is a third order, financial recognition, which arrives earlier than the second and can determine whether the first is ever ratified at all.</p>
+<p>Stated baldly, the claim sounds adjacent to things we already know: prophecies fulfil themselves, markets are reflexive, capital holds structural power over states, anticipated runs cause runs. Section 5 takes these neighbours one at a time and identifies, as precisely as I can, what each already owns and what it leaves unsaid. The short version is that none of them treats legitimacy as an object analytically distinct from both economic fundamentals and formal power, none explains why capital in particular reads that object early, and none runs a single mechanism through both the rise of new orders and the death of old ones. The phrase that organizes the argument, the signal precedes the money, names where capital&#x27;s informational advantage comes from, which matters far more than any convenience it offers whoever might one day measure the mechanism. That advantage is social-structural, not fundamental. Section 4, the pillar of the argument, defends the distinction against its strongest rival: the view that legitimacy is merely an early proxy for a latent, &quot;shadow&quot; fundamental.</p>
+<p>The paper is conceptual. It does not test the theory. It does try to earn the right to be tested: Section 7 states propositions that would, if false, sink the theory, Section 6 says where the mechanism should not operate at all, and Section 8 works through four documented cases drawn from published scholarship, plus one case in which the mechanism was blocked. The cases show what the mechanism looks like in the historical record; they are probes, and I say plainly in Section 8 why they cannot be more.</p>
+<h3>2 The argument</h3>
+<h3>2.1 Formations, dependence, and legitimacy</h3>
+<p>By a formation I mean any relatively durable arrangement of authority that must be reproduced over time and that publics can orient to as a unit: a regime, a municipality, an autonomous region, an insurgent administration, a religious or ethnic order with its own schools and courts, a firm of a novel organizational type, a city or a town as a going concern. The category is deliberately broad; what matters is a single property.</p>
+<p>That property is capital dependence: the extent to which a formation&#x27;s capacity to do what it does-pay its staff, keep its buildings, extend its services, enforce its rules, house its members-relies on resources allocated by actors who are not bound to it and can choose to go elsewhere. A rentier state sitting on oil is weakly dependent. A town whose housing stock, small firms, and municipal bonds are financed by banks headquartered in the capital is strongly dependent. So is a nascent political authority whose administration runs on merchant credit and diaspora remittances. Dependence is a continuous variable and it is the first scope condition of the theory.</p>
+<p>Legitimacy needs more care, because the word carries two meanings that are routinely conflated. The normative meaning concerns whether a formation is justified-whether its claim to authority ought to be accepted.</p>
+<p>That is a question for political philosophy and I do not address it. The sociological meaning, which descends from Weber&#x27;s (1978) treatment of the belief in legitimacy as a ground of the stability of domination, concerns whether a formation is treated as legitimate by those around it. Suchman&#x27;s (1995: 574) widely used definition captures it: legitimacy is &quot;a generalized perception or assumption that the actions of an entity are desirable, proper, or appropriate within some socially constructed system of norms, values, beliefs, and definitions.&quot; Throughout, I mean legitimacy in this second sense only. A formation may be sociologically legitimate and normatively indefensible, and the reverse.</p>
+<p>Suchman&#x27;s typology is useful because it tells us what kinds of shift capital might be reading. Pragmatic legitimacy rests on the self-interested calculations of a formation&#x27;s audiences: it delivers, so they go along.</p>
+<p>Moral legitimacy rests on a judgment that the formation does the right thing. Cognitive legitimacy, the deepest form, rests on taken-for-grantedness: alternatives are not thought of, and the formation is simply part of the furniture. Meyer and Rowan (1977) showed how organizations secure this last kind by conforming to institutionalized myths, whatever their efficiency. It matters here because, as Section 3 argues, different fractions of capital notice different kinds of shift.</p>
+<p>Legitimacy in this sense is also a process before it is a state. Johnson, Dowd and Ridgeway (2006) describe legitimation as moving through innovation, local validation, diffusion, and general validation. The stage that matters here is the long middle. A formation can be locally validated-relied upon, obeyed, invested in with people&#x27;s time and their children&#x27;s futures-long before it is generally validated by law, diplomacy, or the statistical office. Delegitimation runs through the same middle in reverse: local withdrawal of reliance precedes any official finding of failure, often by years.</p>
+<h3>2.2 Three orders of recognition</h3>
+<p>The standard sequence, implicit in most of the sociology of institutions, runs from social to institutional recognition. Publics come to treat a formation as legitimate; eventually law, policy, and the official record catch up. Weber&#x27;s routinization of charisma has this shape, and so, more prosaically, does the incorporation of informal settlements into municipal registers or of new organizational forms into company law. I argue that wherever formations are capital-dependent, this two-step sequence is incomplete. Capital inserts a third order between the other two: 1.</p>
+<p>Social recognition: relevant publics begin to treat a formation as legitimate or illegitimate. They obey or stop obeying, stay or leave, pay or evade, enrol their children or withdraw them, marry into it or out of it.</p>
+<p>2. Financial recognition: capital-allocation actors register this change and reallocate-extending or withholding credit, buying or selling the formation&#x27;s obligations, opening or closing branches, lengthening or shortening loan tenors, entering or exiting its property market. The argument then follows in three steps. Institutional recognition responds to capacity. For capitaldependent formations, capacity is a function of allocated capital. Capital allocation responds, earlier than institutions, to social legitimacy. It follows that financial recognition is a gate between the social and the institutional orders, where a passive relay would have been harmless. An emerging legitimacy that is not financially recognized may never accumulate the capacity that institutional recognition requires; a declining legitimacy that is financially recognized early may lose capacity so fast that institutional recognition, when it comes, recognizes only a ruin.</p>
+<p>A minimal notation makes the structure visible. Let 𝐿 𝑡 be a formation&#x27;s social legitimacy, 𝐾 𝑡 the capital allocated to it, 𝐶 𝑡 its institutional capacity, and 𝑅 𝑡 its institutional recognition. Then, schematically, where L 𝑡+𝑘 is capital&#x27;s expectation of future legitimacy, 𝑓 is increasing in 𝐾, and 𝑗 &gt; 0 reflects the lag of insti-tutional ratification.</p>
+<p>Two features matter. Capital responds to expected legitimacy, and expected legitimacy is formed from present social signals before those signals have been translated into capacity or recognition.</p>
+<p>And legitimacy itself is not exogenous: 𝐿 𝑡+1 depends partly on 𝐶 𝑡 , because publics extend pragmatic legitimacy to formations that deliver. The loop closes. Capital that reads rising legitimacy builds capacity, capacity raises pragmatic legitimacy, and the reading is confirmed. Capital that reads falling legitimacy subtracts capacity, the formation stops delivering, and that reading is confirmed as well.</p>
+<h3>2.3 The signal precedes the money</h3>
+<p>A reader may suspect that &quot;legitimacy&quot; is a decorative name for what economists call fundamentals. Section 4 answers the suspicion in full; its core can be put plainly. For a capital-dependent formation, conventional fundamentals-revenues, default rates, growth, employment-are downstream of social legitimacy, and downstream with a lag. A town&#x27;s loan book performs until the people who would have taken out the next generation of loans have left. A nascent authority&#x27;s revenues are negligible until enough traders decide its levy is worth paying. The information that capital uses to move early is therefore not better information about fundamentals. It is information about the social processes that will later produce the fundamentals.</p>
+<p>That is what the signal precedes the money means. The signal is social: a shift in who obeys, who stays, who pays, who marries locally, who enrols. The money moves second. The institutions move third. And because the money&#x27;s movement changes what the institutions will eventually find, the money ends up selecting among the futures the signal makes possible.</p>
+<h3>2.4 Two faces of one mechanism</h3>
+<p>The mechanism runs in two directions. I treat them as a single mechanism because the same structure-social signal, anticipatory reallocation, capacity effect, institutional ratification-operates in each, and because their asymmetries are themselves part of the theory.</p>
+<h3>Ascent.</h3>
+<p>A formation whose social legitimacy is rising attracts anticipatory capital before any formal transition. A movement acquiring a following, an insurgent administration earning local compliance, a city drawing in the ambitious, a new organizational form gaining adherents: each offers early capital the prospect of being positioned before recognition makes entry crowded and expensive. The capital that arrives builds offices, payrolls, infrastructures and, above all, the visible competence that institutions later read as evidence of legitimacy. Capital in the ascent face helps manufacture the legitimacy it claims only to detect. The detection is not false; the rising legitimacy was there.</p>
+<p>But the size, speed, and durability of what that legitimacy becomes depend on whether it was financed. Tilly&#x27;s (1990) account of European state formation, in which rulers&#x27; access to urban capital shaped which states survived, can be read as a long-run instance of this face, although Tilly was not concerned with anticipation as such. Abandonment. A formation whose social legitimacy is declining-whose social fabric is quietly dissolving-triggers anticipatory withdrawal before the decline registers officially. The early signals are unspectacular: young people leaving without announcement, a school merging classes, a parish closing, a local football club failing to field a youth team, a rise in what Case and Deaton (2020) have called deaths of despair. Capital reads these as indicators of a shortened reproductive horizon and shortens its own: lending terms contract, branches consolidate, insurers reprice, developers look elsewhere. The withdrawal then accelerates what it anticipated. Without long mortgages, the houses of those who left cannot be sold to anyone who might come, and prices fall for those who stay. Capital in this face acts as an agent of selective abandonment, and the decisive point is that it can hasten an order&#x27;s disappearance without any viable successor order existing. Nothing replaces the town. Nothing need replace it for the mechanism to run. The symmetry is real but imperfect, and the imperfections are informative. Exit is faster than entry, because liquidity is asymmetric: it takes years to build a branch network and a weekend to announce its closure. Ascent requires a candidate formation into which capital can flow; abandonment requires nothing but an outside option, which for mobile capital is always available. And abandonment exhibits hysteresis. Capacity destroyed is not restored by a later recovery in legitimacy, because the people, firms, and infrastructures through which legitimacy would be converted back into capacity are gone. The ascent face builds ratchets upward; the abandonment face builds them downward, and the downward ones are steeper.</p>
+<h3>3 Microfoundations</h3>
+<p>A theory that gives capital an informational edge over the very people whose legitimacy is at stake owes an account of where the edge comes from. It also owes an account of how &quot;reading legitimacy&quot; differs from the ordinary business of forecasting profits, and of which capital does the reading. These are the three points at which the argument is most exposed. The first and third are handled here. The second is important enough to have a section of its own.</p>
+<h3>3.1 Why capital reads first</h3>
+<p>Begin with a correction to the question. The claim is not that capital knows first in some absolute sense. The young woman who leaves a declining town knows perfectly well that she sees no future there; the merchant who starts paying a new authority&#x27;s levy knows why. Members of a formation often hold the relevant belief before anyone else. What they lack is a view of the aggregate and the means to act on it at scale. Capital is better described as the earliest consequential reader: the first actor that perceives the aggregate shift and whose perception turns directly into allocations large enough to alter capacity. Its position explains this, and nothing about it is mysterious.</p>
+<p>Members read their formation&#x27;s legitimacy mostly through what is said, in sermons, council meetings, and the local press, and speech is bent by preference falsification. Kuran&#x27;s (1991) analysis of 1989 in Eastern Europe turned on exactly this: private disaffection stayed invisible, even to the disaffected, until a threshold was crossed. Capital cares little about speech. It watches deposit flows, loan applications, property listings, the age profile of new borrowers, and behaviour of this kind leaks private assessments well before speech does.</p>
+<p>It also sees the behaviour in aggregate, which members cannot. Each departure from a declining town is lived locally as a single story: a job offer, a marriage, a sibling in the city. A regional bank holds the accounts, and its ledger turns private exits into a time series. In ascent the same holds; each trader&#x27;s decision to pay a new authority looks idiosyncratic from the market square and patterned from the counting house.</p>
+<p>Portfolio breadth adds a comparative eye. A community lives its trajectory once, whereas capital spread across many towns or regimes can match an early profile against the base rates of others, much as a physician reads a symptom the patient merely feels. Knorr Cetina and Bruegger (2002) describe the screen-based infrastructure through which financial markets assemble distant events into a common, comparable present.</p>
+<p>Incentives run the same way. Being early pays: Grossman and Stiglitz (1980) showed that gathering information is rewarded only insofar as prices do not already reflect it, so the returns to anticipation live in the interval before institutional recognition makes the information public. Institutions face the reverse incentives.</p>
+<p>Recognition is costly to reverse and politically charged, statistical offices measure on fixed cycles and revise later, and governments have every reason to avoid declaring a region dying or an insurgent in control. Institu- tional lateness is built into what institutions are for.</p>
+<p>Members, for their part, are slowed by what Hirschman (1970) called loyalty, which delays exit and, I would add, delays perception, since seeing one&#x27;s community as dying costs something that seeing a position as impaired does not. Finally, capital reads local legitimacy through people who are themselves local: branch managers, loan officers, insurance adjusters, estate agents, fixers, diaspora correspondents. Granovetter&#x27;s (1985) embeddedness applies with a twist, because embeddedness is what gives capital its eyes, and these brokers sit in what Burt (1992) called structural holes, rewarded for passing early signals upward. The advantage is structural. Capital is no smarter than the residents of a town or the subjects of a new authority; it is positioned to see their behaviour in aggregate, compare it across cases, profit from acting early, and act without loyalty.</p>
+<p>Its limits matter as much. Capital misreads, and systematically. Zuckerman (1999) showed that analysts discount firms that fit no established category; the same blindness can make capital miss formations that resemble nothing in its pattern library, or abandon places whose decline it assumes instead of observing.</p>
+<p>Distant capital may read a region through inherited images of it. Capital also reads other capital, which is Keynes&#x27;s beauty contest and governs the follow-on more than the first move. And its edge is domain-bounded: legitimacy shifts expressed outside monetized behaviour, in kinship, ritual, or clandestine organization, may never reach it, which is one reason the mechanism has scope conditions.</p>
+<h3>3.2 Capital is not one actor</h3>
+<p>&quot;Capital&quot; has so far been a convenient singular. In fact it is divided into fractions with different horizons, embeddedness, mandates, and instruments, which read different kinds of legitimacy at different speeds. The Marxian tradition analysed fractions by their political alignments (Poulantzas 1978; van der Pijl 1984). My question is narrower: which fractions read which shifts, and what happens when they disagree.</p>
+<p>Domestic elite capital is the most embedded fraction and often the earliest reader of decline. It has the densest informant network, the most to lose, and frequently direct knowledge of whether the formation&#x27;s own leadership still believes in its future. Elite flight ahead of state crisis is the abandonment face in its purest form: those best placed to read legitimacy are those whose exit removes most capacity.</p>
+<p>Foreign portfolio and commercial capital reads at a distance, through categories, ratings, and other investors&#x27; behaviour. It detects social shifts later but acts faster once it does, and it is most exposed to the beauty-contest amplification of an initial move. It reads mainly pragmatic legitimacy: whether the formation delivers.</p>
+<p>Patient capital-pension funds, family holding companies, sovereign funds, infrastructure investors-reads cognitive legitimacy, because its horizon requires judging whether a formation will still be taken for granted in twenty years. It moves late, but in ascent its arrival is often decisive, since only it finances the durable infrastructure that institutions later recognize.</p>
+<p>Development finance is usually mandated to deal with formally recognized counterparts. It therefore reads institutional legitimacy, and only at second hand the social kind, and it is structurally the last fraction to recognize ascent and often the last to leave decline: the institutional order&#x27;s representative inside the financial one.</p>
+<p>Diaspora and community capital-remittances, hometown associations, religious endowments-reads moral and kin-based legitimacy and is the fraction most likely to behave counter-cyclically, staying loyal to a declining place or financing an ascending authority on grounds of identity. Under the right conditions it is also the first to stop, and the composition of its transfers is among the most sensitive recognition signals available (Section 4).</p>
+<p>Informal and illicit capital often reads insurgent ascent first, because it already operates where formal institutions do not reach and has least to fear from non-recognition.</p>
+<p>These fractions disagree, and their disagreements constitute recognition contests within the financial order. A town can be abandoned by commercial lenders while sustained by development programmes and remittances; an insurgent authority can be financed by traders and diaspora networks while shunned by every regulated bank.</p>
+<p>The outcome depends on the marginal recognizer: the fraction whose capital is the binding constraint on the formation&#x27;s reproduction at that moment. For a city whose growth runs on mortgages, commercial banks are marginal. For a nascent authority that needs payroll more than infrastructure, informal and diaspora capital may suffice until it must build something durable, when patient or development capital becomes marginal and its slower reading decisive. Many formations stall at exactly that transition: socially legitimate, financially recognized by the fractions that read early, and stranded because the fraction controlling the next stage of capacity reads late or not at all. Stark (2009) found productive friction where evaluative principles clash; the financial counterpart is darker. When fractions disagree, the formation lives in the gap between their readings, and it can die there.</p>
+<h3>4 Legitimacy is not a shadow fundamental</h3>
+<p>The most serious objection to the argument concedes that capital reads legitimacy and then deflates the concession: reading legitimacy, it says, is just reading fundamentals by another route. On this view there exists a latent variable-call it the shadow fundamental-that measures a formation&#x27;s true future capacity to generate returns. Official statistics and balance sheets capture it with a lag; social signals such as migration, compliance, and enrolment are simply early proxies for it; and capital, being in the business of forecasting it, naturally consults whatever proxies work. Hayek&#x27;s (1945) account of prices as aggregators of dispersed knowledge, and any model in which informed traders act on private signals about value, would then absorb anticipatory capital selection without remainder. &quot;Legitimacy&quot; would be a sociologist&#x27;s name for a leading indicator.</p>
+<p>If the objection holds, the contribution collapses into the claim that markets use social data, which nobody disputes. I accept its premise about motive: capital seeks returns, and anticipatory capital selection requires no other motive. I deny its premise about the object. Five criteria, labelled (a) to (e) below and used by those letters in Section 8, distinguish reading legitimacy from reading a shadow fundamental. The first is the weakest and the second is the strongest.</p>
+<h3>4.1 (a) Movement against flat or rising fundamentals</h3>
+<p>Legitimacy-reading capital moves where measured and forecastable fundamentals are flat or improving, tracking behavioural and recognition signals instead. Taken alone this criterion settles nothing, and I do not pretend otherwise. A shadow-fundamental theorist can always reply that the social signal forecast a future decline in fundamentals that current forecasts had missed. The criterion becomes informative only when sharpened into a conditional claim. If the shadow-fundamental account is right, social signals predict capital movements only through their effect on the best available forecast of future returns: once one conditions on analysts&#x27; forecasts, ratings, nowcasts, and the formation&#x27;s own projections, the social signals should add nothing. If the legitimacy account is right, they add predictive power even conditional on the best forecasts, because capital is responding to something those forecasts do not contain. That is a testable difference, and it is the content of Proposition 2. Merton (1948: 195) made the point with an image that has not been bettered: predictions of the return of Halley&#x27;s comet do not influence its orbit. That is what it means for something to be a fundamental. Its value is independent of beliefs about it, and the forecaster&#x27;s task is to discover it.</p>
+<h3>4.2 (b) Endogeneity: a fundamental cannot be made by reading it</h3>
+<p>The variable that legitimacy-reading capital responds to lacks this property. For a capital-dependent formation, future capacity is a function of the capital that will be allocated to it, and that allocation is a function of how capital reads the formation. The &quot;true&quot; future capacity of an unrecognized government in 1993, or of a banking system whose depositors are deciding whether to stay, is an equilibrium outcome waiting to be selected, and usually one of several.</p>
+<p>This structure is a staple of a whole family of models. Diamond and Dybvig (1983) show that a solvent bank has two equilibria: depositors who expect others to stay stay, depositors who expect others to run run, and the bank&#x27;s assets are the same in both. Obstfeld&#x27;s (1986) self-fulfilling balance-of-payments crises extend the logic to currencies: an attack can succeed against a peg that would have been sustainable without it, because the policy shift the attack provokes validates it after the fact. His later work (Obstfeld 1996) locates such multiplicity in an intermediate range of fundamentals, too strong to force a crisis and too weak to rule one out, where the outcome turns on expectations. The global-games refinement restores a unique equilibrium, but it does so by tying the outcome in that same range to the structure of beliefs about others&#x27; beliefs, with fundamentals alone deciding only at the extremes, where a formation is so strong or so weak that no belief could change its fate (Morris and Shin 1998). Across these models the point is shared. In the intermediate zone, a shadow fundamental that exists independently of the readings that determine it is a fiction.</p>
+<p>Something still has to select among the outcomes, and here legitimacy enters. In the intermediate zone, expectations are coordinated by the observed state of recognition, whether the relevant publics are treating the formation as something that will still be there, and productivity plays a smaller part. Legitimacy is the focal variable of the indeterminate zone. The constitutive character of the reading is thus central to anticipatory capital selection, and it is exactly what disqualifies the object read from being a fundamental.</p>
+<h3>4.3 (c) A second-order object</h3>
+<p>What capital reads, in the cases that matter, is others&#x27; recognition: second-order beliefs about whether a formation is appropriate and durable, expressed in the behaviour of non-financial publics. The merchant lending to a new authority is estimating whether clans will accept its arbitration and traders will pay at its checkpoints and stop paying at a militia&#x27;s. The depositor deciding whether to keep dollars in a national banking system is estimating whether other depositors will keep theirs. The appraiser grading a neighbourhood is estimating who will be willing to buy there. This is a beauty contest, but not Keynes&#x27;s (1936, ch. 12). There, investors forecast other investors&#x27; opinion of value, expressed in prices. Here, capital forecasts the recognition granted by publics who are not investors at all-subjects, residents, congregants, buyers-and reads it from non-price behaviour. A beauty contest over legitimacy differs from one over value in where its information comes from and whose beliefs it aggregates.</p>
+<p>The second-order structure has a consequence that is easy to miss. Legitimacy is always legitimacy for some public, and formations have several publics who may disagree. There is no single legitimacy of a formation for capital to read. What it reads is the recognition of the public whose behaviour bears on its own returns, and in reading that public it makes that public&#x27;s recognition decisive. The choice of which public counts is itself an exercise of power. Section 8.3 shows how stark the consequences can be.</p>
+<h3>4.4 (d) Symmetry and the absence of a successor</h3>
+<p>A fundamentals-reader who exits a weak asset does so in order to hold a stronger one, and in a field of rival formations the natural destination is the best substitute: the more productive firm, the better-located town, the more capable rival authority. Exit from one formation implies entry into its successor. Schumpeterian creative destruction has this structure, and so does any account in which capital reallocates along a ranking of shadow fundamentals.</p>
+<p>Legitimacy-driven abandonment has a different structure. It judges whether a formation will continue to exist as a recognized unit, and its ranking against rivals hardly enters. The capital that leaves goes to generic assets-foreign deposits, sovereign bonds, metropolitan property-and nothing in the field receives it. The voided &quot;fundamental&quot; is not replaced by a better one; it is simply vacated. The destination of withdrawn capital is therefore a discriminating observable. If capital leaving declining formations flows systematically to local or functional successors, the shadow-fundamental account fits; if it flows to generic assets and leaves the field empty, the legitimacy account fits (Proposition 10). The ascent face has a mirror property. Capital entering an emerging formation is not choosing it over a better-performing rival, since in the early stages there is often no performance to compare; it is choosing whether a candidate order will exist at all.</p>
+<h3>4.5 (e) Operational discriminants</h3>
+<p>The criteria above would be idle if they could not be put to work. Four classes of observable allow it, each chosen because it registers recognition and is nearly blind to productivity.</p>
+<h3>Preference-falsification breakpoints.</h3>
+<p>Where public expression has been held in place by fear or conformity, recognition collapses discontinuously when a threshold is crossed (Granovetter 1978; Kuran 1991). The legitimacy account predicts that capital movements cluster at such breakpoints-a protest that crosses sectarian lines, an election in which abstention suddenly spikes, an elite defection-rather than tracking forecasts of fundamentals smoothly. The shadow-fundamental account predicts no special clustering unless the breakpoint carries news about returns.</p>
+<h3>Enrolment, registration, and payment compliance.</h3>
+<p>Whether people enrol their children in a formation&#x27;s schools, register births and land with its offices, and pay its levies voluntarily are direct behavioural measures of recognition. They are observable at fine resolution and often recorded long before they enter any aggregate statistic.</p>
+<h3>Who litigates where.</h3>
+<p>Where rival authorities coexist, the choice of forum reveals which is recognized. The literature on rebel governance shows that civilians&#x27; use of insurgent rather than state institutions varies systematically with the order that insurgents establish (Arjona 2016). Forum choice is a cleaner measure of recognition than any survey, because it is costly.</p>
+<p>The composition of diaspora transfers. Migrants who send money home for houses, land, and businesses are wagering on the home formation&#x27;s future; migrants who send money only for consumption have stopped wagering. A shift in composition, with totals unchanged, is a recognition signal invisible in aggregate remittance figures.</p>
+<p>The combined test is simple in design, if demanding in data: regress capital allocation on recognition indicators conditional on the best fundamentals forecasts, check for clustering at breakpoints, and use capital-supply shocks unrelated to the formation to see whether allocation alters later capacity. If recognition indicators carry no incremental information, the shadow-fundamental account wins.</p>
+<h3>4.6 The residual entanglement</h3>
+<p>None of this denies that legitimacy and expected rents are entangled; every case in Section 8 involves actors who profited. The claim is narrower. The causal order runs from recognition to capacity to rents; the rents are typically derivatives of recognition, worthless unless others recognize the formation that grants them; and a meaningful share of anticipatory allocation responds to the first link rather than the last. If, conditional on fundamentals forecasts, recognition signals predict nothing, the theory reduces to rent prediction and should be abandoned. That is a substantive bet, not a definitional one.</p>
+<p>The difference can be stated compactly. A fundamental is invariant to readings of it, first-order, and ranked among substitutes. The object of anticipatory capital selection is endogenous to readings of it, second-order, and existential: the question it poses is whether, as a recognized unit, a formation will go on existing. How well it will do is a secondary matter.</p>
+<h3>5 Relation to and departure from existing theory</h3>
+<p>The argument draws on at least eight established bodies of work. For each, I state what it already owns and then the residual that, I claim, is new. A reviewer should be able to check each residual against the original texts. Merton&#x27;s (1948) self-fulfilling prophecy is the obvious ancestor, and his own illustration, the run on the Last National Bank, is a story about capital. The overlap is the loop: belief causes the condition believed in. But Merton&#x27;s definition is precise and the precision matters. The self-fulfilling prophecy is, &quot;in the beginning, a false definition of the situation evoking a new behavior which makes the originally false conception come true&quot; (Merton 1948: 195). The bank was solvent; the rumour made it insolvent.</p>
+<h3>5.1 Merton: the self-fulfilling prophecy</h3>
+<p>Anticipatory capital selection does not require falsity. Capital&#x27;s reading of a town&#x27;s dissolving social fabric can be accurate: the young really are leaving, the institutions really are closing. The reading is constitutive anyway, because the withdrawal it triggers converts a slow decline into a fast one and forecloses recoveries that might otherwise have occurred. The same holds in ascent: the insurgent authority&#x27;s rising legitimacy is real, and capital&#x27;s arrival determines how far it goes. The amendment is large. It means that the normal defence of capital in such cases-&quot;we were only responding to what was really happening&quot;-can be entirely true and entirely beside the point. Merton&#x27;s concept has no slot for an accurate reading whose consequences exceed what it read. Proposition 11 states the empirical signature that separates the two. Soros&#x27;s (1987) reflexivity holds that participants&#x27; biased perceptions alter the fundamentals those perceptions are meant to reflect. Beckert (2013; 2016) grounds action under uncertainty in fictional expectations: imagined futures that orient allocation because the future cannot be known, and that shape outcomes through the coordination they produce. The reflexive loop is theirs, and so, in Beckert&#x27;s case, is the claim that imaginaries, more than calculation, drive allocation.</p>
+<h3>5.2 Soros and Beckert: reflexivity and fictional expectations</h3>
+<p>Where they stop is the object. Soros&#x27;s loop runs between perceptions and fundamentals and has no third term.</p>
+<p>Beckert&#x27;s expectations concern markets, technologies, and economic futures; legitimacy in the sociological sense is not treated as a distinct object that capital reads. The present argument inserts that third term, distinct from fundamentals and from formal power alike, and gives one class of expectations a determinate source: observed social behaviour not yet visible to a formation&#x27;s members or its institutions. The expectations may be fictional in Beckert&#x27;s sense. Their raw material is not.</p>
+<h3>5.3 Structural power of capital: Lindblom to Aytac</h3>
+<p>This is the closest neighbourhood and the one where the claim of novelty is most at risk. Lindblom (1977) argued that business holds a privileged position because governments depend on private investment for the performance by which they are judged. Przeworski and Wallerstein (1988) formalized the structural dependence of the state on capital and asked when it actually binds. Culpepper (2015) distinguished structural from instrumental power and called for renewed attention to both. Most directly, Aytac (2023) argues that theories of global political legitimacy must take the structural power of the transnational capitalist class as their subject matter, because investment decisions and the threat of capital flight constrain policymakers and partly enforce the existing world order; structural power, on his account, is constitutive of how and to what extent state power can be exercised, and so reproduces the existing institutional configuration.</p>
+<p>The overlap is substantial and should be stated without hedging. Structural-power theory already holds that capital&#x27;s investment and exit decisions constitute and reproduce socio-political orders, and Aytac already joins capital&#x27;s structural power to the theory of political legitimacy. Nobody claiming that capital shapes which orders persist is saying anything new.</p>
+<p>The residual is three claims this literature does not make. Anticipation: structural-power theory is presenttense. It concerns deterrence and discipline-a recognized government refrains from policies that would provoke disinvestment-and its object is policy within an existing order. Anticipatory capital selection concerns formations not yet recognized or not yet officially failing, and its object is their existence and capacity.</p>
+<p>The informational edge: structural power works whatever capital knows; the threat of exit needs no epistemol-ogy. My argument depends on capital reading social legitimacy before institutions do, and Section 3 explains why it can. One mechanism across making and unmaking: structural power, as theorized, reproduces existing configurations; it is a theory of stability. The mechanism proposed here also offers an account of the rise of new orders and the death of old ones. Aytac&#x27;s project is, besides, normative, and mine explanatory, using legitimacy only in the sociological sense. The two are complementary: if anticipatory capital selection is real, it strengthens Aytac&#x27;s normative case, because capital&#x27;s power then reaches upstream of policy into the selection of which formations become political subjects at all. Bourdieu (1986) analysed the conversion of economic, cultural, social, and symbolic capital into one another, and symbolic capital overlaps with legitimacy. But conversion theory specifies exchange rates and the labour of conversion; it does not specify who sees the convertibility first and what follows from seeing it before others. Two formations with identical symbolic capital can end with radically different institutional capacities depending on whether, and by which fraction, their legitimacy was financially recognized before institutions acted. The early recognizer fixes the rate at which a legitimacy will ever be convertible.</p>
+<h3>5.4 Bourdieu: symbolic capital and conversion</h3>
+<h3>5.5 Diamond-Dybvig and global games</h3>
+<p>Diamond and Dybvig (1983) showed that bank runs can be equilibria: if depositors expect others to withdraw, withdrawing is rational and a sound bank fails. The global-games literature (Carlsson and van Damme 1993; Morris and Shin 1998) showed how noisy private signals select a unique equilibrium in such coordination problems. That anticipated exit causes exit is their proposition, and a well-established one.</p>
+<p>The content of the signal is another matter. In global games the signal is a noisy observation of an economic fundamental. Nothing in the models explains why capital should treat fading collective legitimacy as the early signal, or where that signal comes from. Section 4 supplies both, and also turns the global-games structure against the shadow-fundamental reading: in the intermediate region where beliefs decide outcomes, legitimacy is the coordinating variable. Reinterpreting the signal moves the source of the crisis from a formation&#x27;s balance sheet to its social fabric.</p>
+<h3>5.6 Keynes: the beauty contest</h3>
+<p>Keynes&#x27;s (1936, ch. 12) beauty contest explains herding: investors forecasting other investors&#x27; opinion of value. It governs what happens after some capital has moved and is silent on where first-order information originates. Section 4(c) specifies the difference: the first movers read the recognition granted by non-financial publics, and the beauty contest then amplifies their move. Early allocations should therefore track recognition indicators, later ones prior allocations.</p>
+<h3>5.7 Legitimacy theory: Suchman, Meyer and Rowan</h3>
+<p>Organizational institutionalism already recognizes that legitimacy brings resources (Meyer and Rowan 1977; Suchman 1995). My disagreement concerns direction. In institutionalist accounts, resource-holders reward legitimacy conferred by an institutional environment that is largely already formed. For capital-dependent formations I reverse the order: resource-holders can register legitimacy before the institutional environment confers it, and their allocation shapes whether it ever does. Capital benefits from institutional legitimacy, certainly; it is also an intermediate order of recognition with a timing of its own.</p>
+<h3>5.8 MacKenzie: performativity</h3>
+<p>MacKenzie ( 2006), building on Callon (1998), showed that financial models can be engines rather than cameras, changing markets until prices conform to them. The adjacency is clear. The difference lies in what performs and what is changed. Performativity works through formal models adopted by practitioners and embedded in market infrastructure, and its outcome is conformity of prices. Here the representation is an informal, distributed reading of social behaviour, no model need be shared, and what changes is the institutional capacity of non-market formations, through their material dependence on allocated resources. Harvey (1982) analysed how capital&#x27;s search for profitable outlets produces cycles of investment and devaluation in the built environment, and Smith (1984) theorized uneven development as the geographical expression of capital&#x27;s simultaneous drive to equalize and differentiate space; his rent-gap thesis (Smith 1979) explained gentrification as a movement of capital rather than people. Massey (1984) showed how spatial divisions of labour sort regions into hierarchies. More recently, Rodríguez-Pose (2018) has described the political revenge of &quot;places that don&#x27;t matter&quot;, and Sassen (2014) has catalogued expulsions from the core of the global economy.</p>
+<h3>5.9 Uneven development and peripheralization</h3>
+<p>This tradition, together with work on the financial abandonment of poor places (Leyshon and Thrift 1995), already describes what abandonment does to a place materially.</p>
+<p>My addition concerns trigger and timing.</p>
+<p>Uneven-development theory explains devaluation mainly through the internal dynamics of accumulationoveraccumulation, switching between circuits, rent gaps. Anticipatory capital selection adds that withdrawal can be triggered by reading a place&#x27;s social legitimacy before its economic indicators decline, and that the withdrawal helps cause the decline it anticipates. Smith&#x27;s own slogan, that gentrification is a movement of capital not people, has an abandonment-side corollary that the present argument qualifies: the first movement is of people, quietly; capital reads it; and only then does the movement of capital become decisive.</p>
+<h3>5.10 Unrecognized states and the geography of finance</h3>
+<p>Two recent literatures come closest to the empirical terrain of the argument, and each stops short of it in an instructive way.</p>
+<p>Scholarship on de facto states has moved from treating them as anomalies to measuring them. Florea (2017) codes every de facto state between 1945 and 2011 and finds that external military support, separatist statebuilding, rebel fragmentation, and veto players in the parent state shape whether they survive, are reintegrated, or become states. Bakke and colleagues (2014), surveying Abkhazia, show that internal legitimacy depends on how convincingly the entity provides security and welfare. Pegg and Kolstø (2015) argue that Somaliland &#x27;s internal legitimacy and its pursuit of external recognition can pull against each other, and Ker-Lindsay (2015) maps how far recognized states can engage contested ones without recognizing them.</p>
+<p>This work has made internal legitimacy and state-building capacity measurable. It treats external patrons largely as military and diplomatic actors, though, and has little to say about the private capital that finances state-building before any patron or engagement arrives. Anticipatory capital selection supplies that missing term: it predicts that private financial recognition, by merchants, diaspora networks, and informal financiers, will lead both statebuilding and the forms of engagement Ker-Lindsay describes.</p>
+<p>Financial geography has long insisted that finance is spatially uneven and that its withdrawal from places has consequences. Leyshon and Thrift (1995) coined &quot;financial abandonment&quot; for the retreat of banks from poorer areas; French, Leyshon and Wainwright (2011) argued that financialization is itself a geographical process; the contributions collected by Martin and Pollard (2017) survey the field. Work on regional and relationship banking shows that who lends, and from how far away, changes who gets credit (Flögel 2018), and Nguyen (2019) identifies a causal effect of branch closures on local lending.</p>
+<p>On the material geography of withdrawal this literature is ahead of anything I offer. What it typically leaves aside is the trigger and the sequence: why finance leaves a place when it does, and whether its leaving precedes and helps produce the decline later recorded. The present argument offers an answer to the first question, the reading of social legitimacy, and turns the second into testable propositions.</p>
+<h3>5.11 Contribution</h3>
+<p>Gathering the residuals, the proposition I advance, which no existing framework states, is this:</p>
+<p>Where a formation&#x27;s reproduction depends on externally allocated capital, capital recognizes shifts in the formation&#x27;s social legitimacy before institutions do, by virtue of its structural position rather than superior knowledge of fundamentals; and because institutional recognition responds to capacity, which capital supplies, this financial recognition-whether or not the underlying reading is accurate-determines whether emerging legitimacy is converted into institutional power and whether declining legitimacy collapses into abandonment, through a single mechanism that operates in both directions and that can eliminate an order without any successor being financed in its place.</p>
+<p>Merton supplies the loop but needs a false belief. Reflexivity and fictional expectations supply the loop and the imaginaries but lack legitimacy as a third term. Structural-power theory supplies capital&#x27;s constitutive role but is present-tense, epistemically indifferent, and oriented to reproduction. Coordination models supply anticipated exit but not the social content of the signal. The novelty claimed is the conjunction: legitimacy as object, social structure as source of the edge, sequence as the mechanism, and symmetry across making and unmaking.</p>
+<h3>6 Scope conditions and boundary cases</h3>
+<p>A theory that applies everywhere explains nothing. Anticipatory capital selection should fail, or weaken sharply, in at least seven circumstances.</p>
+<p>1. Where capital dependence is low. Formations financed from captive sources (resource rents, volunteer labour, kin obligation, coercive extraction) can sustain capacity whatever capital thinks of their legitimacy, and may outlast financial non-recognition until institutional recognition arrives by other routes.</p>
+<p>Effects should scale with dependence.</p>
+<p>2. Where capital accounts are closed or finance is repressed. Controls and directed credit block exit, so the mechanism runs only through fractions that can still move, such as elite capital using informal channels and diaspora flows. It follows, counterintuitively, that capital controls, usually analysed as macroeconomic instruments, also shield formations against anticipatory abandonment. Lebanon (Section 8.2) is the instructive inverse: controls imposed informally, selectively, and after the breakpoint protected neither the formation nor most of its depositors.</p>
+<p>3. Where public backstops exist. Fiscal equalization, deposit insurance, state guarantees, and publicly mandated lenders neutralize financial recognition much as deposit insurance neutralizes the Diamond-Dybvig run. Eastern Germany after unification (Section 8.5) is the documented case.</p>
+<p>4. Where legitimacy is illegible to capital. Shifts expressed in forms that never touch monetized behaviour cannot be read, and the sequence reverts to social-then-institutional, or social-then-violent.</p>
+<p>5. Where the sequence is reversed. Institutional recognition imposed before social legitimacy exists, as in top-down state-building, administratively created towns, or occupation regimes, falls outside the mechanism&#x27;s account of origins, though the mechanism may govern such a formation&#x27;s fate once the imposing power withdraws.</p>
+<p>6. Where capital is itself the source of legitimacy. In company towns or donor-built enclaves the three orders collapse into one, and the theory has nothing distinctive to say. The Copperbelt (Section 8.4) sits near this boundary, which is one reason its lessons concern the form of abandonment more than its anticipation.</p>
+<p>7. Where time is compressed. War, disaster, or sudden expropriation can shrink the interval between social and institutional recognition to nothing, and the mechanism needs a lag within which anticipation can act.</p>
+<p>Two boundary cases deserve mention. Loyalty capital (diaspora remittances, religious endowments, cooperative banks) may refuse to read decline as a reason to exit and may finance declining formations countercyclically. It does not refute the mechanism; its reading is governed by moral more than pragmatic legitimacy, and its presence should weaken abandonment. Contrarian rescue, by investors who judge a decline overdone, is the mechanism running in reverse within the abandonment face, and its rarity in peripheral places is itself a prediction.</p>
+<h3>7 Falsifiable propositions</h3>
+<p>The propositions below are stated so that each could, with appropriate data, be shown false. They concern capital-dependent formations within the scope conditions above.</p>
+<h3>P1 (Sequence).</h3>
+<p>Shifts in social-behavioural indicators of legitimacy precede shifts in capital allocation to a formation, which in turn precede changes in its formal institutional recognition and its official economic indicators. In event-study terms, capital flows show pre-trends relative to institutional events, and social indicators show pre-trends relative to capital flows. Capital moving only after institutional recognition, or together with fundamentals, falsifies the sequence.</p>
+<h3>P2 (Information source).</h3>
+<p>Conditional on the best available forecasts of a formation&#x27;s fundamentalsanalysts&#x27; projections, ratings, model-based nowcasts-recognition indicators (enrolment, registration, voluntary payment compliance, forum choice, the composition of diaspora transfers) retain incremental power to predict capital movements, and those movements cluster at preference-falsification breakpoints. If recognition indicators add nothing once fundamentals forecasts are controlled, capital is reading a shadow fundamental, not legitimacy.</p>
+<h3>P3 (Constitutive effect).</h3>
+<p>Holding the initial legitimacy trajectory constant, exogenous variation in the availability of capital to a formation-for instance, shocks to lenders&#x27; balance sheets unrelated to the formationshould change the probability and timing of its subsequent institutional recognition or collapse. This separates constitutive from merely predictive capital. If capital supply shocks unrelated to legitimacy have no effect on outcomes, capital is a thermometer, not a gate.</p>
+<h3>P4 (Dependence gradient).</h3>
+<p>The magnitude of P3 effects increases with the formation&#x27;s dependence on external capital. Formations with independent revenues show weak or no effects.</p>
+<h3>P5 (Asymmetry and hysteresis).</h3>
+<p>Withdrawal effects are faster and larger than entry effects of comparable magnitude, and capacity lost through anticipatory withdrawal is not restored by subsequent recovery in social legitimacy indicators within comparable periods.</p>
+<h3>P6 (Fraction ordering).</h3>
+<p>In decline, domestic elite capital and locally embedded lenders exit first, foreign portfolio capital next, patient capital later, and development finance last. In ascent, informal and diaspora capital enter first, speculative capital next, patient capital later, and development finance only after formal recognition.</p>
+<h3>P7 (Marginal recognizer).</h3>
+<p>Where fractions disagree, the formation&#x27;s trajectory follows the reading of the fraction that constitutes its binding capital constraint. Formations that require durable infrastructure for their next stage stall when patient or development capital withholds recognition, even if early fractions continue to finance them.</p>
+<h3>P8 (Capital-account attenuation).</h3>
+<p>Closing the capital account or imposing directed credit weakens P1 and P3 for the affected formations, with remaining effects channelled through fractions able to evade controls.</p>
+<h3>P9 (Backstop neutralization).</h3>
+<p>Public backstops-equalization, guarantees, mandated service provisionweaken the abandonment face more than the ascent face, because they protect existing capacity but do not build new capacity.</p>
+<h3>P10 (Abandonment without successor).</h3>
+<p>Capital withdrawn from a declining formation flows, in general, to generic assets elsewhere (foreign deposits, sovereign bonds, metropolitan property) and not to a successor formation in the same field: a new firm in the same town, a new lender serving the same borrowers, a rival authority over the same territory. Where capital later returns, it returns for a separable asset (land, ore) and not for the formation. The observable is the destination of withdrawn capital, traced at the level of accounts and loans. A Schumpeterian or substitution account predicts reallocation to successors; systematic reallocation to local successors would count against P10 and against the radical extension in Section 9.</p>
+<h3>P11 (The accurate-but-constitutive signature).</h3>
+<p>In cases where capital&#x27;s early reading is later validated by independent social indicators-that is, where the reading was accurate-P3 effects should nonetheless be present. This is what distinguishes the mechanism from Merton&#x27;s self-fulfilling prophecy. If constitutive effects appear only where capital&#x27;s reading was initially false, the phenomenon is Mertonian, and the novelty claimed here collapses into a special case of an old idea.</p>
+<p>Taken together, the theory would be refuted if capital lagged institutions, if its predictive content were exhausted by fundamentals, or if exogenous variation in capital supply did not change formations&#x27; fates. Those are not easy conditions to satisfy, which is the point.</p>
+<h3>8 Documented cases, and one that resists</h3>
+<p>How the cases are used A reader will object at once that cases chosen because the mechanism visibly operated in them cannot support a claim that it operates. The objection is correct, and I accept its consequence. The four cases that follow are selected on the outcome. They serve as plausibility probes in Eckstein&#x27;s (1975) sense: their job is to show that the sequence the theory posits is visible in well-documented histories, that the concepts can be applied to real records without strain, and that a shadow-fundamental account mis-sequences or under-predicts what happened. They test nothing. The test of the theory lies in the propositions of Section 7 and the designs sketched in Section 4, which require variation in capital supply that is unrelated to legitimacy, and comparisons across formations where the mechanism should and should not operate. To reduce the selection risk, the section ends with a fifth case chosen for the opposite reason: a formation whose social decline was well documented and whose financial abandonment was blocked by a public backstop, as Section 6 predicts it should be.</p>
+<p>Where sources disagree on figures I say so. Where a figure could not be verified I describe the movement in words.</p>
+<h3>8.1 Ascent: Somaliland, 1991-2025</h3>
+<p>Somaliland declared independence in May 1991, after the fall of Siad Barre and a war that had left Hargeisa largely destroyed (Bradbury 2008). The settlement that gave the new polity its footing came two years later at Borama, where clan elders from across the territory, and from beyond the dominant Isaaq clan family, agreed a national charter, gave a council of elders a place in the constitution, and chose Mohamed Ibrahim Egal as president (Bradbury 2008; Renders 2012). Eubank (2012) stresses that the Borama arrangement carried the consent of groups throughout the country to administer, regulate, and tax its commercial centres.</p>
+<p>That consent is what this paper calls social recognition. Pegg and Kolstø (2015) describe Somaliland as a polity whose internal legitimacy grew in some respects because external recognition was absent.</p>
+<p>Money followed before any state, international lender, or foreign court acknowledged that the government existed. A small group of eight Isaaq traders, six of them from Egal&#x27;s own Habar Awal sub-clan (Phillips 2016), many based in or linked to Djibouti, lent the new government several million dollars. Accounts differ on the amount. Phillips (2016) gives around six million dollars; Eubank (2012), citing Bradbury (2008: 112), gives seven million; an earlier article by Renders (2007) records a lower figure of about three million, citing Marchal (1996), though the figure is not confirmed in her 2012 book. In 1994 the government borrowed again, about 1.4 million dollars on Phillips&#x27;s account, to print a Somaliland shilling in London. Livestock traders on the Berbera corridor prepaid taxes so that soldiers could be fed and militia checkpoints removed (Stepputat and Hagmann 2019). Underneath these elite loans ran the much larger flow of diaspora remittances, which Ahmed (2000) estimated to exceed the value of livestock exports, the territory&#x27;s main export earner.</p>
+<p>The loans paid for demobilizing clan militias, forming an army, and taking control of Berbera port, whose revenues then flowed in good part to the presidency (Phillips 2016; Balthasar 2013). Through its formative decade the government had almost no access to conventional external capital: no significant aid, no IMF lending, little foreign investment (Phillips 2016). Eubank (2012) argues that this absence pushed the government into revenue bargaining with merchants and so produced more accountable institutions. Capacity was built, almost entirely, by capital that had recognized the order before anyone with formal authority did. Insti- tutional recognition trailed by decades.</p>
+<p>Donors engaged more fully from the 2000s, a transnational corridor project brought DP World into Berbera in the 2010s (Stepputat and Hagmann 2019), and on 26 December 2025 Israel became the first UN member state to recognize Somaliland, its prime minister praising the Somaliland leadership&#x27;s commitment to stability (Reuters 2025). To my knowledge no other UN member had followed by late 2026. The de facto states literature reviewed in Section 5 leaves open where the resources for state-building come from before any engagement begins; in Somaliland the answer is merchant and diaspora capital.</p>
+<p>A forecaster of shadow fundamentals in 1993 would have found nothing to forecast with. The government had no audited revenues and its main city was in ruins; its debts could not be enforced abroad; investors could obtain neither commercial insurance nor the protection of international commercial law (Phillips 2016).</p>
+<p>Its future capacity depended on whether people lent to it, which is criterion (b) in its plainest form. The obvious rejoinder is that the lenders bought rents, in the form of generous tax exemptions and near-monopoly positions in Berbera trade (Phillips 2016; Stepputat and Hagmann 2019). Yet an exemption from the taxes of a government nobody obeys is worth nothing. What the merchants bought had value only if clans honoured Borama and traders paid at the government&#x27;s checkpoints instead of a militia&#x27;s: a second-order reading of recognition, criterion (c).</p>
+<p>The ascent face has a darker side here too. The fraction that recognized the order first left its imprint on the order. Its exemptions laid foundations for monopolistic practices, and Elder (2021) traces a later authoritarian turn in which an oligarchic-corporate elite came to wield outsized power over the de facto state.</p>
+<p>Capital helped manufacture a particular version of Somaliland&#x27;s legitimacy, one that bears its financiers&#x27; marks. The order of entry fits Section 3: embedded, clan-linked merchant and diaspora capital came first, and development finance, bound to institutional recognition, came last.</p>
+<h3>8.2 Elite flight: Lebanon, 2015-2023</h3>
+<p>Lebanon&#x27;s fundamentals were poor, and known to be poor, for more than a decade before its collapse. High public debt and chronic deficits coexisted with stable deposits and a defended peg, sustained by a model that recycled diaspora deposits into government debt (Baumann 2019; World Bank 2022). Any account of the 2019 crisis has to explain why capital tolerated those fundamentals for so long and then left within weeks.</p>
+<p>The legitimacy of the sectarian power-sharing order had been eroding in public since at least 2015, when the &quot;You Stink&quot; protests over uncollected rubbish tied the failure of basic services to the sectarian system itself (Kraidy 2016). The elite answered with co-optation, counter-narratives, and repression (Geha 2019), and the World Bank&#x27;s 2016 country diagnostic named elite capture as one of two overarching constraints on the country&#x27;s development (as summarized in World Bank 2020). In October 2019 a proposed tax on messaging calls set off a nationwide, cross-sectarian uprising, the kind of preference-falsification breakpoint Kuran (1991) analysed, at which private disaffection becomes public all at once.</p>
+<p>Diaspora capital had been withdrawing its recognition slowly for years. Deposit growth decelerated steadily from 2009, and from the second quarter of 2016 the central bank ran large &quot;financial engineering&quot; swap operations to attract foreign-currency deposits and shore up reserves (World Bank 2022). The institutional order was, in effect, paying at rising cost to buy back a financial recognition that was draining away. Lebanon&#x27;s sovereign spread, which had tracked international rates for years, broke away from them in November 2017 during Prime Minister Hariri&#x27;s resignation episode in Saudi Arabia, a political event with no fiscal content (World Bank 2022). When the uprising came, inflows stopped (World Bank 2020). Banks closed for about two weeks and reopened under informal, unlegislated restrictions. Ordinary depositors were locked in. Those with connections kept moving money abroad, enough that on 16 January 2020 the central bank asked banks to review transfers abroad by politically exposed persons since the protests began (Reuters 2020). Figures for these transfers circulated widely; I could verify none against an authoritative source and report none. Institutions caught up slowly. Lebanon defaulted on its Eurobonds in March 2020. The World Bank (2020; 2021) called what followed a &quot;deliberate depression&quot; and the official response a &quot;great denial&quot;. A capital- control law that would have put the banks&#x27; informal restrictions on a legal footing had still not been enacted years later, and the official exchange rate stayed at the old peg until February 2023, when it was devalued by around ninety per cent (Reuters 2023).</p>
+<p>The timing is what a shadow-fundamental account cannot reproduce. The breaks in capital behaviour cluster at recognition events, November 2017 and October 2019, and fiscal news does not mark them, as criterion (e) predicts. The order had rested on depositors&#x27; expectation that other depositors, above all in the diaspora, would stay: a second-order recognition of the sectarian-financial settlement as durable. The flight of those best placed to read its fading legitimacy drained the reserves on which everyone else&#x27;s deposits depended, converting a slow insolvency into a collapse and deciding who would carry the losses (criterion (b)). The capital that left went to generic foreign assets, and nothing took the old order&#x27;s place; the sectarian system lost its social and financial recognition and persisted in hollowed institutional form (criterion (d)). Two confounders deserve naming. The slowdown of deposit inflows after 2011 also reflected the Syrian war and the fall in oil prices that cut Gulf-based remittances (World Bank 2022). The early withdrawal is therefore overdetermined, and the cleaner evidence lies in the timing of the breaks and the selectivity of the 2019 flight.</p>
+<h3>8.3 Abandonment by appraisal: American neighbourhoods, 1920s-1970s</h3>
+<p>This is the cleanest causal evidence available for the abandonment face, and it comes from a rich country.</p>
+<p>Aaronson, Hartley and Mazumder (2021) compare neighbourhoods on either side of the boundaries drawn on the Home Owners&#x27; Loan Corporation&#x27;s residential security maps of the late 1930s, weighting comparison boundaries so that pre-existing trends in race and housing characteristics are matched. Lower-graded areas later saw reduced homeownership, house values, and rents and more racial segregation, effects the authors trace to reduced access to credit and subsequent disinvestment.</p>
+<p>The sequence behind those maps runs in the order the theory expects. As Black Americans moved to northern and western cities, white residents, homeowners&#x27; associations, and restrictive covenants treated Black arrival as a neighbourhood&#x27;s loss of standing, often enforcing that judgement with intimidation and violence (Sugrue 1996; Massey and Denton 1993). The real estate and appraisal professions codified the judgement before the federal state did. The national realtors&#x27; association adopted ethical rules discouraging agents from introducing residents whose race or nationality would be &quot;detrimental&quot; to values (Rothstein 2017), and Hoyt&#x27;s (1933) study of Chicago land values ranked racial and national groups by their supposed effect on prices. Lenders acted accordingly. Hillier (2003) finds that lenders&#x27; avoidance of certain Philadelphia neighbourhoods predated the federal maps, and Fishback, Rose, Snowden and Storrs (2024) show that the Federal Housing Administration&#x27;s exclusion of low-income urban neighbourhoods, where most urban Black residents lived, predated the HOLC maps and changed little after them. Whether the maps themselves or the practices they summarized did the causal work remains disputed; all sides agree that exclusion in lending came first or operated independently. FHA underwriting guidance then warned against &quot;inharmonious&quot; racial groups (Jackson 1985; Rothstein 2017). The census recorded the decline in the decades that followed, and formal recognition of the harm arrived later still, through the dismantling of restrictive covenants and discriminatory lending between the late 1940s and the 1970s.</p>
+<p>On the shadow-fundamental question, the design speaks directly. Matching on prior housing characteristics and trends, the nearest available proxy for fundamentals, still leaves divergence (criterion (a)). The reading produced the decline (criterion (b)). Appraisers were estimating which buyers would recognize a neighbourhood as desirable, a second-order object (criterion (c)). The residents of graded neighbourhoods recognized them as home; capital read the recognition of white buyers whose behaviour bore on its returns, and made that public&#x27;s view decisive. Merton&#x27;s own essay applied the self-fulfilling prophecy to race relations, and the case marks the point of departure from him. The belief that Black residence lowered intrinsic housing value was false, and to that extent the case is Mertonian. The reading that white buyers would withdraw recognition was accurate, and the mechanism described here lies in that accurate reading and its conversion into material decline. Anticipatory capital selection is indifferent to the moral content of the recognition it reads.</p>
+<h3>8.4 Abandonment without a successor: the Zambian Copperbelt, 1975-2010</h3>
+<p>The Copperbelt is the best-documented Global South instance of the abandonment face, and it is a harder case for the theory than the others, for a reason worth stating first. Its decline began with a fundamental: the collapse of copper prices in the mid-1970s. A shadow-fundamental account explains the onset well, and I do not claim otherwise. What the case shows is the form abandonment took and what came after it.</p>
+<p>Ferguson&#x27;s (1999) ethnography records the social side of the decline. Through the 1980s and 1990s, mineworkers and their families lost the expectation that urban industrial life was permanent, the &quot;expectations of modernity&quot; that had organized Copperbelt society, and many moved back to rural areas. Potts (2005) shows from census evidence that the Copperbelt became a region of net out-migration, with urban decline the main cause. The company-town order that had housed, schooled, and treated mineworkers under the state-owned Zambia Consolidated Copper Mines decayed with underinvestment through the same years. Privatization, pursued through the 1990s and completed in 2000 under heavy donor pressure and with ZCCM in severe financial weakness (Craig 2001), unbundled that order. The development agreements offloaded the mine houses and passed the upkeep of mining townships to municipal councils whose revenue had come largely from the mines (Fraser and Lungu 2007).</p>
+<p>Then the new owners began to leave. Anglo American, which had taken the controlling stake in Konkola</p>
+<p>Copper Mines, withdrew in 2002, and Binani, the Indian group that had bought the Luanshya mine, pulled out and closed it; both left early in the process and without significant regulatory penalty (Fraser and Lungu 2007). In Luanshya the municipal council found itself responsible for services the mine had once provided, with no funding during the years after the investor left; charging residents for water and electricity led to severe hardship and to riots against bills (Fraser and Lungu 2007). Mususa&#x27;s (2010) study of Luanshya describes former mineworkers getting by through informal livelihoods built from their houses and yards while mourning the stable employment and services of the ZCCM era.</p>
+<p>The no-successor property is where the case teaches most, and it teaches with a qualification. When copper prices rose again in the mid-2000s, capital returned: new owners reopened mines, Luanshya among them, and Chinese, Indian, and other investors entered the sector (Fraser and Larmer 2010). A successor did arrive for the ore. None arrived for the formation. The new mining capital came with contracted labour and narrow obligations, and the company-town order of housing, hospitals, and schools that had made the Copperbelt a social world was never rebuilt (Fraser and Lungu 2007; Fraser and Larmer 2010). Ferguson&#x27;s (2006) later argument that capital in Africa &quot;hops&quot; between secured enclaves of extraction and skips the territory between them describes the pattern. Capital&#x27;s return was to the resource, and the community that had grown around it received no successor investment of its own. That is the observable criterion (d) points to, and the Copperbelt shows both of its sides: reallocation to a successor for the asset, abandonment without a successor for the social order.</p>
+<h3>8.5 Where the mechanism was blocked: eastern Germany after unification</h3>
+<p>A boundary case belongs here, because a theory that only collects confirmations has not shown where it ends.</p>
+<p>Section 6 predicts that public backstops neutralize financial recognition. Eastern Germany after 1990 is the best-documented test of that prediction I know of.</p>
+<p>The social decline was severe and well recorded. Many eastern towns lost a large share of their population through out-migration and a collapse in births; young women left rural eastern districts disproportionately, leaving skewed sex ratios behind (Leibert 2016). By 2000 a federal commission reported about one million vacant dwellings in the east, some thirteen per cent of the stock, warned that vacancy could double over the following two decades without intervention, and recommended a federally supported programme of demolition (Kommission 2000). The commission also attributed much of the vacancy to new suburban owner-occupied building, so the vacancies did not measure social abandonment alone. By the standards of the abandonment face, this was a population withdrawing its recognition from many places at once, in plain view.</p>
+<p>What did not follow was the spiral the mechanism predicts for capital-dependent formations. Public capital took over the role of marginal recognizer. The Stadtumbau Ost programme from 2002 financed demolition and renewal, and Bernt (2009) shows that shrinking eastern cities came to depend on national funding, forming what he calls &quot;grant coalitions&quot; in place of the growth coalitions of market-led urban politics. Large and sustained transfers from west to east underwrote municipal budgets and services. Much of the rental housing in question belonged to municipal companies and cooperatives, and the dominant local lenders were publicly owned savings banks and cooperative banks with regional mandates, institutions whose lending to distressed firms in their own territories differs from that of large national banks (Flögel 2018). Wiechmann and Pallagst (2012) contrast this state-managed shrinkage with the far more market-driven decline of shrinking American cities.</p>
+<p>The institutional order here recognized decline early, through the commission of 2000, and replaced the missing private financial recognition with public money. Eastern towns shrank, sometimes dramatically.</p>
+<p>They were not abandoned in the sense this paper gives the word. Services continued, the cost of empty housing was absorbed through public demolition subsidies instead of being left to drive its owners into default, and the capacity to govern a smaller town was maintained (Bernt 2009; Kommission 2000). The case also clarifies the theory&#x27;s claims. Social decline alone, on this account, does not produce abandonment.</p>
+<p>It produces abandonment when the formation&#x27;s reproduction depends on capital that is free to read the decline and leave. Where a public backstop makes the state the marginal recognizer, the sequence stops at the first order.</p>
+<h3>8.6 What the cases show, and what remains to be tested</h3>
+<p>The four cases illustrate a common sequence: a documented change in social recognition, then capital&#x27;s movement, then formal institutional action, with the formation&#x27;s capacity at the moment of recognition bearing the imprint of how capital had moved. A shadow-fundamental account has nothing to read in Somaliland, cannot explain Lebanon&#x27;s timing, and is contradicted in the American neighbourhoods by a design that holds fundamentals constant. In the Copperbelt it explains the onset and misses the form. The fifth case shows the mechanism stopping where the theory says it should.</p>
+<p>The no-successor claim needs particular care, because it is the most radical part of the argument and the easiest to overstate. It is a proposition (P10) with a concrete observable: the destination of withdrawn capital.</p>
+<p>Capital leaving a declining formation either flows to a successor in the same field, such as a new firm in the same town, a new lender serving the same borrowers, or a rival authority over the same territory, or it flows to generic assets elsewhere. The cases give partial support. In Lebanon the flight went abroad and no successor order emerged. In both the American neighbourhoods and the Copperbelt, capital did eventually return, through gentrification in one case (Smith 1979) and the commodity boom in the other, but it returned for land and ore, and the communities that had been abandoned received no successor investment of their own.</p>
+<p>That pattern is consistent with P10. It falls well short of establishing it. A proper test would trace withdrawn capital at the level of accounts and loans and compare its destinations across formations, and nothing in these cases does that.</p>
+<p>The largest gap remains on the abandonment face in the developing world. In the United States, Nguyen This has a consequence that structural-power theory, focused on policy, does not reach. Democratic and administrative institutions may formally retain the authority to recognize formations while the substantive decision has already been taken upstream. When a ministry finally designates a region as lagging, or a government finally negotiates with an insurgent authority, it may be recognizing outcomes that were settled elsewhere. The institutional order becomes, in the limit, a notary of decisions made in the financial order.</p>
+<h3>9.2 Selection on forecast fitness</h3>
+<p>The most radical implication can be stated in evolutionary terms. Ordinary selection operates on realized fitness: formations that cannot reproduce themselves disappear. Anticipatory capital selection operates on forecast fitness: formations disappear, or never appear, because they are expected not to reproduce themselves, and the expectation alters their capacity to do so. Forecasts that are accurate on average still prevent the testing of the formations they condemn. Some of the towns that capital abandons would have declined anyway; some would have found a new basis for existence had they been given a decade. Selection on forecast fitness cannot distinguish the two, because it forecloses the trial that would have distinguished them. The cost is invisible in principle: the futures it eliminates leave no record of what they would have become.</p>
+<p>This is where the mechanism&#x27;s harshest face lies. Capital can recognize that an order is unsustainable before any successor exists, and its recognition can hasten the order&#x27;s disappearance into a void. Schumpeterian creative destruction at least promises a successor: the old firm dies because a new one outcompetes it. Anticipatory abandonment promises nothing. The capital leaves for generic assets elsewhere-government bonds, metropolitan property, foreign equities-and the abandoned formation is succeeded by nothing more organized than dispersal. This is analytically distinct from exploitation, which requires the continued presence of capital, and from Harvey&#x27;s devaluation, which anticipates eventual reinvestment when the rent gap becomes wide enough. The redlined neighbourhoods of Section 8.3 were eventually reinvested in because they sat inside growing metropolitan economies; in many peripheral places the rent gap may never become wide enough, because no one wants to live there at any price. The town is neither exploited nor redeveloped. It is let go, and the letting go was decided first by the actors with the best view of its residents&#x27; private judgments.</p>
+<p>The point is offered as cold analysis. Capital in this account has no intention to destroy, and no single allocator&#x27;s decision is unreasonable. That is what makes the mechanism a structural one. The harm, if it is one, lies in the aggregate: in a system where those positioned to see a community&#x27;s decline earliest are also those whose rational response to seeing it is to make it certain.</p>
+<h3>9.3 What follows for research and policy</h3>
+<p>For research, the timing of capital movements relative to institutional events becomes a primary object of analysis, no longer a nuisance to be differenced away, and recognition indicators belong in models of capital allocation beside fundamentals. For policy, it implies that some institutions usually analysed in macroeconomic terms-capital controls, mandated branch networks, regional development banks, fiscal equalization-also operate as counter-anticipatory institutions that buy formations time between social and institutional recognition. Whether that time should be bought is a normative question this paper does not answer. That it can be, and that its absence has consequences, is the analytical claim. A public lender mandated to finance places on the basis of their social vitality, whatever their recent returns, would be, in the terms developed here, an attempt to substitute a deliberately chosen marginal recognizer for an uncoordinated one.</p>
+<h3>10 Conclusion</h3>
+<p>The paper began with a merchant loan to a government no one recognized and a banking system its own elite abandoned before its institutions admitted anything was wrong. The argument has been that what those money-holders were doing deserves a name and a theory. I have proposed that where formations depend on externally allocated capital, recognition passes through three orders, and that the middle one, financial recognition, arrives before institutional recognition and partly determines its content. On this account capital reads social legitimacy earlier than institutions and earlier than the formation&#x27;s own members, owing less to wisdom than to a position that lets it see private behaviour in aggregate, compare it across cases, profit from early action, and act without loyalty. What it reads is no shadow fundamental. The object is endogenous to the readings of it, it consists of others&#x27; recognition, and it bears on whether a formation exists at all, where a fundamental would only rank it. Its readings can be accurate and still constitutive. The cases suggest that the same mechanism can build ascending orders, as in Somaliland, and hasten the end of declining ones, as in Lebanon, in the neighbourhoods American appraisers graded red, and in the Copperbelt towns whose mines found new owners while the towns found none. In eastern Germany it was stopped by a state that chose to stand in for the capital that would otherwise have left, which is as much a part of the theory as the cases where it ran.</p>
+<p>The theory is exposed at several points and says so. It would fail if capital moved after institutions, if its information were exhausted by fundamentals, or if exogenous changes in capital supply did not alter formations&#x27; fates. It is bounded by dependence, by capital controls, by public backstops, and by the legibility of legitimacy to monetized observation. Within those bounds, it claims something that existing frameworks do not: that the question of which collective futures become institutionally real is decided, to a degree we have not yet measured, by who reads the social signal first and moves the money second.</p>
+<h3>References</h3>
+<p>Aaronson, D., Hartley, D., &amp; Mazumder, B. (2021). The effects of the 1930s HOLC &quot;redlining&quot; maps. American Economic Journal: Economic Policy, 13(4), 355-392.</p>
+<p>Ahmed, I. I. (2000). Remittances and their economic impact in post-war Somaliland. Disasters, 24(4), 380- 389.</p>
+<p>Arjona, A. (2016). Rebelocracy: Social Order in the Colombian Civil War. Cambridge: Cambridge Univer- sity Press.</p>
+<p>Aytac, U. (2023). Global political legitimacy and the structural power of capital. Journal of Social Philoso- phy, 54(4), 490-509. https://doi.org/10.1111/josp.12464</p>
+<p>Bakke, K. M., O&#x27;Loughlin, J., Toal, G., &amp; Ward, M. D. (2014). Convincing state-builders? Disaggregating internal legitimacy in Abkhazia. International Studies Quarterly, 58(3), 591-607.</p>
+<p>Balthasar, D. (2013). Somaliland&#x27;s best kept secret: Shrewd politics and war projects as means of state- making. Journal of Eastern African Studies, 7(2), 218-238.</p>
+<p>Baumann, H. (2019). The causes, nature, and effect of the current crisis of Lebanese capitalism. Nationalism and Ethnic Politics, 25(1), 61-77.</p>
+<p>Beckert, J. (2013). Imagined futures: Fictional expectations in the economy. Theory and Society, 42(3), 219-240.</p>
+<p>Beckert, J. (2016). Imagined Futures: Fictional Expectations and Capitalist Dynamics. Cambridge, MA: Harvard University Press.</p>
+<p>Bernt, M. (2009). Partnerships for demolition: The governance of urban renewal in East Germany&#x27;s shrinking cities. International Journal of Urban and Regional Research, 33(3), 754-769.</p>
+<p>Bourdieu, P. (1986). The forms of capital. In J. G. Richardson (Ed.), Handbook of Theory and Research for the Sociology of Education (pp. 241-258). New York: Greenwood.</p>
+<p>Bradbury, M. (2008). Becoming Somaliland. Oxford: James Currey.</p>
+<p>Burt, R. S. (1992). Structural Holes: The Social Structure of Competition. Cambridge, MA: Harvard Uni- versity Press.</p>
+<p>Callon, M. (Ed.) (1998). The Laws of the Markets. Oxford: Blackwell.</p>
+<p>Carlsson, H., &amp; van Damme, E. (1993). Global games and equilibrium selection. Econometrica, 61(5), 989-1018.</p>
+<p>Case, A., &amp; Deaton, A. (2020). Deaths of Despair and the Future of Capitalism. Princeton: Princeton University Press.</p>
+<p>Craig, J. (2001). Putting privatisation into practice: The case of Zambia Consolidated Copper Mines Limited. Journal of Modern African Studies, 39(3), 389-410.</p>
+<p>Culpepper, P. D. (2015). Structural power and political science in the post-crisis era. Business and Politics, 17(3), 391-409.</p>
+<p>Diamond, D. W., &amp; Dybvig, P. H. (1983). Bank runs, deposit insurance, and liquidity. Journal of Political Economy, 91(3), 401-419.</p>
+<p>Eckstein, H. (1975). Case study and theory in political science. In F. I. Greenstein &amp; N. W. Polsby (Eds.), Handbook of Political Science, Vol. 7: Strategies of Inquiry. Reading, MA: Addison-Wesley.</p>
+<p>Elder, C. (2021). Somaliland&#x27;s authoritarian turn: Oligarchic-corporate power and the political economy of de facto states. International Affairs, 97(6), 1749-1765.</p>
+<p>Eubank, N. (2012). Taxation, political accountability and foreign aid: Lessons from Somaliland. Journal of Development Studies, 48(4), 465-480.</p>
+<p>Ferguson, J. (1999). Expectations of Modernity: Myths and Meanings of Urban Life on the Zambian Cop- perbelt. Berkeley: University of California Press.</p>
+<p>Ferguson, J. (2006). Global Shadows: Africa in the Neoliberal World Order. Durham, NC: Duke University Press.</p>
+<p>Fishback, P. V., Rose, J., Snowden, K. A., &amp; Storrs, T. (2024). New evidence on redlining by federal housing programs in the 1930s. Journal of Urban Economics, 141, 103462.</p>
+<p>Flögel, F. (2018). Distance and modern banks&#x27; lending to SMEs: Ethnographic insights from a comparison of regional and large banks in Germany. Journal of Economic Geography, 18(1), 35-57.</p>
+<p>Florea, A. (2017). De facto states: Survival and disappearance (1945-2011). International Studies Quarterly, 61(2), 337-351.</p>
+<p>Fraser, A., &amp; Larmer, M. (Eds.) (2010). Zambia, Mining, and Neoliberalism: Boom and Bust on the Glob- alized Copperbelt. New York: Palgrave Macmillan.</p>
+<p>Fraser, A., &amp; Lungu, J. (2007). For Whom the Windfalls? Winners and Losers in the Privatisation of Zambia&#x27;s Copper Mines. Lusaka: Civil Society Trade Network of Zambia and Catholic Centre for Justice, Develop- ment and Peace.</p>
+<p>French, S., Leyshon, A., &amp; Wainwright, T. (2011). Financializing space, spacing financialization. Progress in Human Geography, 35(6), 798-819.</p>
+<p>Geha, C. (2019). Co-optation, counter-narratives, and repression: Protesting Lebanon&#x27;s sectarian power- sharing regime. The Middle East Journal, 73(1), 9-28.</p>
+<p>Granovetter, M. (1978). Threshold models of collective behavior. American Journal of Sociology, 83(6), 1420-1443.</p>
+<p>Granovetter, M. (1985). Economic action and social structure: The problem of embeddedness. American Journal of Sociology, 91(3), 481-510.</p>
+<p>Grossman, S. J., &amp; Stiglitz, J. E. (1980). On the impossibility of informationally efficient markets. American Economic Review, 70(3), 393-408.</p>
+<p>Harvey, D. (1982). The Limits to Capital. Oxford: Blackwell.</p>
+<p>Hayek, F. A. (1945). The use of knowledge in society. American Economic Review, 35(4), 519-530.</p>
+<p>Hillier, A. E. (2003). Redlining and the Home Owners&#x27; Loan Corporation. Journal of Urban History, 29(4), 394-420.</p>
+<p>Hirschman, A. O. (1970). Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States. Cambridge, MA: Harvard University Press.</p>
+<p>Hoyt, H. (1933). One Hundred Years of Land Values in Chicago. Chicago: University of Chicago Press.</p>
+<p>Jackson, K. T. (1985). Crabgrass Frontier: The Suburbanization of the United States. New York: Oxford University Press.</p>
+<p>Johnson, C., Dowd, T. J., &amp; Ridgeway, C. L. (2006). Legitimacy as a social process. Annual Review of Sociology, 32, 53-78.</p>
+<p>Ker-Lindsay, J. (2015). Engagement without recognition: The limits of diplomatic interaction with contested states. International Affairs, 91(2), 267-285.</p>
+<p>Keynes, J. M. (1936). The General Theory of Employment, Interest and Money. London: Macmillan.</p>
+<p>Knorr Cetina, K., &amp; Bruegger, U. (2002). Global microstructures: The virtual societies of financial markets. American Journal of Sociology, 107(4), 905-950.</p>
+<p>Kommission &quot;Wohnungswirtschaftlicher Strukturwandel in den neuen Bundesländern&quot; (2000). Bericht der Kommission (Kurzfassung). Berlin: Bundesministerium für Verkehr, Bau-und Wohnungswesen.</p>
+<p>Kraidy, M. M. (2016). Trashing the sectarian system? Lebanon&#x27;s &quot;You Stink&quot; movement and the making of affective publics. Communication and the Public, 1(1), 19-26.</p>
+<p>Kuran, T. (1991). Now out of never: The element of surprise in the East European revolution of 1989. World Politics, 44(1), 7-48.</p>
+<p>Leibert, T. (2016). She leaves, he stays? Sex-selective migration in rural East Germany. Journal of Rural Studies, 43, 267-279.</p>
+<p>Leyshon, A., &amp; Thrift, N. (1995). Geographies of financial exclusion: Financial abandonment in Britain and the United States. Transactions of the Institute of British Geographers, 20(3), 312-341.</p>
+<p>Lindblom, C. E. (1977). Politics and Markets: The World&#x27;s Political-Economic Systems. New York: Basic Books.</p>
+<p>MacKenzie, D. (2006). An Engine, Not a Camera: How Financial Models Shape Markets. Cambridge, MA: MIT Press.</p>
+<p>Martin, R., &amp; Pollard, J. (Eds.) (2017). Handbook on the Geographies of Money and Finance. Cheltenham: Edward Elgar.</p>
+<p>Massey, D. (1984). Spatial Divisions of Labour: Social Structures and the Geography of Production. Lon- don: Macmillan.</p>
+<p>Massey, D. S., &amp; Denton, N. A. (1993). American Apartheid: Segregation and the Making of the Underclass. Cambridge, MA: Harvard University Press.</p>
+<p>Merton, R. K. (1948). The self-fulfilling prophecy. The Antioch Review, 8(2), 193-210.</p>
+<p>Meyer, J. W., &amp; Rowan, B. (1977). Institutionalized organizations: Formal structure as myth and ceremony. American Journal of Sociology, 83(2), 340-363.</p>
+<p>Morris, S., &amp; Shin, H. S. (1998). Unique equilibrium in a model of self-fulfilling currency attacks. American Economic Review, 88(3), 587-597.</p>
+<p>Mususa, P. (2010). &#x27;Getting by&#x27;: Life on the Copperbelt after the privatisation of the Zambia Consolidated Copper Mines. Social Dynamics, 36(2), 380-394.</p>
+<p>Nguyen, H.-L. Q. (2019). Are credit markets still local? Evidence from bank branch closings. American Economic Journal: Applied Economics, 11(1), 1-32.</p>
+<p>Obstfeld, M. (1986). Rational and self-fulfilling balance-of-payments crises. American Economic Review, 76(1), 72-81.</p>
+<p>Obstfeld, M. (1996). Models of currency crises with self-fulfilling features. European Economic Review, 40(3-5), 1037-1047.</p>
+<p>Pegg, S., &amp; Kolstø, P. (2015). Somaliland: Dynamics of internal legitimacy and (lack of) external sovereignty. Geoforum, 66, 193-202.</p>
+<p>Phillips, S. G. (2016). When less was more: External assistance and the political settlement in Somaliland. International Affairs, 92(3), 629-645.</p>
+<p>van der Pijl, K. (1984). The Making of an Atlantic Ruling Class. London: Verso.</p>
+<p>Potts, D. (2005). Counter-urbanisation on the Zambian Copperbelt? Interpretations and implications. Urban Studies, 42(4), 583-609.</p>
+<p>Poulantzas, N. (1978). State, Power, Socialism. London: New Left Books.</p>
+<p>Przeworski, A., &amp; Wallerstein, M. (1988). Structural dependence of the state on capital. American Political Science Review, 82(1), 11-29.</p>
+<p>Renders, M. (2007). Appropriate &#x27;governance-technology&#x27;? Somali clan elders and institutions in the making of the &#x27;Republic of Somaliland&#x27;. Afrika Spectrum, 42(3), 439-459.</p>
+<p>Renders, M. (2012). Consider Somaliland: State-Building with Traditional Leaders and Institutions. Leiden: Brill. Reuters (2020, 16 January). Lebanon central bank asks banks to review politicians&#x27; transfers: circular.</p>
+<p>Reuters. Reuters (2023, 1 February). Lebanon devalues official exchange rate by 90%. Reuters.</p>
+<p>Reuters (2025, 26 December). Israel becomes first country to formally recognise Somaliland as independent state. Reuters.</p>
+<p>Rodríguez-Pose, A. (2018). The revenge of the places that don&#x27;t matter (and what to do about it). Cambridge Journal of Regions, Economy and Society, 11(1), 189-209.</p>
+<p>Rothstein, R. (2017). The Color of Law: A Forgotten History of How Our Government Segregated America. New York: Liveright.</p>
+<p>Sassen, S. (2014). Expulsions: Brutality and Complexity in the Global Economy. Cambridge, MA: Harvard University Press.</p>
+<p>Smith, N. (1979). Toward a theory of gentrification: A back to the city movement by capital, not people. Journal of the American Planning Association, 45(4), 538-548.</p>
+<p>Smith, N. (1984). Uneven Development: Nature, Capital and the Production of Space. Oxford: Blackwell.</p>
+<p>Soros, G. (1987). The Alchemy of Finance: Reading the Mind of the Market. New York: Simon &amp; Schuster.</p>
+<p>Stark, D. (2009). The Sense of Dissonance: Accounts of Worth in Economic Life. Princeton: Princeton University Press.</p>
+<p>Stepputat, F., &amp; Hagmann, T. (2019). Politics of circulation: The makings of the Berbera corridor in Somali East Africa. Environment and Planning D: Society and Space, 37(5), 794-813.</p>
+<p>Suchman, M. C. (1995). Managing legitimacy: Strategic and institutional approaches. Academy of Manage- ment Review, 20(3), 571-610.</p>
+<p>Sugrue, T. J. (1996). The Origins of the Urban Crisis: Race and Inequality in Postwar Detroit. Princeton: Princeton University Press.</p>
+<p>Tilly, C. (1990). Coercion, Capital, and European States, AD 990-1990. Oxford: Blackwell.</p>
+<p>Weber, M. (1978). Economy and Society: An Outline of Interpretive Sociology (G. Roth &amp; C. Wittich, Eds.). Berkeley: University of California Press.</p>
+<p>Wiechmann, T., &amp; Pallagst, K. M. (2012). Urban shrinkage in Germany and the USA: A comparison of transformation patterns and local strategies. International Journal of Urban and Regional Research, 36(2), 261-280.</p>
+<p>World Bank (2020). Lebanon Economic Monitor, Fall 2020: The Deliberate Depression. Washington, DC: World Bank.</p>
+<p>World Bank (2021). Lebanon Economic Monitor, Fall 2021: The Great Denial. Washington, DC: World Bank. World Bank (2022). Lebanon Public Finance Review: Ponzi Finance? Washington, DC: World Bank.</p>
+<p>Zuckerman, E. W. (1999). The categorical imperative: Securities analysts and the illegitimacy discount. American Journal of Sociology, 104(5), 1398-1438.</p>
+<p>3. Institutional recognition: law, policy, diplomacy, and official statistics register the change, conferring or withdrawing formal status.The insertion would be trivial if financial recognition were merely a faster thermometer. It is not, for a reason that lies in what institutional recognition actually responds to. What institutions ratify is capacity, seldom social legitimacy in the raw: the demonstrated ability of a formation to do things that institutions can see. States recognize governments that control territory and can honour commitments. Ministries upgrade towns whose tax base grows. Regulators write rules for organizational forms that have already reached scale. Statistical offices count what has already been built, employed, or sold. Recognition by institutions is in large part recognition of accomplished facts, and the facts in question are made of resources.</p>
+<p>( 2019 ) uses merger-driven closures to show that bank branch closings cause persistent and highly localized declines in small-business lending, the constitutive effect of P3 at the smallest scale. To my knowledge no comparable study yet identifies, in a developing-country region, whether the withdrawal of credit and branches preceded and caused the decline later recorded in official statistics. Branch-level and loan-level data now exist in many middle-income countries, and the propositions of Section 7 indicate what to do with them.as a selector of social futuresIf the mechanism operates, capital judges more than which economic projects deserve resources. It selects among social futures: among the authorities, movements, places, and organizational forms that are, at a given moment, candidates for institutional existence. No vote, deliberation, or formal procedure of the kind through which polities ordinarily decide which collective subjects to recognize is involved. The selection is made by the distributed, uncoordinated, and often accurate readings of those who hold allocable capital, weighted by the quantity they hold. Financial recognition functions as a franchise in which the electorate is the set of capital-holders and the ballot is the allocation decision.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
