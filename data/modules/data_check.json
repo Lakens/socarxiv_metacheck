@@ -16,6 +16,7 @@
   "4s7xa_v1",
   "4wg3m_v3",
   "57buw_v3",
+  "57xp6_v4",
   "5b8xu_v1",
   "5myhu_v1",
   "627b3_v1",
@@ -113,6 +114,125 @@
   "zad5f_v1"
  ],
  "papers": [
+  {
+   "id": "57xp6_v4",
+   "title": "Os três corpos de uma eleição: população,, candidaturas e eleitos no Brasil (1998–2026)",
+   "url": "https://osf.io/preprints/socarxiv/57xp6_v4/",
+   "published": "2026-12-09T07:32:17.506091",
+   "report_page": false,
+   "light": "yellow",
+   "summary": "-  We classified 225 files: 52 data, 134 code, 20 documentation, 17 materials, 2 unknown.\n-  We found 51 tabular data files and extracted 271 columns from 26 of them.\n-  We grouped the files into 2 study groups (ex1, ex2), plus 3 collection-level files (README/ro-crate metadata).\n-  4 files read as a table but are not a usable rectangular dataset (CBO2002_-_Familia.csv: 100% of columns are free text, not variables; CBO2002_-_GrandeGrupo.csv: 100% of columns are free text, not variables; CBO2002_-_Ocupacao.csv: 100% of columns are free text, not variables; Estrutura_Atividade_CNAE_Domiciliar_2_0.xls: 50% of columns are free text and 50% are mostly empty -- this looks like a coding worksheet, not a rectangular dataset). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: CBO2002_-_Familia.csv, CBO2002_-_GrandeGrupo.csv, CBO2002_-_Ocupacao.csv, Estrutura_Atividade_CNAE_Domiciliar_2_0.xls. We ran automated data-quality checks on 271 columns; 7 columns have at least one potential issue (3 columns with inconsistent category casing; 3 columns with numeric values stored as text; 1 column of free text that may contain personal detail). 4 of 4 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "Estrutura_Ocupacao_COD.xls",
+     "column": "Denominação",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: OUTROS TRABALHADORES DE APOIO ADMINISTRATIVO/Outros trabalhadores de apoio administrativo; TRABALHADORES DOS SERVIÇOS DE PROTEÇÃO E SEGURANÇA/Trabalhadores dos serviços de proteção e segurança; MONTADORES/Montadores; TRABALHADORES DOMÉSTICOS E OUTROS TRABALHADORES…"
+    },
+    {
+     "file": "layout_caged.xlsx [subclasse]",
+     "column": "Descrição",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Geração de energia elétrica/Geração de Energia Elétrica; Comércio varejista especializado de equipamentos e suprimentos de informática/Comércio Varejista Especializado de Equipamentos e Suprimentos de Informática; Atividades auxiliares dos transportes aquaviários …"
+    },
+    {
+     "file": "layout_caged.xlsx [categoria]",
+     "column": "Descrição",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 64 characters, 100% distinct, 20% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "layout_caged.xlsx [cbo2002ocupação]",
+     "column": "Descrição",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Inspetor de Soldagem/Inspetor De Soldagem; Monitor de Teleatendimento/Monitor De Teleatendimento"
+    },
+    {
+     "file": "projecoes_2024_tab1_idade_simples.xlsx",
+     "column": "Projeções das Populações, Revisão 2024",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 3 values cannot be parsed: \"Brasil, Grandes Regiões e Unidades da Federação\", \"População por sexo e idade simples - 2000/2070\", \"IDADE\""
+    },
+    {
+     "file": "projecoes_2024_tab1_idade_simples.xlsx",
+     "column": "...3",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"CÓD.\""
+    },
+    {
+     "file": "projecoes_2024_tab1_idade_simples.xlsx",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"ANO\""
+    },
+    {
+     "file": "Estrutura_Atividade_CNAE_Domiciliar_2_0.xls",
+     "column": null,
+     "label": "Not a rectangular dataset",
+     "detail": "This file reads as a table but is not a usable dataset (50% of columns are free text and 50% are mostly empty -- this looks like a coding worksheet, not a rectangular dataset). Store the data as a plain rectangular table (one header row, one column per variable) with a codebook."
+    },
+    {
+     "file": "Estrutura_Atividade_CNAE_Domiciliar_2_0.xls",
+     "column": null,
+     "label": "Header not on first row",
+     "detail": "The column header is on row 3; above it is a partial label row (Classificação Nacional de Atividades Econômicas Domiciliar 2.0); then an empty row. Remove the rows above the header so the first row of the sheet is the column header — otherwise the file reads with invented column names (…1, …4) and …"
+    },
+    {
+     "file": "Estrutura_Atividade_CNAE_Domiciliar_2_0.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "Estrutura_Ocupacao_COD.xls",
+     "column": null,
+     "label": "Header not on first row",
+     "detail": "The column header is on row 3; above it is a partial label row (Classificação de Ocupações para Pesquisas Domiciliares); then an empty row. Remove the rows above the header so the first row of the sheet is the column header — otherwise the file reads with invented column names (…1, …4) and the data…"
+    },
+    {
+     "file": "Estrutura_Ocupacao_COD.xls",
+     "column": null,
+     "label": "Un-inspectable (.xls)",
+     "detail": "Legacy .xls format: colour, merged cells and empty rows/columns cannot be inspected. Convert to .xlsx or .ods for a full check."
+    },
+    {
+     "file": "layout_caged.xlsx",
+     "column": null,
+     "label": "Header not on first row",
+     "detail": "The column header is on row 2; above it is a partial label row (Layout dos Microdados Não-Identificados do Novo CAGED - Base de Movimentações). Remove the row above the header so the first row of the sheet is the column header — otherwise the file reads with invented column names (…1, …4) and the d…"
+    },
+    {
+     "file": "layout_caged.xlsx",
+     "column": null,
+     "label": "Layout",
+     "detail": "1 merged range (A1:C1) breaks the rectangular grid."
+    },
+    {
+     "file": "layout_caged.xlsx",
+     "column": null,
+     "label": "Layout",
+     "detail": "2 columns are empty or have a blank header."
+    },
+    {
+     "file": "projecoes_2024_tab1_idade_simples.xlsx",
+     "column": null,
+     "label": "1) POP_IDADE SIMPLES",
+     "detail": "1 merged range (F5:BX5) breaks the rectangular grid."
+    },
+    {
+     "file": "projecoes_2024_tab1_idade_simples.xlsx",
+     "column": null,
+     "label": "1) POP_IDADE SIMPLES",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "projecoes_2024_tab1_idade_simples.xlsx",
+     "column": null,
+     "label": "1) POP_IDADE SIMPLES",
+     "detail": "75 columns are empty or have a blank header."
+    }
+   ]
+  },
   {
    "id": "2mx4s_v1",
    "title": "Exploiting the Gaps: Corporate Tax Avoidance, Regulatory  Arbitrage, and Offshore Structures in Global Economic Governance",
