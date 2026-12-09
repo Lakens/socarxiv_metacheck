@@ -3415,7 +3415,7 @@
    "published": "2026-12-04T10:17:13.915441",
    "report_page": true,
    "light": "yellow",
-   "summary": "-  We classified 245 files: 159 data, 31 code, 6 documentation, 1 materials, 48 output.\n-  We found 158 tabular data files and extracted 1673 columns from 156 of them.\n-  We grouped the files into 1 study group (ex1), plus 3 collection-level files (README/ro-crate metadata).\n-  1 file read as a table but is not a usable rectangular dataset (WPP2024_mx1_famine.csv: the file has no data rows or columns). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: WPP2024_mx1_famine.csv. We ran automated data-quality checks on 1673 columns; 35 columns have at least one potential issue (20 columns with numeric values stored as text; 8 columns whose name contains file-illegal characters or is excessively long; 4 columns with leading/trailing whitespace; 2 columns whose name suggests personal information; 1 column with inconsistent category casing; 1 column with no observed values (entirely empty)). We detected demographic columns for Age, Gender. 2 of 7 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "summary": "-  We classified 245 files: 159 data, 31 code, 6 documentation, 1 materials, 48 output.\n-  We found 158 tabular data files and extracted 1673 columns from 156 of them.\n-  We grouped the files into 1 study group (ex1), plus 3 collection-level files (README/ro-crate metadata).\n-  1 file read as a table but is not a usable rectangular dataset (WPP2024_mx1_famine.csv: the file has no data rows or columns). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: WPP2024_mx1_famine.csv. We ran automated data-quality checks on 1673 columns; 25 columns have at least one potential issue (11 columns with numeric values stored as text; 7 columns whose name contains file-illegal characters or is excessively long; 4 columns with leading/trailing whitespace; 2 columns whose name suggests personal information; 1 column with inconsistent category casing; 1 column with no observed values (entirely empty)). We detected demographic columns for Age, Gender. 2 of 7 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
    "findings": [
     {
      "file": "A. Estimates of male and female fertility.xlsx",
@@ -3574,70 +3574,16 @@
      "detail": "Column is 96% numeric but 1 value cannot be parsed: \"2023-2025\""
     },
     {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "Cumulative prevalence of conflict bereavement (% of the population), reported toll, kappa = 1.2. Main: hybrid kinship run plus depletion (the estimates). Full model: all-cause kinship run, no depletion. Diff.: Main minus Full model, in percentage points.",
-     "label": "Problematic column name",
-     "detail": "Column name has characters not allowed in file names (\":\"); a length of 254 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A …"
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...2",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Main\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...3",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Full model\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...4",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Diff.\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...5",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Main\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...6",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Full model\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...7",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Diff.\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...8",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Main\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...9",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Full model\""
-    },
-    {
-     "file": "table_depletion_sensitivity.xlsx",
-     "column": "...10",
-     "label": "Numeric as text",
-     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"Diff.\""
-    },
-    {
      "file": "A. Estimates of male and female fertility.xlsx",
      "column": null,
      "label": "Explanation",
      "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "table_depletion_sensitivity.xlsx",
+     "column": null,
+     "label": "Header not on first row",
+     "detail": "The column header is on row 3; above it is a partial label row (Cumulative prevalence of conflict bereavement (% of the population), reported toll, kappa = 1.2. Main: hybrid kinship run plus depletion (the estimates). Full model: all-cause kinship run, no depletion. Diff.: Main minus Full model, in…"
     },
     {
      "file": "table_depletion_sensitivity.xlsx",
