@@ -81,6 +81,7 @@
   "mp794_v1",
   "mxqnk_v1",
   "n7w5t_v3",
+  "n8awk_v1",
   "njpgz_v1",
   "nzm4d_v2",
   "p7285_v1",
@@ -116,6 +117,167 @@
   "zad5f_v1"
  ],
  "papers": [
+  {
+   "id": "n8awk_v1",
+   "title": "The Relief Point: A Normalized Measure of When Megaprojects First Abandon Their Baseline, with Evidence from 51 Projects and a Disclosure-Threshold Mechanism",
+   "url": "https://osf.io/preprints/socarxiv/n8awk_v1/",
+   "published": "2026-12-09T08:01:12.628494",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 27 files: 19 data, 3 code, 5 documentation.\n-  We found 14 tabular data files and extracted 118 columns from 11 of them.\n-  We grouped the files into 1 study group (ex1), plus 2 collection-level files (README/ro-crate metadata).\n-  1 file read as a table but is not a usable rectangular dataset (rp_intervals.txt: 100% of columns are free text, not variables). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: rp_intervals.txt. We ran automated data-quality checks on 118 columns; 2 columns have at least one potential issue (1 column with inconsistent category casing; 1 column whose name contains file-illegal characters or is excessively long). 2 of 2 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx [Figure 4]",
+     "column": "Within-project Pearson r of cumulative cost and schedule series (panel a)",
+     "label": "Problematic column name",
+     "detail": "Column name has a length of 73 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx [Sources]",
+     "column": "...2",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Primary (Audit)/Primary (audit)"
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "6 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "20 merged ranges (A16:F16, A12:F12, A18:F18, A3:F3, A2:F2) break the rectangular grid."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "4 fully empty rows inside the data range."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "5 columns are empty or have a blank header."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "Figure 1",
+     "detail": "6 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "Figure 2",
+     "detail": "5 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "Figure 3",
+     "detail": "5 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "Figure 3 bins",
+     "detail": "6 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "Figure 4",
+     "detail": "6 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "ReliefPoint_figure_data_v1.xlsx",
+     "column": null,
+     "label": "Figure 4a bins",
+     "detail": "3 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Header not on first row",
+     "detail": "The column header is on row 4; above it is a partial label row (Megaproject Master Dataset — 51 Projects, 373 Public Revisions (1957–2026)); then a partial label row (Each row is one public re-baselining (new cost estimate / new commercial-operation date). Cost increase and deviation are cumulative…"
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "All Projects",
+     "detail": "30 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "All Projects",
+     "detail": "2 merged ranges (A1:O1, A2:O2) break the rectangular grid."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "All Projects",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "All Projects",
+     "detail": "14 columns are empty or have a blank header."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "18 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "2 merged ranges (A1:I1, A2:I2) break the rectangular grid."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "8 columns are empty or have a blank header."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Sources",
+     "detail": "6 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Sources",
+     "detail": "2 merged ranges (A1:C1, A2:C2) break the rectangular grid."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Sources",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "Megaprojects_Master_51.xlsx",
+     "column": null,
+     "label": "Sources",
+     "detail": "2 columns are empty or have a blank header."
+    }
+   ]
+  },
   {
    "id": "57xp6_v4",
    "title": "Os três corpos de uma eleição: população,, candidaturas e eleitos no Brasil (1998–2026)",
