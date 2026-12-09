@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: A Plan to Eradicate the Epidemic of Gun
+Violence in the United States</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+A Plan to Eradicate the Epidemic of Gun Violence in the United States
+</p>
+<p class="meta">
+2026-12-09 · Metacheck 0.5.2.29
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found no method part, no sample description and no
+statistical results, and at most one sign that the authors collected
+data), so we do not expect an ethics statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 9 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 9 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 9 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>This paper identifies an ammunition ban is the only viable policy to fundamentally address the rampant gun violence. Such a policy would prohibit the private possession and circulation of ammunition and specialized components used in its manufacture, while allowing government-authorized and regulated commercial shooting ranges and hunting outfitters to possess ammunition and conduct lawful shooting activities. It would also permit the private collection of certified top-tier antique ammunition, and permits reloading enthusiasts to reload ammunition in government-authorized and regulated reloading workshops, while providing a service to deliver the reloaded ammunition to their designated commercial shooting ranges or hunting outfitters. The government subsidizes commercial shooting ranges, hunting outfitters, and reloading workshops, enabling them to offer their primary services free of charge to consumers. The new policy also repeals all existing gun control laws and regulations, allowing anyone to freely own and carry firearms, and to freely enter commercial shooting ranges, hunting outfitters, or reloading workshops without background checks. The new policy has a little impact on the firearms industry’s revenue and does not markedly increase the government’s fiscal burden. The new policy would not trigger large-scale illegal manufacturing, smuggling, or black-market trading of ammunition, the frequency of ammunition theft or diversion is extremely low. The new policy would eradicate gun violence while simultaneously protecting citizens&#x27; rights to freely own, carry, and use firearms, while also significantly reducing the cost of shooting for the public. As a result, the beneficiaries of the policy would far outnumber those who would be adversely affected, thereby securing support from the majority of the public. Strong public backing would not only smooth the policy’s passage through the House and Senate but also encourage the Supreme Court to reinterpret the Second Amendment, facilitating its implementation.</p>
+<h3>Zhou Yong</h3>
+<h3>(School of Science, China University of Petroleum (East China), Qingdao, Shandong 266580, zhouyong@upc.edu.cn)</h3>
+<p>The proliferation of firearms in the United States has led to a relentless stream of gun violence incidents, posing a serious threat to public safety¹,2 and negatively impacting the nation’s reputation. Grassroots movements against gun violence have surged, and successive U.S. administrations have made concerted efforts to implement gun control measures, though with limited success. Since the U.S. Supreme Court heard the case of District of Columbia v. Heller in 2008, the Court has provided a new judicial interpretation of the Second Amendment³, expanding the public’s right to bear arms and relaxing the judicial review standards for gun regulations, dealing a severe blow to the gun control movement. Legally speaking, a comprehensive ban on firearms is now entirely out of the question. Why has this situation arisen, and how can it be resolved? Only by identifying the key reasons why gun control policies have failed can a solution be found.</p>
+<p>It is generally believed that the gun control movement has failed due to the firearms industry’s significant contribution to the U.S. economy, the historical tradition of gun ownership among the American people, the judicial reality opposing gun control policies, partisan political struggles, and the obstruction of various gun interest groups4,5. In reality, these are merely superficial manifestations of the problem. The United States is one of the nations in the world today where people’s democratic rights are most highly valued. Citizens enjoy the fundamental right to pursue health and safety, and the U.S. government and society as a whole have consistently made tremendous efforts to safeguard public health and safety, achieving tangible results—even when this has meant harming the interests of certain industries, challenging judicial realities and established political structures, and facing obstruction from relevant interest groups, as seen in the anti-smoking campaign6. So why, when the government and society as a whole clearly recognize that permitting civilian gun ownership is the root cause of rampant gun violence—as long as banning guns would eliminate it—do they not ban them? This is clearly not something that can be dictated by factors such as the economic contributions of the firearms industry, historical traditions of gun ownership, the legal reality permitting gun ownership, partisan political struggles, or obstruction by interest groups.</p>
+<p>Because the American public has historically owned firearms, the American people have developed a fondness for guns and a deep-rooted gun culture; gun ownership and shooting have become an inalienable basic need in the lives of Americans. Firearms have become an integral part of people’s aesthetic and emotional lives, serving as a necessity for stress relief, cultural and identity expression, physical and mental conditioning, and the pursuit of ideals7. Sport shooting and hunting have become sports deeply loved by the people. The American people’s fondness for and demand for firearms are reflected in the massive annual spending on firearms, in the culture of gun ownership, in ideology and legal provisions, and in partisan political struggles and the demands of gun lobby groups. Therefore, the fundamental reason why the United States cannot ban guns lies in the broad public support for the right to own and use firearms, rather than in the obstruction by certain political forces, interest groups, or legal provisions. In contrast, the success of the anti-smoking movement hinged on the fact that it garnered widespread public support; in reality, the public’s fondness for and demand for tobacco were far outweighed by their aversion to and opposition against it.</p>
+<p>This indicates that the solution to the rampant problem of gun violence cannot be a ban on guns. Since banning guns is not an option, is there no solution? There is one: banning ammunition. If the public lacks ammunition, gun violence will naturally be eliminated. Because firearms are more complex, sophisticated, and directly handled and used more frequently than ammunition, they have become the primary vehicle for the American people’s culture, values, and emotional attachment to guns. The public’s affection for and demand for firearms far exceed those for ammunition; ammunition is something that can be sacrificed after careful consideration. A ban on ammunition would prohibit the private possession, trade, and circulation of ammunition and specialized components used in its manufacture (including cartridge cases, primers, propellant, and projectiles). Only government-authorized and regulated commercial shooting ranges and hunting outfitters would be permitted to hold ammunition for public sport shooting and hunting activities, with strict controls in place to prevent its diversion. Collectors of antique ammunition must apply to the government for an appraisal to determine whether it qualifies as top-tier antique ammunition. If approved, legal collection and trade are permitted, but the ammunition storage facility must be equipped with a government-linked anti-theft surveillance system and remain subject to government oversight. The establishment of government-authorized and regulated reloading workshops is permitted. Ammunition reloading enthusiasts may reload ammunition at these workshops, which provide a service to deliver the reloaded ammunition to commercial shooting ranges or hunting outfitters designated by the reloader for future use.</p>
+<p>Despite growing calls for stricter gun control in American society, numerous gun control bills have faced an uphill battle in Congress in recent years and have repeatedly been blocked. Even relatively mild ammunition control measures—such as the “Jaime’s Law” (H.R. 2715) and the “AMMO Bill” (H.R. 4227)—have failed to pass, giving people ample reason to believe that more radical ammunition bans are unlikely to be enacted by Congress. The fundamental reason for this situation is that current gun control bills lack fairness and rationality: they infringe upon the rights of gun owners without significantly reducing gun violence, and they bring little benefit to society, thus failing to garner sufficient support. Stricter gun control measures undermine citizens’ rights to privacy, the freedom to purchase and manufacture firearms, the freedom to dispose of and carry firearms, and the right to self-defense. However, these gun control bills are merely prohibition policies targeting specific groups, specific types of weapons, or specific transaction methods, or they merely strengthen the tracking of firearm components, establish waiting periods for gun purchases, or mandate the secure storage of firearms. Against the backdrop of a large number of firearms and ammunition in society lacking anti-theft regulatory measures, and a vast supply of easily obtainable components that can be used to conveniently handcraft firearms and ammunition, their role in eliminating gun violence is extremely limited.</p>
+<p>For example, opponents of the Bipartisan Background Checks Act of 2021 argue that mandatory background checks do not effectively prevent gun violence⁸, or that they can only reduce gun violence to a limited extent when combined with a comprehensive gun licensing system⁹. The 1994 Federal Assault Weapons Ban was effective only in reducing specific types of crimes associated with assault weapons (particularly mass shootings) and failed to fundamentally reverse the overall trend of gun violence nationwide10. Following the passage of the Bipartisan Safer Communities Act of 2022, gun violence-related deaths across the United States decreased by 12% within a year, mass shootings fell by 24%, and homicides dropped by 17%. However, this represents only a limited reduction in gun violence, and these downward trends may be the result of multiple factors acting in concert—such as the overall decline in crime rates nationwide during the same period, the resumption of social activities following the pandemic, and increased state and local law enforcement—making it difficult to attribute them entirely to the Act11. Red Flag laws are effective in preventing gun suicides. One study estimated that in the four states that have implemented these laws—including Massachusetts and new Jersey—approximately 675 firearm suicides were prevented one year after implementation12. Another study showed that red flag laws reduced the firearm homicide rate in Florida by 11%13. However, the role of these laws in completely eliminating gun violence remains extremely limited. Laws such as Child-Access Prevention laws or Safe-Storage laws have a positive effect in reducing firearm-related deaths and injuries among adolescents, but their impact is also limited¹⁴,¹⁵.</p>
+<p>A ban on ammunition can thoroughly eliminate gun violence, bringing enormous benefits to society. The concern that the new policy may infringe upon the rights and freedoms of gun‑owning citizens, thereby failing to garner sufficient voter support for passage in both houses of Congress, can be addressed through the following two measures. First, concurrent with the implementation of the ban, all existing gun control laws and regulations should be repealed, including the National Firearms Act of 1934, the Firearms Control Act of 1968, and the Brady Gun Violence Prevention Act of 1993, abolish strict controls on specific weapons, abolish the federal licensing system for the manufacture, import, and sale of firearms, abolish bans on selling firearms to specific groups, abolish background checks for gun purchasers, abolish the classification of gun brokering and trafficking as federal crimes, abolish the gun permit system, abolish extreme risk protection orders, and abolish mandatory waiting periods for purchasing firearms, abolish the firearm transaction registration system and delete all existing firearm transaction records held by Federally Authorized Gun Dealers (FFLs) and the Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF); allow anyone—including minors, foreign nationals residing in the country illegally or holding non-immigrant visas, and individuals deemed mentally incompetent or committed to a psychiatric hospital—to freely own and carry firearms; abolish current state laws requiring background checks for consumers entering shooting ranges, while explicitly stating that no background checks will be conducted in the future for consumers entering shooting ranges, hunting outfitters, or reloading workshops. Second, significantly reduce the cost of sport shooting and hunting. As a species striving for survival and development, according to Maslow’s hierarchy of needs16, humans must first satisfy their basic needs—physiological and safety needs—before moving on to higher-level needs—belongingness and love, esteem, and self-actualization. Just as for most voters, gun control is more of a “background issue”, often less important than survival-related issues such as the economy and immigration17. The most important guarantee for meeting basic needs is wealth and income; the new policy’s significant reduction in shooting costs will clearly appeal to the vast majority of gun owners and change their attitude toward the new policy.</p>
+<p>Regarding the concern that the new policy will be blocked by the Second Amendment, it should be recognized that, fundamentally, both politics and law are expressions of the will of the people. This is especially true in the United States, where democratic institutions are highly developed—the U.S. Supreme Court’s 2008 reinterpretation of the Second Amendment was, in fact, a reflection of public sentiment at the time. As long as the will of the people is clear, the Constitution and the law will never constitute a fundamental obstacle; they will merely require more time and effort to overcome. Therefore, securing the support of the vast majority of the public is key to the effective implementation of the ammunition ban policy.</p>
+<p>It should be noted that one argument in favor of individual ammunition ownership is the belief that it is necessary for self-defense. Once the new policy is successfully implemented, this will clearly no longer be necessary. Without firearms and ammunition in the hands of criminals, their ability to harm others will be greatly reduced, and the public will no longer need firearms and ammunition as weapons for self-defense. The new policy does not undermine mainstream American values such as freedom, individual rights, and heroism. The values associated with firearms and ammunition—freedom, individual rights, and heroism—were formed during a specific historical period spanning from the arrival of white European immigrants in the Americas to the 19th-century westward expansion. These values are linked to the need to escape oppression on the Old Continent, defend against wild animals and conflicts, resist British rule, and pioneer the western frontier. With socioeconomic, political, and cultural development, the American people have gradually moved beyond the wilderness of their early days into a modern society characterized by civilization, the rule of law, and democracy. Guns are no longer tools of conquest and survival; the economic, political, and cultural foundations of these values have vanished. These values have declined and are no longer the mainstream values of the American people, having become merely a historical footnote. They have been replaced by freedom of election and speech, property rights and contractual freedom, and the modern “heroism” of the pursuit of the American Dream through hard work. The right to bear arms is no longer “the last line of defense for citizens against tyranny” or “a symbol of personal freedom, dignity, and independence”.</p>
+<p>When designing specific ammunition control policies, the key issues are: how to strengthen ammunition regulation and prevent diversion while maximizing the protection of the public’s shooting rights and freedoms; how to reduce the cost of shooting for the public; how to minimize the financial burden on the government caused by the new policies; and how to mitigate the impact of the new policies on the firearms industry’s revenue. Potential opponents of ammunition ban policies include: those who shoot at home or in public open areas, self-guided hunters, collectors of non-premium antique ammunition, and reloaders. Since the vast majority of the public avoids commercial shooting ranges and hunting outfitters due to cost concerns (including service fees and commuting expenses), reducing the cost of shooting is key to safeguarding the right to shoot. The government could subsidize the core operations of commercial shooting ranges and hunting outfitters, reducing the fees for shooting services (membership fees and range rental) and comprehensive outfitting services to zero. This would allow the public to access professional services provided by commercial shooting ranges or hunting outfitters at the same cost as shooting at home, in public open areas, or engaging in self-guided hunting. In this scenario, the vast majority of people who currently shoot at home, in public open areas, or engage in self-guided hunting would shift their shooting activities to commercial shooting ranges or hunting outfitters. Those hardcore free-roaming shooting enthusiasts who dislike commercial shooting ranges or hunting outfitters constitute only a tiny minority—likely no more than 10% of their respective groups—and their shooting activities would be forced to cease.</p>
+<p>Handloaders typically reload ammunition for two purposes: to reduce ammunition costs and to produce specialized rounds not available on the market. The government will take the following measures to protect their rights. First, the government will lower the price of factory-made ammunition to the level of reloaded ammunition—excluding labor costs and equipment depreciation—that is, the cost of reloading components. Second, the government will subsidize newly established reloading workshops to reduce their primary operating costs—reloading service fees and delivery costs for transporting reloaded ammunition to designated shooting ranges or hunting outfitters—to zero. The workshops will charge reloaders only the cost of the reloading components. Under these conditions, the vast majority of reloaders would support the new policy. Among them, those who reload to reduce ammunition costs would voluntarily cease reloading activities (since it is no longer necessary), while the vast majority of those who reload to obtain special ammunition unavailable on the market would shift their reloading activities to reloading workshops. The only opponents of the new policy are those who dislike having to wait to use their self-reloaded special ammunition; these individuals constitute a tiny minority, likely not exceeding 10% of the total reloaders of special ammunition.</p>
+<p>Before analyzing the extent to which the new policy protects the public’s relevant rights and freedoms, it is necessary to recognize the extent to which it undermines the entire shooting community and the firearms industry. According to a 2023 Pew Research Center survey on motivations for gun ownership18, self-defense accounted for 72% of the primary reasons for owning a firearm. If the new policy is effectively implemented, public safety will improve significantly, rendering the need for self-defense obsolete, and the scale of gun ownership may shrink dramatically. However, there is no need for concern, as the decline will not be as severe as imagined. Beyond self-defense, firearms serve other important functions and hold significant value. As durable, complex metal devices that are difficult to alter in appearance or structure, firearms possess a natural potential to become objects of artistic creation and collection. Exquisitely designed and intricately engraved firearms possess immense aesthetic value, representing the perfect fusion of artistic creation and precision mechanical engineering. While gun collectors and connoisseurs do not constitute the mainstream of gun owners, they represent a significant proportion of the community. While the values associated with firearms—such as freedom, individual rights, and heroism—have largely faded, they have been replaced by the sporting spirit of hunting and competitive shooting. Competitive shooters control their heart rate and breathing to achieve the utmost precision. Hunters venture into the vast wilderness, observing wind patterns, deciphering the subtle traces left by animals, and patiently awaiting the arrival of their prey—all while maintaining intense focus and enduring physical discomfort. These are challenges to both body and will, representing the ultimate tempering of mind and body. Hunting and sport shooting require wholehearted dedication, fostering resilience and patience while releasing the stress and worries of daily life and work. Through these activities, hunters and shooters interact, share experiences, and connect emotionally; hunting and sport shooting have become vital community bonds and sources of emotional belonging. Therefore, unlike stamp collecting—where stamps gradually become a niche hobby and fade into history after their basic function is lost—shooting, as a widely popular and beloved sporting activity, will endure. The new policies will significantly reduce the cost of shooting, increasing public accessibility, and the scale of the sport will not diminish.</p>
+<p>The 2023 Pew Research Center survey also noted18 that people who own guns for hunting, sport shooting, and collecting account for approximately 32%, 30%, and 15% of all gun owners, respectively. None of these motivations will disappear under the new policy. Assuming that the probability of enjoying one sport while also enjoying a closely related sport is low—for example, the probability that someone who enjoys soccer also enjoys indoor soccer is low—only 10% of those who enjoy hunting also enjoy sport shooting. This means that approximately 3% of gun owners enjoy both hunting and sport shooting. Assuming the probability of enjoying hunting (or sport shooting) and collecting firearms is also very low—only 10% of those who enjoy hunting (or sport shooting) also enjoy collecting firearms—approximately 3% of gun owners enjoy both hunting (or sport shooting) and collecting firearms. In this case, the overlap between hunting, sport shooting, and collecting firearms is very small and can be disregarded. Those who own guns out of personal interest (hunting, sport shooting, and gun collecting) account for about 68% of all gun owners, while those who own guns purely for self-defense account for only 32%. Therefore, the new policy does not fundamentally undermine the gun industry, ensuring that it will not face fierce opposition from gun lobby groups when implemented.</p>
+<p>Before calculating the extent to which the new policy infringes upon the rights of gun owners, the level of public opposition it will face, the amount of government subsidies required, and the revenue losses to the firearms industry, a significant amount of statistical data on the firearms industry is needed. Much of this data is lacking in both academic and industry circles; when calculations are necessary, this paper can only make reasonable inferences and assumptions based on publicly available information19-4^5. The inferences and assumptions made primarily include the following (all revenue figures mentioned below refer to annual operating revenue, and data generally represent averages): Gun owners account for 32% of the U.S. adult population (268 million)¹⁹; hunters go hunting twice a year, using 50 rounds of ammunition per outing at $1.25 per round, sport shooters engage in shooting six times per year, consuming 50 rounds per session at $0.55 per round, 31% of those who own guns purely for self-defense20 engage in one self-defense training session per year, consuming 50 rounds per session at $0.25 per round, in total, the U.S. civilian sector consumes 10.9 billion rounds of ammunition annually, with a civilian ammunition market valued at $7.2 billion; Annual civilian firearm sales in the U.S. total 15 million units21, the number of firearms purchased by pure self-defense actors, hunters and sport shooters, and collectors is proportional to the size of their respective groups, with each firearm costing $350, $700, and $1,400, respectively, the annual civilian firearm market is valued at $10.4 billion; The annual market size for personal reloading equipment in the U.S. is $200 million²²; Excluding hunting, the annual market size for civilian shooting accessories (excluding reloading equipment) is $800 million²3, with a 6:1 ratio of spending between sport shooters and pure self-defense actors; There are 5,000 professional gunsmiths in the U.S., with an annual salary of $50,000²4,²5, and the annual market size for gunsmithing services is $250 million; The annual market size for civilian firearm maintenance and care products in the U.S. is $200 million²6; Annual spending on firearm hunting (including equipment, travel, and other expenses) is $34.5 billion²7 (total hunting expenditure is allocated between bow hunting and firearm hunting based on participant numbers), of which 2% is for comprehensive outfitting services, in firearm hunting, self-guided hunting accounts for 92%, while high-end hunting through hunting outfitter accounts for 8%; Shooting activities occur at commercial shooting ranges, free or low-cost public shooting ranges with significant foot traffic, at home and in public open areas (including public shooting ranges with low foot traffic), and hunting accounting for 50%, 10%, 15%, and 25% respectively, sport shooters and self-defense training shooters distribute their activity locations according to the proportions of the first three categories; There are 6,900 commercial shooting ranges nationwide2^8, generating $5 billion in annual revenue from civilian shooting activities28, with shooting services accounting for 50% of that total; 10% of gun owners engage in hand-loading ammunition, with 40% doing so to obtain specialty rounds unavailable on the market and 60% to reduce shooting costs, among reloaders, self-guided hunters and sport shooters each account for half, the average purchase price for reloading equipment is $400 per person, and the cost of reloading components is half that of factory-made ammunition; ammunition collectors make up 0.5% of the gun-owning population, including 1,000 seasoned collectors of top-tier antique ammunition.</p>
+<p>Under the new policy, free or low-cost public shooting ranges with significant foot traffic will be converted into commercial shooting ranges, while public open areas are unsuitable for commercial shooting ranges due to low visitor numbers. Under the new policy, self-defense training activities will gradually disappear, and shooting activities by those who dislike commercial shooting ranges and hunting outfitters, as well as those who prefer not to use reloaded ammunition that requires a waiting period, will be forced to cease. These forced-out shooting activities account for approximately 4% of all shooting activities prior to the new policy.</p>
+<p>The financial burden imposed on the government by the new policy primarily includes subsidies for commercial shooting ranges, hunting outfitters, and reloading workshops; the cost of repurchasing reloading equipment from private individuals; the cost of suppressing factory ammunition prices; and the cost of government oversight of ammunition distribution. The new policy only subsidizes the service fees of commercial shooting ranges, reducing them to zero for consumers. The new policy has increased the number of commercial shooting ranges, leading to a 38% rise in shooting activities at these facilities. The government must subsidize commercial shooting ranges by approximately $3.45 billion annually. The vast majority of self-guided hunting consists of low-end hunts conducted within the state, characterized by simple terrain, easy logistics, and low difficulty, with costs far lower than those of high-end hunts currently arranged and serviced by hunting outfitters. When these hunting activities are transferred to hunting outfitters, the comprehensive outfitting service fees contributed to the hunting outfitters are also far lower than those for high-end hunts. Assuming that the comprehensive outfitting service fees contributed by self-guided hunting after it is transferred to hunting outfitters are 25% of the current service fees charged by hunting outfitters, when 90% of self-guided hunting, minus those who abandon the hunt due to waiting times required for the use of reloaded ammunition, is transferred to hunting outfitters, the government would need to subsidize hunting outfitters by approximately $2.46 billion annually. It should be noted that, for ammunition regulatory purposes, staff from the hunting outfitter must accompany hunters throughout the entire hunting activity and ensure that hunting trips do not lead into unknown dangerous situations. The hunting outfitter should—and must—organize and arrange transportation, meals, lodging, itinerary planning, and hunting permits in consultation with the hunters, providing a one-stop, all-inclusive comprehensive outfitter service.</p>
+<p>Assuming that reloaders reload ammunition as often as they shoot, the service fees generated per person per reload for reloading workshops (membership fees, facility rent, and ammunition delivery costs) are equivalent to the shooting service fees generated per person per session at commercial shooting ranges. After the new policy, 90% of those who reload solely to obtain special ammunition unavailable on the market will shift to reloading workshops, requiring the government to subsidize these workshops by approximately $280 million annually. Assuming the government repurchases reloading equipment from individuals at 60% of the original price, and the repurchased equipment no longer enters the domestic market, the government would need to spend $2.06 billion in a single payment. Under the new policy, ammunition manufacturers will sell directly to commercial shooting ranges and hunting outfitters, eliminating the wholesale and retail channels. Shooters will no longer purchase ammunition directly, and ammunition brands will no longer reach consumers, allowing manufacturers to save on brand promotion costs. Assuming the revenue ratio between ammunition manufacturing and wholesale/retail is 3:2, and factoring in reduced brand promotion costs, the price of factory-made ammunition under the new policy will decrease by about half. This is essentially consistent with the price of reloaded ammunition, which considers only component costs; therefore, under the new policy, the government will not need to pay to suppress the price of factory-made ammunition.</p>
+<p>The new policy must strengthen ammunition regulation to ensure that ammunition is not lost, stolen, or diverted. Specific regulatory measures are as follows. Legislation should establish strict penalties for the unlawful manufacture, possession, and trafficking of ammunition. Law enforcement agencies shall establish a nationwide “National Ammunition Tracking System” to track the circulation of ammunition among ammunition manufacturers, commercial shooting ranges, hunting outfitters, reloading shops, antique ammunition collectors, and law enforcement and military agencies. Ammunition stockpiled by individuals must be repurchased by law enforcement agencies. Congress will enact legislation authorizing law enforcement to conduct suspicionless searches of citizens’ persons and residences for ammunition during the first six months of the policy’s implementation; evidence of illegal ammunition possession obtained through such searches will be admissible in court and will not be subject to the exclusionary rule. Commercial shooting ranges and reloading workshops must install AI video analysis systems to monitor for the concealment of ammunition or ammunition-specific components. Newly sold firearms must be equipped with integrated shot counters, and existing firearms used for sport shooting and hunting must be fitted with separate shot counters to monitor actual ammunition consumption. Private ammunition storage facilities must be equipped with security surveillance systems connected to government networks. Commercial shooting ranges, hunting outfitters, and ammunition reloading workshops must ensure that their primary operations comply with the standard procedures and regulations for ammunition supervision established by law enforcement agencies in order to legally conduct their business.</p>
+<p>What financial burden will these regulatory measures impose on the government? The “National Ammunition Tracking System” established by law enforcement agencies targets institutions and a small number of individuals; the number and complexity of the entities being tracked are far less than those of the “National Instant Criminal Background Check System”, so the costs are negligible. Under the new policy, ammunition prices have been halved and can be freely purchased at commercial shooting ranges and hunting outfitters, making ammunition unattractive to the general public. Only a tiny minority of gun owners whose shooting and collecting activities have been affected—who, for their own benefit, are willing to risk severe legal penalties—and the very few individuals who intend to commit suicide or crimes with firearms actually need illegally circulated ammunition; the frequency of ammunition theft or diversion is extremely low. The government need only target specific groups rather than conducting large-scale screenings for ammunition violations across society; the judicial costs of investigating and penalizing such offenses are low and can also be considered negligible.</p>
+<p>Assuming that all civilian ammunition stocks are held by individuals, and given a stable social and political climate with moderate inflation, there is essentially no large-scale hoarding of ammunition. Assuming there are 500 million firearms in the U.S.29,3^0, with those who keep firearms purely for self-defense stockpiling 50 rounds per firearm, and hunters and sport shooters stockpiling enough ammunition for six months of use per firearm, the total civilian ammunition stock in the U.S. would be 38.5 billion rounds. Ammunition repurchased by law enforcement agencies at cost price would no longer enter the domestic market but would be stockpiled as a source of ammunition for government foreign military aid. To this end, the government would need to spend approximately $22.56 billion in a single payment (to avoid the repurchase leading to a large increase in reloaded ammunition, reloaded ammunition would be repurchased at the cost of reloading—i.e., approximately half the price of factory-made ammunition).</p>
+<p>Under the new policy, shooting activities at commercial shooting ranges would increase. Assuming the number of commercial shooting ranges is proportional to the volume of shooting activities at those ranges, and that each reloading workshop serves the same number of customers annually as a single commercial shooting range, with an initial installation cost of $50,000 and annual maintenance costs of $10,000 per AI video analysis system, the government would need to provide a one-time subsidy of approximately $510 million to commercial shooting ranges and reloading workshops for the installation of AI video analysis systems, followed by an annual subsidy of approximately $100 million. Under the new policy, the production scale of integrated shot counters will expand significantly, leading to substantial reductions in costs and prices. Assuming that installing integrated shot counters after the new policy takes effect increases the cost of each firearm by $70, and considering that, following the policy, neither pure self-defense gun owners nor those forced to cancel shooting activities will purchase firearms, the government would need to subsidize the firearms manufacturing industry by approximately $670 million annually for the installation of integrated shot counters. Assuming each standalone shot counter costs $150, and each commercial shooting range has an average of 15 lanes, commercial shooting ranges would need to be equipped with twice the number of standalone shot counters as the number of lanes. Assuming each hunting activity averages two days of actual hunting, and hunting is concentrated within four months of the year, while hunting outfitters must be equipped with five times the number of standalone shot counters relative to their average daily visitor count. Consequently, the government must provide a one-time subsidy of approximately $660 million to commercial shooting ranges and hunting outfitters for these standalone shot counters.</p>
+<p>Under the new policy, the frequency of ammunition thefts or robberies is extremely low. Therefore, ammunition manufacturers, commercial shooting ranges, hunting outfitters, reloading workshops, and antique ammunition collectors do not need to install bank-vault-level security monitoring systems in their ammunition storage facilities. Assuming that installing a government-linked security monitoring system for each ammunition storage facility costs $30,000, and there are 3,500 such facilities among ammunition manufacturers nationwide, and there are 1,100 hunting outfitters prior to the new policy, the number of hunting outfitters after the new policy is proportional to hunting activities, the government would need to provide a one-time subsidy of $810 million for the installation of these security monitoring systems.</p>
+<p>The process for standardizing and rectifying ammunition regulatory procedures at commercial shooting ranges, hunting outfitters, and reloading workshops should proceed as follows: Law enforcement agencies first conduct research and experiments to establish a set of standard regulatory procedures and guidelines. Next, employee representatives from all companies are brought together for training. Afterward, these representatives return to their respective companies to implement the necessary changes internally. Companies that meet the requirements will then be permitted to operate legally. Assuming that the research, testing, and standardization of regulatory processes and standards will cost $5 million, centralized training for employee representatives will cost $10 million, and companies will require 30 days to complete compliance adjustments, with labor costs increasing by 50% per day. Assume that after the new policy, labor costs for commercial shooting ranges, hunting outfitters, and reloading workshops account for 25% of their operating revenue. Due to the disappearance of self-defense needs, self-defense training courses at commercial shooting ranges are eliminated, resulting in an estimated 10% loss in revenue for these facilities. Assuming that the revenue generated per person for reloading workshops is equal to the revenue generated per person for commercial shooting ranges under the new policy. Regulatory compliance, combined with the first two items, requires a one-time government subsidy of approximately $110 million. Once companies resume normal operations, assuming labor costs increase by 25% due to additional regulatory processes, the government will need to subsidize commercial shooting ranges, hunting outfitters, and reloading workshops by approximately $570 million annually.</p>
+<p>The impact of the new policy on the firearms industry’s revenue includes: a decrease in sales of firearms, ammunition, accessories, reloading equipment, and firearm maintenance products; a decrease in gunsmith service fees; an increase in revenue for commercial shooting ranges and reloading workshops; and a decrease in expenses related to hunting gear, travel, and other costs. Excluding the hunting sector, annual civilian firearm sales amount to approximately $6.72 billion. Taking into account the decline in firearm sales and the increase in revenue from the installation of integrated shot counters, these sales are projected to decrease by approximately $1.39 billion following the new policy. Excluding hunting ammunition, annual civilian ammunition sales across the United States total approximately $4.00 billion. The new policy has eliminated some shooting activities, and combined with a 50% drop in ammunition prices, sales in this sector have decreased by approximately $1.93 billion. Due to the decline in the number of shooters following the new policy, the market for shooting accessories (excluding hunting) has lost approximately $130 million annually. Following the new policy, the number of people reloading ammunition has dropped to 36% of the original level. Furthermore, since reloading equipment is now sold directly to reloading workshops, revenue from wholesale and retail sales, as well as brand promotion costs, has been lost. Assuming these two factors together account for half of the reloading equipment’s selling price, the market size for civilian reloading equipment has shrunk to 1.8% of its original size, resulting in a loss of approximately $200 million.</p>
+<p>Shooting activities have decreased under the new policy. Assuming that shooting activities is proportional to the market size of firearm maintenance products and gunsmith services, these two sectors together have decreased by approximately $40 million annually under the new policy. Based on the previous calculations and assumptions, commercial shooting ranges generate approximately $1.21 billion in additional annual revenue under the new policy, while reloading workshops generate approximately $510 million in annual revenue. Assuming that the average cost of a self-guided hunting trip is 25% of the cost of a high-end hunting trip after the new policy, the disappearance of hunting activities by self-guided hunters who dislike hunting outfitters or do not wish to wait for their own reloaded ammunition, combined with a halving of hunting ammunition prices, and subtracting the increased guide fees for hunting outfitters and the increased revenue from installing integrated shot counters on firearms, the firearm hunting market loses approximately $1.90 billion annually.</p>
+<p>Industries experiencing reduced revenue following the new policy face varying degrees of pressure regarding profit declines, layoffs, restructuring, and closures. To protect the interests of affected enterprises, the government provides up to $1 million in restructuring consulting fees to companies that proactively restructure, and exempts them from all taxes and fees during the first year of restructuring. For enterprises unable to restructure, the government will acquire their assets at market value. Following the acquisition, employees will be laid off in accordance with the law, and machinery and equipment will be retained as assets for the government’s foreign military aid programs. To safeguard the interests of employees made unemployed by the new policy, the government provides up to $10,000 in retraining costs and unemployment benefits covering 100% of wages for up to one year. Assuming these measures will cost 100% of the affected industries’ annual lost revenue, the government will need to provide a one-time subsidy of approximately $7.36 billion (when calculating losses for the hunting industry, the increase in guide fees must be deducted). At the same time, the government encourages commercial shooting ranges, hunting outfitters, and ammunition reloading workshops to hire employees transitioning from the affected industries; enterprises with a high proportion of such hires will be given priority in obtaining government approval for their operating licenses.</p>
+<p>Will the new policy, which has virtually eliminated gun violence and consequently greatly reduced the need for law enforcement to carry firearms, lead to a reduction in shooting training and evaluations within law enforcement agencies, thereby impacting the firearms industry’s revenue? The total number of active-duty police officers in the United States is approximately 610,000³1,³2, accounting for only about 1% of the general population that participates in shooting activities. On average, each officer participates in no more than four government-organized shooting training sessions and evaluations per year—a figure that was already low. After the new policy is implemented, at least 50% of these training and evaluation programs will be retained to ensure the professional competence of police officers. Therefore, the impact on the firearms industry’s revenue in this regard can be considered negligible.</p>
+<p>Summarizing the above estimates, the annual market size of the firearms and shooting industry before the new policy was approximately $51.7 billion. The new policy will result in a loss of about $3.9 billion, accounting for roughly 7%—a very limited loss. Coupled with government relief measures, this is a result that relevant interest groups can fully accept. Increased profits and public appeal will give commercial shooting ranges both the ability and necessity to upgrade their facilities, such as by introducing new shooting modes—shooting at autonomous mobile robots and engaging in simulated combat with robots (robots equipped with non-injurious marking guns). These upgraded shooting modes will significantly boost revenue for commercial shooting ranges, thereby increasing overall profits for the firearms and shooting industry. The new policy requires a one-time government expenditure of approximately $34.1 billion, followed by annual expenditures of about $7.5 billion—representing 0.7% and 0.2% of the federal government’s annual revenue (calculated at $5 trillion)3^3, respectively. The fiscal burden is minimal. Compared to the benefits of eliminating gun violence, this fiscal cost is negligible. The total economic cost of gun-related injuries in the United States is estimated at $557 billion annually3^4, of which direct economic costs (medical expenses, criminal justice costs, and employer costs and training losses) amount to approximately $13 billion, with the remainder representing the loss of quality of life for those affected by gun violence and their families. Eliminating gun violence brings significant economic benefits to society as a whole. The new policy fundamentally improves public safety, providing the public with a strong sense of psychological security. It ensures the safety of police officers during law enforcement, significantly enhancing their human rights. At the same time, the new policy greatly improves the United States’ international image and increases the country’s appeal to foreign citizens and tourists. These intangible benefits cannot be measured in monetary terms.</p>
+<p>The benefits of the new policy for the public include: the lifting of gun restrictions, reduced costs for hunting and sport shooting, free hunting outfitters and sport shooting services, and (with safety now guaranteed) the elimination of the need for self-defense. The new policy has significantly reduced the prices of ammunition and services at commercial shooting ranges and hunting outfitters. Combined with the elimination of the need to purchase reloading equipment, the new policy has significantly reduced the cost of sport shooting by 26% (excluding those who have abandoned sport shooting due to the new policy), reduced the cost of high-end hunting by 9%, and slightly reduced the cost of self-guided hunting by 6% (excluding those who have abandoned self-guided hunting due to the new policy). Excluding those who own guns purely for self-defense, and assuming that the remaining group—for whom self-defense is the primary motive—is split evenly between self-guided hunters and sport shooters, according to a 2023 Pew Research Center survey18, among self-guided hunters (excluding those who also engage in sport shooting or collect firearms), one-third—excluding those who have given up hunting—do not own guns for self-defense. Although these hunters still participate in hunting, they feel their freedom is severely restricted because they are accompanied and monitored by a guide throughout the hunt, which undermines their personal interests. The remaining two-thirds of pure self-guided hunters who possess firearms for self-defense, while their hunting activities are not entirely free, benefit from not having to defend themselves, so their overall interests remain unaffected.</p>
+<p>Groups whose interests were harmed by the new policy include: those who gave up self-guided hunting or sport shooting due to the new policy, collectors of non-top-tier antique ammunition, and self-guided hunters without a self-defense motive. Together, they accounted for approximately 11% of gun owners prior to the new policy, representing only 4% of the total adult population in the United States. The affected shooting activities (including abandoned self-guided hunting and sport shooting, as well as hunting by self-guided hunters without a self-defense motive) account for only 10% of pre-policy shooting activities. The beneficiaries of the new policy include: those who need firearms for self-defense due to the prevalence of gun violence, gun collectors, sport shooters, and high-end hunters. Assuming that all those needing self-defense already own firearms, the beneficiaries are all gun owners excluding the aforementioned adversely affected groups and self-guided hunters with a motive for self-defense, totaling approximately 75% of pre-policy gun owners and 24% of the U.S. adult population. The number of people benefiting from the new policy far exceeds those harmed by it.</p>
+<p>Historical experience shows that strict legal sales restrictions often lead to the proliferation of illegal markets and skyrocketing black-market prices, thereby fueling more theft and smuggling, increasing “diversion” and causing the policy to backfire⁴6. The U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF)’s National Assessment of Firearm Commerce and Trafficking report notes4^7 that among nearly 10,000 filed firearm trafficking investigations between 2017 and 2021, 230,000 criminal firearms entered the illegal market through diversion channels. Additionally, approximately 1,023,538 firearms were stolen from private individuals between 2017 and 2021. This indicates that diversion is not a rare occurrence but rather a key variable determining the success or failure of the policy4^8. However, under the new policy, the social environment has undergone dramatic changes. Previously, the general public (individuals and firearms dealers) stockpiled large quantities of ammunition without regulatory safeguards against theft. There were numerous legal channels for purchasing ammunition in the private sector, and the proliferation of firearms and ammunition dealers increased the likelihood of corrupt licensed dealers and unlicensed dealers. Unregulated ammunition transactions at gun shows, coupled with the legal circulation of specialized ammunition components, led to widespread reloading by individuals, making ammunition diversion extremely easy. Following the new policy, all of these factors contributing to ammunition diversion have disappeared. Previously, the groups that might have needed illegal ammunition were primarily those unable to obtain it legally, including minors, foreign nationals residing in the U.S. illegally or on non-immigrant visas, individuals legally barred from possessing ammunition due to felony convictions or mental health conditions, and those subject to domestic violence restraining orders, among others. These individuals constitute a significant proportion of the U.S. population. Following the new policy, with background checks eliminated, these individuals are now permitted to freely access shooting ranges and hunting outfitters for shooting activities, and their demand for illegal ammunition has plummeted. Only a very small minority among those whose interests are harmed by the new policy (approximately 4% of the U.S. adult population) and those intending to commit suicide or commit crimes with firearms are willing to risk severe legal penalties for their own gain by seeking illegally circulated ammunition. Therefore, unlike Prohibition in U.S. history, an ammunition ban would not trigger large-scale illegal manufacturing, smuggling, or black-market trading of ammunition, the frequency of ammunition theft or diversion is extremely low.</p>
+<p>Whether a new policy can be passed by Congress depends on which voters it mobilizes to turn out at the polls during congressional elections, what attitudes those voters hold toward the policy, and how newly elected and incumbent lawmakers view the policy. In the United States, where democratic institutions are highly developed, lawmakers’ positions on political issues are determined by the majority view of the voters who elected them (i.e., those who support or oppose the policy, excluding undecided voters). When voter attitudes are divided, for the Democratic or Republican Party as a whole, on average, the ratio of support to opposition among their voters is the same as the ratio of support to opposition held by that party’s lawmakers. It should be noted that political interest groups (such as the National Rifle Association) primarily influence elections indirectly and to a limited extent by supporting strong candidates from their own side, providing them with polling data and advice, mobilizing loyal voters to turn out, and using media campaigns to promote their candidates and attack opponents—all with the ultimate goal of channeling the voters’ own will.</p>
+<p>Motivations for voters to turn out at the polls include: personal interests related to guns, personal interests unrelated to guns, a sense of social responsibility, or a sense of party responsibility. When voters turn out not for personal gain but solely out of a sense of social responsibility, such voters demonstrate a high level of enthusiasm for participating in social and political activities. In various political activities, they interact with like-minded individuals, sharing political topics and views, influencing each other’s political perspectives, and gradually forming unified values and collective political orientations. Ultimately, most of them form political alliances—political parties. In the context of political polarization in the United States, where the influence of parties other than the two major parties (the Democratic and Republican parties) is negligible, it can be assumed that voters who cast their ballots not out of self-interest but solely out of a sense of social responsibility all (consider themselves) members of one of the two major parties and vote out of party responsibility, while independent voters vote solely for their own self-interest.</p>
+<p>Voters’ primary voting motivations can be divided into three categories: gun interests, other interests, and party responsibility. For the sake of simplicity, we can assume that a voter’s stance on a given political issue is determined solely by their primary voting motivation; when the primary motivation is unrelated to the issue, the voter has no stance. Under this assumption, voters whose primary voting motive is “other interests” have no stance on gun control, while voters from both major parties whose primary motive is “party responsibility” align their stance on gun control with their party’s traditional position. Additionally, assuming voters only choose candidates from the two major parties, independent voters whose primary motive is “other interests” vote for Democratic and Republican candidates in a 55:45 ratio. Based on the reality of U.S. congressional elections, we assume that 36% of eligible voters are primarily motivated by other interests, 12% of eligible gun-owning voters are primarily motivated by gun rights, and 30% of eligible voters from both parties are primarily motivated by party responsibility. Under these assumptions, the voter turnout rate for non-gun-owning independent voters in congressional elections is 36%, while that for gun-owning independent voters is 48%; for non-gun-owning voters from both major parties, the turnout rate is 66%, and for gun-owning voters from both major parties, it is 78%. Assuming that Democratic, Republican, and independent voters account for 27%, 27%, and 46% of all eligible voters49, respectively, and their gun ownership rates are 20%, 47%, and 30%18,5^0, respectively, then the voter turnout rate for Democratic voters is 68%, for Republican voters is 72%, and for independent voters is 40%, and the overall voter turnout is 56%.</p>
+<p>Assume that the proportions of the various gun-owning groups among all U.S. adults are the same as their proportions among all eligible voters in the U.S. Assuming the composition of self-guided hunters and sport shooters is as follows: 50% Republican voters, 30% independent voters, and 20% Democratic voters; assuming that among high-end hunters, 75% are Republican voters and 25% are independent voters; and assuming that among gun collectors who do not engage in sport shooting, 92% are Republican voters and 8% are independent voters, and assuming that all ammunition collectors are also gun collectors, then among those who own guns purely for self-defense, 80% are independent voters and 20% are Democratic voters. Both parties receive 28% of the vote in congressional elections, with no Republican voters defecting, approximately 2% of Democratic voters defecting from their party, and independent voters splitting their votes between Democrats and Republicans at a 55:45 ratio.</p>
+<p>The new policy does not alter the voter turnout or party preferences of groups that do not own guns. The new policy’s influence on gun-owning groups can be categorized into three levels: strong, moderate, and weak. When the new policy has a strong influence on a particular gun-owning group, the voter turnout among that group’s members rises to 100%, and gun rights become their primary voting motivation. When the new policy has a moderate influence on a particular gun-owning group, it does not change the group’s voter turnout and primary voting motivation. When the new policy has a weak influence on a particular gun-owning group, voters whose primary voting motive is gun rights cease to vote, while the turnout of voters with other primary motives remains unchanged. When the new policy has moderate or weak influence, Democratic voters whose primary voting motive is party responsibility support the policy in accordance with party tradition. The attitude of Republican voters whose primary voting motive is party responsibility, however, is more complex, because at this point, Republican voters whose primary voting motive is gun interests begin to split into two factions: with some supporting the new policy and others opposing it. Republican lawmakers, seeking to cater to their constituents’ demands, also split into two factions: those supporting the new policy and those opposing it. The Republican Party’s traditional conservative leanings caused Republican voters whose primary voting motive was party responsibility to tend toward opposing the new policy; however, these voters were individuals with a strong sense of social responsibility. Their behavior aligns with the Behavioral and Experimental Economics School’s assertion that many human (economic) decisions are not entirely self-interested or rational, but rather involve altruism, fairness, cooperation, and reciprocity5^1. The new policy’s immense benefits to society as a whole led them to lean toward supporting it. These two opposing tendencies offset each other, and these voters’ attitudes toward the new policy primarily depended on the attitudes of other voters within the party and the party’s leaders—primarily its own members of Congress—toward the new policy.</p>
+<p>Assuming the new policy has a strong influence on gun owners who possess firearms purely for self-defense, those who continue to engage in sport shooting after the new policy, collectors of non-top-tier antique ammunition, those who give up sport shooting or self-guided hunting due to the new policy, and self-guided hunters with no motive for self-defense, the first two groups benefit from the new policy, while the latter three are harmed by it. Assume that the new policy has a moderate influence on high-end hunters and gun collectors who neither collect ammunition nor engage in sport shooting; both of these groups benefit from the new policy. Assume that the new policy has a weak influence on self-guided hunters who continue to hunt after the policy change and who possess firearms for self-defense. Assume that independent voters who support the new policy vote for Democratic lawmakers and (pro-policy) Republican lawmakers in a 55:45 ratio, that voters from both parties who support the new policy vote for their own party’s lawmakers, and that all voters who oppose the new policy vote for (anti-policy) Republican lawmakers. Setting aside the attitudes of Republican voters whose primary voting motivation is party responsibility, the ratio of Republican voters who support the new policy to those who oppose it is approximately 73:27; this is also roughly the ratio of voters who support the new policy to those who oppose it among those who voted for the Republican Party. Assuming that the ratio of new policy supporters to opponents among newly elected Republican lawmakers is equal to the ratio of new policy supporters to opponents among voters who voted for the Republican Party, the ratio of new policy supporters to opponents among newly elected Republican lawmakers is also 73:27. Based on the previous analysis, the ratio of new policy supporters to opponents among Republican voters whose primary voting motivation is party responsibility is also 73:27.</p>
+<p>Based on the above analysis, we can conclude that among voters who cast ballots, 31% of all eligible voters support the new policy, 5% oppose it, and 28% have no stance. The new policy will receive approximately 49% of the support from voters who participated in the congressional election, while opponents account for only 8% of those who voted. The Democratic Party received 32% of the vote, while the Republican Party received 33%, with a total voter turnout of 64%. Among the newly elected members of the House of Representatives, the Democrats hold 213 seats, all of which support the new policy, while the Republicans hold 222 seats, of which 162 support the new policy and 60 oppose it. The new policy will pass in the House of Representatives with an 86% approval rating. Among the newly elected senators, the Democrats hold 16 seats, all of which support the new policy, while the Republicans hold 17 seats, of which 12 support the new policy and 5 oppose it. Among the previously elected senators, the Democrats hold 34 seats; the ratio of support to opposition to the new policy among their previous voters was 95 to 5, so 32 of these seats support the new policy and 2 oppose it. Among the 33 incumbent Republican senators, the ratio of voters who supported versus opposed the new policy was 76 to 24; consequently, 25 of them supported the new policy, while 8 opposed it. In total, 85 senators supported the new policy and 15 opposed it, meaning the new policy would pass with an 85% approval rate.</p>
+<p>In summary, historical and cultural traditions have made gun ownership and shooting an inalienable basic necessity for the American people, which is the fundamental reason why gun control policies have been ineffective. Since the public’s fondness for and demand for ammunition is far less than that for firearms, banning ammunition is the only viable policy to eliminate gun violence. To protect the public’s right to shoot, collect antique ammunition, and reload ammunition, the ammunition ban policy prohibits individuals from possessing ammunition and specialized components for ammunition manufacturing. At the same time, it permits government-authorized commercial shooting ranges and hunting outfitters to possess ammunition and conduct lawful shooting activities, and allows government-certified top-tier antique ammunition to remain in private collections, and allows reloading enthusiasts to reload ammunition at newly established, government-authorized reloading workshops, and to provide delivery services for reloaded ammunition to their designated shooting ranges or hunting outfitters for future use. The government also subsidizes commercial shooting ranges, hunting outfitters, and reloading workshops so that their primary services are provided free of charge to consumers. The new policy will affect approximately 10% of public shooting activities, and the interests of about 11% of gun owners—representing roughly 4% of the total adult population in the United States—will be adversely affected. However, the new policy completely eliminates gun violence, reduces the cost of sport shooting by approximately 26%, reduces the cost of high-end hunting by approximately 9%, and reduces the average cost of hunting and sport shooting by approximately 12%. The new policy repeals all existing federal and state gun control laws and regulations, allowing anyone to freely own and carry firearms. It explicitly states that no background checks will be conducted on consumers entering commercial shooting ranges, hunting outfitters, and ammunition reloading workshops. These measures benefit approximately 75% of gun owners, representing about 24% of the U.S. adult population. The new policy will garner the support of approximately 49% of voters participating in congressional elections, with opponents accounting for only 8% of those voters. It is expected to pass smoothly in both the House and Senate with approximately 85% support.</p>
+<p>Although the new policy will cause the firearms industry to lose approximately 7% of its revenue, the government will provide affected businesses with transition subsidies or purchase their assets at fair market value, as they choose. It will also offer generous unemployment benefits to employees laid off due to the new policy. This maximally protects the interests of affected business owners and employees, ensuring that the policy will not provoke strong opposition from relevant interest groups and clearing the way for its smooth implementation. The new policy adopts a series of robust measures to strengthen law enforcement oversight of civilian ammunition, including authorizing law enforcement to conduct suspicionless searches of ammunition carried on one’s person or stored in residences during the first six months of implementation, and mandating the installation of integrated shot counters on newly manufactured firearms to ensure ammunition is not lost or stolen. These regulatory measures and industry subsidies require a one-time expenditure by the U.S. government equivalent to 0.7% of annual federal revenue, followed by an annual expenditure of 0.2% of annual federal revenue, placing negligible financial burden on the government.</p>
+<p>Much of the data and logical reasoning used in the above calculations are estimates based on existing public data and assumptions grounded in reasonable, empirically validated logic. The data lack confidence intervals, and the underlying logical assumptions have not been empirically tested. Therefore, this paper constitutes an exploratory analysis only; it has not undergone empirical testing, and its results are subject to the limitations of its underlying assumptions. This is due, on the one hand, to a severe lack of relevant statistical data, and on the other hand, to the fact that this study itself is a prospective social study, for which much of the data and analytical approaches have not been previously collected or organized by other researchers. Nevertheless, we can conduct a sensitivity analysis of the paper’s main conclusions to examine the worst-case scenario and determine whether the new policy would still be effective. Except for several authoritative data points—including the total number of adults in the U.S., the adult gun ownership rate, the proportion of self-defense as the primary motive for gun ownership, the proportions of hunters, sport shooters, and collectors among all gun owners, and the proportions of Democrats, Republicans, and independent voters among eligible voters along with their respective gun ownership rates—which remain constant, we present the most pessimistic scenario for the main conclusions under extreme conditions where other parameters in this paper vary by ±50%.</p>
+<p>Under conditions of ±50% data variation, the cost of high-end hunting would decrease by as little as 2%, the cost of sport shooting would increase by as much as 37%, revenue from the firearms-related industry would decline by as much as 57%, one-time government subsidies would reach a maximum of $172.8 billion, and annual government subsidies would reach a maximum of $35.6 billion. The reason for the increase in sports shooting costs is as follows: under the most pessimistic scenario, the reduction in ammunition costs is extremely limited; the elimination of service fees at commercial shooting ranges results in only a slight decrease in per-capita spending per visit; simultaneously, the shift of a large volume of shooting activities—from public shooting ranges, home and public open areas—to commercial shooting ranges leads to a significant increase in non-shooting service costs (such as firearm rentals and food and beverage). However, this cost increase is the result of consumers’ active and voluntary spending and will not result in any loss of consumer benefits. Although the firearms-related industry may suffer massive revenue losses, under the government subsidy program, business owners and employees in affected industries will receive reasonable compensation, preventing social unrest and large-scale protests. The maximum one-time government subsidy accounts for up to 3.5% of the federal government’s annual revenue; while this is a significant amount, because it is a one-time expenditure, the government can finance it through bond issuance and budget reallocation. Annual government subsidies amounting to a maximum of 0.7 percent of the federal government’s annual revenue, while a significant burden, can still be funded through moderate budget cuts in departments such as Defense, Housing and Urban Development, and the Department of the Interior.</p>
+<p>When analyzing the benefit rate of the new policy for gun owners—defined as the number of beneficiaries divided by the number of beneficiaries plus the number of those adversely affected—in the most pessimistic scenario, sport shooters and high-end hunters, whose shooting costs have not significantly decreased, would no longer be beneficiaries of the new policy if they lack a self-defense motive for gun ownership; instead, they would become a neutral group, resulting in a minimum benefit rate of 68%. When analyzing the policy’s vote share in Congress, we maintain the simplified model of primary voting motives and the classification principle regarding the new policy’s impact on various gun-owning groups; we maintain that all Democratic voters whose primary voting motive is party responsibility, as well as all newly elected Democratic lawmakers, continue to support the new policy; and we maintain that the ratio of lawmakers from a given party who support versus oppose the new policy is equal to the ratio of voters who voted for that party’s lawmakers who support versus oppose the new policy. In the most pessimistic scenario, the House of Representatives would have 215 newly elected Democrats, all of whom support the new policy, and 220 Republicans, of whom 62 support the new policy and 158 oppose it, resulting in a total support rate of 64% for the new policy’s passage. Among the newly elected senators, there would be 18 Democrats, all of whom support the new policy, and 15 Republicans, of whom 4 support the new policy and 11 oppose it. Among the incumbent senators, there are 30 Democrats, all of whom support the new policy, and 37 Republicans, 10 of whom support the new policy and 27 of whom oppose it. Ultimately, the new policy passes in the Senate with a 62% approval rate.</p>
+<p>Implementing the new policy will be a complex and arduous task, posing a significant test of the coordination and governance capabilities of both the federal and local governments. But any effort and sacrifice is worthwhile when compared to the immense economic, political, and social benefits that success will bring. The new policy will alter the shooting habits of some sport shooters and hunters, so it is essential to conduct thorough outreach and education efforts among gun owners. The new policy is highly fair and reasonable; as long as it reaches voters, it can win the support of the majority. Therefore, widespread and vigorous promotion of the policy to help voters understand its advantages and benefits is key to its successful implementation. During the process of promoting and debating the policy, care must be taken not to provoke fierce opposition from gun-related interest groups, so as not to delay the policy’s implementation. Once the new policy has secured the active support of more than 30% of eligible voters, public opinion and the voters’ ballots can be leveraged to influence Congress to pass legislation supporting the policy. Since the process of repealing the Second Amendment is complex and time-consuming, the most effective approach is for the Supreme Court, under the influence of public opinion, to issue a new judicial interpretation of the Second Amendment—establishing that the right to bear arms is a right belonging to the states or the collective—to resolve this issue.</p>
+<p>It should be noted that the introduction of any new policy regarding the governance of gun violence does not need to be constrained by political or legal limitations, as the sole constraint is the need to maximize the interests of the general public. In today’s democratic society—of the people, by the people, for the people—politics and the law are, at their core, expressions of the will of the people. As long as a policy aligns with the will and interests of the people, no political or legal obstacle is an obstacle. The resolution of gun violence must not be subject to any pre-established political or legal constraints; otherwise, the problem cannot be fundamentally resolved.</p>
+<h3>References</h3>
+<p>DeConde, A. (2001). Gun violence in America: The struggle for control. Northeastern University Press.</p>
+<p>Gius, M. (2014). An examination of the effects of concealed weapons laws and assault weapons bans on state-level murder rates. Applied Economics Letters, 21 (4), 265–267.</p>
+<p>Waldman, M. (2014). The Second amendment: A biography. Simon &amp; Schuster.</p>
+<p>Smyth, F. (2020). The NRA: The unauthorized history. Flatiron Books.</p>
+<p>Winkler, A. (2011). Gunfight: The battle over the right to bear arms in America. W. W. Norton &amp; Company.</p>
+<p>Brandt, A. M. (2007). The cigarette century: The rise, fall, and deadly persistence of the product that defined America. Basic Books.</p>
+<p>Kohn, A. A. (2004). Shooters: Myths and realities of America‘s gun cultures. Oxford University Press.</p>
+<p>McCourt, A. D., Crifasi, C. K., Stuart, E. A., &amp; Webster, D. W. (2023). Effects of comprehensive background-check policies on firearm fatalities in 4 states. American Journal of Epidemiology, 192(4), 539–548. https://doi.org/10.1093/aje/kwac222</p>
+<p>Siegel, M. (2024). Universal background checks, permit requirements, and firearm homicide rates. JAMA Network Open, 7(8), e2425025. https://doi.org/10.1001/jamanetworkopen.2024.25025</p>
+<p>Koper, C. S., &amp; Roth, J. A. (2001). The impact of the 1994 Federal Assault Weapons ban on gun violence outcomes: An assessment of multiple outcome measures and some lessons for policy evaluation. Journal of Quantitative Criminology, 17(1), 33–74. https://doi.org/10.1023/A:1007522431219</p>
+<p>Sherman, A. (2025, August 28). Did a 2022 gun law lead to fewer mass shootings? PolitiFact. https://politifact.com/factchecks/2025/aug/28/chris-murphy/minneapolis-mass-shooting-school-2022-law/</p>
+<p>Brown, T. T., Kaplan, M. S., Yan, Z., &amp; Xiao, Y. (2026). Extreme risk protection orders and firearm and nonfirearm suicides in the US. JAMA Health Forum, 7 (1), e256442. https://doi.org/10.1001/jamahealthforum.2025.6442</p>
+<p>Gimbrone, C., &amp; Rudolph, K. E. (2024). Florida&#x27;s red flag gun law and firearm and nonfirearm homicide and suicide rates. JAMA, 332 (11), 931–933. https://doi.org/10.1001/jama.2024.14465</p>
+<p>Azad, H. A., Monuteaux, M. C., Rees, C. A., Siegel, M., Mannix, R., Lee, L. K., Sheehan, K. M., &amp; Fleegler, E. W. (2020). Child access prevention firearm laws and firearm fatalities among children aged 0 to 14 years, 1991–2016. JAMA Pediatrics, 174(5), 463–469.</p>
+<p>Schell, T. L., Cefalu, M., Griffin, B. A., Smart, R., &amp; Morral, A. R. (2024). Changes in firearm mortality following the implementation of state laws regulating firearm access and use. Proceedings of the National Academy of Sciences, 117(26), 14906–14910.</p>
+<p>Maslow, A. H. (1954). Motivation and personality. Harper &amp; Brothers.</p>
+<p>Markarian, G. A., &amp; Newman, B. J. (2025). Exposure to mass shootings and voting directly on gun policy. American Political Science Review, 119(3), 1565–1572. https://doi.org/10.1017/S0003055424001291</p>
+<p>Pew Research Center. (2023, August 16). For most U.S. gun owners, protection is the main reason they own a gun. https://www.pewresearch.org/social-trends/2023/08/16/for-most-u-s-gun-owners-protection-is-the-main-reason-they-own-a-gun/</p>
+<p>Pew Research Center. (2023). American Trends Panel Wave 129 [Data set]. Association of Religion Data Archives. https://doi.org/10.17605/OSF.IO/WCVJD</p>
+<p>Rowhani-Rahbar, A., Azrael, D., Lyons, V. H., Simonetti, J. A., &amp; Miller, M. (2017). Loaded handgun carrying among US adults, 2015. American Journal of Public Health, 107(12), 1930–1936. https://doi.org/10.2105/AJPH.2017.304072</p>
+<p>National Shooting Sports Foundation. (2025, January 6). NSSF-adjusted background checks top 15.2 million in 2024. https://www.nssf.org/articles/nssf-adjusted-background-checks-top-15-2-million-in-2024/</p>
+<p>HTF Market Intelligence. (2025, October 13). Global ammunition reloading equipment market size &amp; growth outlook 2025-2032. https://www.htfmarketintelligence.com/report/global-ammunition-reloading-equipment-market</p>
+<p>Future Market Report. (n.d.). Shooting and gun accessories market (2026–2033) [Industry report]. Retrieved November 13, 2026, from https://www.futuremarketreport.com/zh-CN/industry-report/shooting-and-gun-accessories-market</p>
+<p>U.S. Department of Education. (2026). College Scorecard [Data set]. Retrieved from https://collegescorecard.ed.gov/data/. (Filtered for UNITID: 215008)</p>
+<p>Salary.com. (2026). How much does a gunsmith make in the United States? (2026 salary guide). https://www.salary.com/research/salary/posting/gunsmith-salary</p>
+<p>360iResearch. (2026). Gun cleaning supply market by product type, packaging format, distribution channel, end user—Global forecast 2026-2032 [Market research report]. GII Research. https://www.giiresearch.com/report/ires1916287-gun-cleaning-supply-market-by-product-type.html</p>
+<p>U.S. Department of the Interior, &amp; U.S. Fish and Wildlife Service. (2023). 2022 National survey of fishing, hunting, and wildlife-associated recreation. https://www.fws.gov/sites/default/files/documents/Final_2022-National-Survey_101223-accessible-single-page.pdf</p>
+<p>IBISWorld. (2026, May). Shooting ranges in the US industry data and analysis (Industry Report 5467). https://www.ibisworld.com/united-states/industry/shooting-ranges/5467/</p>
+<p>Alien Gear Holsters. (2025, September 22). American gun sales and manufacturing statistics: Industry analysis. https://aliengearholsters.com/blogs/news/american-gun-sales-manufacturing-statistics</p>
+<p>Karp, A. (2018). Estimating global civilian-held firearms numbers (Briefing Paper). Small Arms Survey. https://www.smallarmssurvey.org/database/global-firearms-holdings</p>
+<p>Bureau of Justice Statistics. (2022, November). Local police departments personnel, 2020 (NCJ 305187). U.S. Department of Justice. https://bjs.ojp.gov/library/publications/local-police-departments-personnel-2020</p>
+<p>Bureau of Justice Statistics. (2022, September). Federal law enforcement officers, 2020 – Statistical tables (NCJ 304752). U.S. Department of Justice. https://bjs.ojp.gov/library/publications/federal-law-enforcement-officers-2020-statistical-tables</p>
+<p>U.S. Department of the Treasury. (2025, December). 2025 Combined statement. Fiscal Service. https://fr.fiscal.treasury.gov/reports-statements/combined-statement/current.html</p>
+<p>Song, Z. (2022). The business case for reducing firearm injuries. JAMA, 328(12), 1185–1186. https://doi.org/10.1001/jama.2022.16890</p>
+<p>National Shooting Sports Foundation. (2025). Firearm and ammunition industry economic impact report 2025. https://www.nssf.org/impact</p>
+<p>Pew Research Center. (2023, June 28). Gun violence widely viewed as a major – and growing – national problem. https://www.pewresearch.org/politics/2023/06/28/gun-violence-widely-viewed-as-a-major-and-growing-national-problem/</p>
+<p>National Shooting Sports Foundation. (2023). Industry reference guide 2023. https://www.nssf.org/research/top-industry-research-reports/</p>
+<p>IBISWorld. (2025). Gun &amp; ammunition stores in the US industry data and analysis (Industry Report OD4379). https://www.ibisworld.com/united-states/industry/gun-ammunition-stores/4379/</p>
+<p>NAICS List. (n.d.). NAICS code 114210 - Hunting and trapping. Retrieved November 14, 2026, from https://naicslist.com/naics/114210</p>
+<p>Bureau of Alcohol, Tobacco, Firearms and Explosives. (2022). National firearms commerce and trafficking assessment: Firearms in commerce (Vol. 1). U.S. Department of Justice. https://www.atf.gov/firearms/docs/report/national-firearms-commerce-and-trafficking-assessment-firearms-commerce-volume/download</p>
+<p>U.S. Census Bureau. (2026). Estimates of the total resident population and resident population age 18 years and older for the United States, States, District of Columbia, and Puerto Rico: July 1, 2025 (Table ID SCPRC-EST2025-18+POP). https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html</p>
+<p>U.S. Department of the Interior, &amp; U.S. Fish and Wildlife Service. (2025). Target shooting in the United States: Participation, demographics, and relationship with hunting and fishing (Report 2022-7). https://www.fws.gov/sites/default/files/documents/2025-03/target-shooting-in-the-us-participation-demographics-and-relationship-with-hunting-and-fishing.pdf</p>
+<p>U.S. Bureau of Economic Analysis. (2024, November 20). Outdoor Recreation Satellite Account, U.S. and States, 2023 (News Release BEA 24-53). https://www.bea.gov/sites/default/files/2024-11/orsa1124_0.pdf</p>
+<p>IBISWorld. (2025). Guns &amp; ammunition manufacturing in the US industry data and analysis (Report No. 33299a). https://www.ibisworld.com/united-states/industry/guns-ammunition-manufacturing/662/</p>
+<p>WifiTalents. (2025). Ammunition industry statistics. https://wifitalents.com/ammunition-industry-statistics/</p>
+<p>Rothbard, M. N. (2004). Man, economy, and state with power and market (2nd ed.). Ludwig von Mises Institute</p>
+<p>Bureau of Alcohol, Tobacco, Firearms and Explosives. (2024). National firearms commerce and trafficking assessment (NFCTA): Firearms trafficking investigations (Vol. 3). U.S. Department of Justice. https://www.atf.gov/firearms/national-firearms-commerce-and-trafficking-assessment-nfcta-firearms-trafficking-investigations-volume-three</p>
+<p>Bradford, K. D., Gundlach, G. T., &amp; Wilkie, W. L. (2005). Countermarketing in the courts: The case of marketing channels and firearms diversion. Journal of Public Policy &amp; Marketing, 24(2), 284-298.</p>
+<p>Gallup. (2026). New high of 45% in U.S. identify as political independents. https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx</p>
+<p>Gallup. (2024, November 21). Gun ownership rates have spiked among Republican women. https://news.gallup.com/poll/653621/gun-ownership-rates-spiked-among-republican-women.aspx</p>
+<p>Smith, V. L., &amp; Wilson, B. J. (2019). Humanomics: Moral sentiments and the Wealth of Nations for the twenty-first century. Cambridge University Press.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
