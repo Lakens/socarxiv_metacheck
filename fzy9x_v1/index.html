@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Rebelling against the food system: Using REKO
+Aarhus to understand implementation of this Alternative Food Network in
+Denmark</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Rebelling against the food system: Using REKO Aarhus to understand
+implementation of this Alternative Food Network in Denmark
+</p>
+<p class="meta">
+2026-12-09 · Metacheck 0.5.2.29
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, and it has an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Semi-structured interviews were conducted with 14 respondents
+representing consumers, farmers/producers, policymakers and organisers
+linked to REKO Aarhus, and a focus group with four consumers who had not
+attended a REKO Aarhus event.</p>
+</blockquote>
+<blockquote>
+<p>Semi-structured interviews were conducted with 14 participants
+representing consumers, organisers, farmers, producers and policymakers
+linked with REKO Aarhus.</p>
+</blockquote>
+<blockquote>
+<p>For the semi-structured interviews, consumers, farmers and producers
+were invited to take part in the research during a REKO Aarhus
+event.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>Ethical approval was received from the Research Ethics Committee of
+Aarhus University (approval code: 2025-0835496), and participants read
+through an information sheet and signed a consent form before taking
+part.</p>
+</blockquote>
+<blockquote>
+<p>The study received ethical approval from Aarhus University’s Ethic
+Committee on the 17 th June 2025, with approval for an amendment
+received on the 8 th September 2025.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 51 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 51 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 51 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>The Alternative Food Network REKO aims to help transform local agrifood systems by offering consumers with an alternative mean of purchasing local food outside the conventional food system. This study explores factors influencing support and growth of the newly established REKO in Aarhus, Denmark. Semi-structured interviews were conducted with 14 respondents representing consumers, farmers/producers, policymakers and organisers linked to REKO Aarhus, and a focus group with four consumers who had not attended a REKO Aarhus event. Findings indicate that REKO Aarhus is driven by a conscious community of stakeholders who are dissatisfied with conventional food production and use the initiative to actively rebel against the local food system. The initiative promotes social connections and food-based knowledgesharing between farmers, producers and consumers, yet growth is inhibited by its limited consumer reach and low purchasing, resistance to pre-ordering causing sellers to rely on unstable spontaneous sales, and cultural factors related to food purchasing, such as supermarket shopping habits and convenience preferences. These findings provide insight into the potential role of REKO in supporting systemic transition in local food production, distribution and consumption, and implications for the adoption of similar initiatives in Denmark.</p>
+<h3>1. Introduction</h3>
+<p>It is fair to say that Europe&#x27;s agrifood system is no longer fit for purpose. Its design focuses on creating stable supplies of affordable food for the region (European Commission, 2026), which has resulted in rapid intensification of farming, leading to social, economic and environmental challenges (HLPE, 2023; Ritchie et al., 2024). Pressure for large-scale production has resulted in a rapid decline of small-scale farmers across Europe (Eurostat, 2026) and the promotion of farming practices associated with high greenhouse gas emissions, biodiversity loss and land-use change (Haller et al., 2025; Pe&#x27;er et al., 2022). Because of this, Europe&#x27;s agrifood system is experiencing increased scrutiny, with a growing push to transform the sector into a more sustainable and resilient system (Holden et al., 2018).</p>
+<p>Alternative Food Networks (AFNs) have emerged across Europe to address these issues. Advocated by environmental food movements and opposition to European policy promoting large-scale farming (Edwards, 2016), AFNs offer alternative means of food production and distribution at the local level. To do this, power is shifted away from dominant supply chain stakeholders, such as multinational food manufacturers and supermarkets, and towards stakeholders with little influence in the conventional food system (Forssell &amp; Lankoski, 2015). AFNs encompass many forms, including farmers markets, farm shops and vegetable box schemes, often facilitated by consumers, farmers or cooperatives (Poças Ribeiro et al., 2021). Overall, they aim to enhance sustainability across the local food landscape.</p>
+<p>A defining feature of AFNs is short food supply chains (SFSC) (Forssell &amp; Lankoski, 2015). These bring supply chain actors (i.e. small-scale farmers, producers and consumers) closer by shortening the supply chain, often geographically (Paciarotti &amp; Torregiani, 2021) or through removing intermediaries (Michel-Villarreal et al., 2025). This is particularly beneficial to smallscale farmers (defined as falling in the national bottom 40% of land size, livestock size and economic size; (FAO, 2018) because they are poorly supported in Europe&#x27;s conventional agrifood system. Despite small farms of less than five hectares representing 62.8% of EU farmland (Eurostat, 2026) they have been rapidly declining across the region. For example, of the 5.6 million EU farms lost between 2005 and 2023, approximately 87% of them were small farms (Eurostat, 2026). This is partly because they are not adequately supported by Europe&#x27;s Common Agricultural Policy, which favours large farms and intensive production (OECD, 2026), while in some countries, like Denmark, they are impacted by high land prices and short land leases (Rehder, 2025). This all causes financial instability. SFSCs, therefore, can empower small-scale farmers by providing greater autonomy over decision-making and reducing constraints associated with long supply chains (Dupé et al., 2025). Direct consumer contact can give higher profit shares (Benedek et al., 2018) and increase distribution resilience (Vörösmarty et al., 2024). Overall, farmers believe it supports their livelihoods (Dupé et al., 2025), while consumers believe farmers are paid fairly for their produce (Herzig &amp; Zander, 2025). However, engagement in SFSCs may be hindered by the additional workload and need for marketing and social skills (Charatsari et al., 2020). Moreover, the extent to which participation in SFSCs contributes to farmers&#x27; financial stability remains debated and warrants further investigation (Dupé et al., 2025).</p>
+<p>AFNs also promote local food (Forssell &amp; Lankoski, 2015). Although conceptually distinct from SFSCs (with SFSCs not necessarily representing local food), local food systems and SFSCs are closely related (Stein &amp; Santini, 2022), with increased consumer preference for local food facilitating adoption of SFSC (Jia et al., 2024). Supporting local food is embedded in ideals about seasonality, nature connection and protecting local farmers&#x27; livelihoods, while preserving traditional farming methods and the cultural food landscape (Forssell &amp; Lankoski, 2015). Likely perpetuated by the increasing public spotlight placed on the environmental damage caused by conventional agriculture (e.g., (Grunwald, 2025; Harvey &amp; editor, 2025; WWF European Policy Office, 2025), and the weakening sustainability targets in the EU&#x27;s Farm to Fork Strategy (Taylor, 2024) and 2023 -2027 EU Common Agricultural Policy (OECD, 2025), consumers perceive local food as being less environmentally impactful than conventional foods (Aybar Espinoza et al., 2026). While small-scale farmers can lessen the environmental burden of food production, with research showing that farming practices among farmers producing on less than two hectares of land tend to be ecologically-friendly and increase crop diversity and biodiversity (Ricciardi et al., 2021), these potential environmental benefits should not be assumed to extend uniformly across all small-scale or locally oriented food systems.</p>
+<p>Lastly, AFNs focus on quality. While the defining features of food quality are multifaceted and can include product value, societal benefits and adherence to standards (Barbera &amp; Dagnes, 2016), it often relates to the product and its production. Food sold through AFNs are perceived as superior than supermarket products, with consumers believing they are fresher, tastier and healthier (Martindale, 2021; Nemes et al., 2021). These perceptions are promoted through beliefs that AFNs are transparent food systems (Herzig &amp; Zander, 2025) and through the trust developed with local farmers (González-Azcárate et al., 2021). Direct consumer contact also allows farmers to build relationships with consumers and communicate the authenticity of their products (Stanco et al., 2019). Consumer trust is further strengthened through reassurance that products adhere to ethical standards (Edwards, 2016), are good quality (Martindale, 2021) and are produced through high-level farming practices (Wardle et al., 2024). Nevertheless, these positive perceptions should be approached critically, as they may reflect the &#x27;local trap&#x27;: where one assumes locally produced food is inherently superior to conventional food, even though this is not always the case (Born &amp; Purcell, 2006).</p>
+<h3>1.1. REKO</h3>
+<p>A type of AFN gaining traction is REKO. Also known as REKO-ring, with &#x27;REKO&#x27; being an abbreviation for the Swedish phrase &#x27;rejäl konsumtion&#x27;, meaning fair consumption, and &#x27;ring&#x27; referring to the stakeholder group involved, REKO centres on connecting small-scale local farmers and producers with consumers, and allows consumers to purchase directly from farmers (Sevon, 2023; Szymoniuk &amp; Valtari, 2018). Originating from Finland, REKO has expanded throughout Scandinavia during the past decade, with networks available in Norway and Sweden, and more recently beyond Scandinavia in Australia, Canada and Iceland (FAO, 2026; Hvitsand &amp; Leikvoll, 2023; Milford &amp; Reed, 2024). While delivery of REKO differs between regions, they centre on similar AFN principles, including supporting local produce from small-scale farmers, excluding intermediaries and being free to participate in (Hushållningssällskapet, n.d.; REKO Aarhus, 2026a).</p>
+<p>Pre-orders distinguish REKO from other AFNs, whereby consumers need to pre-order products from farmers online before collecting them at short collection events (Hushållningssällskapet, n.d.). Pre-orders benefit small-scale farmers and producers because they guarantee that products harvested, packed and delivered are sold. This reduces the financial risk associated with other types of AFNs centred on spontaneous purchasing (Leipämaa-Leskinen et al., 2022) and lowers potential food waste, thus enhancing farmers&#x27; sustainability credentials while reducing financial loss from perished items (Sevon, 2023). Farmers participating in a Norwegian REKO also reported greater efficiency in the selling process, particularly through the time saved by preparing only pre-ordered products and using short collection events (Hvitsand &amp; Leikvoll, 2023). Furthermore, pre-orders make it possible to sell directly to consumers in countries like Sweden, where selling legislation makes direct sales difficult (Gruvaeus &amp; Dahlin, 2021). Instead, pre-orders bypass selling legislation and support farmers and producers selling to consumers without bureaucratic restraints. To facilitate pre-orders, REKO frequently uses Facebook, which eases the process of ordering products (Leipämaa-Leskinen, 2021), helps facilitate communication and trust between stakeholders (Bååth &amp; Fuentes, 2025) and promotes social cohesion among members (Fuentes &amp; Fuentes, 2022; Gruvaeus &amp; Dahlin, 2021).</p>
+<p>Although the popularity of REKO is increasing, several challenges can inhibit its success. First, considerable burden is placed on administrators, who take on time-intensive responsibilities such as marketing, verification, event coordination, and site management (Bentsen et al., 2025; Fuentes &amp; Fuentes, 2022). This workload relies on unpaid labour and can result in unstable longterm support. Second, there can be ambiguity about what practices align with REKO&#x27;s principles. Debates include whether only organic produce should be sold and if not, whether it would conflict with the initiative&#x27;s ethical sentiment (Leipämaa-Leskinen et al., 2022). Such issues can cause disagreement among stakeholders and limit growth and community support. Lastly, sustaining consumer support can be challenging (Viciunaite, 2023) and even REKOs which have been established for several years can struggle with maintaining a constant consumer-base (Leipämaa-Leskinen et al., 2022). However, strong and stable consumer-bases are essential for the long-term growth and success of REKOs.</p>
+<h3>1.2. Danish Context and REKO Aarhus</h3>
+<p>REKO has recently been implemented in Denmark, which has a food landscape centred around convenience. Having one of the highest concentrations of supermarkets in Europe, the top three retailers in Denmark reportedly control ~90% of food sales across the country (Danielle, 2026). This makes food purchasing accessible and convenient for consumers, strongly influencing their food choices and behaviours. For example, high supermarket accessibility means Danes do not need to preplan meals ahead of time, with one study finding that 58% of Danes sampled only consider what meals they will cook for dinner shortly before they start cooking (Madkulturen, 2022). Although supermarkets can encourage healthy and sustainable eating through in-store initiatives (Schulze &amp; Janssen, 2026), there is increasing reliance on using pre-prepared and processed ingredients among Danes instead of cooking meals from scratch (Landbrug &amp; Fødevarer, 2025). Supermarket competitiveness and price promotions also drive food prices down and are increasing the popularity of discount supermarkets (Madkulturen, 2023). At the same time, consumers are highly supportive of local food produced in Denmark (Jensen et al., 2019), believing it is healthier, better quality than conventionally produced products and has lower environmental impact (Ditlevsen et al., 2020). These beliefs are similar for organic foods (Ditlevsen et al., 2020), with organic production highly supported in Denmark and consumption of organic food being among the highest in Europe (Willer et al., 2025). Support for local and organic food has facilitated support for AFNs in Denmark, particularly for organic vegetable and food box scheme subscriptions (e.g., Aarstiderne (Aarstiderne, 2026); GRIM (GRIM, 2026); and Copenhagen Food Association (Copenhagen Food Community, 2026). REKO was first established in Aarhus in 2024, and to our knowledge it is the first and only time REKO has been implemented in the country. Initiated by a small team of volunteer organisers, REKO Aarhus was given temporary financial support from Aarhus Kommune in collaboration with Aarhus University as part of the EU-funded project FoodCLIC and is supported by Mellemfolkeligt Samvirke (an organisation run by ActionAid Denmark), which provides space for volunteers to meet and run the collection events. REKO Aarhus&#x27;s purpose is to support small-scale farmers and producers in Aarhus and East Jutland engaged in environmentally responsible production practices (REKO Aarhus, 2026a). Participation is free, and farmers and producers are provided with all necessary equipment and given flexibility regarding their level of engagement with the initiative. The collection events (hereafter events), where consumers collect pre-ordered items, usually run monthly, lasting ~2 hours. To support a stable consumer-base and promote purchasing, consumers are also able to make spontaneous purchases at the events. Currently, 18-20 sellers are on the mailing list (although this was substantially less at the time of conducting this research), most of which were invited by REKO Aarhus organisers, and pre-orders are made on the initiative&#x27;s&#x27; Facebook page, which at the time of writing this paper had 449 followers. Products sold are mainly food and beverages, such as fruit, vegetables, fungi, preserves, meat and beers, while non-edible items include body creams, flowers and sheepskins. Seller attendance varies considerably across events, with as few as eight sellers at some events.</p>
+<p>Implementation of REKO in Denmark is new, and it is not yet known whether this type of AFN will succeed here. Although increased support of REKO over recent years suggests it can be a viable AFN that supports small-scale farmers and producers&#x27; livelihoods while providing consumers access to locally produced food, it has primarily been adopted and evaluated in Finland, Norway and Sweden. Currently, little research has examined its effectiveness outside of these countries, including in Denmark. However, understanding whether REKO works beyond these regions is important for establishing whether its success is context-dependent or whether it could be adopted more widely. To address this literature gap and develop our understanding of the effectiveness of REKO beyond Finland, Norway and Sweden, this study explores the implementation of REKO in Denmark, a Scandinavian country where it has only recently been established. To do this, we apply a qualitative multi-stakeholder approach to address the research question: what factors influence the support and growth of REKO Aarhus? To achieve this, we aim to explore stakeholders&#x27; understanding of how REKO Aarhus works, the motivations and barriers experienced by stakeholders for supporting the initiative, and the keys changes needed to expand this AFN.</p>
+<h3>2. Materials and Methods</h3>
+<p>&gt;Materials and Methods</p>
+<h3>2.1. Sample</h3>
+<p>A total of 18 respondents participated in the research through interviews and a focus group. Semi-structured interviews were conducted with 14 participants representing consumers, organisers, farmers, producers and policymakers linked with REKO Aarhus. Products sold by farmers and producers varied, including fruit, vegetables, fungi, preserves and beverages, and consumer attendance of REKO Aarhus events ranged from occasional to frequent (see Table 1).</p>
+<p>A focus group with four consumers was also carried out, all of whom had never supported REKO Aarhus or attended the events.</p>
+<p>To determine which stakeholder groups to include, a stakeholder analysis was carried out using an influence/interest matrix. This highlighted stakeholder groups with high interest in REKO Aarhus and who were influential in its development (Reed et al., 2009). Including these groups was important because they had been critical in establishing REKO Aarhus, with organisers, farmers, producers and policymakers investing substantial time and support in developing REKO Aarhus, while consumers&#x27; purchasing power influences its continuation. Another stakeholder group identified as influential in REKO Aarhus were farmers and producers who had decided not to support the initiative; despite having low interest, their perspectives would have provided broader perspectives on barriers to participation. Unfortunately, individuals contacted from this stakeholder group declined to take part in an interview.</p>
+<p>For the semi-structured interviews, consumers, farmers and producers were invited to take part in the research during a REKO Aarhus event. Since only a small number of farmers and producers sell products via REKO Aarhus, those present at events when recruitment happened were invited to participate, while consumers who did not appear busy and for whom approaching them would not interfere with their engagement with sellers were invited to participate. For the organiser and policymaker, direct contact was made via email. The focus group occurred as part of the Climate Justice Days run by Mellemfolkeligt Samvirke, which are a series of events in Aarhus centred on the climate crisis. Participants were recruited through an online post advertising the session on Mellemfolkeligt Samvirke&#x27;s Facebook page. For both semi-structured interviews and the focus group convenience sampling was used, whereby only respondents who were willing and able to participate in the research did so. Data collection involving consumers ceased once data saturation occurred, where little or no new data was identified (Saunders et al., 2018).</p>
+<h3>2.2. Semi-structured interviews and focus group</h3>
+<p>Semi-structured interviews and the focus group were carried out between September and November 2025. They focused on stakeholders&#x27; perceptions of: 1) their impression of farmers markets in Aarhus; 2) understanding of REKO Aarhus; 3) motivation for supporting REKO Aarhus/farmers markets; 4) barriers inhibiting support of REKO Aarhus/farmers markets; and; 5) changes needed to help grow REKO Aarhus/farmers markets (see Appendix A for Topic Guide).</p>
+<p>Interviews were conducted by the lead researcher, with the policymaker&#x27;s interview conducted also with the presence of a research assistant. The focus group was facilitated by the lead researcher with assistance from a research assistant and REKO Aarhus intern. Interviews were conducted either in-person in a private meeting room at Mellemfolkeligt Samvirke or Aarhus University, or online using &#x27;Zoom&#x27; or &#x27;Teams&#x27;, while the focus group was carried out in-person in a private meeting room at Mellemfolkeligt Samvirke. Interviews and the focus group were conducted in English and audio-recorded and transcribed using Microsoft Word, with transcripts manually checked for accuracy. Interviews lasted 52 minutes on average and the focus group lasted one hour. Ethical approval was received from the Research Ethics Committee of Aarhus University (approval code: 2025-0835496), and participants read through an information sheet and signed a consent form before taking part.</p>
+<h3>2.3. Data analysis</h3>
+<p>Reflexive thematic analysis was applied to analyse the data, with the framework developed by (Braun &amp; Clarke, 2022) used as a guide to identify patterns across the dataset. This process was undertaken by the lead researcher, and an inductive approach was applied, which included exploring both semantic themes (patterns based on the surface meaning of content) and latent themes (deeper foundational assumptions within this information) (Braun &amp; Clarke, 2006). After becoming familiar with the transcripts, data were analysed by applying first-level coding, where initial thoughts and broad observations were recorded, followed by second-level coding, where initial thoughts were refined into potential codes. These codes often represented short phrases succinctly reflecting the data&#x27;s content, and this process occurred using paper transcripts. The second-level codes were reviewed using NVivo, leading to codes being refined, combined or deleted in instances of repetition. Codes were then categorised into potential themes, with each supporting code manually checked using NVivo to ensure they supported the theme and were accurately reflected by the theme. Themes were often reworked, with codes moved between themes during this process, and the themes were further condensed during the writing process. After the themes were finalised, data extracts which provided coherent accounts of each theme were collated.</p>
+<h3>3. Results</h3>
+<p>Four themes were identified concerning factors influencing the support and growth of REKO Aarhus. These themes, which are discussed below, are: &#x27;rebelling against the food system&#x27;, &#x27;driven by a conscious community&#x27;, &#x27;a supportive and knowledge-sharing space&#x27;, and &#x27;growth is challenging and slow&#x27;.</p>
+<h3>3.1. Rebelling against the food system</h3>
+<p>REKO Aarhus is a product of stakeholders collectively rebelling against a conventional food system they perceive as environmentally damaging and socially unjust, and through efforts to find alternative means of distributing and purchasing local food. Non-consumer respondents believed the conventional food system disadvantages small-scale farmers, with many farmers reporting challenges obtaining financial benefits to support their livelihood because of their small size, such as obtaining supermarket contracts for selling produce. As noted by farmers and producers, this is because they are operating in a system that favours large-scale production, with Noah stating, &quot;...having a business like mine eliminates me from getting any support for the production that I have.&quot; While obtaining supermarket contracts would provide financial stability for farmers, they were unattainable due to supermarkets&#x27; demand for large and constant supply of cheaply produced products, with Lucas stating that Danish supermarkets &quot;only have a few organisations [Danish farms] who&#x27;s big enough to actually accommodate what supermarkets need.&quot; Even environmental certification schemes better suited large-scale farms, with Emma describing gaining organic accreditation as a &quot;drama&quot; and &quot;our main like mountain&quot;, observing that these challenges existed &quot;because the rules are really made for these huge industrial places…But as a small farmer, sometimes it&#x27;s really impossible to, um, to do all the things that they want us to do without breaking the bank.&quot;</p>
+<p>Supermarkets&#x27; power in shaping the Danish food landscape was also seen as detrimental to farmers and problematic for consumers. For farmers, the availability, variety and price of supermarket products was hard to compete with: &quot;…they [consumers] can get strawberries the whole year or fennel or what else. I&#x27;m too much competing with an industry that is highly efficiently organised and that&#x27;s very difficult for me&quot; (Noah). Consumers found supermarkets untrustworthy, believing they had low standards because they were profit-driven. Some were even sceptical of the legitimacy of organic and animal welfare certification claims on supermarket products: &quot;like there are a lot of ways to sneak around rules and laws and stuff&quot; (Isabella). For Felix, supermarket influence also affected consumers&#x27; eating habits &quot;…they have a best price on this product and then you buy this product and then it&#x27;s the shop owner that decides what you will have to eat for the rest of the week and not even yourself.&quot; Lucas agreed, believing supermarkets had shaped consumers&#x27; relationship with food purchasing &quot;…we allow the supermarkets to do all the selecting for us, to focus our attention on specific food items, um, nursing us into this idea that we have this perpetual summertime. That we can always get everything.&quot; This disconnects consumers from food production, with Nora, a non-REKO consumer, sharing &quot;…I&#x27;ve heard stories of children saying that the meat grows in the supermarket, because they don&#x27;t know.&quot; Charlotte noted this problem wasn&#x27;t localised to Denmark, but a global issue: &quot;... I think it&#x27;s a huge problem in the States. People have no idea where their food comes from. People have no like relationship with it.&quot; Although supermarkets can sell produce from local farmers, Theo believed it did not enhance consumers&#x27; engagement with food production because &quot;…you don&#x27;t get an understanding of the background and the story and the people behind this produce.&quot;</p>
+<p>At the local level, respondents were unhappy with Aarhus&#x27;s established farmers market. Despite being one of the few local opportunities to sell directly to consumers, non-consumer respondents believed organisers of this market actively prevented development of new farmers markets in Aarhus and were unwelcoming to sellers trying to join the established market: &quot;…people have been there for 30 years and, you know, and you&#x27;re not allowed to stand here [referring to where their stall can be placed] because that&#x27;s where, you know, Bert stands with his sausages&quot; (Oscar). However, the main issue discussed was the farmers market&#x27;s use of &#x27;middlemen&#x27; (people acting as intermediaries between farmers/producers and consumers).</p>
+<p>Respondents felt this was deceptive and likened the farmers market to a supermarket: &quot;it&#x27;s too much people that buy in stuff from abroad and it&#x27;s like the same products that you can get in the supermarket, but just, um, put in a market stand&quot; (Sofia). This prevented some farmers and producers from selling products there (&quot;…I wouldn&#x27;t go there just on that principle&quot;, Emma), and it was an influential driver in REKO Aarhus&#x27;s development, which was partly an act of rebellion to this farmers market: &quot;[REKO Aarhus] was created out of this disappointment with the market, because you could go there and almost get the same groceries as in the supermarket&quot; (Theo). REKO and non-REKO consumers were also unsupportive of middlemen, expecting farmers markets to sell products produced by the people selling them. Having intermediaries contradicted this idea, with Mikkel expressing disappointment after learning the produce they purchased at the existing farmers market was neither local nor from the producing farmer, sharing &quot;... I was hoping that it was wrong.&quot; It also conflicted with the trust consumers felt towards sellers at farmers&#x27; markets, causing some to question how trustworthy these types of AFN were. REKO and non-REKO consumers did not know how to access local farmers (&quot;…in Aarhus, I don&#x27;t meet the farmers. I don&#x27;t know who they are here&quot;, Anna) and believed the established farmers market provided this opportunity. While not all consumers knew this market consisted of middlemen before taking part in this research, they shared a dislike of it after learning about the concept, with Hassan summarising &quot;...it&#x27;s not really representative of a local farming community this farmers market.&quot;</p>
+<p>Respondents supporting REKO Aarhus wanted an alternative local food system which supported SFSCs and prioritised environmental and socially responsible production. Establishing REKO Aarhus had created this opportunity, and Aarhus was viewed as a good city to facilitate it: &quot;…Aarhus has a lot of people who are really interested in knowing about farming and knowing about why we farm and what we do and how and why we do things the way that we do&quot; (Emma). However, this wouldn&#x27;t have been possible without the organisers&#x27; rebellious streak. By distancing themselves from the existing farmers market and the municipality&#x27;s bureaucratic process associated with developing food markets, the organisers progressed unconventionally. As Lucas, a policymaker, noted, &quot;...they didn&#x27;t even coordinate with us [the municipality] on the location…they just went ahead and did this.&quot; Navigating the formal channels would have taken time and potentially inhibited the initiative&#x27;s growth: &quot;we didn&#x27;t want to have too much bureaucracy and rules or expectations from a very established market, blah, blah, blah. We wanted to sort of have a fresh start&quot; (Theo).</p>
+<h3>3.2. Driven by a conscious community</h3>
+<p>Growth of REKO Aarhus is driven by a multi-stakeholder community consisting of like-minded people who care about how food production impacts people and the planet. Since the initiation of REKO Aarhus, group cohesiveness has strengthened and been pivotal in driving it forward. As noticed by Lucas, &quot;...they have found a sort of common cause. They have found personal satisfaction and interest and joy in trying to work with that&quot;, while Hassan reflected that consumers attending events were &quot;…aware and prioritise these kinds of initiatives in their life.&quot; Farmers and producers particularly valued this community, appreciating members&#x27; shared ideologies and the group support gained : &quot;…it&#x27;s nice to meet other people who are trying to do what you&#x27;re doing, you know?</p>
+<p>Who understand that, you know, standing all day and making a couple of thousand [Danish Krone] is actually worth it because you&#x27;re in this process and you love what you&#x27;re doing&quot; (Oscar).</p>
+<p>For participating farmers, producers and organisers, supporting REKO Aarhus partially stemmed from their increased consciousness of the conventional food system&#x27;s flaws and desire to positively contribute at the local level. As shared by Luna &quot;…we also want to create [products] where we can feel like that we are trying to do it in a better way than the average way.&quot; Wanting to do it better than conventional production was echoed throughout conversations with farmers and producers and seemed important for many decisions they made. For example, when discussing supporting organic certification, Oscar said, &quot;and there is just something nice about having that big stamp, you know, it just makes me feel like I&#x27;m part of the solution rather than the problem, you know?&quot;, while for Noah, it was the reason they changed careers and became a farmer, &quot;I wanted to do something more meaningful…&quot; Farmers and producers also enjoyed the learning and experimenting that occurred when producing products, and not only has this deepened their relationship with food, it has been instrumental in supporting REKO Aarhus, which they also see as experimental.</p>
+<p>This passion motivated farmers and producers to run their businesses, even though it often provided low income and required working additional jobs to supplement income. As observed by Lilly, this line of work is &quot;…based on, um, voluntary work and low salaries. And I don&#x27;t think that there are that many producers at the REKO market that earn very nicely from producing…&quot; When reflecting upon their own business, Lilly noted &quot;…we&#x27;re not paying the rent with our money from that. We&#x27;re like still doing it much as a hobby.&quot; This experience was echoed by Oscar: &quot;…like right now, we can&#x27;t really make any money. We make a little bit, but not enough to pay a wage. So, we all have to work, do other jobs.&quot; An approach to addressing this issue was seeking multiple streams of revenue, with all farmers and producers selling through several means. Oscar found online food distribution platforms effective (&quot;…hundreds of people see it. And we sell out every single time&quot;), while Noah developed a self-harvesting approach (&quot;…now it&#x27;s not me harvesting, it&#x27;s an adventure for the people coming and harvesting their own food&quot;).</p>
+<p>For consumers, being part of REKO Aarhus&#x27;s community was driven by knowledge of the negative impacts of industrial farming and an intention to support local farmers. Consumers perceived Europe&#x27;s food system as large-scale, environmentally damaging, and supermarketdominated, and they wanted to support local farmers producing food in an environmentally and ethically sound way. Like many REKO Aarhus consumers, Ellie wanted to buy food from &quot;…the farmers who grow them instead of a supermarket chain&quot; and &quot;would much rather support something that is like sustainable and ecologically friendly if I can.&quot; Consumers also wanted to support organic production and high animal welfare, with Charlotte noting, &quot;I will probably always consume animal and dairy products…I can at least make sure that these animals are being like treated with respect and like raised properly and that makes me feel a lot better&quot;, while Hassan said, &quot;... I&#x27;m very fond of buying organic eggs and not just organic, but like eggs that actually look and feel, and you can also like taste that they do come from, um, chickens that are allowed to express their chickenness.&quot; For some consumers, eating local food enhanced their health and wellbeing: &quot;…to eat and live within, with a clear and strong intention of that this is good for you and your body and your mind&quot; (Isabella). While most consumers wanted to become closer connected with the food system, this was particularly important to Hassan who holistically viewed the local food landscape as offering health, environmental and social opportunities, noting that eating products from local farmers &quot;…will also give me a sense of actually being connected to the local food system.&quot; Non-REKO consumers expressed similar values of wanting to buy local food from small-scale farmers and were keen to purchase food produced in an environmentally responsible manner. Although this commitment seemed weaker than those expressed by consumers of REKO Aarhus, and engagement varied across respondents, most respondents did purchase food from local farmers when possible. For example, Nora subscribed to a food box scheme and Olivia purchased produce from a local farm shop near where they live, while Anna would buy foods from stands selling produce when they passed one. REKO Aarhus consumers&#x27; high awareness of foodscapes and farming methods were noticed by farmers and producers, who described them as &quot;conscious clientele&quot; (Lilly). As explained by Emma &quot;…the people who go to Mellemfolk are people who understand…the food system that we have right now.&quot; They also noted that consumers were young and activist in their approach to food, with Oscar sharing that when they first joined REKO Aarhus they observed &quot;…this is a completely different kind of set up and a different energy. It was a lot of young people, you know?&quot; This is partly driven by consumers openness to learn about food production and curiosity to question farming practices while reflecting upon their own support for them. This was illustrated by Charlotte, &quot;I&#x27;m really passionate about kind of knowing where your food came from&quot;, while for some, gaining new knowledge influenced their food habits: &quot;so I love to widen my horizon and, um, get inspired on how to live and eat differently and more sustainable&quot; (Isabella). This critical reflection of food production was similarly expressed by non-REKO Aarhus consumers, who questioned existing farming practices and tried to alter food habits based on information learnt about food production. As shared by Olivia, &quot;…I still feel like organic isn&#x27;t really enough. And I would really like to support, um, the regenerative farmers&quot;, while Nora tried to buy foods in season because &quot;…it&#x27;s also better for the environment&quot;, suggesting that food consciousness extended beyond REKO Aarhus consumers.</p>
+<h3>3.3. A supportive and knowledge-sharing space</h3>
+<p>Engagement with REKO Aarhus has strengthened because of the supportive space it has developed. Centred on the needs of farmers and producers, who were described as the &quot;stars of our market&quot; by Theo, organisers have made engagement easy for sellers &quot;because I really think that we have a nice variety of farmers and producers, and they need an audience that, an audience that they deserve&quot; (Theo). This includes reducing time commitment by delivering events monthly, making attendance optional and performing activities to ease participation, including setting-up tables, providing refreshments and not charging stall fees: &quot;we try to be very like supportive. Can we find them a parking lot? We pay parking tickets if they get any fees. We ask them for, if they want some coffee. We put up tables and tent&quot; (Theo). This support has removed barriers to sellers&#x27; engagement, with the set-up alleviating some burden that participating in events caused sellers. Organisers dedication to developing a welcoming space is not just appreciated by sellers but has strengthened their support for REKO Aarhus: &quot;we really feel like welcome and feel like that they support us the best way they can&quot; (Luna) and &quot;…we&#x27;ll keep coming so long as they keep doing it&quot; (Oscar).</p>
+<p>By removing intermediaries, REKO Aarhus provides farmers and producers opportunity to sell directly to consumers. For some, this is the only time they do this. Luna, who usually sells products to bars and cafes, noted the increased profit of selling directly to consumers (&quot;REKO is one of the places where we earn&quot;), while Sofia discussed having little consumer contact through their usual sales channels but felt it was &quot;…very nice to be able to talk with the people and tell them what is really good now and what is in season.&quot; Both had experienced increased sales through repeat customers. It also provided free advertising, giving sellers opportunity to raise awareness of their business: &quot;so, it is getting the word out, making people aware that I&#x27;m here&quot; (Noah). For consumers, this connection was valued: &quot;I really loved talking to them [sellers] and hearing why they were there... I feel like it broke down a wall between the customers and the sellers&quot; (Isabella). Events encouraged consumers to connect with sellers&#x27; products (&quot;...it&#x27;s just nice to come and, um, be inspired by the food that you see&quot;, Ellie), and some respondents discussed the &quot;feel-good experience&quot; (Felix) evoked from supporting local businesses. The connection fostered during events could have longer-term impacts on consumers, with Theo believing it makes food production less abstract and highlights the people producing it: &quot;…I think the biggest strength of the REKO market, that you actually meet these people. You get a face. It becomes humanised in a way.&quot;</p>
+<p>Interestingly, an unexpected outcome of REKO Aarhus is the knowledge-sharing that occurs during events. Consumers are keen to learn about the products, and for many farmers and producers, this means sharing information on growing practices, production methods and seasonality, as well as providing suggestions on how to cook items. For some, this educational role was a surprise: &quot;I didn&#x27;t realise that being a farmer also meant sharing all our knowledge actually when we started. But it is really for a large part&quot; (Emma) and &quot;…we have realised that [knowledge sharing] is also part of what we&#x27;re doing, even though we didn&#x27;t choose that&quot; (Oscar). For Lilly and Luna, this opportunity allows them to discuss the natural landscape through their ingredients (&quot;it can open some people&#x27;s imaginations&quot;, Luna), while Noah believes that increasing society&#x27;s knowledge on sustainability is as important as selling products during events. For consumers, this knowledge exchange was likened to storytelling, helping them connect with food production while increasing appreciation of the effort required to create the foods they consume. This was illustrated by Ellie, who, after learning about making honey from a farmer, realised &quot;it&#x27;s like, oh, it&#x27;s a real thing. Like she made it, you know?&quot; Knowledge-sharing goes beyond the products sold, with consumers enjoying learning about the sellers as well: &quot;I loved walking around and hearing asking the responsible people for their stance, their stories and how they ended up there&quot; (Isabella). Respondents were keen to build upon this knowledgesharing component of REKO Aarhus, with Hassan suggesting REKO Aarhus deliver workshops on food production, while Noah and Oscar suggested cooking meals during events to give consumers a sensory experience of products while strengthening their cooking skills.</p>
+<p>REKO Aarhus also fostered social connections, providing space for people to meet and connect. For farmers and producers, it has created a sense of belonging, with events allowing them to share experiences and develop a supportive community of sellers. This is a valued benefit, with Oscar sharing, &quot;for us it does what your, you know, you dream it would do. It was a place we could go to sort of expand our own network&quot;, going on to say &quot;…you feel like you fit, you know? Because everyone is, we&#x27;re all the same, in a way.&quot; This community was viewed positively by Theo: &quot;and I really love to see that they come and they chit chat with each other and they share experiences with each other when at the market. That&#x27;s exactly like the side benefit I could really hope for.&quot; Consumers also valued the social element of events, with Hassan observing &quot;…it&#x27;s easy to sort of like have a conversation with somebody&quot;, while Ellie enjoyed the relaxed environment, &quot;…you can grab a coffee, like sit down with a friend. I think that&#x27;s also a really important part of it…&quot; This is partly due to events being designed as social activities, rather than simply a place to purchase local products: &quot;like I don&#x27;t think I&#x27;ve ever been to a farmers market where I was like &quot;Oh my gosh, like this woman&#x27;s singing lovely music&quot;. And this is really enjoyable that I can sit here for a bit. I really liked that&quot; (Charlotte). The social element combined with the friendly environment makes supporting REKO Aarhus a positive experience for all involved: &quot;…the people who come are just really, really nice. And the people who organise are really, really nice and, yeah, just being there with all our friends and having these conversations with our customers, being able to have these conversations with our customers, it&#x27;s really, it reminds us of why we do, why we farm the way that we do&quot; (Emma).</p>
+<h3>3.4. Growth is challenging and slow</h3>
+<p>Member support for REKO Aarhus may be strong, but continued growth is challenging and slow. An overarching issue is REKO Aarhus not being well known, keeping it small with limited following. Consumers often learnt about the initiative accidentally, usually by walking past an event (&quot;we were looking for a cup of coffee and I suggested the café Mellemfolk…so, it was a coincidence we ended up&quot;, Felix), and even Oscar had not heard about REKO Aarhus before being invited to be a seller &quot;even though we live probably about 500 meters away from where they held it&quot;. Limited visibility meant REKO Aarhus had a small consumer-base, with members&#x27; family and friends mainly attending: &quot;…I would say it&#x27;s very few people that we don&#x27;t know in advance that shop&quot; (Theo). Most sellers agreed that more consumers were needed to create a larger and more consistent consumer-base, with respondents believing that better communication and advertising through social media and press releases could help achieve this. However, the voluntary nature of REKO Aarhus restricted engagement with these activities.</p>
+<p>For farmers and producers, low attendance equated to limited sales. All sellers supported REKO Aarhus because they valued its ethos, but the challenges of making it financially worthwhile were difficult: &quot;I haven&#x27;t made any money out of it. I mean, sometimes the parking payments have been higher than the earnings&quot; (Noah) and &quot;…I wouldn&#x27;t have considered this if it weren&#x27;t because I really liked the project, so to say&quot; (Sofia). For Emma, support was only possible because they were not reliant on sales: &quot;…we don&#x27;t have a huge need to sell a lot of things at REKO because we have our costs covered by what we sell here at the farm. So, it&#x27;s kind of like a bonus, it&#x27;s a day out for us once a month, we go to Aarhus.&quot; However, most sellers relied on income generated from events. Sales were not helped by REKO Aarhus&#x27;s existing customer-base, who purchased very few products. While the reasons behind this were multifaceted, price was a key factor. Consumers agreed that products sold through AFNs (including farmers markets and REKO Aarhus) were more expensive than supermarkets, with Hassan comparing the costs of cabbages, &quot;...if I come to the farmers market I have to pay twice or more than twice for that.&quot; Non-REKO Aarhus consumers questioned the high prices, believing farmers&#x27; markets should be affordable: &quot;…you&#x27;re like, oh, it&#x27;s locally produced, and it&#x27;s like it didn&#x27;t get transported that far. Then you&#x27;re like, why wouldn&#x27;t it be cheaper?&quot; (Nora). While REKO Aarhus consumers believed product quality justified the price, not all non-REKO Aarhus consumers agreed. Low purchasing by REKO Aarhus consumers was also influenced by the belief that REKO Aarhus sold niche products and offered little variety: &quot;it was a pretty specific offer that there was; the mushrooms, the facial creams, the honey, and then there was one vegetable stand&quot; (Ellie). Organisers also struggled with limited financial support, causing them to rely solely on volunteers, but were aware that &quot;...you cannot have sustained engagement unless somebody&#x27;s being paid&quot; (Theo). By easing the financial burden of sellers by not charging stall fees, organisers had removed a potential source of income which could have helped strengthen the initiative.</p>
+<p>Pre-orders were supposed to prevent limited sells from spontaneous purchasing, yet REKO Aarhus more closely resembled a farmers&#x27; market than a REKO. This transition was discussed by Theo: &quot;and I thought, okay, this [pre-ordering] fits sort of the Scandinavian lifestyle. We don&#x27;t linger…we want it concentrated, efficient, so on. But yeah, in reality, how it then turned out is a little bit different...&quot; Pre-orders were a debated topic among farmers, producers and organisers, with some believing they were unnecessary, while others felt they should be mandatory. Opinion differed largely on the products sold and their respective shelf life. For Noah and Sofia, who sold perishable items, their continued engagement with REKO Aarhus depended on increased preorders: &quot;…I&#x27;m searching for a market where I don&#x27;t have to harvest more than I just know that I can sell. That is the idea of the REKO market. And if REKO market can&#x27;t live up to that, then it will probably in the future stop me&quot; (Noah). Regardless of support for pre-orders, nearly all sellers mentioned challenges of navigating the initiative&#x27;s Facebook page used to make pre-orders, believing it required knowledge, skills and time they did not have. This sometimes resulted in disengagement with the platform, and farmers and producers acknowledged that if they struggled with it, then consumers likely did too. All REKO Aarhus consumers were unaware of pre-ordering as an option and did not support it, preferring to buy items based on appearance and discussions with sellers. Some compared pre-orders to online shopping (&quot;then it&#x27;s basically just like ordering online and going with the parcel shop and picking up your parcel, right?&quot;, Hassan), and felt its enforcement would inhibit their support (&quot;...if they really want to want people to pre-order it and they don&#x27;t have stuff for people just coming by, that would be a bit of a problem because as I already said, I&#x27;m not really interested in pre-ordering&quot;, Mikkel).</p>
+<p>Increasing sales also relied on attracting different types of consumers. Farmers and producers noted that consumers were predominantly young activists with limited funds, meaning they supported REKO Aarhus but purchased little. This was reflected by REKO Aarhus consumers, all of whom mentioned being financially restricted from buying food due to being a student, unemployed or earning a low income. Instead, some farmers emphasised the need to reach consumers they called the &#x27;golden grey&#x27;, also known as &quot;the grey-haired people with all the money because they landed a long career and now they want to buy healthy good products for themselves&quot; (Sofia). Sofia discussed previously experiencing high sales from this consumer segment but believed this would only be possible for REKO Aarhus &quot;if we somehow communication-wise got out of our own little activistic young people bubble.&quot; They also suggested teaming up with Aarhus&#x27;s existing farmers market, which had access to this consumer type, but other sellers did not support this idea. Alternatively, Oscar discussed farmers markets in USA being frequented by chefs who use them to buy ingredients for their restaurants. While noting &quot;and here, it&#x27;s not, doesn&#x27;t seem to work like that&quot;, they wanted REKO Aarhus to connect with local food establishments. Farmers and producers believed that attracting different consumer segments may be possible if events were delivered more frequently and in different locations; while the current location was praised for being a great environment, sellers felt it attracted the same consumer type.</p>
+<p>Cultural factors also inhibit growth of REKO Aarhus, with most respondents reporting that farmers&#x27; markets were uncommon in Denmark. While this could have stemmed from the country&#x27;s poor weather conditions (&quot;it&#x27;s probably because of the shitty weather and our long winter and the fact that it&#x27;s not nice to stand outside&quot;, Sofia), others believed it was due to the high concentration of supermarkets in Denmark. Supermarket shopping was seen as an ingrained behaviour, with REKO Aarhus and non-REKO Aarhus consumers buying products from supermarkets rather than AFNs due to their convenience and accessibility: &quot;...[the supermarket is] like right across the street from where I live. It&#x27;s like pretty affordable, um yeah. It&#x27;s just easy. It&#x27;s like part of my like routine&quot; (Ellie) and &quot;the first thing I do is to go to the shop that is nearest…I don&#x27;t even think about it…&quot; (Felix). For non-REKO Aarhus consumers, this convenience and accessibility meant some were not willing to travel far to buy food (&quot;…it&#x27;s just really unpractical if you buy a lot to transport…&quot;, Alma), while others were unwilling to restrict food choice by supporting local seasonal produce available through AFNs (&quot;but there are like foods that like cannot grow here and I also want to eat them&quot;, Olivia). It also allowed many to not pre-plan meals, with Anna sharing that they only decide what food to buy for their daily meal when they get hungry because they live opposite the supermarket. Those who did purchase local food from AFNs, such as through farm shops or stands and food box schemes, partly did so because they were convenient, with respondents being near the AFN or having it delivered to their home. Conversely, supporting REKO Aarhus required a change in consumers&#x27; food purchasing habits to those experienced when supermarket shopping or through more convenient AFNs: &quot;you can&#x27;t really go into it [REKO Aarhus] like, &quot;I need this, that&#x27;s what I&quot;-like, you have to go into it, &quot;what can I receive?&quot; And that&#x27;s a very different mindset&quot; (Theo).</p>
+<h3>4. Discussion</h3>
+<p>Using REKO Aarhus as a case study, this study examined the influential factors affecting support and growth of REKO in Denmark and provides implications on wider expansion of this initiative across the region. Adoption of REKO has grown in recent years, but previous studies have predominantly evaluated its implementation in a few select Scandinavian countries (e.g., Finland: Leipämaa-Leskinen, 2021 , Leipämaa-Leskinen et al., 2022; Norway: Hvitsand &amp; Leikvoll, 2023 , Viciunaite, 2023; Sweden: Bååth &amp; Fuentes, 2025 , Fuentes &amp; Fuentes, 2022), with little research examining it outside of these regions. To our knowledge, REKO Aarhus is the first example of REKO being implemented in Denmark, and this study is the first to explore its implementation. We intend for these findings to contribute to the growing literature on the effectiveness of REKO as an AFN and will now discuss some key findings while considering possible wider implementation of REKO across Denmark.</p>
+<p>Encompassing the principles of AFNs, REKO centres on SFSCs, local production and highquality food (Forssell &amp; Lankoski, 2015), and by incorporating additional measures, such as preorders and digital communication, REKO aims to disrupt the local food landscape by creating a supportive space which brings farmers, producers and consumers together. This would not be possible without the proactive support of stakeholders who are committed to promoting sustainable and fairer food alternatives. Aligning with previous research on Scandinavian REKOs, REKO Aarhus relies heavily on the goodwill of organisers to manage the initiative and coordinate events, most of whom have large workloads and contribute voluntarily (Bentsen et al., 2025). It is also driven by farmers and producers who are passionate about sustainable food (Bååth &amp; Fuentes, 2025) and want to reach wider audiences who share this passion (Hvitsand &amp; Leikvoll, 2023), and by environmentally-aware consumers who want access to local and ethically produced foods (Hvitsand &amp; Leikvoll, 2023; Leipämaa-Leskinen, 2021). These stakeholders share a common dissatisfaction with the food system and want to support positive change at the local level. Without support from these actively engaged individuals, it is unlikely that REKO would have become successfully established in many countries or that REKO Aarhus would exist.</p>
+<p>While this study found similar findings to previous research, such as stakeholders&#x27; unhappiness with the conventional food system (Leipämaa-Leskinen, 2021), the value that flexibility gives farmers and producers (Hvitsand &amp; Leikvoll, 2023) and REKO discourse incorporating environmental issues (Larsson, 2025), a strength of REKO Aarhus that is less evident among other REKOs is the social connections fostered. REKO Aarhus has created a community of like-minded people and a space to connect, socialise and share knowledge. This has created strong relationships between farmers and producers, who use this community to share experiences and feel supported. It has also fostered relationships between sellers and consumers and encouraged food-based knowledge-sharing between consumers, farmers and producers. This social connectedness is important for facilitating trust between stakeholders, which promotes cooperation and coherence among members (Thorsøe &amp; Kjeldsen, 2016), and for maintaining stakeholders&#x27; participation in AFNs (Poças Ribeiro et al., 2021; Schreiber et al., 2023). Social connections have likely occurred due to differences in delivery of REKO Aarhus to other REKOs, with REKO Aarhus hosting longer events and supporting social activities, thus giving stakeholders time and space to connect. This contrasts with the short events delivered by other Scandinavian REKOs, which can last only 30 minutes (Hvitsand &amp; Leikvoll, 2023) and result in brief interactions between farmers and consumers which only last a few minutes (Gruvaeus &amp; Dahlin, 2021). The social connections experienced at REKO Aarhus may be more common among farmers markets (O&#x27;Kane &amp; Wijaya, 2015), which events closely resemble, and further research exploring this component of REKO Aarhus is needed to understand the full impact these social connections have.</p>
+<p>Interestingly, another key difference found was the challenge of implementing pre-orders. Preorders are a distinguishing feature of REKO (Hushållningssällskapet, n.d.; Sevon, 2023) and helps reduce financial risk experienced by sellers (Leipämaa-Leskinen et al., 2022; Sevon, 2023). For many iterations of REKO across Finland, Norway and Sweden, pre-orders are mandatory, with REKO events functioning solely as collection points for pre-ordered items (Fuentes &amp; Fuentes, 2022; Leipämaa-Leskinen et al., 2022; Viciunaite, 2023). For REKO Aarhus, this was not the case. Despite some farmers wanting to see uptake of pre-orders, it was poorly supported by consumers and not enforced by organisers. Even several farmers and producers were unconvinced by its value. Instead, REKO Aarhus has transitioned into a farmers&#x27; market, with events designed around spontaneous purchases, while still embedding key REKO features, including being free to participate in, excluding intermediary sellers and adopting digital communication practices.</p>
+<p>A possible explanation for low support for pre-orders could be linked to consumers&#x27; food purchasing and cooking behaviours centred around convenience. Placing pre-orders requires consumers to pre-plan meals using whole ingredients ahead of time, yet Danes commonly consider what meal to eat shortly before cooking and are increasingly reliant on using preprepared and processed ingredients (Landbrug &amp; Fødevarer, 2025; Madkulturen, 2022). While pre-ordering is similar to subscribing to vegetable/food box schemes, which are supported in Denmark (Aarstiderne, 2026), these schemes have incorporated convenience into their design. Often, vegetable/food box subscriptions reduce the need to place repeated orders, and boxes are delivered straight to consumers&#x27; homes. This contrasts with REKO, where consumers need to repeatedly place pre-orders and attend in-person events to collect products. Additionally, the preparation of food items in vegetable/food boxes eases the cooking process. For example, food boxes contain pre-measured meal ingredients and recipes so consumers can reduce the time spent on planning, buying and preparing meals (Hertz &amp; Halkier, 2017). However, this AFN still promotes cooking skills and encourages consumption of sustainable food, such as organic produce (Halkier, 2021). Even vegetable boxes which do not supply pre-measured ingredients provide consumers with recipes for meals tailored to the vegetables delivered (Aarstiderne, 2026). Placing pre-orders with REKO Aarhus does not have this level of convenience but instead requires consumers to plan their meals ahead of time and know how to cook the foods purchased.</p>
+<p>Another potential explanation for low pre-order support could be due to insufficient use of the Facebook page used to manage pre-orders. REKOs commonly use Facebook to ease product purchasing and facilitate communication between consumers and sellers (Bååth &amp; Fuentes, 2025; Gruvaeus &amp; Dahlin, 2021; Leipämaa-Leskinen, 2021), yet the present study suggests farmers and producers did not use the digital platform effectively. Managing pre-orders can be time-intensive, with farmers and producers needing knowledge on how to use Facebook and time to track ongoing orders (Hagolani-Albov &amp; Ehrnstrom-Fuentes, 2023), and while some Finnish and Swedish REKOs have attempted to use alternative digital platforms, they required additional workload and restricted the social element of pre-ordering (Hagolani-Albov &amp; Ehrnstrom-Fuentes, 2023). For REKO Aarhus, Facebook was not used optimally, and many farmers and producers were unwilling to engage with it. While the extent to which this affects pre-orders is unknown, and research is needed on whether this is a context-specific issue, it holds important implications on whether REKO is a suitable AFN to implement more widely in Denmark. REKO Aarhus is still being established and is testing different strategies on how best to maintain and grow the initiative. This includes implementing spontaneous purchasing and supporting social activities, but ultimately, longevity will depend on stable income and a strong consumerbase. Unfortunately, research suggests that local food networks in Denmark are unlikely to succeed if they do not have stable financial income (Halkier &amp; James, 2022), and while steady consumer purchasing can address this, increasing the initiative&#x27;s consumer-base has been slow. REKO Aarhus is not well known and is currently supported by a small number of consumers who purchase little, with consumers rarely extending beyond those known by sellers. Limited consumer support is also evident by the initiative&#x27;s low number of Facebook followers (REKO Aarhus, 2026b), and although active buyers are often only a small portion of the total following (Viciunaite, 2023), it greatly differs from the rapid growth of 12,000 followers experienced by a Finnish REKO during the first two years of implementation (Leipämaa-Leskinen et al., 2022). While the number of followers does not translate into purchasing consumers, with the Finnish REKO experiencing lower than anticipated purchasing several years after implementation (Leipämaa-Leskinen et al., 2022), it does highlight the limited support for REKO Aarhus during its initial establishment. As experienced by other REKOs, maintaining a stable consumer-base takes years to establish (Leipämaa-Leskinen et al., 2022), yet is vital for long-term success. Whether REKO Aarhus can sustain itself until such a stable consumer-base is established is not yet known.</p>
+<p>Generating greater awareness for REKO Aarhus is an important component to increasing stable consumer support, but a potential issue which could prohibit growth of such a consumer-base is the ease of organic and local produce purchasing in Danish supermarkets. Supermarket concentration is high in Denmark (Danielle, 2026) and since discounted organic products is becoming more common (Organic Denmark, 2025), it has increased the availability and accessibility of affordable organic produce for consumers. Danish support for organic produce is among the highest in Europe (Willer et al., 2025), with organic purchasing in Denmark having the highest EU organic market share in 2024 and being worth DKK 16 billion in retail trade (Organic Denmark, 2025; Statistics Denmark, n.d.). Conversely, sales of organic produce in retailers across other Scandinavian countries are much lower, particularly in Finland and Norway (IFOAM, 2026). Furthermore, while the availability of Danish-grown vegetables comprises only a quarter of those sold by supermarkets (Madkulturen, 2025), local food is still available in retailers. REKO Aarhus consumers had similar traits to those of other REKOs, particularly regarding valuing the environmental, social and ethical aspects of local and/or organic food production (Bååth &amp; Fuentes, 2025; Leipämaa-Leskinen, 2021; Leipämaa-Leskinen et al., 2022; Viciunaite, 2023), yet for Danish consumers, upholding these values is easily achievable through supermarkets. Therefore, Danish consumers may not support REKO because of the availability and convenience of buying organic and local produce through conventional retailers. Furthermore, the availability of local and organic produce in supermarkets may be responsible for the limited farmers markets in Denmark, which was noted by respondents and which research suggests hosts fewer farmers markets than Norway and Sweden (Halkier et al., 2017). Although updated statistics on the prevalence of farmers markets in these countries are needed, this may explain why REKO is more successfully implemented in these Scandinavian countries than Denmark, with consumers used to shopping in these food environments while Danish consumers are not. Combined, these factors may inhibit societal support for REKO in Denmark, although further research is needed to determine the plausibility of this alongside direct comparisons with countries where REKO has successfully been implemented.</p>
+<h3>4.1 Strengths and limitations</h3>
+<p>This study has many strengths, including i) applying a multi-stakeholder perspective to understand factors affecting support for REKO Aarhus and the impact this has on the initiative&#x27;s growth, and; ii) adopting a qualitative approach to gain in-depth insights on factors driving engagement and the challenges experienced by stakeholders restricting support. However, a limitation is the exclusion of stakeholder groups who could have provided different perspectives on the implementation of REKO Aarhus. First, insights from farmers and producers who chose not to support REKO Aarhus are missing (despite efforts made by the researchers to include these individuals). Incorporating views from this stakeholder group would have given a different perspective on the challenges of supporting REKO Aarhus, and while this missing voice does not detract from the study&#x27;s findings, it does limit generalisability to other stakeholder groups. Second, including insights from stakeholders involved in Aarhus&#x27;s established farmers market may have shed light on some themes discussed by respondents on this farmers market and allowed an interesting comparison of the two initiatives. While this was beyond the scope of the study and not possible due to limited researcher capacity, incorporating these stakeholders could have provided a more holistic perspective of the influential factors affecting REKO Aarhus.</p>
+<h3>4.2 Conclusion</h3>
+<p>This study explored factors influencing support and growth of a newly formed REKO in Denmark. We found that REKO Aarhus is driven by a conscious community of stakeholders who are using the initiative to rebel against the local food system because they are unhappy with the social, environmental and ethical impacts of conventional food production. Instead, they want to create alternative means of distributing and purchasing local food which more fairly supports smallscale farmers and producers. This initiative provides several benefits less evident in other Scandinavian REKOs, particularly supporting social connections between stakeholders and promoting food-based knowledge-sharing. However, REKO Aarhus experiences several barriers to growth, including predominantly reaching a small group of environmentally aware consumers who make limited purchases, resistance to pre-orders causing sellers to rely on unstable spontaneous sales, and cultural factors relating to food purchasing, such as preexisting habits around supermarket shopping and preference for convenience. These findings highlight the potential of REKO for providing an alternative food distribution and purchasing system which supports local production and the implications for adopting similar initiatives more widely across Denmark.</p>
+<p>What changes do you feel need to happen to help grow the REKO market in Aarhus? [REKO stakeholders only] / What changes do you feel need to happen to help grow farmers markets like the REKO markets in Aarhus? [non-REKO stakeholders only] -Follow-up: how would these changes help you support farmers markets? -Follow-up: who is responsible for making these changes?</p>
+<p>Do you think there is an appetite for farmers markets, like the REKO market, in Aarhus?</p>
+<h3>Acknowledgments</h3>
+<p>We thank the respondents for participating in this research and sharing their insights, and the REKO Aarhus organisers for supporting the study and providing information on REKO Aarhus. We are also grateful to Mads Kløvdal for his enthusiasm towards the study and to Mellemfolkeligt Samvirke for providing a space for us to conduct the interviews and focus group. We also thank the EU-funded project FoodCLIC for financially supporting this research.</p>
+<h3>Funding</h3>
+<p>This research was conducted as part of the EU-funded project FoodCLIC, under Grant Agreement No. 101060717</p>
+<h3>Data statement</h3>
+<p>Pseudonymised transcripts are available upon request.</p>
+<p>Respondent Stakeholder group Interview or focus group Nationality Attendance of REKO events Theo Organiser Interview Danish N/A Lucas Policymaker Interview Danish N/A Oscar Farmer Interview British N/A Noah Farmer Interview German N/A Emma Farmer Interview Dutch N/A Sofia Farmer Interview Danish N/A Lily Producer Interview Danish N/A Luna Producer Interview Danish N/A Mikkel Consumer Interview Danish Occasionally Ellie Consumer Interview Latvian Occasionally Charlotte Consumer Interview North American Occasionally Hassan Consumer Interview Pakistani Frequently Isabella Consumer Interview Danish Occasionally</p>
+<h3>Competing interests</h3>
+<p>The authors have no competing interests to declare.</p>
+<h3>Compliance with Ethical Standards</h3>
+<p>The study received ethical approval from Aarhus University&#x27;s Ethic Committee on the 17 th June 2025, with approval for an amendment received on the 8 th September 2025.</p>
+<p>CRediT statement KM-S: Conceptualisation, data curation, formal analysis, investigation, methodology, project administration, writing-original draft, writing -review and editing GVP: Conceptualization, project administration, writing -review and editing NA: Conceptualization, funding acquisition, project administration, resources, writing -review and editing Appendix A</p>
+<p>Tell me a bit about your business and what you sell at the REKO market? [sellers only] / Tell me about your role in the REKO market [organisers only] -Follow-up: how else do you sell your products? -Follow-up: how did you become involved? -Follow-up: when did you become involved? -Follow-up: why did you want to be involved? Tell me a bit about the REKO market and why you started it? [organisers only] -Prompt: where did the idea come from? What is your overall impression of farmers markets in Aarhus? -Follow-up: have you attended a farmers market before in Aarhus or elsewhere? -Follow-up: how does Aarhus farmers markets compare to farmers markets elsewhere? Have you heard of the REKO market? [non-REKO stakeholders only] -Follow-up: [if yes] what do you know about it? -Follow-up: [if yes] where did you hear about it? -Follow-up: [if yes] have you attended an event? Tell me about your role in the REKO market [sellers only] -Follow-up: how did you become involved? -Follow-up: when did you become involved? -Follow-up: why did you want to be involved? What is your understanding of the REKO market? [REKO stakeholders only] -Prompt: what is the REKO farmers market trying to achieve? -Follow-up: why do you think it was set-up? What encourages you to support the REKO market? [REKO stakeholders only] / What would encourage you to support a farmers market like the REKO market in Aarhus? [non-REKO stakeholders only] -Prompt: cost, social influences, availability etc. -Follow-up: why does this encourage you/ why would it encourage you? What are the challenges of supporting the REKO market? [REKO stakeholders only] / What stops you supporting farmers markets like the REKO market in Aarhus? [non-REKO stakeholders only] -Prompt: cost, social influences, availability etc.</p>
+<p>-Follow-up: why is this a challenge? -Follow-up: how does this challenge stop your support? -Follow-up: how can this challenge be overcome?</p>
+<h3>References</h3>
+<p>Aarstiderne. (2026). The seasons in English. https://www.aarstiderne.com/om- aarstiderne/aarstiderne-in-english</p>
+<p>Aybar Espinoza, M. S., Käsbohrer, A., Wagner, M., van der Fels-Klerx, H. J., Uyttendaele, M., &amp; Gottschald, M. (2026). From farm to fork: Examining the differences between local and global food supply chains. Food Control, 179, 111531. https://doi.org/10.1016/j.foodcont.2025.111531</p>
+<p>Bååth, J., &amp; Fuentes, C. (2025). Alternativizing markets: The framing of moral commerce. Socio- Economic Review, 23(1), 183-203. https://doi.org/10.1093/ser/mwae068</p>
+<p>Barbera, F., &amp; Dagnes, J. (2016). Building Alternatives from the bottom-up: The case of Alternative Food Networks. Agriculture and Agricultural Science Procedia, 8, 324-331. https://doi.org/10.1016/j.aaspro.2016.02.027</p>
+<p>Benedek, Z., Fertő, I., &amp; Molnár, A. (2018). Off to market: But which one? Understanding the participation of small-scale farmers in short food supply chains-a Hungarian case study. Agriculture and Human Values, 35(2), 383-398. https://doi.org/10.1007/s10460-017-9834-4</p>
+<p>Bentsen, K., Fischer, E., &amp; Pedersen, P. E. (2025). &quot;It&#x27;s a tough job, but somebody&#x27;s got to do it&quot;: Committed consumers&#x27; voluntary emotion work in alternative market systems. Journal of Consumer Psychology, 35(4), 584-601. https://doi.org/10.1002/jcpy.1454</p>
+<p>Born, B., &amp; Purcell, P. (2006). Avoiding the local trap: Scale and food systems in planning research. Journal of Planning Education and Research, 26(2), 195-207. https://doi.org/10.1177/0739456X06291389</p>
+<p>Braun, V., &amp; Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77-101. https://doi.org/https://doi.org/10.1191/1478088706qp063oa</p>
+<p>Braun, V., &amp; Clarke, V. (2022). Thematic analysis. A practical guide. Sage Publications. Copenhagen Food Community. (2026). English summary of KBHFF. KBHFF. https://kbhff.dk/english</p>
+<p>Danielle, A. (2026). Top 10 supermarket groups in Denmark by market share [Grocery Trade News]. https://www.grocerytradenews.com/top-10-supermarket-groups-denmark/</p>
+<p>Ditlevsen, K., Denver, S., Christensen, T., &amp; Lassen, J. (2020). A taste for locally produced food- Values, opinions and sociodemographic differences among &#x27;organic&#x27; and &#x27;conventional&#x27; consumers. Appetite, 147, 104544. https://doi.org/10.1016/j.appet.2019.104544</p>
+<p>Dupé, P., Dedieu, B., Gasselin, P., &amp; Ollivier, G. (2025). The work of farmers in short food supply chains: Systematic literature review and research agenda. PLOS ONE, 20(6), e0314175. https://doi.org/10.1371/journal.pone.0314175</p>
+<p>Edwards, F. (2016). Alternative food networks. Encyclopedia of Food and Agricultural Ethics, 1- 7. https://doi.org/10.1007/978-94-007-6167-4_513-1</p>
+<p>European Commission. (2026, July 7). The common agricultural policy at a glance. https://agriculture.ec.europa.eu/common-agricultural-policy/cap-overview/cap- glance_en</p>
+<p>Eurostat. (2026). Farms and farmland in the European Union-Statistics. Eurostat. https://ec.europa.eu/eurostat/statistics- explained/index.php?title=Farms_and_farmland_in_the_European_Union_-_statistics FAO. (2018). Proposed methodology for computing and monitoring the Sustainable Development Goal indicators 2.3.1 and 2.3.2. https://openknowledge.fao.org/server/api/core/bitstreams/140d256f-8099-4f37-ae28- 23c4b68f9794/content FAO. (2026). REKO rings. AgriTech Observatory. https://agrid-api-249816866746.europe- west1.run.app/en/reko-rings</p>
+<p>Forssell, S., &amp; Lankoski, L. (2015). The sustainability promise of alternative food networks: An examination through &quot;alternative&quot; characteristics. Agriculture and Human Values, 32(1), 63-75. https://doi.org/10.1007/s10460-014-9516-4</p>
+<p>Fuentes, C., &amp; Fuentes, M. (2022). Infrastructuring alternative markets: Enabling local food exchange through patchworking. Journal of Rural Studies, 94, 13-22. https://doi.org/10.1016/j.jrurstud.2022.05.022</p>
+<p>González-Azcárate, M., Cruz Maceín, J. L., &amp; Bardají, I. (2021). Why buying directly from producers is a valuable choice? Expanding the scope of short food supply chains in Spain. Sustainable Production and Consumption, 26, 911-920. https://doi.org/10.1016/j.spc.2021.01.003</p>
+<p>GRIM. (2026). GRIM - Denmark. Nordic Co-Operation. https://www.norden.org/en/nominee/grim-denmark</p>
+<p>Grunwald, M. (2025). We are eating the earth. The race to fix our food system and save our climate. Simon &amp; Schuster.</p>
+<p>Gruvaeus, A., &amp; Dahlin, J. (2021). Revitalization of food in Sweden-A closer look at the REKO network. Sustainability, 13(18), 10471. https://doi.org/10.3390/su131810471</p>
+<p>Hagolani-Albov, S., E., &amp; Ehrnstrom-Fuentes, M. (2023). The REKO model: Facebook as a platform for food system reconnection. International Journal of Food Design, 8(1), 61-87. https://doi.org/https://doi.org/10.1386/ijfd_00051_1</p>
+<p>Halkier, B. (2021). Hybridity and change in cooking skills in everyday life: Conceptual contributions from a study of cooking with meal-box schemes. Appetite, 165, 105311. https://doi.org/10.1016/j.appet.2021.105311</p>
+<p>Halkier, H., &amp; James, L. (2022). Learning, adaptation and resilience: The rise and fall of local food networks in Denmark. Journal of Rural Studies, 95, 294-301. https://doi.org/10.1016/j.jrurstud.2022.09.005</p>
+<p>Halkier, H., James, L., &amp; Stræte, E. P. (2017). Quality turns in Nordic food: A comparative analysis of specialty food in Denmark, Norway and Sweden. European Planning Studies, 25(7), 1111-1128. https://doi.org/10.1080/09654313.2016.1261805</p>
+<p>Haller, A.-P., Dragolea, L. L., &amp; Bruma, I.-S. (2025). The dynamics of European agri-food sector and environmental challenges in Europe: An economic perspective. Agricultural and Food Economics, 13(1), 67. https://doi.org/10.1186/s40100-025-00416-z</p>
+<p>Harvey, F., &amp; editor, F. H. E. (2025, May 9). European and British soils seriously degraded by intensive farming. The Guardian. https://www.theguardian.com/environment/2025/may/09/more-than-a-third-of-uk- agricultural-soil-degraded-by-intensive-farming-report</p>
+<p>Hertz, F. D., &amp; Halkier, B. (2017). Meal box schemes a convenient way to avoid convenience food? Uses and understandings of meal box schemes among Danish consumers. Appetite, 114, 232-239. https://doi.org/10.1016/j.appet.2017.03.016</p>
+<p>Herzig, J., &amp; Zander, K. (2025). Determinants of consumer behavior in short food supply chains: A systematic literature review. Agricultural and Food Economics, 13(1), 21. https://doi.org/10.1186/s40100-025-00370-wHLPE. (2023). Reducing inequalities for food security and nutrition. https://openknowledge.fao.org/server/api/core/bitstreams/3b32bc6c-b4e8-46b3- bdae-acc32afe222f/content</p>
+<p>Holden, N. M., White, E. P., Lange, Matthew. C., &amp; Oldfield, T. L. (2018). Review of the sustainability of food systems and transition using the Internet of Food. Npj Science of Food, 2(1), 18. https://doi.org/10.1038/s41538-018-0027-3</p>
+<p>Hushållningssällskapet. (n.d.). REKO-ringar i Sverige. Retrieved 17 August 2026, from https://hushallningssallskapet.se/tjanster/landsbygd/reko/</p>
+<p>Hvitsand, C., &amp; Leikvoll, G. K. A. (2023). Alternative food networks: Motivations for engaging in and the contribution to more organic production and consumption of food in REKO networks in Norway. Agroecology and Sustainable Food Systems, 47(3), 441-465. https://doi.org/10.1080/21683565.2022.2164823</p>
+<p>IFOAM. (2026). Organic in Europe. IFOAM. https://www.organicseurope.bio/about-us/organic- in-europe/</p>
+<p>Jensen, J. D., Christensen, T., Denver, S., Ditlevsen, K., Lassen, J., &amp; Teuber, R. (2019). Heterogeneity in consumers&#x27; perceptions and demand for local (organic) food products. Food Quality and Preference, 73, 255-265. https://doi.org/10.1016/j.foodqual.2018.11.002</p>
+<p>Jia, F., Shahzadi, G., Bourlakis, M., &amp; John, A. (2024). Promoting resilient and sustainable food systems: A systematic literature review on short food supply chains. Journal of Cleaner Production, 435, 140364. https://doi.org/10.1016/j.jclepro.2023.140364</p>
+<p>Landbrug &amp; Fødevarer. (2025). Udviklingen i convenience-løsninger afspejler behovet for tidsoptimering hos danskerne. Landbrug &amp; Fødevarer. https://lf.dk/tal-og- analyser/forbrugere-og-trends/convenience-afspejler-danskernes-oenske-om- tidsoptimering/</p>
+<p>Larsson, E. P. (2025). Discourses on risk and community in three digital food networks in Sweden. Food, Culture &amp; Society, 28(5), 1480-1498. https://doi.org/10.1080/15528014.2025.2489181</p>
+<p>Leipämaa-Leskinen, H. (2021). Practicing mundane consumer resistance in the REKO local food system. Qualitative Market Research: An International Journal, 24(3), 341-357. https://doi.org/10.1108/QMR-06-2020-0073</p>
+<p>Leipämaa-Leskinen, H., Närvänen, E., &amp; Makkonen, H. (2022). The rise of collaborative engagement platforms. European Journal of Marketing, 56(13), 26-49. https://doi.org/10.1108/EJM-11-2020-0798</p>
+<p>Madkulturen. (2022). Madkulture 22. https://www.madkulturen.dk/viden/madkultur22/ Madkulturen. (2023). Madkulture</p>
+<p>Madkulturen. https://www.madkulturen.dk/viden/madkultur23/ Madkulturen. (2025). Mere dansk frugt og grønt. Madkulturen. https://www.madkulturen.dk/viden/mere-dansk-frugt-og-groent/</p>
+<p>Martindale, L. (2021). &#x27;I will know it when I taste it&#x27;: Trust, food materialities and social media in Chinese alternative food networks. Agriculture and Human Values, 38(2), 365-380. https://doi.org/10.1007/s10460-020-10155-0</p>
+<p>Michel-Villarreal, R., Vilalta-Perdomo, E., Hingley, M., &amp; Canavari, M. (2025). Rethinking alternative food networks: Unpacking key attributes and overlapping concepts. Agroecology and Sustainable Food Systems, 49(3), 415-442. https://doi.org/10.1080/21683565.2024.2420831</p>
+<p>Milford, A. B., &amp; Reed, M. (2024). 14 -Fresh vegetables with a story: Market gardening for a sustainable food transition. In G. Bertella &amp; C. Santini (Eds), Plant-Based Food Consumption (pp. 277-295). Woodhead Publishing. https://doi.org/10.1016/B978-0-323-98828-5.00003-6</p>
+<p>Nemes, G., Chiffoleau, Y., Zollet, S., Collison, M., Benedek, Z., Colantuono, F., Dulsrud, A., Fiore, M., Holtkamp, C., Kim, T.-Y., Korzun, M., Mesa-Manzano, R., Reckinger, R., Ruiz-Martínez, I., Smith, K., Tamura, N., Viteri, M. L., &amp; Orbán, É. (2021). The impact of COVID-19 on alternative and local food systems and the potential for the sustainability transition: Insights from 13 countries. Sustainable Production and Consumption, 28, 591-599. https://doi.org/10.1016/j.spc.2021.06.022</p>
+<p>OECD. (2025). Agricultural policy monitoring and evaluation 2025: Making the most of the trade and environment nexus in agriculture. OECD. https://doi.org/https://doi.org/10.1787/a80ac398-en.</p>
+<p>OECD. (2026). Agricultural policy monitoring. OECD. https://www.oecd.org/en/topics/agricultural-policy-monitoring.html</p>
+<p>O&#x27;Kane, G., &amp; Wijaya, S. Y. (2015). Contribution of farmers&#x27; markets to more socially sustainable food systems: A pilot study of a farmers&#x27; market in the Australian Capital Territory (ACT), Australia. Agroecology and Sustainable Food Systems, 39(10), 1124-1153. https://doi.org/10.1080/21683565.2015.1081858</p>
+<p>Organic Denmark. (2025). Organic market report 2025. Organic Denmark. https://organicdenmark.com/media/01mhm2i0/markedsrapport-2025_en-web.pdf</p>
+<p>Paciarotti, C., &amp; Torregiani, F. (2021). The logistics of the short food supply chain: A literature review. Sustainable Production and Consumption, 26, 428-442. https://doi.org/10.1016/j.spc.2020.10.002</p>
+<p>Pe&#x27;er, G., Finn, J. A., Díaz, M., Birkenstock, M., Lakner, S., Röder, N., Kazakova, Y., Šumrada, T., Bezák, P., Concepción, E. D., Dänhardt, J., Morales, M. B., Rac, I., Špulerová, J., Schindler, S., Stavrinides, M., Targetti, S., Viaggi, D., Vogiatzakis, I. N., &amp; Guyomard, H. (2022). How can the European Common Agricultural Policy help halt biodiversity loss? Recommendations by over 300 experts. Conservation Letters, 15(6), e12901. https://doi.org/10.1111/conl.12901</p>
+<p>Poças Ribeiro, A., Harmsen, R., Feola, G., Rosales Carréon, J., &amp; Worrell, E. (2021). Organising Alternative Food Networks (AFNs): Challenges and facilitating conditions of different AFN types in three EU countries. Sociologia</p>
+<p>Ruralis, 61(2), 491-517. https://doi.org/10.1111/soru.12331</p>
+<p>Reed, M. S., Graves, A., Dandy, N., Posthumus, H., Hubacek, K., Morris, J., Prell, C., Quinn, C. H., &amp; Stringer, L. C. (2009). Who&#x27;s in and why? A typology of stakeholder analysis methods for natural resource management. Journal of Environmental Management, 90(5), 1933- 1949. https://doi.org/10.1016/j.jenvman.2009.01.001</p>
+<p>Rehder, A. (2025). Bedre vilkår for grønne småskalalandbrug. Foreningen Regenerativt Jordbrug. https://www.regenerativ.dk/viden/landmandens-vej-til-et-regenerativt-landbrug-ggfmf REKO Aarhus. (2026a). Reboot Food: Lav dit eget REKO madmarked. https://ms.dk/da/publikationer/guide-lav-dit-eget-madmarked REKO Aarhus. (2026b). REKO Aarhus. Facebook. https://www.facebook.com/profile.php?id=61568250161687</p>
+<p>Ricciardi, V., Mehrabi, Z., Wittman, H., James, D., &amp; Ramankutty, N. (2021). Higher yields and more biodiversity on smaller farms. Nature Sustainability, 4(7), 651-657. https://doi.org/10.1038/s41893-021-00699-2</p>
+<p>Ritchie, H., Rosado, P., &amp; Roser, M. (2024). Breakdown of carbon dioxide, methane, and nitrous oxide emissions by sector. Our World in Data. https://ourworldindata.org/emissions-by- sector</p>
+<p>Saunders, B., Sim, J., Kingstone, T., Baker, S., Waterfield, J., Bartlam, B., Burroughs, H., &amp; Jinks, C. (2018). Saturation in qualitative research: Exploring its conceptualization and operationalization.</p>
+<p>Quality &amp; Quantity, 52(4), 1893-1907. https://doi.org/10.1007/s11135-017-0574-8</p>
+<p>Schreiber, K., Soubry, B., Dove-McFalls, C., &amp; MacDonald, G. K. (2023). Untangling the role of social relationships for overcoming challenges in local food systems: A case study of farmers in Québec, Canada. Agriculture and Human Values, 40(1), 141-156. https://doi.org/10.1007/s10460-022-10343-0</p>
+<p>Schulze, M., &amp; Janssen, M. (2026). Fostering legume purchases with behavioural interventions: Evidence from field experiments in online and offline supermarkets. Food Policy, 141, 103105. https://doi.org/10.1016/j.foodpol.2026.103105</p>
+<p>Sevon, A. (2023). REKO Ring / Finland. Cocoreado. https://cocoreado.eu/roadmap-1-reko-ring/ Stanco, M., Lerro, M., Marotta, G., &amp; Nazzaro, C. (2019). Consumers&#x27; and farmers&#x27; characteristics in short food supply chains: An exploratory analysis. Studies in Agricultural Economics, 121(2), 67-74. https://doi.org/10.7896/j.1905</p>
+<p>Statistics Denmark. (n.d.). Trade in organic food. Statistics Denmark. Retrieved 25 August 2026, from https://www.dst.dk/en/Statistik/emner/miljoe-og-energi/oekologi/handel-med- oekologiske-foedevarer</p>
+<p>Stein, A. J., &amp; Santini, F. (2022). The sustainability of &quot;local&quot; food: A review for policy-makers. Review of Agricultural, Food and Environmental Studies, 103(1), 77-89. https://doi.org/10.1007/s41130-021-00148-w</p>
+<p>Szymoniuk, B., &amp; Valtari, H. (2018). The REKO system in Finland: A new model of a sustainable marketing channel. Problemy Ekorozwoju, 13(2), 103-111.</p>
+<p>Taylor, P. (2024, February 16). Farmers are in revolt and Europe&#x27;s climate policies are crumbling. Welcome to the age of &#x27;greenlash&#x27;. The Guardian. https://www.theguardian.com/commentisfree/2024/feb/16/europe-farmers-climate- green-protest-eu</p>
+<p>Thorsøe, M., &amp; Kjeldsen, C. (2016). The constitution of trust: Function, configuration and generation of trust in Alternative Food Networks. Sociologia Ruralis, 56(2), 157-175. https://doi.org/10.1111/soru.12082</p>
+<p>Viciunaite, V. (2023). Alternative food networks on digital platforms: Consumer preferences for platform versus local food attributes. Journal of Rural Studies, 100, 103017. https://doi.org/10.1016/j.jrurstud.2023.103017</p>
+<p>Vörösmarty, G., Rathi, D., &amp; Tatrai, T. (2024). Short supply chains: Frameworks and extensions to public procurement. Cleaner Logistics and Supply Chain, 13, 100182. https://doi.org/10.1016/j.clscn.2024.100182</p>
+<p>Wardle, J., Sorathia, A., Smith, P., &amp; Feliciano, D. (2024). Environmental, social and economic perceptions of local food production: A case study of Aberdeenshire farmers&#x27; markets. Scottish Geographical Journal, 140(1-2), 233-247. https://doi.org/10.1080/14702541.2023.2242834</p>
+<p>Willer, H., Trávníček, J., &amp; Schlatter, B. (2025). The world of organic agriculture. Statistics and emerging trends 2025. Research Institute of Organic Agriculture FiBL, Frick, and IFOAM. https://www.fibl.org/fileadmin/documents/shop/1797-organic-world-2025.pdf WWF European Policy Office. (2025). Climate change mitigation in the agri-food value chain. https://wwfeu.awsassets.panda.org/downloads/wwf-position-paper-agri-food-value- chain-web-v04.pdf</p>
+<p>Table 1. Respondents&#x27; stakeholder group representation, participation in an interview or focus group, nationality, and frequency of attending REKO Aarhus events. Note that pseudonyms have been used instead of respondents&#x27; real names, and N/A means not applicable.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
