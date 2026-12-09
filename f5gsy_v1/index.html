@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: analizando la dinámica del índice del dólar
+estadounidense: perspectivas del nyicdx</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+analizando la dinámica del índice del dólar estadounidense: perspectivas
+del nyicdx
+</p>
+<p class="meta">
+2026-12-09 · Metacheck 0.5.2.29 · DOI 10.47550/rce/34.2.8
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>For 1 of 1 paper we could not tell whether it reports data about
+people or animals, and found no ethics statement.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals: the signs we look for were missing or pointed both ways. If it
+does, it needs an ethics statement, and we found none.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 14 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 14 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 14 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Esta investigación analiza de manera descriptiva la evolución del índice NYICDX entre 2000 y 2024, empleando la teoría de la sonrisa del dólar (TSD) como marco conceptual. A través de un enfoque inferencial, se evalúan las distintas etapas del índice mediante estadísticos descriptivos, pruebas de normalidad, coeficiente de variación y la prueba de Friedman. Se introduce, además, un nuevo indicador: el coeficiente de fuerza de inclinación (CFI), para profundizar en el análisis de las tendencias. Con el objetivo de comprender la dinámica del NYICDX y caracterizar sus principales etapas, se vincula el análisis con las crisis económicas más relevantes del periodo. Los resultados obtenidos revelan que las etapas recesión global y robusta expansión económica presentan mayor volatilidad, coincidiendo con la premisa de la TSD sobre cambios de tendencia. El CFI confirma que la etapa desaceleración del crecimiento estadounidense exhibe la mayor fuerza de caída, mientras que las etapas crecimiento de las economías foráneas y robusta expansión económica muestran las mayores fuerzas de crecimiento. La prueba de Friedman expone resultados espejos e indica que existen diferencias significativas entre algunas etapas, como el crecimiento del resto del mundo, la recesión en EE.UU. y el crecimiento del resto de economías que superan a EE.UU. Sin embargo, no se encuentran diferencias significativas entre otras etapas. En conclusión, este estudio proporciona una caracterización detallada de la dinámica del NYICDX a lo largo de las últimas décadas, validando en gran medida los postulados de la TSD y aportando nuevas evidencias a través del CFI.</p>
+<h3>Banco Central del Ecuador</h3>
+<p>Woods, proporcionando un indicador para medir el valor relativo del dólar. Inicialmente fijado en 100, el índice ha registrado un máximo histórico el 5 de marzo de 1985 cuando llegó a 163,83 puntos, y un mínimo de 71,8 puntos el 22 de abril del 2008, reflejando el rango fluctuante intertemporal del dólar. Estos movimientos han sido impulsados por una variedad de factores, incluyendo innovaciones tecnológicas, cambios en las políticas monetarias, crisis financieras y eventos geopolíticos imprevistos. El USDX no solo proporciona una perspectiva histórica de la evolución del dólar, sino que también sirve como una herramienta valiosa para entender su papel en la economía global.</p>
+<p>En tal virtud, el dólar estadounidense se ha consolidado como la moneda de referencia en el comercio internacional, siendo parte integral de la mayoría de los pares de divisas más negociados. Esto se debe a su estabilidad percibida, liquidez y el papel de Estados Unidos como una economía dominante. Los pares más populares que incluyen al dólar son: EUR/USD, GBP/USD, USD/CHF, USD/JPY y USD/CAD. Estos pares no solo dominan el mercado de divisas por su volumen de negociación, sino que también sirven como indicadores clave del estado de la economía mundial y las relaciones comerciales entre países. La preeminencia del dólar en el sistema financiero global también se muestra en su rol como moneda de reserva preferida por los bancos centrales y de uso en la cotización de materias primas, como ejemplo tenemos el petróleo, gas natural y el oro.</p>
+<p>El índice NYICDXfoot_0 es un contrato de futuros que vincula el dólar frente a seis monedas ponderadas en las siguientes proporciones: el euro, 57,6 %; el yen japonés, 13,6 %; la libra esterlina, 11,9 %; el dólar canadiense, 9,1 %; la corona sueca, 4,2 %; y el franco suizo, 3,6 %. Como se mencionó su base de referencia frente a sus pares es de 100 puntos. La dinámica de esta referencia es que, por encima de los 100, el dólar se está apreciando frente a otras monedas. Por otro lado, una lectura por debajo de 100 puntos implica que el dólar está perdiendo valor frente al resto de las monedas, es decir, se está depreciando.</p>
+<p>Entre las características del dólar y su relación con los pares de divisas relacionados, se observan generalmente dos movimientos que actúan con el índice: (i) cuando el dólar actúa como moneda base o numerador del par, el índice NYICDX y el par de divisa escogida tienden a moverse en la misma dirección, y (ii) cuando el dólar es la moneda cotizada o denominador, el índice NYICDX y su binomio suelen moverse en direcciones opuestas. Aunque pueda parecer un mecanismo sencillo, detrás de estos movimientos se encuentran las complejas dinámicas de oferta y demanda que rigen los mercados globales del dólar.</p>
+<p>De acuerdo con los datos observados del índice NYICDX entre los años 2014 y 2020 (ver figura 1), se presenta un periodo de transición con un cambio de etapa de E4 a E5, durante el cual el precio se mantuvo entre los 90 y 100 puntos.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>La pendiente de la serie temporal sugiere un incipiente crecimiento económico y, por tanto, una reactivación de la economía que se observa hasta la fecha actual. Esta característica evidencia que, en los cambios de tendencia entre periodos, la volatilidad de la serie se manifiesta de manera creciente. Esto se puede corroborar en el análisis de normalidad elaborado por etapas (ver el anexo 1). Otra de las características del NYICDX es que en su composición están representados 22 países, entre ellos, 17 miembros de la Unión Europea que han adoptado el euro así como los otros cinco países ya mencionados. Por tanto, es una buena herramienta para medir la fortaleza general del dólar estadounidense.</p>
+<p>Entre los principales defectos del índice NYICDX, se encuentra que la estructura inicial se hizo en base a los vínculos comerciales de Estados Unidos a principios de los años 70. Esta composición no ha sido actualizada. Como consecuencia, algunos de los importantes socios comerciales de EE.UU. no están considerados. Entre ellos, China, su segundo país en importancia comercial; México, socio en el Tratado de Libre Comercio; Rusia; Brasil, e India, países demográfica y geográficamente extensos. Muchos de estos países están dentro de las diez economías más grandes en la actualidad y, sin embargo, ninguna de esas divisas está representada en el indicador. Por otro lado, debido a que las monedas antes mencionadas se devalúan continuamente como consecuencia de la inflación interna y de la revalorización del dólar, el índice NYICDX no justificaría su valor referente, al no ponderarse respecto a otras divisas en el tiempo.</p>
+<p>La teoría de la sonrisa del dólar es una proposición poco reconocida en el ámbito académico y, aunque no se evidencia en la literatura algún sustento teórico, se nutre de diversas corrientes económicas, financieras y de psicología empresarial. Si bien su base empírica es muy heterogénea, la presente investigación plantea tres ambientes teóricos que respaldan de manera significativa este postulado.</p>
+<p>Dentro de las teorías con marco teórico económico, se encuentra la teoría de la paridad del poder adquisitivo de Cassel (1967), que sugiere que, a largo plazo, las tasas de cambio entre dos monedas están determinadas por las diferencias en los niveles de precios internos de los países. Según esta teoría, los tipos de cambio se ajustan en el mercado internacional para que el poder adquisitivo (es decir, la cantidad de bienes y servicios que se pueden adquirir con una unidad de moneda) sea equivalente entre países, lo que puede influir en la fortaleza o debilidad del dólar en diferentes escenarios económicos, estableciendo que el tipo de cambio de equilibrio entre monedas debe igualar la tasa de cambio entre los niveles de precios de los bienes y servicios en ambos países. Fuente: Yahoo Finance Elaboración: Autor Nota: Se incluye la ecuación polinómica de la serie que describe el comportamiento del índice y se ubican las principales crisis durante el periodo. En la tabla 1 se detallan los periodos por etapas y los rangos establecidos por puntos del NYICDX</p>
+<h3>2. REVISIÓN DE LA LITERATURA</h3>
+<p>En este mismo contexto se encuentra la teoría del ciclo económico, quienes entre los autores más influyentes están Adam Smith, David Ricardo, Carl Menger, Friedrich Hayek, John Maynard Keynes y Milton Friedman. Según esta teoría, las economías pasan por ciclos de expansión y contracción. Si Estados Unidos está en una fase de expansión económica, con altas tasas de crecimiento del PIB y empleo, los inversores extranjeros pueden buscar invertir en activos denominados en dólares, lo que aumenta la demanda de la moneda y puede llevar a su apreciación. Examina cómo las fases del ciclo económico, como la depresión, estancamiento y la recesión económica, afectan las inversiones y la demanda de una variedad de activos monedas seguras como el dólar.</p>
+<p>Finalmente, la teoría monetaria óptima, propuesta por Mundell (1961), sostiene que una economía monetaria es más estable cuando está respaldada por una moneda nacional que se utiliza como moneda de reserva global. Si la economía de EE. UU. se considera fuerte y estable, entonces su moneda, el dólar, podría experimentar una apreciación debido a su estatus como moneda de reserva.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>En el contexto financiero, existen teorías que vinculan elementos de otras áreas de la economía, como es el caso de la teoría de portafolio. En efecto, las aportaciones de Markowitz (1952), Merton (1973 ) y Black y Scholes (1973) son fundamentales en este ámbito. Estos autores propusieron modelos matemáticos para seleccionar portafolios óptimos de inversión, asumiendo un comportamiento racional de los inversores con el objetivo de obtener mayores beneficios con mayor seguridad. Proporcionaron un marco para diversificar carteras, analizar el riesgo y maximizar el retorno esperado, lo que convierte sus trabajos en referencias esenciales para inversores individuales, profesionales y administradores financieros. El comportamiento racional está vinculado con el marco teórico socioeconómico que fundamenta la teoría de las expectativas racionales.</p>
+<p>Las expectativas humanas, inherentes a la conducta individual, nos impulsan a alcanzar nuestros objetivos lo más pronto posible bajo condiciones similares. La teoría de la preferencia temporal, formulada por Böhm Bawerk, E. von (1881), refleja esta tendencia innata y fundamenta su teoría del interés en la predilección por la gratificación inmediata, argumentando que, en general, valoramos más los bienes actuales que los futuros, siempre que su cantidad y calidad sean comparables (Bondone, 2011). En contraposición, la relación entre los tipos de interés y el dinero es directamente proporcional: a mayor plazo, mayor es el costo financiero, lo que se traduce en la necesidad de cubrir montos más elevados. Bondone (2006) enunció en su teoría de la relatividad económica o de temporalidad económica (TTE) que el tiempo económico es el único bien intertemporal que no tiene vida propia, sino que siempre se materializa, sí o sí, en otro bien económico presente. En este sentido, se puede ultimar que las preferencias de los inversores se conforman en virtud de temporalidad en que los acontecimientos se vayan presentando y de las oportunidades del momento.</p>
+<p>Stephen Jen, antiguo economista del Fondo Monetario Internacional y de Morgan Stanley, y actualmente al frente de un fondo de cobertura y de la consultora Eurizon SLJ Capital en Londres y su colega Fatih Yilmaz, expusieron la conocida Teoría de la Sonrisa del Dólar (Eurizon, 2022). Esta teoría identifica tres escenarios clave que influyen en el comportamiento del dólar estadounidense: (i) un fortalecimiento del dólar impulsado por la aversión al riesgo; (ii) una debilitación del dólar en respuesta a la desaceleración en intensidad de impredecibles crisis económicas de manera periódica; y (iii) un fortalecimiento del dólar asociado con el crecimiento económico. De hecho, las características de las crisis se manifiestan como eventos que ciernen impactos severos a las economías, impredecibles como la coyuntura de la crisis por el COVID-19, en otros casos se coligen con cambios de paradigmas como las del dot com; complementando todas ellas con una racionalización posterior de tos eventos ocurridos. Nassim Nicholas Taleb. desarrolló una teoría a partir del año 2001 para explicar el papel desproporcionado de eventos raros y difíciles Banco Central del Ecuador de predecir que están más allá de las expectativas normales en historia, ciencia y finanzas.</p>
+<p>De hecho, las características de las crisis se manifiestan como eventos que ciernen impactos severos a las economías, impredecibles, como la coyuntura de la crisis por el COVID-19; en otros casos, se coligen con cambios de paradigmas como las del dot-com, complementando todas ellas con una racionalización posterior de tos eventos ocurridos. Nassim Nicholas Taleb desarrolló una teoría a partir del año 2001 para explicar el papel desproporcionado de eventos raros y difíciles de predecir que están más allá de las expectativas normales en historia, ciencia y finanzas.</p>
+<p>Generalmente estos eventos con las características mencionadas fueron advertidos por la denominada Black Swan Theory o teoría del cisne negro. Es una metáfora que describe un suceso sorpresivo o altamente improbable, de gran impacto socioeconómico, y que, una vez pasado el hecho, se racionaliza por retrospección (Taleb, 2015). La teoría advierte sobre la limitación humana para prever lo inesperado y la necesidad de planificar ante la incertidumbre.</p>
+<p>Enmarcado en este contexto teórico, resulta evidente cómo diversos eventos impredecibles han desencadenado en crisis financieras de alcance global, afectando el comportamiento del NYICDX en diferentes etapas de ciclos económicos, conformado la sarcástica risa observada de la figura 1. A continuación, se ofrece una breve descripción de estas recientes crisis.</p>
+<h3>2.1. Descripción de las principales crisis del siglo XXI</h3>
+<p>Desde el año 2000 al 2024, el mundo ha enfrentado una variedad de crisis de diferente índole. Se expondrá un resumen somero de las principales en su orden de aparición:</p>
+<h3>2.1.1. La burbuja puntocom (2000-2002)</h3>
+<p>La burbuja dot-com (1997-2001) fue un periodo de especulación financiera e inversión excesiva en empresas de internet. El Nasdaq se disparó 400 % (1995) (1996) (1997) (1998) (1999) (2000) y luego cayó 78 % (2002), causando una recesión en varios países. La crisis se caracterizó por valoraciones de acciones exageradas, modelos de negocio insostenibles y prácticas de compensación cuestionables (Krugman, 2019). El estallido de la burbuja resultó en el cierre de miles de empresas, dejando lecciones valiosas sobre la especulación y la importancia de fundamentos económicos sólidos.</p>
+<h3>2.1.2. Crisis financiera Argentina (2001)</h3>
+<p>Esta crisis se caracterizó por una profunda recesión, el default de la deuda externa y la implementación del corralito, que restringió la libre disposición de efectivo en los bancos.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>El origen de la crisis se remonta a la adopción de la Ley de Convertibilidad en 1991, que fijó el valor del peso argentino igual al dólar estadounidense. Aunque inicialmente fue exitosa, esta política llevó a una sobrevaluación de la moneda y un déficit fiscal insostenible. La falta de competitividad, la falsa rigidez inflexible del sistema monetario, la inestabilidad endógena y el alto endeudamiento hicieron que la economía fuera vulnerable a shocks externos y a la fuga de capitales (Minsky, 2016).</p>
+<h3>2.1.3. Hipotecaria subprime (2007-2008)</h3>
+<p>La crisis financiera global de 2008, desencadenada por el colapso del mercado hipotecario en Estados Unidos, provocó una recesión mundial. La crisis expuso las fallas de las teorías de eficiencia de mercado y los modelos de portafolios óptimos (Markowitz, Merton, Scholes), que no pudieron predecir ni mitigar el desastre (Rapoport &amp; Brenta, 2010). La venta de créditos de alto riesgo como activos financieros fue el detonante que intensificó su inicio (Ahumada, 2013). Las causas incluyeron bajas tasas de interés, préstamos laxos, riesgo moral excesivo, asimetrías de información, regulación deficiente y falta de disciplina de mercado. Las consecuencias fueron devastadoras: ejecuciones hipotecarias, colapso de instituciones financieras, recesión económica profunda, desconfianza generalizada, contracción del crédito, caída en inversión y consumo, y un impacto negativo en la eficiencia bancaria global. La crisis de 2008 dejó un legado de inestabilidad financiera y cambios profundos en la regulación financiera (Ahumada, 2013; Candia-Campano et al., 2019).</p>
+<h3>2.1.4. Deuda soberana europea (2010-2012)</h3>
+<p>La crisis de la deuda europea, también conocida como la Euro Crisis, azotó la zona euro entre 2010 y 2012. Se caracterizó por altos niveles de deuda pública, problemas bancarios y recesiones económicas en países como Grecia, Irlanda, Portugal, España e Italia. Sus raíces se remontan a la crisis financiera subprime, la cual expuso las debilidades estructurales de la unión monetaria europea y la falta de coordinación fiscal entre sus miembros. Esta situación no solo se tradujo en un problema de deuda pública, sino que también generó un desequilibrio en el crecimiento económico, el desempleo y la balanza de pagos. Las respuestas políticas incluyeron medidas de austeridad y reformas estructurales, junto con la creación de mecanismos de estabilidad financiera como el EFSF y el ESM. Sin embargo, estas medidas generaron controversia, ya que algunos dirigentes argumentaban que la austeridad profundizaba la recesión y empeoraba el desempleo (Capraro et al., 2013).</p>
+<h3>Banco Central del Ecuador</h3>
+<h3>2.1.5. Crisis del petróleo (2014-2016)</h3>
+<p>La crisis del petróleo de 2014-2016 fue un periodo marcado por una caída drástica en los precios del crudo, iniciada por un exceso de oferta y una desaceleración de la demanda global. La sobreproducción de petróleo de esquisto en Estados Unidos, junto con la decisión de la OPEP de no recortar la producción, contribuyó a un mercado saturado y a la disminución de los precios. Esta crisis tuvo repercusiones significativas en la economía mundial, afectando especialmente a los países exportadores de petróleo. Las naciones dependientes de los ingresos petroleros enfrentaron déficits presupuestarios y tuvieron que ajustar sus políticas fiscales y monetarias. Además, la caída de los precios impactó la inversión en el sector energético, con una reducción notable en la exploración y producción de nuevos yacimientos (Ruiz-Porras &amp; Anguiano-Pita, 2021).</p>
+<h3>2.1.6. Crisis económica de Venezuela (2013-presente)</h3>
+<p>Venezuela sigue sufriendo una crisis económica caracterizada por hiperinflación, escasez de productos básicos y caídas del PIB. En efecto, la crisis, iniciada en 2013, representa una de las situaciones más complejas en Latinoamérica, ampliada por una profunda disputa social interna. Las políticas económicas implementadas basadas en el control de precios, regulaciones y endeudamiento externo han sido analizadas desde la perspectiva de la Escuela Austríaca de Economía, que critica el intervencionismo fiscal y monetario (Torres et al., 2019), y aunadas a sanciones implementadas por parte de EE.UU. La situación de Venezuela es un claro ejemplo de cómo las políticas económicas e ideologías contrapuestas pueden tener efectos devastadores en la estructura productiva y la estabilidad social de un país (Echarte-Fernández et al., 2018).</p>
+<h3>2.1.7. Crisis económica causada por la pandemia de COVID-19 (2020)</h3>
+<p>La pandemia del coronavirus provocó una recesión global, con cierres de empresas, pérdida de empleos y una contracción económica sin precedentes. La crisis del COVID-19, iniciada a finales del año, se convirtió en una pandemia global con efectos devastadores en la salud, la economía y la sociedad a nivel mundial. Originada por el virus SARS CoV 2, la pandemia fue declarada «emergencia de salud pública de alcance internacional» en menos de un mes desde su aparición en China (Escudero et al., 2020). La rápida propagación del virus llevó a millones de infecciones y cientos de miles de muertes, afectando a todos los continentes. Las medidas para contener el virus, como los confinamientos y el distanciamiento social, provocaron una contracción económica. Sectores como el turismo, la hostelería y el comercio minorista se vieron especialmente afectados. La crisis exacerbó la desigualdad y la pobreza, impactando de manera desproporcionada a los grupos más vulnerables y a las economías emergentes (World Bank, 2022).</p>
+<h3>2.1.8. Crisis por la guerra de Rusia y Ucrania (en curso)</h3>
+<p>El conflicto entre Rusia y Ucrania, desatado en 2022, ha generado un eco mundial, alterando la seguridad global, la economía y el equilibrio geopolítico. A dos años del inicio de la guerra, estas medidas han repercutido en el encarecimiento de materias primas esenciales como el petróleo y el gas, impactando directamente en los costos de naciones que buscan reducir gastos. La escalada de precios ha desencadenado una inflación generalizada y un aumento sostenido de las tasas de interés, señales que apuntan hacia una posible recesión global. La guerra ha interrumpido también el flujo de alimentos básicos, dado que Ucrania y Rusia son productores clave de trigo, maíz y aceite de girasol, exacerbando la inflación y el costo de vida, con un efecto desproporcionado en países en desarrollo y comunidades vulnerables. Además, implicó una crisis humanitaria con millones de desplazados y refugiados ucranianos. La respuesta internacional ha sido una movilización de ayuda humanitaria, aunque la situación permanece en un estado crítico. Finalmente, un nuevo enfrentamiento entre Israel y Hamas ha abierto un amplio frente de conflicto, con Irán mostrando su influencia mediante ataques a Tel-Aviv, una situación inédita aún en desarrollo. En este contexto, el dólar, reflejado en el índice NYICDX, ha mostrado una sonrisa a lo largo de estos 24 años, indicando movimientos correlacionados con las crisis mencionadas. Este análisis horizontal y el comportamiento del índice se explorarán descriptivamente, sentando las bases para futuras investigaciones que busquen determinar las variables explicativas que interconectan las crisis, el índice y componentes macroeconómicos.</p>
+<p>Cada crisis ha dejado huellas en el comportamiento del índice NYICDX. En consecuencia, este estudio además acoge 2 una taxonomía temporal más detallada en seis etapas para entender cómo se ha comportado el dólar a lo largo de las distintas crisis del presente siglo, estableciendo conexiones con eventos económicos significativos de nuestra era. En el apartado de metodología, se expone dicha clasificación. La figura 2 modela la propuesta de las etapas. Fuente: Enlund (2021), Holik (2022), Macrobond (s. f.) y Nordea (s. f.) Elaboración: Autor</p>
+<h3>2.2. Propósito, hipótesis y significancia</h3>
+<p>Cumplido el estudio observacional, el propósito primario de la presente investigación es describir el comportamiento del precio del índice del dólar estadounidense, medido a través del NYICDX desde el 2000 al 2024, y de específicamente contrastar de forma inferencial su conducta a través de las seis etapas antes propuestas. La pregunta de investigación que se plantea es la siguiente: ¿es la distribución de la variable NYICDX diferente de la distribución normal? Ergo, se propone la siguiente hipótesis para determinar la normalidad: H 0 :La distribución de la variable aleatoria índice USDX no es distinta de la distribución normal. H 1 : La distribución de la variable aleatoria índice USDX es distinta de la distribución normal.</p>
+<p>La prueba de hipótesis se realiza con el estadístico Kolmogorov-Smirnov, con un nivel de significancia alfa del α = 5 %.</p>
+<p>Esta prueba será aplicada al índice NYICDX de manera mensual, es decir, 288 unidades observadas; incluidas en las seis etapas referidas. Los argumentos que sustentan la hipótesis del investigador se basan en los siguientes fundamentos tanto teóricos como de sentido económico: • se asumen ciclos económicos compartidos (Giudice, 2010) y • se infiere que existe una relación temporal entre variables.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>Luego de evaluar la condición de normalidad del NYICDX, se propone un análisis inferencial para una variable, que permita comparar tres o más grupos relacionados o medidas repetidas. En este sentido, la prueba de Friedman podría aplicarse en estudios donde un mismo grupo de sujetos es evaluado en diferentes momentos.</p>
+<p>La pregunta de investigación que plantea esta premisa es: ¿existen diferencias estadísticamente significativas en el índice NYICDX entre las seis etapas temporales consideradas? Dado aquello, se propone la siguiente hipótesis: La prueba de hipótesis se realiza con el estadístico Kruskal-Wallis y con la prueba de Friedman, para el caso que la variable NYICDX no cumpla con el supuesto de normalidad.</p>
+<h3>3. MATERIALES Y MÉTODOS</h3>
+<p>El presente estudio es de carácter observacional descriptivo no experimental. Para el efecto se preparó la variable considerando técnicas paramétricas propias de este tipo de investigaciones descriptivas, tanto en su transformación como en la clasificación sugerida para un mayor entendimiento.</p>
+<h3>3.1. Estadística no inferencial</h3>
+<p>&gt;Estadística no inferencial</p>
+<h3>3.1.1. Transformación por agrupamiento (binning)</h3>
+<p>En relación con el tratamiento taxonómico de la variable NYICDX, se pudo establecer relaciones por agrupamiento óptimo (binning) de una misma variable, con el fin de clasificarlos en categorías (denominadas descriptivas). Sin embargo, estas relaciones no pueden ser de causa y efecto, ya que sería imposible obtener este tipo de información al solo disponer de una variable (Alban et al., 2020). Este estudio propone dividir el periodo a investigar desde febrero del 2000 hasta enero del 2024, en seis etapas compuestas de 48 registros Banco Central del Ecuador mensuales cada uno, quedando clasificados de la siguiente manera, acorde a lo expuesto en la tabla 1. Tabla 1. Propuesta de evaluación por etapas Etapas Desde Hasta Número de meses Puntos E1 feb-00 ene-04 48 120-100 E2 feb-04 ene-08 48 100-85 E3 feb-08 ene-12 48 &lt;85 E4 feb-12 ene-16 48 70-85 E5 feb-16 ene-20 48 85-100 E6 feb-20 ene-24 48 &gt;100 Elaboración: Autor Nota: La tabla 3 presenta las fechas de las etapas y el margen de rangos establecidos en meses y por puntos 3.1.2. Caracterización de las etapas propuestas Etapa 1: recesión global Una recesión global se manifiesta como una disminución generalizada y simultánea de la actividad económica a nivel mundial, lo que frecuentemente resulta en un incremento de la demanda del dólar estadounidense como moneda de refugio, reforzándolo frente a otras divisas. Shiskin (1974) definió la recesión como dos trimestres consecutivos de decrecimiento económico. Por otro lado, el Buró Nacional de Investigación Económica (NBER) la describe como una caída significativa y extendida en el PIB que perdura varios meses (NBER, 2024). Según el Banco Mundial, una recesión global ocurre cuando las economías de múltiples países importantes se contraen simultáneamente, lo que es un indicativo de un crecimiento mundial débil (World Bank, 2022). La etapa 1 se ve reflejada en el comienzo de la sonrisa con niveles altos del índice NYICDX (parte izquierda superior de la figura 2); generalmente viene precedido de un fuerte crecimiento del indicador y evidencia una fuerte tendencia bajista con pendiente negativa. Para la investigación, esta etapa está considerada con registros superiores o iguales a 100 puntos (E1 ≥ 100) y se encuentra comprendido entre febrero del 2000 hasta enero del 2004, como se aprecia en la tabla 1. Ricardo von Schoettler Etapa 2: desaceleración del crecimiento estadounidense Durante esta etapa, el crecimiento económico de EE. UU. se ralentiza, lo que puede llevar a una disminución de la demanda de dólares si los inversores buscan oportunidades en otras economías que estén creciendo más rápidamente. Zarnowitz (1992) definió la desaceleración como una fase en la que existe una tendencia a la baja, aunque presenta un crecimiento positivo. Para Ben-David &amp; Papell (1995) la desaceleración del crecimiento se define como un rompimiento negativo y estadísticamente significativo en la función de la tendencia del proceso de crecimiento; no obstante, sigue siendo positiva.</p>
+<p>La desaceleración del crecimiento económico en Estados Unidos puede tener un doble impacto significativo en el índice del dólar estadounidense (USDX). Durante periodos de desaceleración, los inversores pueden buscar refugio en activos considerados más seguros. Esto puede llevar a un aumento en el valor del USDX, ya que refleja la fortaleza del dólar frente a una cesta de monedas extranjeras (World Bank, 2023). Por otro lado, si la desaceleración es percibida como un indicador de problemas económicos más profundos en EE.UU., podría disminuir la confianza en el dólar y, por ende, reducir su valor en el índice USDX (Gudmundsson, 2022).</p>
+<p>La etapa 2 se manifiesta como una continuación de la fase 1 con niveles del índice NYICDX (parte izquierda media inferior a 100 puntos de la figura 2), con una pendiente bajista muy sesgada. Para la presente investigación, esta etapa está considerada con registros entre los puntos 100 &lt; E2 ≥ 85 y se encuentra comprendida entre febrero del 2004 hasta enero del 2008, como se aprecia en la tabla 1.</p>
+<h3>Etapa 3: crecimiento del resto del mundo y recesión en EE. UU.</h3>
+<p>Esta etapa se refiere a un escenario económico global donde las economías fuera de Estados Unidos experimentan crecimiento, mientras que la economía estadounidense enfrenta una recesión. Este fenómeno puede tener varias implicaciones, incluso el inicio de una contracción económica integral. Efectivamente, Hernández-Veleros (2016) y Zarnowitz (1992) definieron contracción como una fase caracterizada por la caída absoluta en la actividad económica total.</p>
+<p>Este fenómeno puede tener varias implicaciones, que se sintetizan a continuación: 1.</p>
+<p>Debilidad del dólar: ocurre porque los inversores pueden perder confianza en la estabilidad económica de EE. UU. y buscar rendimientos más altos en otros lugares. Además, la FED puede adoptar políticas monetarias expansivas, como bajar las tasas de interés y aumentar la oferta monetaria, lo que también puede reducir el valor del dólar (Barria, 2022).</p>
+<h3>Banco Central del Ecuador</h3>
+<p>2. Flujo de capital hacia mercados emergentes: estos mercados pueden ofrecer oportunidades de crecimiento más rápidas, especialmente si están experimentando una expansión económica mientras EE. UU. está en recesión (Gutiérrez Andrade, 2011). 3. Comparación con otras economías desarrolladas: estas pueden parecer más atractivas para los inversores si están creciendo y EE. UU. no lo está (Barria, 2021).</p>
+<p>En resumen, la etapa 3 podría llevar a un debilitamiento del dólar estadounidense y a un cambio en la dirección del flujo de capital global, con más inversores buscando oportunidades en mercados emergentes y otras economías desarrolladas que muestran signos de crecimiento. La tabla 1 muestra el periodo correspondiente a la etapa 3.</p>
+<p>Etapa 4: el crecimiento del resto de economías supera a EE. UU.</p>
+<p>Esta etapa describe un escenario de nuevo crecimiento económico en el cual el incremento de otras economías supera al de Estados Unidos. Este fenómeno podría resultar en una preferencia por monedas alternativas al dólar estadounidense debido a varios factores: 1.</p>
+<p>Diversificación de la inversión: los inversores pueden buscar diversificar sus carteras más allá del dólar estadounidense si otras economías muestran un crecimiento más robusto (Trading Economics, 2023). 2. Política monetaria y tasas de interés: si la Reserva Federal de EE. UU.</p>
+<p>adopta una política monetaria más restrictiva para combatir una inflación superior al 2 % (Burneo, 2024), esto podría desacelerar el crecimiento económico y hacer que otras monedas sean más atractivas. 3. Superávit de balanza comercial: un crecimiento económico más fuerte en otras regiones, como China, puede mejorar su balanza comercial, lo que podría fortalecer sus monedas frente al dólar. 4. Estabilidad económica global: la estabilidad y el evidente crecimiento económico en otras partes del mundo pueden percibirse como oportunidades más seguras o rentables, motivando a los inversores a buscar pares de divisas o activos denominados en otras monedas.</p>
+<p>Sin embargo, la etapa 4 sugiere el inicio de un cambio potencial en la dinámica de las monedas globales, donde el dólar podría recuperar su atractivo relativo si otras economías ofrecen sistemáticamente menores perspectivas de crecimiento y rendimiento.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>Etapa 5: ralentización del crecimiento de las economías foráneas La etapa 5 contempla un escenario en el cual las economías fuera de Estados Unidos experimentan una desaceleración en su crecimiento. En tales circunstancias, es común que los inversores busquen refugio en activos considerados seguros, como el dólar estadounidense, lo que podría fortalecer su valor. A continuación, se presentan algunas razones: 1.</p>
+<p>Búsqueda de seguridad: durante periodos de incertidumbre económica o ralentización global, los inversores tienden a favorecer activos percibidos como menos volátiles o más seguros. El dólar estadounidense, siendo la moneda de reserva mundial, junto con los bonos del Tesoro americano y el oro, a menudo se consideran refugios seguros (Canalis, 2017). 2. Política monetaria: las políticas expansivas adoptadas por otros países para contrarrestar la desaceleración pueden debilitar sus monedas, mientras que el dólar se mantiene estable o se aprecia debido a la confianza en la economía de EE. UU. y su sistema financiero. 3. Flujos de capital: la desaceleración en otras economías, como Alemania y la zona euro recientemente, puede llevar a una salida de capital hacia mercados más estables como EE. UU., aumentando la demanda de dólares y, por ende, su valor, reflejado en el crecimiento del índice NYICDX. 4. Impacto del comercio mundial: una ralentización global puede afectar negativamente a las economías dependientes de sus exportaciones. EE. UU., con un amplio mercado interno, puede verse menos afectado, lo que refuerza la posición del dólar (Peralta &amp; Fernández, 2011). 5. Subidas de tipos de interés: las alzas en las tasas de interés en EE. UU.</p>
+<p>generalmente atraen inversión extranjera en busca de mayores rendimientos, fortaleciendo así el dólar (Pellicer, 2023).</p>
+<p>En resumen, la etapa 5 sugiere que, ante una ralentización del crecimiento económico en otras partes del mundo, el dólar estadounidense podría experimentar una apreciación debido a su percepción como un activo seguro y estable en tiempos de incertidumbre económica.</p>
+<p>Etapa 6: el crecimiento de EE. UU. supera a la economía global/robusta expansión Kaplan (2024) destacó que, contrario a la creencia común en los mercados de divisas de que 2020 ha sido un año de debilidad para el dólar, los datos muestran una realidad diferente. Hasta la fecha, el índice amplio del dólar de la Reserva Federal ha experimentado un incremento real del 1,5 %, a pesar de las fluctuaciones que han alcanzado picos del 10 %. No obstante, en comparación Banco Central del Ecuador con el euro, el dólar ha registrado una caída del 5,4 %. Esta situación advierte que buena parte de la preferencia y valoración del dólar está siendo estimulada por el incremento de la deuda estadounidense, que según CNN supera los 34 billones de dólares.</p>
+<p>Cuando Estados Unidos disfruta de un crecimiento económico significativo que supera al del resto del mundo, el dólar tiende a fortalecerse. Esto se debe a la percepción de Estados Unidos como un mercado seguro y atractivo para la inversión. Según la definición de Hausmann et al. (2005), la aceleración del crecimiento o incremento económico rápido se establece como un periodo de siete años donde el progreso se incrementa en al menos un 2 % en comparación con la tendencia previa, que debe ser igual o superior al 3,5 %.</p>
+<p>En el marco de esta investigación, se ha designado una etapa específica que se caracteriza por un registro donde E6 &gt; 100. Este periodo abarca desde febrero de 2020 hasta enero de 2024, tal como se detalla en la tabla 1.</p>
+<p>Las seis etapas expuestas reflejan los distintos estados de la economía global y cómo estos pueden afectar la fortaleza relativa del dólar. Es crucial reconocer que estos escenarios son generalizaciones y que la realidad económica es más compleja, influenciada por una variedad de factores que actúan simultáneamente.</p>
+<h3>3.2. Estadística inferencial</h3>
+<p>Se desarrollarán los procedimientos estadísticos que permitan alcanzar una estimación puntual expresada en la descripción de las medidas de tendencia central y dispersión, en donde se incluye la determinación del coeficiente de variación. Además, se propone un nuevo indicador que permite medir la fuerza tendencial de los datos clasificados y se plantea denominarlo coeficiente de la fuerza de inclinación (CFIx).</p>
+<p>La pendiente de una recta es una medida de su inclinación. Matemáticamente, se la define como el cociente del desplazamiento vertical sobre el desplazamiento horizontal. El propósito es determinar cuál ha sido el efecto de la inclinación de la pendiente en relación con el rango estadístico. El rango estadístico es la diferencia entre el valor máximo y mínimo de un periodo. Por tanto, se ha considerado evaluar el valor de la pendiente entre el rango estadístico dividido para la media del rango estadístico. La fórmula propuesta es la siguiente:</p>
+<h3>Ricardo von Schoettler</h3>
+<h3>4. RESULTADOS Y LIMITACIONES</h3>
+<p>A continuación, se muestran los principales resultados de la investigación descriptiva univariante, bajo la óptica de: un análisis cuantitativo integral y una escala nominal dividido en seis etapas.</p>
+<h3>4.1. Análisis descriptivo de los datos</h3>
+<p>La tabla 2 presenta las principales medidas descriptivas de tendencia central de los 288 datos del índice NYICDX sin valores perdidos, obtenidos de Yahoo Finance. La media del índice es 92,03, lo que indica que durante el periodo 2000 al 2024, el dólar ha tenido una relativa debilidad. La mediana es 91,99, muy cercana a la media, lo que sugiere una distribución relativamente simétrica alrededor de este valor. Por otro lado, la moda es 79,78, un valor considerablemente más bajo que la media y la mediana. En cuanto a los estadísticos de dispersión, se obtuvo una desviación estándar de 11,42 y una varianza de 130,3. El rango total de los datos es de 48,44, reflejando la diferencia entre el valor máximo y mínimo durante el periodo analizado.</p>
+<p>El análisis de la forma de la distribución del NYICDX muestra una asimetría positiva (g1 = 0,417; error: 0,144), lo que indica que la mayoría de los datos se encuentran a la izquierda de la media, con una cola más larga hacia la derecha. La serie presenta una curtosis platicúrtica (g2 = -0,508; error: 0,286), lo que sugiere que la distribución es más plana y las colas son menos gruesas que en una distribución normal.</p>
+<p>El valor máximo registrado durante el periodo fue de 120,24, mientras que el valor mínimo histórico de la serie fue de 71,80.</p>
+<p>Tabla 2. Cuadro de estadísticos descriptivos del NYICDX N Válido 288 Perdidos 0 Asimetría 0,417 Media 92,026 Error estándar de asimetría 0,144 Error estándar de la media 0,673 Curtosis -0,508 Mediana 91,995 Error estándar de curtosis 0,286 Moda 79,78a Rango 48,44 Desviación estándar 11,422 Mínimo 71,80 Varianza 130,463 Máximo 120,24 Banco Central del Ecuador Fuente: Yahoo Finance Elaboración: Autor Notas: Se describe los principales indicadores de medidas de tendencia central, medidas de dispersión y de forma. Se utilizó el software SPSS. Existen múltiples modos. Se muestra el valor más pequeño. Antes de evaluar la tendencia de la curva del NYICDX por etapas, se consideró calcular las pendientes promedio de los seis periodos, cuyo registro está considerando la tabla 3. Hay que destacar que las tres primeras etapas tuvieron una tendencia promedio negativa (E1 = -32,46; E2 = -67,05; E3 = -5,32). Para el caso de las etapas subsiguientes, sus tendencias promedio fueron positivas, siendo las tres primeras muy similares a las tres últimas etapas, tal y como lo demuestra la tabla 3. Tabla 3. Valor de las pendientes promedio por etapas Etapas No. de meses Valor de la pendiente E1. Recesión global 48 -32,46 E2. Desaceleración del crecimiento económico 48 -67,05 E3. Crecimiento mundial y recesión en EE. UU 48 -5,32 E4. Crecimiento de economías supera a EE. UU 48 48,88 E5. Ralentización de las economías foráneas 48 4,69 E6. Robusta expansión EE. UU 48 50,02 Fuente: Yahoo Finance Elaboración: Autor Notas: Se reporta las etapas y el valor de las pendientes promedio obtenido de 48 observaciones cada etapa Se elaboró un dosier estadístico descriptivo por etapas, permitiendo segmentar la información y ofrecer un análisis detallado del comportamiento de la serie. La tabla 4 resume las principales observaciones encontradas.</p>
+<p>Considerando que las etapas están compuestas de 48 observaciones cada una, se observó que el rango de mayor dimensión lo registra la etapa 1, con un valor r = 33,32, seguido de la etapa 6 (r = 22,28). El rango acumulado de las tres primeras etapas fue superior (r = 65,92) frente a las tres últimas etapas (r=56,98). En este sentido, se puede concluir que los rangos estadísticos extremos presentan una mayor volatilidad, coincidiendo con la premisa que detentan cambios de tendencias intertemporales.</p>
+<p>Los periodos con mayores fluctuaciones en estos 24 años fueron la primera y la cuarta etapa (s = 9,27 y s = 7,29, respectivamente). Esto indica</p>
+<p>Ricardo von Schoettler que, tanto durante la recesión como al inicio de una etapa de crecimiento del NYICDX, se observaron variaciones significativas. Además, estos periodos coinciden con un marcado decrecimiento económico y con los primeros esfuerzos por superar la caída del índice del dólar, respectivamente. Es probable que dichos ajustes estuvieran orientados a estabilizar la economía estadounidense. Tabla 4. Cuadro de estadísticos descriptivos por etapas del NYICDX del 2000 al 2024 Etapas de la sonrisa del dólar N Rango Mín. Máx. Media Desviación estándar Estad. Estad. Estad. Estad. Desv. Error Etapa 1 Recesión global 48 33,32 86,92 120,24 107,4183 1,33884 9,27575 Etapa 2 Desaceleración del crecimiento estadounidense 48 16,39 75,18 91,57 85,0296 0,61215 4,24109 Etapa 3 Crecimiento del resto del mundo y recesión en EE. UU 48 16,21 71,8 88,01 78,8121 0,6274 4,34676 Etapa 4 El crecimiento del resto de economías supera a EE. UU. 48 21,44 78,73 100,17 85,8092 1,05199 7,28841 Etapa 5 Ralentización del crecimiento de las economías foráneas 48 13,26 89,13 102,39 96,0483 0,42166 2,92133 Etapa 6 Robusta expansión 48 22,28 89,84 112,12 99,0396 0,86088 5,96436 Fuente: Yahoo Finance Elaboración: Autor Finalmente, las etapas E1 (-0,617), E2 (-0,564) y E5 (-0,18) muestran un comportamiento asimétrico con sesgo hacia la derecha, acompañado de una curtosis mayoritariamente platicúrtica. Esto sugiere una conducta anómala en Banco Central del Ecuador sus series. La tabla 4.1 detalla el análisis de asimetría y curtosis correspondiente. Tabla 4.1. Cuadro de estadísticos descriptivos por etapas del NYICDX del 2000 al 2024 Etapas de la sonrisa del dólar N Asimetría Curtosis Estad. Desv. Error Estad. Desv. Error Etapa 1 Recesión Global 48 -0,617 0,343 -0,609 0,674 Etapa 2 Desaceleración del crecimiento estadounidense 48 -0,564 0,343 -0,304 0,674 Etapa 3 Crecimiento del resto del mundo y recesión en EE. UU. 48 0,362 0,343 -0,662 0,674 Etapa 4 El crecimiento del resto de economías supera a EE.UU. 48 0,853 0,343 -0,988 0,674 Etapa 5 Ralentización del crecimiento de las economías foráneas 48 -0,18 0,343 0,004 0,674 Etapa 6 Robusta expansión 48 0,211 0,343 -0,894 0,674 Fuente: Yahoo Finance Elaboración: Autor</p>
+<h3>4.2. Análisis de la pendiente de la serie</h3>
+<p>Se infiere que, cuando una tendencia positiva o negativa significativa se mantiene en intervalos cortos, el efecto de inclinación será mayor. Por el contrario, si pendientes de menor magnitud se mantienen en intervalos prolongados, el efecto de inclinación será menor. Este coeficiente es aplicable a datos con tendencias cíclicas y de naturaleza polinomial. La tabla 5 presenta los resultados del CFIx.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>Tabla 5. Coeficiente de la fuerza de inclinación</p>
+<p>Etapa No. de meses Valor pendiente Rango Indicador de dirección de la pendiente por rango Coeficiente de fuerza de inclinación 1 48 -32,46 33,32 -0,97 -4,76 % 2 48 -67,05 16,39 -4,09 -19,97 % 3 48 -5,32 16,21 -0,33 -1,60 % 4 48 48,88 21,44 2,28 11,13 % 5 48 4,69 13,26 0,35 1,73 % 6 48 50,02 22,28 2,25 10,96 % Suma 288 -2,51 % Media 20,48 -0,42 % Fuente: Yahoo Finance Elaboración: Autor Notas: El indicador de dirección de la pendiente es el resultado de dividir el valor de la pendiente para el rango del periodo, todo esto dividido para el rango estadístico promedio x por 100.</p>
+<p>La media del CFI durante el periodo evaluado (-0,42 %) evidencia que, en los 288 periodos analizados, se ha mantenido una tendencia predominantemente negativa, respaldada por la suma porcentual total del periodo (-2,51 %). La etapa 2 registró la mayor caída porcentual, con un -19,97 %, mientras que la etapa 4 mostró un incremento significativo de 11,3 %. Esto respalda la idea de que la recuperación de la economía norteamericana en periodos similares fue impulsada significativamente tras la culminación de la crisis de la zona euro, es decir, entre 2012 y 2016. Aunque este proceso de crecimiento se ha mantenido hasta la actualidad, las crisis posteriores a 2012 han impedido alcanzar el máximo valor del índice durante el periodo evaluado.</p>
+<h3>4.3. Coeficiente de variación</h3>
+<p>Los periodos de mayor dispersión del índice NYICDX se dieron en la etapa 1 de recesión global, como consecuencia de la crisis dot-com (8,64 %) y en el periodo 4 del crecimiento económico global en detrimento del US dólar (8,49 %). Este resultado porcentual de valores absolutos evidencia los momentos de alta volatilidad durante los cambios de tendencia. Sin embargo, no permite determinar si dichos cambios corresponden a periodos de crecimiento o decrecimiento.</p>
+<p>Banco Central del Ecuador Tabla 6. Coeficiente de variación Etapas de la sonrisa del dólar N Rango estadístico Media Desviación Coeficiente de variación (%) Etapa 1 Recesión global 48 33,32 107,42 9,28 8,64 % Etapa 2 Desaceleración del crecimiento estadounidense 48 16,39 85,03 4,24 4,99 % Etapa 3 Crecimiento del resto del mundo y recesión en EE. UU 48 16,21 78,81 4,35 5,52 % Etapa 4 El crecimiento del resto de economías supera a EE. UU. 48 21,44 85,81 7,29 8,49 % Etapa 5 Ralentización del crecimiento de las economías foráneas 48 13,26 96,05 2,92 3,04 % Etapa 6 Robusta expansión 48 22,28 99,04 5,96 6,02 % Fuente: Yahoo Finance Elaboración: Autor Nota: La alta volatilidad de las etapas se ve reflejada en el anexo 2.</p>
+<p>La similitud entre los indicadores CV y CFI evidencia su capacidad para capturar eventos críticos de alta volatilidad en el índice NYICDX. Empero, el indicador CV no refleja los cambios de tendencia, tanto positivos como negativos, en las diferentes etapas.</p>
+<h3>4.4. Prueba de normalidad de la serie</h3>
+<p>Se llevó a cabo un procedimiento para verificar si los datos de la variable NYICDX cumplen con la condición de normalidad (tabla 7). La hipótesis del investigador plantea que la distribución de la variable NYICDX difiere de una distribución normal, con un nivel de significancia del 5 %. La prueba de Kolmogorov-Smirnov (K-S) mostró que, con una probabilidad de error de 0,00 (estadístico: 0,1; gl: 288), la distribución de la variable NYICDX es efectivamente distinta de la normal. Por lo tanto, se acepta la hipótesis del investigador. Una posible explicación para este resultado es que los datos analizados presentan un comportamiento de tendencia polinómica, como lo indica el coeficiente de determinación R² =0,648, demostrado mediante la regresión polinomial correspondiente.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>Se realizó una conversión al NYICDX mediante el uso de técnicas de transformación de datos, a fin de indagar mejores niveles de normalidad. Se aplicó la transformación logarítmica (L 10 ), de rango fraccional (RF) y de diferencias (desempeño) de los datos.</p>
+<p>El resultado de las dos primeras opciones indica que, con una probabilidad de error del 0,001 y 0,016 (estadístico: 0,072 y 0,059, respectivamente), la distribución de la variable NYICDX difiere de la distribución normal en todos los casos. La tabla 7 ilustra estos resultados.</p>
+<p>Tabla 7. Prueba de normalidad de transformación del índice NYICDX Kolmogorov-Smirnov Shapiro-Wilk Var Estadístico gl Sig. Estadístico gl Sig. Índice NYICDEX 0,075 288 0,000 0,969 288 0,000 Log de NYICDEX 0,072 288 0,001 0,978 288 0,000 Frac.R. NYICDEX 0,059 288 0,016 0,955 288 0,000 Fuente: Yahoo Finance Elaboración: Autor Notas: La tabla 7 detalla la corrección de significancia de Lilliefors. Se evaluaron los 288 datos del índice NYICDX con la prueba K-S y se analizaron dos transformaciones: logarítmica (log) y de rango fraccional (Frac. R), considerando un nivel de significancia del 5 % mediante el software SPSS.</p>
+<p>Para evaluar el desempeño de normalidad de la variable por etapas, se aplicó la prueba de K-S, complementada con la prueba de S-W, dado que esta última es adecuada para conjuntos de datos menores a 50 observaciones (ver anexo 1). Además, se utilizó el coeficiente de rentabilidad universal aplicado a la variable Dif-NYICDX, según la siguiente ecuación: .</p>
+<p>En la tabla 8, se evidencia el comportamiento de los datos transformados por etapas.</p>
+<p>Banco Central del Ecuador Tabla 8. Prueba de normalidad de transformación del Índice (Dif NYICDX) Kolmogorov-Smirnova Shapiro-Wilk Etapas Variable Estadístico gl Sig. Estadístico gl Sig. Etapa 1 Dif. NYICDEX 0,084 47 0,200* 0,983 47 0,712 Etapa 2 Dif. NYICDEX 0,054 48 0,200* 0,988 48 0,905 Etapa 3 Dif. NYICDEX 0,090 48 0,200* 0,975 48 0,404 Etapa 4 Dif. NYICDEX 0,071 48 0,200* 0,978 48 0,507 Etapa 5 Dif. NYICDEX 0,063 48 0,200* 0,985 48 0,792 Etapa 6 Dif. NYICDEX 0,082 48 0,200* 0,985 48 0,804 Fuente: Yahoo Finance Elaboración: Autor Notas: La tabla 8 evalúa la transformación del Dif-NYICDX mediante el cálculo de la diferencia por cada etapa. Se evalúa con la prueba S-W con grados de libertad (gl: 48) a excepción de la etapa 1. Con el nivel de significancia de 0,05, se acepta H0. *Límite inferior de la significación verdadera en K-S al 1 %. Corrección de significación de Lilliefors</p>
+<p>En cuanto a los resultados obtenidos para las variables transformadas por etapas, como se detalla en el anexo 1, el índice original NYICDX presenta una distribución normal en la mayoría de las etapas (Sig: E1 = 0,063; E2 = 0,200; E3 = 0,200; E5 = 0,200; E8 = 0,07), con excepción de la etapa 4, donde no se cumple este supuesto según la prueba K-S (Sig: E4 = 0,00). Sin embargo, los resultados de la prueba S-W muestran resultados mixtos, que no concuerdan con los obtenidos mediante K-S. Debido a esta inconsistencia, se concluye que el NYICDX no cumple con el supuesto de normalidad, por lo que se rechaza la hipótesis nula. Además, las transformaciones del índice NYICDX mediante logaritmo (L 10 ) y rango fraccional (RF) tampoco cumplen con la condición de normalidad en la mayoría de las etapas.</p>
+<p>En relación con los resultados de la tabla 8, se observa que, al aplicar la transformación de rendimiento universal al NYICDX, el nivel de significancia obtenido es de 0,200 (mayor a 0,05 y con gl = 48). Por lo tanto, no se rechaza la hipótesis nula, lo que indica que existe normalidad tanto bajo la prueba K-S como bajo la S-W, incluso en el límite inferior de 0,01 (ver anexo 2).</p>
+<h3>4.5. Prueba de Friedman</h3>
+<p>Dado que la muestra por etapas del índice NYICDX no cumple con el supuesto de normalidad, se debe recurrir a una prueba no paramétrica para muestras relacionadas que evalúe si existen diferencias significativas entre las etapas. Para este propósito, se utiliza la prueba de Friedman, que permite analizar</p>
+<p>Ricardo von Schoettler las diferencias en datos relacionados provenientes de tres o más muestras. La hipótesis planteada por el investigador es que existen diferencias significativas entre las observaciones por etapas. El criterio de decisión establece que, si el nivel de significancia (p-valor) es mayor a 0,05, se rechaza la hipótesis alterna. Tabla 9. Resumen de la prueba de Friedman para muestras relacionadas para análisis de la varianza de dos factores por rangos Hipótesis nula Prueba Sig. Decisión N total 48 Las distribuciones de etapa 1, etapa 2, etapa 3, etapa 4, etapa 5 y etapa 6 son iguales. Prueba de Friedman para muestras relacionadas para análisis de la varianza de dos factores por rangos 0,000 Rechace la hipótesis nula. Estadístico de prueba 175,548 Grado de libertad 5 Sig. asintótica (prueba bilateral) 0,000 Fuente: Yahoo Finance Elaboración: Autor Notas: Se muestran significaciones asintóticas. El nivel de significación es de 0,050. Por tanto, con un grado de libertad de 5 y nivel de significancia &lt; a 0,05, se rechaza la hipótesis nula. Es decir, las distribuciones de las varianzas no son iguales entre las etapas.</p>
+<p>Con los resultados obtenidos de la tabla 9 (Est = 175,548; gl = 5; Sig = 0,00 &lt; 0,05) se rechaza la hipótesis nula, concluyendo que, con una probabilidad de error de 0,00 , las distribuciones de las etapas son diferentes.</p>
+<p>Cada fila de la tabla 10 evalúa la hipótesis nula de que las distribuciones de la muestra 1 y la Muestra 2 son iguales. Se presentan las significaciones asintóticas correspondientes a pruebas bilaterales, considerando un nivel de significancia de 0,05. Los valores de significación han sido ajustados utilizando la corrección de Bonferroni para controlar el error tipo I en pruebas múltiples.</p>
+<p>Banco Central del Ecuador Tabla 10. Prueba de Friedman: comparación por parejas Sample 1-Sample 2 Estadístico de prueba Desv. Error Estadístico de prueba Sig. Sig. ajustada Etapa 3-Etapa 4 -0,729 0,382 -1,909 0,056 0,843 Etapa 3-Etapa 2 0,833 0,382 2,182 0,029 0,436 Etapa 3-Etapa 5 -2,896 0,382 -7,583 0,000 0,000 Etapa 3-Etapa 6 -3,458 0,382 -9,056 0,000 0,000 Etapa 3-Etapa 1 3,708 0,382 9,711 0,000 0,000 Etapa 4-Etapa 2 0,104 0,382 0,273 0,785 1,000 Etapa 4-Etapa 5 -2,167 0,382 -5,674 0,000 0,000 Etapa 4-Etapa 6 -2,729 0,382 -7,147 0,000 0,000 Etapa 4-Etapa 1 2,979 0,382 7,801 0,000 0,000 Etapa 2-Etapa 5 -2,063 0,382 -5,401 0,000 0,000 Etapa 2-Etapa 6 -2,625 0,382 -6,874 0,000 0,000 Etapa 2-Etapa 1 2,875 0,382 7,529 0,000 0,000 Etapa 5-Etapa 6 -0,563 0,382 -1,473 0,141 1,000 Etapa 5-Etapa 1 0,813 0,382 2,128 0,033 0,501 Etapa 6-Etapa 1 0,250 0,382 0,655 0,513 1,000</p>
+<p>Fuente: Yahoo Finance Elaboración: Autor</p>
+<p>Con un nivel de significancia del 5 %, se identifican similitudes entre las siguientes etapas: etapas 3 y 4 (Sig = 0,056), etapas 4 y 2 (Sig = 0,785), etapas 5 y 6 (Sig = 0,141) y etapas 6 y 1 (Sig = 0,513).</p>
+<p>Durante el cuarto trimestre de 2020, la proporción de reservas mundiales de divisas en dólares estadounidenses cayó al 59 %, marcando su nivel más bajo en 25 años, según la encuesta Composition of Official Foreign Exchange Reserves (COFER) del FMI (2024) (figura 6). Este descenso refleja un papel reducido del dólar en la economía mundial, atribuible a la creciente competencia de otras monedas. Aunque en las últimas dos décadas el valor del dólar estadounidense se ha mantenido estable frente a las principales monedas, su participación en las reservas globales ha disminuido de manera constante. Esto sugiere que los bancos centrales están diversificando sus activos de reserva, alejándose del dólar. Se espera que esta tendencia continúe a medida que los mercados emergentes y las economías en desarrollo busquen diversificar sus activos. Países como Rusia han declarado explícitamente su intención de reducir su dependencia del dólar (Arslanalp &amp; Simpson-Bell, 2021).</p>
+<p>En resumen, los resultados del cuadro de estadísticos descriptivos por etapas muestran que los rangos estadísticos de la etapa recesión global (E1,</p>
+<h3>Ricardo von Schoettler</h3>
+<p>Est: 33,32) y de robusta expansión económica (E6, Est: 22,28) presentan mayor volatilidad, corroborando la hipótesis de que estos periodos coinciden con próximos cambios de tendencia intertemporal. El análisis del CFI destacó que la etapa desaceleración del crecimiento estadounidense (E2) experimentó la mayor caída con un -19,97 %, mientras que las etapas crecimiento de las economías foráneas (E4, 11,13 %) y robusta expansión económica (E6, 10,96 %) exhibieron los mayores incrementos. Esto demuestra que las pendientes negativas y positivas, respectivamente, fueron las de mayor fuerza en sus tendencias, concordando con los resultados del coeficiente de variación por etapas.</p>
+<p>Por otro lado, de acuerdo con la prueba de Friedman, se identificó significancia al 5 % entre las siguientes etapas: crecimiento del resto del mundo y recesión en EE. UU. (E3 y E4: Sig = 0,05); crecimiento del resto de economías que superan a EE. UU. y desaceleración del crecimiento estadounidense (E4 y E2: Sig = 0,785); ralentización del crecimiento de las economías foráneas y robusta expansión económica (E5 y E6: Sig = 0,141), y robusta expansión económica y recesión global (E6 y E1: Sig = 0,513). Ver tabla 10 para más detalles.</p>
+<h3>5. CONCLUSIONES Y DISCUSIÓN</h3>
+<p>La dominancia del dólar estadounidense podría enfrentar desafíos si economías emergentes como China y Rusia incrementan su preferencia por utilizar su propia moneda como reserva. Esto se debe en parte a la creciente desconfianza entre los países en desarrollo hacia el sistema financiero global dominado por el dólar, exacerbada por la revelación de estrategias destinadas a contrarrestar a potenciales rivales en la búsqueda de una nueva supremacía económica. En años recientes, esta desconfianza se ha manifestado en la reducción del uso del dólar por naciones que buscan evitar posibles sanciones o la confiscación de activos denominados en la moneda estadounidense.</p>
+<p>En el último Foro de Davos 2024, se estableció que el futuro crecimiento económico mundial vendrá dado por el desarrollo de la inteligencia artificial, el cambio a la transición energética y ecología, existiendo opiniones contrarias en detrimento de las economías menos desarrolladas. Estos cambios de paradigma también se verán frustrados por las tensiones geopolíticas, el endeudamiento excesivo, el cambio climático y la polarización social. En efecto, en relación con el endeudamiento excesivo, el excongresista Ron Paul, en una entrevista de mayo del 2023 en el The Daily Hold, advirtió que la prominencia del dólar ya ha comenzado a decaer a medida que países de todo el mundo se cansan de las políticas intervencionistas estadounidenses. Anteriormente, ya se había señalado la posibilidad de un colapso del dólar estadounidense. En los últimos años, se observa una clara tendencia hacia el abandono del dólar en favor de Banco Central del Ecuador activos respaldados por materias primas como el oro y el petróleo, impulsada principalmente por el aumento de la deuda estadounidense, que pasó de 9,2 billones en 2007 a 34 billones en 2023, lo que representa un incremento del 41 %, y por las agresivas políticas monetarias de la Reserva Federal, que han provocado un crecimiento significativo del medio circulante; solo en 2020 se emitió casi un 24 % más de dólares que la emisión acumulada a lo largo de la historia, alcanzando actualmente un total de 20,8 billones de dólares, según datos publicados en el sitio web de la Reserva Federal. Estos factores han generado preocupación sobre la sostenibilidad del dólar como moneda de reserva mundial.</p>
+<p>La teoría de la sonrisa del dólar está estrechamente vinculada con los ciclos económicos recurrentes, siendo esta su característica principal. Durante la crisis económica de mediados de los años 80, se observó el punto más alto en la historia del índice, formando lo que se podría describir como una sonrisa sarcástica. El autor sugiere que es probable que se alcancen nuevamente esos niveles. Sin embargo, la historia económica mundial ha demostrado que, gracias a las lecciones aprendidas de eventos similares en los últimos 100 años, se ha logrado gestionar de manera parcial las crisis recientes. La razón es sencilla: es imposible predecir con exactitud el curso de los acontecimientos económicos y solo se puede actuar en el momento preciso. Ni la previsión ni las señales del mercado ni la experiencia previa han servido como antídoto para anticiparse y reconocer el inicio de estos eventos, ni para prever sus posibles consecuencias.</p>
+<p>Históricamente, los mercados financieros han mostrado patrones específicos de comportamiento en respuesta a eventos anticipados, especialmente aquellos de naturaleza trágica. Un fenómeno recurrente es el aumento de la actividad del mercado y un crecimiento inusual previo a tales eventos, posiblemente como una estrategia para mitigar el impacto negativo posterior, conocido como efecto de «acolchonamiento». Por ejemplo, antes del estallido de la burbuja del puntocom, se observó un crecimiento excesivo en los valores de mercado, seguido de una corrección significativa tras el colapso. En el caso del índice del dólar de EE.UU. (NYICDX), no se ha identificado hasta ahora un patrón similar, aunque las circunstancias actuales podrían propiciar un comportamiento de mercado comparable al observado en eventos previos de gran magnitud. Es fundamental reconocer que, aunque los patrones históricos ofrecen indicios útiles, cada situación es única, y los mercados pueden reaccionar de manera diferente dependiendo de la naturaleza del evento y la respuesta de los inversores.</p>
+<p>Hasta la fecha de este estudio, el NYICDX no ha alcanzado el límite máximo de los últimos 40 años. De ocurrir, podría anticiparse una nueva crisis económica con tendencias negativas en los próximos años, marcando el inicio de un nuevo ciclo de la «sonrisa del dólar». Las condiciones actuales de la economía mundial, junto con los conflictos bélicos reconocidos hasta el momento, presentan un alto nivel de riesgo y podrían desencadenar una nueva etapa crítica, posiblemente una burbuja económica multifactorial distinta a las previamente observadas.</p>
+<h3>Ricardo von Schoettler</h3>
+<p>Los resultados obtenidos en este estudio han cumplido con el objetivo principal de describir integralmente y por etapas el comportamiento del NYICDX, dejando reflexiones significativas. En primer lugar, se destaca que los bruscos cambios tendenciales, medidos a través de la tangente, pueden anticipar eventos tanto en directrices positivas como negativas. Este argumento se sustenta en los resultados estadísticos obtenidos, que pueden servir como referencia para evaluar estos fenómenos. La figura 5 ilustra los cambios de la pendiente aplicando medias móviles de 12 meses.</p>
+<p>Además, se evidencia que existe una mayor probabilidad de un nuevo ciclo bajista, dado que la tendencia positiva del índice NYICDX no puede mantenerse indefinidamente sin violar los principios del ciclo económico inherentes a este indicador. Asimismo, las etapas analizadas presentan características específicas que podrían coincidir en el futuro con eventos críticos, permitiendo predecir posibles movimientos en favor de quienes anticipen estos comportamientos. Otra observación importante es la inconsistencia de la teoría de la paridad del poder adquisitivo (PPA), ya que esta se aplica principalmente para comparar economías con divisas propias, dejando interrogantes sobre aquellas que no pueden devaluar su moneda, como las economías oficialmente dolarizadas (EOD).</p>
+<p>Por tanto, surgen preguntas clave para futuras investigaciones: ¿son las EOD inmunes a los cambios pendulares de pánico-expansión del indicador?, ¿cómo reaccionan los indicadores económicos ecuatorianos si el dólar se revalúa tanto en etapas de crecimiento como de recesión? Este estudio establece una base sólida para explorar el comportamiento del índice USDX y su influencia en las EOD, lo que constituye un objetivo a largo plazo del autor. Finalmente, se ha demostrado la consistencia entre los indicadores descriptivos e inferenciales y la propuesta del nuevo índice que mide la fuerza de inclinación de las tendencias.</p>
+<p>En contraste, el paradigma de la «sonrisa del dólar» no ha sido replicado en eventos recientes con la magnitud observada antes de la crisis del puntocom. Aunque el auge tecnológico impulsado por la inteligencia artificial abre perspectivas prometedoras, la economía mundial ha experimentado un proceso de ralentización desde la pandemia del COVID-19, lo que pone en seria duda la reanudación de la sonrisa sarcástica del dólar.</p>
+<p>Banco Central del Ecuador ANEXOS Anexo 1 Tabla 11. Cuadro de prueba de normalidad del índice NYICDX transformado por etapa Etapas de la sonrisa del dólar Kolmogorov-Smirnov Shapiro-Wilk Etapas Var. Estadístico gl Sig. Estadístico gl Sig. Etapa 1 Índice NYICDEX 0,124 48 0,063 0,933 48 0,009 Log de NYICDEX 0,143 48 0,016 0,920 48 0,003 Frac.R. NYICDEX 0,248 48 0,000 0,786 48 0,000 Etapa 2 Índice NYICDEX 0,105 48 ,200* 0,949 48 0,036 Log de NYICDEX 0,104 48 ,200* 0,941 48 0,018 Frac.R. NYICDEX 0,114 48 0,147 0,917 48 0,002 Etapa 3 Índice NYICDEX 0,082 48 ,200* 0,958 48 0,085 Log de NYICDEX 0,079 48 ,200* 0,963 48 0,130 Frac.R. NYICDEX 0,163 48 0,003 0,884 48 0,000 Etapa 4 Índice NYICDEX 0,276 48 6E-10 0,789 48 0,000 Log de NYICDEX 0,267 48 3E-09 0,797 48 0,000 Frac.R. NYICDEX 0,231 48 0,000 0,838 48 0,000 Etapa 5 Índice NYICDEX 0,068 48 ,200* 0,990 48 0,950 Log de NYICDEX 0,072 48 ,200* 0,988 48 0,890 Frac.R. NYICDEX 0,060 48 ,200* 0,981 48 0,642 Etapa 6 Índice NYICDEX 0,122 48 7E-02 0,955 48 0,061 Log de NYICDEX 0,120 48 8E-02 0,956 48 0,067 Frac.R. NYICDEX 0,179 48 0,001 0,899 48 0,001 Fuente: Yahoo Finance Elaboración: Autor Notas: Datos que corresponden a la prueba de normalidad de los índices del NYIDX y sus dos transformaciones logarítmicas (Log) y rango fraccional (Frac. R), por etapas, con un nivel de significancia del 5 % y gl = 48. *Límite inferior de la significación verdadera. Corrección de significación de Lilliefors</p>
+<h3>Ricardo von Schoettler</h3>
+<h3>Anexo 3</h3>
+<p>La figura 5 demuestra que el promedio móvil de 12 años de la pendiente del NYICDX ha mantenido una tendencia alcista. No obstante, los últimos 24 meses, en promedio, mantienen una pendiente negativa a pesar de que el índice marca valores superiores a 100, sin alcanzar el soporte registrado en mayo del 2021 alcanzando 89,84 puntos. Fuente: Yahoo Finance Elaboración: Autor</p>
+<h3>Anexo 2</h3>
+<p>La prueba de Kruskal-Wallis para muestras independientes presenta el Log (NYICDX) en una gráfica de caja y bigotes, destacando las diferencias en la volatilidad entre etapas, lo que complementa los resultados obtenidos mediante la prueba de Friedman. Asimismo, esta prueba también analiza el Dif. NYICDX en una gráfica de caja y bigotes, evidenciando las semejanzas en las varianzas entre etapas, tal como se detalla en la tabla 8.</p>
+<h3>References</h3>
+<p>Ahumada, V. M. C. (2013). La crisis hipotecaria subprime y sus efectos sobre México. Análisis Económico, 28(67), 123-151.</p>
+<p>Albán, G. P. G., Argüello, A. E. V., &amp; Molina, N. E. C. (2020). Metodologías de investigación educativa (descriptivas, experimentales, participativas y de investigación-acción). Recimundo, 4(3), 163-173.</p>
+<p>Arslanalp, S., &amp; Simpson-Bell, C. (2021, mayo 5). US dollar share of global foreign exchange reserves drops to 25-year low. IMF Blog. https://www. imf.org/en/Blogs/Articles/2021/05/05/blog-us-dollar-share-of-global-fo- reign-exchange-reserves-drops-to-25-year-low</p>
+<p>Barría, C. (2021, enero 28). La caída del dólar recién está comenzando: El impacto de la pandemia en la moneda más fuerte del mundo (y cómo afec- ta a América Latina). BBC News Mundo. https://www.bbc.com/mundo/ noticias-55835740</p>
+<p>Barría, C. (2022, julio 28). EE. UU. entra en recesión técnica: Por qué es peligroso y cómo puede afectar a América Latina. BBC News Mundo. https://www.bbc.com/mundo/noticias-62341719</p>
+<p>Ben-David, D., &amp; Papell, D. H. (1995). The great wars, the great crash, and steady state growth: Some new evidence about an old stylized fact. Journal of Monetary Economics, 36(3), 453-475.</p>
+<p>Black, F., &amp; Scholes, M. (1973). The pricing of options and corporate lia- bilities. Journal of Political Economy, 81(3), 637-654. https://doi.org/10.1086/260062</p>
+<p>Von Böhm-Bawerk, E. (1959). Capital and interest (Original work published 1881). Libertarian Press.</p>
+<p>Bondone, C. (2006). Teoría de la relatividad económica. https://www.eseade. edu.ar/files/Libertas/37_9_Teoria%20de%20la%20relatividad%20econo- mica%20-%20Carlos%20Bondone.pdf</p>
+<p>Bondone, C. (2011). Teoría del interés: En retrospección desde la Teoría del Tiempo Económico.</p>
+<p>Burneo, K. (2024, marzo 25). Los factores externos y el dólar. La República. https://larepublica.pe/opinion/2024/05/06/los-factores-externos-y-el-do- lar-por-kurt-burneo-88330</p>
+<p>Canalis, J. (2017, febrero 16). Ralentización del comercio mundial: El papel del proteccionismo. CaixaBank Research. https://www.caixabankresearch. com/es/ralentizacion-del-comercio-mundial-papel-del-proteccionismo Candia-Campano, C., Aguirre-González, M., Orellana-Valenzuela, V., &amp; Gae- te-Morales, M. (2019). Economía Institucional, 21(41), 187-211.</p>
+<p>Capraro, S., Panico, C., Purificato, F., &amp; Perrotini, I. (2013). Economía política de la crisis de deuda en Europa. Investigación Económica, 72(286), 35-64.</p>
+<p>Cassel, G. (1967). The theory of social economy. Augustus M. Kelley-Publi- shers.</p>
+<p>Echarte-Fernández, M. Á., Martínez-Hernández, M., &amp; Zambrano, O. (2018). , 15(2), 68-82.</p>
+<p>Enlund, M. (2021, marzo 18). Global: The dollar smile and its future. Nordea. https://corporate.nordea.com/article/63638/global-the-dollar-smile-and- its-future</p>
+<p>Escudero, X., Guarner, J., Galindo-Fraga, A., Escudero-Salamanca, M., Alco- cer-Gamba, M. A., &amp; Del Río, C. (2020). La pandemia de coronavirus SARS-CoV-2 (COVID-19): Situación actual e implicaciones para México. Archivos de Cardiología de México, 90, 7-14.</p>
+<p>Eurizon SLJ Capital, A. M. (2022, abril 5). The Dollar Smile | Eurizon SLJ Capital. https://www.eurizonsljcapital.com/dollar-smile/</p>
+<p>Giudice, V. (2010). Teorías de los ciclos económicos. Instituto de Investiga- ciones Económicas. https://bit.ly/34OBIEu</p>
+<p>Gudmundsson, T. (2022, noviembre 13). La desaceleración del crecimiento eco- nómico mundial es cada vez más evidente, como muestran los datos de alta frecuencia. IMF Blog. https://www.imf.org/es/Blogs/Articles/2022/11/13/ slowing-global-economic-growth-is-increasingly-evident-high-frequen- cy-data-show</p>
+<p>Gutiérrez Andrade, O. W. (2011). La crisis de EE. UU. y el futuro del dólar. Revista Perspectivas, 28, 113-136.</p>
+<p>Hausmann, R., Pritchett, L., &amp; Rodrik, D. (2005). Growth accelerations. Journal of Economic Growth, 10(4), 303-329. https://doi.org/10.1007/s10887-005-4712-0</p>
+<p>Hernández-Veleros, Z. S. (2016). Modelos de crecimiento, estacionariedad y rompimientos: Comparación entre las tendencias de crecimiento de las economías de la OCDE y las de los países menos desarrollados. El Tri- mestre Económico, 83(332), 635-678.</p>
+<p>Holik, J. (2022, octubre 22). The US dollar is killing the global economy. Medium. https://jurajholik.medium.com/the-us-dollar-is-killing-the-glo- bal-economy-2ff6025e2202 Banco Central del Ecuador International Monetary Fund (IMF). (2024). International Monetary Fund. https://www.imf.org/en/Home</p>
+<p>Kaplan, P. (2024, enero 3). Deuda nacional de EE. UU. supera los US$34 billones [Video]. CNN en Español. https://cnnespanol.cnn.com/video/ eeuu-deuda-nacional-supera-34-billones-cnn-dinero-tv/</p>
+<p>Krugman, P. (2019). The conscience of a liberal. En T. Ball &amp; R. Dagger (Eds.), Ideals and ideologies (pp. 153-158). Routledge. https://doi.org/10.4324/9780429286827-28</p>
+<p>Lee, D. S., &amp; Liu, H. (2010). An analysis of several factors affecting the US Dollar Index [Manuscrito no publicado]. University of Cambridge. https://www.repository.cam.ac.uk/handle/1810/226762</p>
+<p>Macrobond. (s. f.). Macrobond Financial: Extensive macroeconomic data, financial time series. Recuperado el 14 de abril de 2024, de https://www. macrobond.com/ Markowitz, H. (1952). Portfolio selection. The Journal of Finance, 7(1), 77-91.</p>
+<p>Merton, R. C. (1973). Theory of rational option pricing. The Bell Journal of Economics and Management Science, 4(1), 141-183.</p>
+<p>Minsky, H. P. (1982). The debt-deflation theory of great depressions. Hyman P. Minsky Archive. https://digitalcommons.bard.edu/hm_archive/159</p>
+<p>Mundell, R. A. (1961). A theory of optimum currency areas. The American Economic Review, 51(4), 657-665.</p>
+<p>National Bureau of Economic Research (NBER). (2024). National Bureau of Economic Research. https://www.nber.org/ Taleb, N. N. (2010). The Black Swan: The impact of the highly improbable (2.ª ed.). Random House.</p>
+<p>Nordea. (s. f.). Macro &amp; markets: Central banks strike back. Recuperado el 14 de abril de 2024, de https://corporate.nordea.com/article/79344/macro- markets-central-banks-strike-back</p>
+<p>Pellicer, L. (2023, octubre 5). La OMC prevé un frenazo del comercio global por las subidas de tipos y la desaceleración en China. El País. https://elpais.com/economia/2023-10-05/la-omc-preve-un-frenazo-del-comercio- global-por-las-subidas-de-tipos-y-la-desaceleracion-en-china.html</p>
+<p>Peralta, Á. L., &amp; Fernández, M. J. (2011). Ralentización en el segundo trimes- tre. Cuadernos de Información Económica, (223), 1-13.</p>
+<p>Rapoport, M., &amp; Brenta, N. (2010). La crisis económica mundial: ¿El desenla- ce de cuarenta años de inestabilidad? Problemas del Desarrollo, 41(163), 7-30. Ricardo von Schoettler</p>
+<p>Ruiz-Porras, A., &amp; Anguiano-Pita, J. E. (2021). Los precios del petróleo y la actividad económica en México. Ensayos. Revista de Economía, 40(2), 159-188.</p>
+<p>Shiskin, J. (1974, noviembre 24). The changing business cycle. The New York Times, p. 222.</p>
+<p>Torres, V., Bello, A., Rosales, A., &amp; Solís, J. (2019). La mirada regional frente a la crisis política en Venezuela: 2013-2019. Revista Venezolana de Aná- lisis de Coyuntura, 25(1), 43-73.</p>
+<p>Trading Economics. (2023). Estados Unidos-Tasa de interés interbancaria | 1986-2023 Datos. https://es.tradingeconomics.com/united-states/inter- bank-rate World Bank. (2022). Is a global recession imminent? World Bank. https://www.worldbank.org/en/research/brief/global-recession</p>
+<p>World Bank. (2023). Global economic prospects: Sharp, long-lasting slowdown to hit developing countries hard. World Bank. https://www.worldbank.org/ en/news/press-release/2023/01/10/global-economic-prospects</p>
+<p>Zarnowitz, V. (1992). What is a business cycle? https://scholar.google.com/ scholar_lookup?title=+What+is+a+business+cycle?&amp;author=Zarnowit- z+V.&amp;publication_year=1992</p>
+<p>Figura 1. Cotización del índice NYICDX del 2000 al 2024</p>
+<p>Figura 2: Propuesta de evaluación por etapas del índice NYICDX</p>
+<p>0 :No hay diferencias estadísticamente significativas en el índice NYICDX entre las seis etapas temporales. H 1 : Existen diferencias estadísticamente significativas en el índice NYICDX entre al menos dos de las seis etapas temporales.</p>
+<p>Fuente: Yahoo Finance Elaboración: Autor</p>
+<p>Figura 5. Pendiente de media móvil 12</p>
+<p>Figura 6. Variación porcentual y participación de dólares en COFER</p>
+<p>Introducido en marzo de 1973, el índice ha evolucionado en su denominación, pasando por DXY, USDX y alcanzando su nombre actual.</p>
+<p>Analizando la dinámica del índice del dólar estadounidense: perspectivas del NYICDX</p>
+<p>Cuestiones Económicas • Volumen 34 • Número 2 • Julio-Diciembre</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
