@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Regulating Authenticity in Artificial Times:
+Synthetic interactions, democratic risks, and the limitations of the AI
+Act’s transparency obligations</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Regulating Authenticity in Artificial Times: Synthetic interactions,
+democratic risks, and the limitations of the AI Act’s transparency
+obligations
+</p>
+<p class="meta">
+2026-12-09 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>For 1 of 1 paper we could not tell whether it reports data about
+people or animals, and found no ethics statement.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals: the signs we look for were missing or pointed both ways. If it
+does, it needs an ethics statement, and we found none.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 57 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 57 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 57 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>The AI Act wants to mitigate the democratic risks that arise when people can no longer reliably distinguish synthetic from human-generated and authentic content. This manuscript critically examines the regulatory function the AI Act assigns to the notion of &quot;authenticity&quot; in addressing these risks. An ambiguous and contested notion, authenticity broadly captures the correspondence between what a particular thing or object is and what it claims to be. This paper first examines how (perceptions of) authenticity are constructed (What does authenticity entail? Section 2) and second how these perceptions may inform people&#x27;s (1) assessment of journalistic content, (2) evaluation of political communication, and (3) capacity for self-expression and identity formation (Why does authenticity matter from a democratic perspective? Section 3). We then analyse how the use of Generative AI can affect (both positively and negatively) perceptions of authenticity in these three domains (How does AI affect authenticity? Section 4). In a final step, we use this framework as a critical lens to reappraise the protection Article 50 of the AI Act affords, and its transparency and disclosure obligations (Does Article 50 AI Act effectively protect people against unwarranted authenticitydistortions? Section 5). Our analysis demonstrates why the Article 50 AI Act fails to empower citizens against the democratic risks synthetic media pose. At a foundational level, the AI Act conflates artificiality with inauthenticity and untrustworthiness, thereby undermining its intended ambition of safeguarding the democratic integrity and foundations of the information society. At an operational level, the law&#x27;s disclosure obligations lack sufficient granularity to enable citizens to engage with and critically assess the outputs of generative systems.</p>
+<p>Transparency strategies that relay information about why AI was used and for what purposes, the data underpinning content generation, and the (professional) values of the actor responsible for the content could be more empowering. At the same time, we should remain cautious: policymakers have introduced authenticity as an object of regulation in the context of generative AI legislation.</p>
+<p>For example, the EU&#x27;s AI Act cautions against generative systems&#x27; capacity to produce large amounts of synthetic content that is difficult to distinguish from &quot;humangenerated and authentic content (Recital 133) [7].&quot; In addition, the recitals clarify how the widespread availability of these systems can have &quot;a significant impact on the integrity and trust in the information ecosystem, raising new risks of misinformation and manipulation at scale, fraud, impersonation and consumer deception (Recital 133).&quot; One such source of concern is deep fakes, which are defined as &quot;AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful (Article 3 (60) AI Act).&quot; In response to such threats, providers and deployers of AI systems are now obliged to inform people about the artificial nature of their interactions or content, and to mark the output of such systems as artificially generated or manipulated (Article 50 of the AI Act). The EU legislator thus recognises the societal significance of authenticity and the apparent relationship it shares with other notions, such as trust and integrity.</p>
+<p>There are, however, several reasons to question a regulatory focus on authenticity and the connection it draws between authenticity and artificiality. This enquiry is motivated by three interrelated challenges and research questions. First, authenticity is a messy, contested, often ill-defined concept that can introduce uncertainty. Authenticity may refer to the quality of an item (an article), a situation (a news event), an experience (reading the news), or a person (style and values). This multiplicity adds complexity. It is hard to pin down precisely what renders an item, situation, experience, or person genuine, true, or real, and perhaps even more difficult to make this assessment with certainty. In addition, our evaluation standards might differ depending on the object of our analysis. Despite his known propensity for lying, Donald Trump, for instance, still manages to appear authentic [8]. Paradoxically, then, and at least for some members of his constituency, espousing fake news alone is not enough to make the person fake.</p>
+<p>What then does it mean for something or someone to be authentic, and how do perceptions of authenticity relate to other values that reflect judgements regarding reality, such as trust and integrity?</p>
+<p>Second, in its framing, the AI Act appears to introduce an artificial distinction between human-made and synthetic content, whereby the former can be authentic, whereas the latter cannot. The appeal of generative systems, like chatbots, lies nonetheless in their promise of offering end-users authentic, seamless interactions. Whether used as a search engine or virtual companion, these technologies are built in ways that can be perceived as genuine, real or true.</p>
+<p>Though these experiences might differ from our human interactions, should they be deemed inauthentic outright, or do they, as Ward notes, introduce a &quot;new kind of relationship for our mediated […] times [9]?&quot; How then exactly does artificiality relate to authenticity?</p>
+<p>Finally, there is the question concerning the law&#x27;s capacity to protect the functions authenticity supposedly performs under conditions of increased artificiality. In the AI Act, the (purposeful) distortion or erosion of people&#x27;s ability to assess the authenticity of an object, information, or situation is treated as an epistemic risk that undermines trust. This risk, the AI Act attempts to diminish by mandating that providers and deployers of generative technologies highlight the artificial nature of the content their systems produce (Article 50 of the AI Act).</p>
+<p>As aforementioned, knowing that a piece of content is artificial does not necessarily mean it is inauthentic or should not be trusted. While it could be valuable for people to be able to distinguish inauthentic from authentic content or artificial from inartificial content, the question arises whether the envisaged measures are sufficient to protect and re-establish trust among citizens. How then should the AI Act respond to authenticity-related threats that artificially generated content and interactions pose for citizens?</p>
+<p>To address these research questions, the paper is structured alongside four axes. First, we articulate the various meanings of authenticity (Section 2). Second, we investigate why authenticity matters for people and society. For this paper, we centre on functions ascribed to authenticity in areas that affect people&#x27;s capacity to deliberate and participate in the public sphere: a) journalism, b) democratic and political communication, and c) identity formation (Section 3). Third, we map how AI interferes with the functions that authenticity performs in these three areas (Section 4). In a final step, we take this enriched understanding of authenticity as a lens to reappraise the protection the AI Act affords, and in particular, the transparency requirements of Article 50 (Section 5). Our choice to focus on these settings is motivated by three key reasons. To begin, synthetic content is often highlighted as a threat to democracies.</p>
+<p>The epistemic risks associated with the authenticity crisis, such as disinformation and manipulation, are perhaps most felt in journalism, political communication, and identity formation. In this regard, the AI Act positions disclosure, labelling, and watermarking obligations as crucial toward ensuring people can maintain trust in the integrity of their knowledge and information environments, including the democratic processes and civic discourse taking place therein. Finally, unlike other technical and organisational measures aimed at protecting citizens against democratic threats, Article 50 is one of the AI Act&#x27;s sole public-facing mechanisms that mediates citizens&#x27; own and immediate interactions with AI and their inability to distinguish between the inauthentic and the authentic, the synthetic and the human-made.</p>
+<h3>2 The Meanings of Authenticity: Dimensions of Truth and Verification</h3>
+<p>An ambiguous and contested notion, any interpretation of authenticity invites contrast and paradox. Embracing the concept&#x27;s inherent messiness, we can, however, focus on its broad outlines. Generally speaking, Newman and Smith believe that authenticity can be approached as a quality that captures a) &quot;various dimensions&quot; of b) &quot;truth or verification&quot; [10, p. 610] concerning an object, person, claim, situation, or performance. Thus understood, authenticity is a graded concept that captures someone or something&#x27;s correspondence with the real, true or genuine [10]. At the same time, by highlighting its dimensionality, we anticipate and acknowledge that differences can exist between people in how they assess and evaluate this relationship to the real and genuine [11, p. 609].</p>
+<h3>2.1 Degrees of Truth and Verification in Digital Societies.</h3>
+<p>What do we mean when we say that authenticity denotes relationships of truth or verification [12], [13], [11], [14], [15], [16]? Rather than referring to an objective or scientific truth, authenticity broadly captures the correspondence between what a particular thing or object is and what it claims to be. In the next Section, we identify three perspectives alongside which the conformity between the what-is and what-is-claimed can be evaluated. First, we can emphasise the spatio-temporal link or provenance between two items. Second, we can focus on the values an object or person claims to represent, and their actual representation in communications, actions and behaviours. Finally, we can consider whether an object, person, or situation sufficiently corresponds to the preconceived notions held about it. In all these procedures of authentication, however, we draw on previous interactions and knowledge to assess whether an object, person, statement or experience is what we, or others, claim it to be.</p>
+<h3>2.1.1 Authenticity as Spatio-Temporal Correspondence or Provenance</h3>
+<p>Authenticity may denote the demonstrable, spatio-temporal correspondence between two items [13], [14]. In trying to establish a clear and definite link with an original or the &quot;real thing&quot; in space and time [17], we can distinguish an object or person from its copies, imitations, or more generally, the &quot;fake.&quot;</p>
+<p>The spatio-temporal link of interest can be manifold. For instance, we could authenticate the relationship between an object and a person, as well as between an object and a region. If we discover a painting, we might want to trace its origins to its alleged creator (Is it an authentic Jacob Jordaens?) or assess its connection to a particular artistic style, region, or period (Is it an authentic Flemish painting?). Regarding the authentication process, we can base it on either material or immaterial elements [17]. We can focus on the paint and brushstrokes used or highlight the themes represented. In a similar vein, journalistic fact-checking often revolves around verifying claims and events in terms of their spatio-temporal context.</p>
+<p>In assessing the spatio-temporal correspondence or provenance of an object, statement, or situation, we typically rely on verification standards that are more objective than subjective [18], [16]. In doing so, we often rely on the expertise of others. For instance, to determine whether our discovered painting is an original or a fake, we might hire an art historian to make this judgment based on the painting&#x27;s style, brushstrokes, or other circumstantial evidence. For news items, we might expect journalists to both verify and maintain the spatio-temporal correspondence between a particular newsworthy claim and its source. We want assurance that what was reported actually happened and that it is presented in a trustworthy manner, that is, not tampered with, or framed in a manner that leaves out part of the story. The process of authentication, therefore, is also a process of trust and placing trust in others. As Beerends and Aydin remark, criteria for verification are always negotiated by social agents whose definitions of expertise and authority are value-laden too [15]. We should therefore be cautious about equating authenticity with impartiality or neutrality.</p>
+<h3>2.1.2 Authenticity as Personal Value-Correspondence</h3>
+<p>A second recurring meaning of authenticity reflects the dimensions of authenticity as provenance, but adds a reflective, decisively personal component. More specifically, when describing or evaluating people&#x27;s actions and behaviours, authenticity may capture the ideal of being true to oneself, that is, one&#x27;s values, spirit or character. This understanding of authenticity as an aspirational and personal ideal of value-correspondence emerged during the 17th and 18th centuries when the importance of individuality became more pronounced [18], [15]. This authenticity dimension has become the subject of extensive philosophical debate. Personalitycentric accounts of authenticity can be roughly divided into essentialist or constructivist perspectives ( [15, p. 1674] in reference to [19]). Whereas the former claims one&#x27;s personality is found within the inner self, disconnected from (the morality of) society, the latter argues that persons can only construct their own personality in relation to and in response to the cultures and society in which they find themselves. Regardless, under both accounts, being authentic typically entails a process of reflexivity and discovery. A person should first locate and define the values they deem valuable. Secondly, being true to one&#x27;s personality means going through life in accordance with those found or defined values.</p>
+<p>Authenticity as value correspondence personalises and envelops authenticity as spatiotemporal correspondence: whereas an object is authentic when its existence can be reliably traced back to its historical roots, a person&#x27;s being authentic mandates that their actions or behaviours can be traced back to a series of self-identified values. In this particular instance, the authentication process introduces uncertainty and subjectivity. Suppose we want to attribute a particular claim in time and space to a specific person. We may have access to voice clips or diary entries to help substantiate this relationship. Where claims regarding people&#x27;s inner beliefs are concerned, however, there is always an element that remains hidden for the onlooker [20]. If we want to know whether a politician acts in accordance with their true selves, we are likely to draw from intangible cues, such as their spontaneity and immediacy, in their communication. Alternatively, we might discover their inauthenticity at an inopportune moment. For instance, we can expose a politician as dishonest or hypocritical, that is, not true to their proclaimed values, when their actual policies do not correspond with their electionperiod rhetoric. Though efforts have been made to measure personal authenticity cues [21], [22], [23], it typically entails perceived, rather than actual or substantiated authenticity. Put differently, when it comes to value alignment, we are constantly confronted with an unknown.</p>
+<h3>2.1.3 Authenticity as Verisimilitude or Approximation</h3>
+<p>Authenticity claims can also be used less stringently. Rather than mandating a strict relationship of correspondence, authenticity as verisimilitude or approximation occurs, as Newman notes, when an object, person, performance or situation sufficiently &quot;conforms to [people&#x27;s] existing beliefs about [that] particular category or type [14, p. 10], [13], [11].&quot; In 2018, China&#x27;s state news agency Xinhua made headlines when it introduced an AI-driven news anchor to its reporting team [24], [25]. The news anchor&#x27;s image, voice, facial features, and expressions were modelled after Zhang Zhao, a real-life anchor working at Xinhua [26]. By learning from the live-broadcasting videos made by the physical Zhao, the latter&#x27;s virtual double could be trained to exhibit more natural, lifelike behaviours. While these news anchors might be artificial, their purpose is to feel authentic. In this case, the avatar can do so by building on people&#x27;s prior expectations of the real Zhang Zhao and by placing the anchor in an environment that corresponds to the physical studio that viewers were accustomed to.</p>
+<p>Given the central role perceptions play, the notion of authenticity might also be applied to the expression or evocation of emotions. In this context, authenticity becomes an attribute of a communicative act [16]. Does the way information is communicated represent a situation or experience in a manner that its recipients accept as being genuine or true to their experiences [27]? For example, when we examine a war photograph, we can question whether the picture effectively conveys its pain and suffering. Though we can question the photographer&#x27;s inner feelings in taking the picture, in this particular instance, we are more likely to be concerned with the picture&#x27;s ability to convey the trauma underlying it. Suppose we know that during the war in question, a genocide occurred, but the picture itself is framed to glorify warfare; we would feel a disconnect. In our perception, the image would comprise an inauthentic portrayal of the war. In this sense, authenticity captures the ability of an item, experience or person to approximate, rather than fully correspond with, reality.</p>
+<h3>2.2 Challenges in Capturing Authenticity: Authenticity as a Subjective, Dimensional and Relational Notion</h3>
+<p>Authenticity&#x27;s multi-dimensionality stems primarily from the differences in perception that emerge between the object or person that is, or claims to be, authentic, and its observers.</p>
+<p>Drawing from British philosopher J.L. Austin, Dutton therefore refers to &quot;authentic&quot;, including &quot;its near-relations, &#x27;real&#x27;, &#x27;genuine&#x27; and &#x27;true&#x27;&quot; as &quot;a term whose meaning is uncertain until we know what dimension of its referent is being talked about [11, p. 610], [12, p. 1].&quot; For example, a deep fake can be described as both authentic and inauthentic. A deep fake is authentic in its ability to replicate a person&#x27;s image and their speech patterns realistically, but inauthentic insofar as those behaviours are not uttered by the person depicted. In other words, we can examine one thing or person and evaluate its ability to represent the truth or reality from multiple angles. Depending on the angle we take when viewing that thing or person, we may reach different conclusions about its authenticity. In this context, it is also worth noting that authenticity need not always be a desirable or aspirational quality. For example, we might not want journalists to be their authentic selves if we also want them to present information objectively [28]. Sometimes we want a dry description of an event or claim, rather than a value judgment or personal take.</p>
+<p>Authenticity is therefore also relational. The quality of something actually being genuine might differ from people&#x27;s perceptions or expectations of that something being genuine. For one, we may never have absolute certainty whether an object or person is genuinely authentic. For people, this is most evident. As Jones remarks, &quot;one&#x27;s inner values and commitments are hidden from others, which creates a barrier to determining with certainty whether someone is acting in an authentic manner [20].&quot; Second, people may construct an authentic image for their audience, rendering authenticity a performative act [21, p. 638]. Such performances could be described as inauthentic when the actions do not align with one&#x27;s selfdiscovered values, yet are still presented as in accordance with them. Though inauthentic, insincere, and difficult to maintain, it may still succeed in earning others&#x27; trust. Paradoxically, inauthenticity can also become an idealised approach or an act of resistance (Beerends &amp; Aydin, 2021), as seen in drag performances or cosmetic surgery. The fabricated, which intuitively appears in opposition to the real, and therefore authenticity, might actually constitute the most genuine, authentic expression of one&#x27;s person [29]. In a similar vein, the online world and AI may enable people to discover and explore, construct or represent aspects of their identity that are otherwise hidden in the offline world [30]. In this context, expressing oneself through generated avatars could become a new form of online expression. Consequently, discarding these artificial performances as inauthentic risks, as Sawhney remarks, prioritising and essentializing certain forms of identity formation over others [31].</p>
+<p>An object or person might be categorised as authentic or inauthentic depending on the meaning or dimension under consideration, and hence, can be both at the same time. Moreover, even if we agree on which dimension of authenticity is at play, deciding on someone&#x27;s or something&#x27;s authenticity involves negotiation. This process Beerends and Aydin refer to as &quot;authentication:&quot; &quot;the process of language, socialisation, and cognition through which objects, persons, and places are negotiated as authentic-and &quot;de-authentication&quot;; the process of language, socialisation, and cognition through which objects, persons, and places are negotiated as inauthentic [15, p. 1673].&quot; These authentication procedures can also take formal or institutional forms. For example, laws governing electronic identification and signatures, like the EU eIDAS Regulation, may designate trusted service providers who can issue qualified certificates that help define and standardise when, and under what conditions, an electronic signature demonstrates spatio-temporal correspondence between a transferred message and its source [1], [32].</p>
+<h3>3 The Signalling Function of Authenticity</h3>
+<p>Authenticity denotes a relationship of correspondence between what a particular thing or person is and what it claims to be. People&#x27;s identification of this relationship as authentic is a mediated, negotiated, and often subjective process. In deciding whether the law should govern authentication procedures, we should first ask ourselves why exactly this type of correspondence matters to people.</p>
+<p>First, we can value authenticity for authenticity&#x27;s sake. Authenticity might be an aspirational ideal or a quality that we value in an object or person. Under this view, we want people to be true to themselves because we believe each person should have the right to be the author of their own life. Though we might disagree with a particular person&#x27;s values or beliefs, we still appreciate their consistently and coherently living in accordance with those standards.</p>
+<p>Second, (the perception of) being authentic often has a signalling function. We use the term &quot;signalling function&quot; to denote the fact that people draw on authenticity perceptions to make judgments about other values they deem important, such as truth, sincerity, honesty, and autonomy [23].</p>
+<p>In this Section, we further contextualise this signalling function by exploring how (perceptions of) authenticity mediates people&#x27;s ability to deliberate and participate on matters regarding the public interest: a) journalism, b) political discourse and c) identity formation.</p>
+<p>First, we examine the role of authenticity in journalists&#x27; efforts to provide citizens with the news and information necessary for their knowledge and opinion formation. The latter also includes their public watchdog function of exposing (political) forms of injustice. Second, we examine how authenticity-cues influence political discourse and, in turn, the policies and decisions that shape democratic societies. Finally, we investigate how people&#x27;s freedom to explore their authentic selves, that is, their identity formation, supports democratic participation. More specifically, when people are encouraged to be and express their true selves, they can interact with others in the public sphere with more confidence and respect. Through this thematic analysis of authenticity as a democratic ideal, we interrogate the normative underpinnings of making authenticity an object of regulation.</p>
+<h3>3.1 Authenticity, Trust and Journalism</h3>
+<p>Within the media and journalism industry, the notion of authenticity typically refers to efforts to verify and ensure the spatiotemporal correspondence or provenance of reported claims.</p>
+<p>Drawing from Jacobs, in this context, authenticity primarily concerns the degree to which a piece of information can be traced back to its original location or source (source authenticity) and that it has not been modified during the various stages of information transmission (message authenticity) [1], to ensure the integrity and quality of information [33]. To put it simply, there is an impetus to fact-check. In this context, authenticity is closely linked to trust.</p>
+<p>On the one hand, news organisations are entrusted by citizens to authenticate news events and claims. On the other hand, news organisations can and should also be held to account. In this context, when the audience discovers a news organisation has not performed its authentication duties as it should, it will no longer be trusted. Hence, consistency in establishing spatiotemporal authenticity within the news production life cycle builds and maintains trust.</p>
+<p>The demand for authenticity thus reflects the profession&#x27;s commitment to values such as sincerity, truthfulness, and accuracy [34], whereby verification is considered a critical element for building trust and portraying the truth [35]. In doing so, spatio-temporal verification efforts contribute to the accurate portrayal of the world&#x27;s events [36].</p>
+<p>If trust-building depends on accurate portrayals of reality, it might not rest solely on objectively verifiable evaluation criteria. Rather, authenticity might also be established through prior expectations and emotive cues [37]. In this context, not only authenticity as spatiotemporal correspondence, but (perceptions of) authenticity as value-correspondence or approximation might inform judgments regarding the accuracy and trustworthiness of journalism too. Consider the case of photojournalism. In our assessment of an image, we can interrogate a picture&#x27;s factuality. For example, does the location mentioned in the byline correspond to the location in the picture? Likewise, we can question whether the information within the frame factually captures real-life events. In one famous war image, we see Mussolini sitting on his horse, sword in hand, ready to conquer [38]. That picture, however, tells only one part of the story. In the original photograph, you can see how a groom holds Mussolini&#x27;s horse steady. In its propagandised form, the equine groom was airbrushed out, adding to the myth of the solitary leader. Due to this manipulation, the image might have been less factual in an objective sense. However, it preserved his mythos, or better yet, how Mussolini wanted others to perceive him, more authentically.</p>
+<p>Even without scrutinising the use of manipulation techniques, we can question whether an image sufficiently approximates people&#x27;s understanding of reality. In this regard, Butler, in response to Sontag, remarks how the frame itself &quot;is not just a visual image awaiting its interpretation; it is itself interpreting, actively, even forcibly [39], [40], [41].&quot; Journalists, whether in images or in wording, choose how information is presented, including what information will be rendered invisible. Their agency extends not only to the hard facts of the matter but also to the context surrounding an event. From this perspective, trust or distrust in journalism may also depend on the degree to which a news item aligns with people&#x27;s prior attitudes and knowledge concerning an event [11]. Though accuracy and objectivity are rightfully viewed as key tenets of journalism [35], these discussions also illustrate how choices in wording and framing are value-laden or dependent. Consequently, the journalistic profession co-mediates people&#x27;s perception of others&#x27; authenticity [22].</p>
+<p>The idea that person-centric authenticity should be pursued within journalism, a notion which Merril described as &quot;existential journalism&quot; [42], is more controversial. According to Holt, the existential or authentic journalist &quot;resist[s] external pressures and [chooses] to follow a path that can be defended by [their individual] inner conscience [28]&quot;, rather than industrialised codes of conduct. According to Holt, having a reporter&#x27;s values reflected in the reporting could counter the &quot;sensationalist, shallow and idle&quot; discourse that social media platforms have fostered. Conversely, when focusing on individualistic, personality-driven forms of reporting, the goal of fact-finding might become less important [28], [43], [44]. Put differently, in emphasising one&#x27;s own positionality, personal and value-driven journalism introduces subjectivity. Still, the rising popularity of online influencers may be illustrative of the appeal that authenticity has in attracting and convincing audiences of a particular message [45], [46], [47]. In a similar fashion, when people communicate from their lived and individual experience, which could be described as a &quot;turn toward expressivity and authenticity,&quot; their testimonies can offer a convincing and trusted form of knowing and truth [16, p. 126].</p>
+<p>It is worth noting that authenticity and truth remain distinct concepts. Suppose a journalist discovers a voice recording of someone confessing to a crime. The journalist might authenticate the identity of the person captured on tape and verify that the captured statement has not been altered. Despite their efforts, that journalist might not succeed in verifying whether those statements are actually factual. That said, verifying spatial, temporal, or value correspondence helps substantiate, support, or render specific claims more credible as truthful [1], [16].</p>
+<h3>3.2 Authenticity in Democratic Discourse</h3>
+<p>In the previous Section, we demonstrated how (perceptions of) authenticity affect people&#x27;s relationship to information and the reporting of information. In this Section, we further unpack how these dynamics may affect people&#x27;s political discourse and engagement.</p>
+<p>First, efforts to verify the authenticity of something or someone, whether performed by individuals themselves or by a trusted party, such as the journalism industry, shape people&#x27;s trust in their knowledge environments and, consequently, in the processes that underlie their knowledge formation. Authentication efforts instil trust in the what and the how of knowledge and opinion formation (See also [48]). The assumption is as follows: when people trust that the veracity of a particular news item has been adequately authenticated (the what), they are more likely to let it inform their opinion (the how). In doing so, establishing authenticity mediates people&#x27;s capacity to reflect on and publicly discuss their beliefs with confidence [48]. On a foundational level, perceptions of authenticity contribute to the functioning of our democratic system, which, on the one hand, maintains that citizens are informed and knowledgeable, and, on the other hand, seeks to promote their active participation in its deliberative and representative procedures.</p>
+<p>Research also shows that, though not exclusively, the perception of authenticity positively contributes to one&#x27;s acceptance and support in politics [22]. For example, next to authenticity, honesty, and attractiveness [20], integrity and competence [23] have been identified as valued or desired traits in politicians. Although authenticity shares strong similarities with honesty, integrity, and sincerity, these values do not collapse neatly into one another [20]. According to Jones, sincerity also refers to a correspondence between a person&#x27;s actions and their state of mind. However, he remarks that, &quot;whereas sincerity entails the accurate representation of one&#x27;s beliefs generally, authenticity more narrowly emphasizes the accurate representation of one&#x27;s beliefs regarding those values and commitments defining one&#x27;s identity [20, p. 491].&quot; As far as similarities with integrity are concerned, Jones believes the latter &quot;implies a firm commitment to the right principles, whereas authenticity implies a firm commitment to one&#x27;s principles, whether right or wrong.&quot; What all these values share however, is their commitment to consistency in actions and, consequently, their opposition to hypocrisy [20]. As for honesty, research shows that politicians can still be perceived as authentic and garner support even after being caught in a lie [8]. The latter might occur when neither honesty nor the fact that was lied about is part of that politician&#x27;s accepted persona [8], [21]. Such paradoxical situations might be explained by the fact that various forces and competing narratives shape perceptions of authenticity. As Luebke argues, authenticity is &quot;created and negotiated in complex communication processes among politicians, the media and the audience [21].&quot; More specifically, authenticity is constructed through performance (politicians want to present themselves as authentic to their audience), mediation (journalists and other media actors have the power to frame politicians as (in)authentic), and perception (people form impressions that shape their judgment of a politician&#x27;s authenticity). Of course, following this mediated perspective, authentic behaviour is also more likely to be experienced as showcasing honesty, sincerity and integrity. Having a good understanding of these dynamics renders perceptions of authenticity malleable, allowing people to strategically fabricate or amplify an authentic persona to generate trust from their peers or audience. We can strive to act in an ordinary, downto-earth manner as well as in an intimate, spontaneous way to craft an authentic persona. Most importantly, however, the mediated perspective adds to authenticity&#x27;s dimensionality and clarifies why it remains a value that is as difficult to map and measure.</p>
+<p>Although politics may be an arena of personalities and perceptions, Guignon remarks how the candid or &quot;honest self-expression&quot; of one&#x27;s desires and goals may facilitate democratic deliberation and participation [49]. When people consistently express their internal motivations, others can identify them as either part of their in-group or out-group within the public sphere.</p>
+<p>Of course, this applies even more to politicians or public figures tasked to represent citizens.</p>
+<p>Within representative democracies, constituents entrust others with the responsibility to govern.</p>
+<p>Before this transfer of trust takes place, Jones believes, constituents want to know their representative&#x27;s core commitments [20]. Even though people know that politicians might have (hidden) agendas and that perceived authenticity might never be an accurate predictor of what someone will defend or pursue behind closed doors or outside the public eye, the capacity to surmise people&#x27;s core beliefs offers citizens an opportunity &quot;to learn to the greatest extent possible what will be present in those decisions [20].&quot; Thus understood, being truly authentic, which implies honesty and consistency in living according to a series of identified values, can be considered a democratic virtue.</p>
+<p>A clear distinction should therefore be made between the strategic creation of an authentic persona to gain trust and the democratic virtue of authenticity, which ensures openness about one&#x27;s beliefs to instil confidence in democratic institutions. Whereas the latter could be considered proper personal authenticity, the former could, in the worst case, be considered a reproduction of authentic behaviours (authenticity as verisimilitude) to deceive or manipulate an audience. In an idealised scenario, then, authenticity may be a democratic aspiration, provided that people&#x27;s inner values are consistently reflected in their actions and behaviours, and that this correspondence is also identified and perceived as authentic by onlookers.</p>
+<h3>3.3 Authenticity as Identity and Self-Expression</h3>
+<p>Understood as a process of self-discovery, authenticity signifies autonomy as selfdetermination [50], [51], [52]. As Sax and others observe: &quot;it is one thing to have &#x27;managerial control&#x27; over the way the values, desires, and goals you happen to have inform your decisions, actions, and lifestyle, but it is quite another thing for those values, desires, and goals to be truly your own [51].&quot; In this context, authenticity might signal that a person is an autonomous person who takes ownership as the core author of their lives.</p>
+<p>At the same time, for this discovery process, people must interact and engage with others in trusted or authenticated settings. Indeed, deceptive and manipulative tactics prompt people to make choices that are not truly their own, thereby obstructing them from becoming an authentic self [51]. Of course, a more fundamental question underlying this assumption concerns our actual ability to be truly authentic, as people&#x27;s behaviours are continuously affected and mediated by a great range of socio-technical and cultural factors. In this context, Dotson believes &quot;reality is meaningfully authentic due to the fact that it is not immediately pliable to one&#x27;s whims and desires but encourages one&#x27;s development in learning to cope with it [53].&quot;</p>
+<p>As a value that expresses self-discovery and self-expression, the possibility for authenticity benefits people&#x27;s well-being [54]. People depend upon authentic others and interactions to grow and learn. We can only participate fully within society if we are given the ability to be authentic selves, that is, join the public debate free from stereotypes and stigma.</p>
+<p>As such, our understanding and respect for authentic others are crucial to a tolerant and pluralistic society in which people can pursue the values they deem important. Put otherwise, authenticity reflects the freedom of self-determination under conditions of being listened to and heard.</p>
+<h3>3.4 Intermediary Conclusion</h3>
+<p>From this analysis, a two-fold function of authenticity appears. First, when people establish -or believe they have established -some degree of correspondence between what something or someone claims to be and what something or someone is, they use this knowledge to inform their judgments on a wide variety of topics, including the objective factuality or accuracy of information as well as the sincerity, integrity and honesty of those who communicate said information. As such, perceptions of authenticity also shape people&#x27;s trust in their knowledge environments. Second, people&#x27;s ability to pursue their authentic selves is an important component of self-expression and identity formation. Authenticity thus holds a crucial role for citizens. By allowing people to be their true selves in trusted settings, they can confidently and autonomously participate in and interact with others in a public sphere, thereby engaging in democratic discourse. Although these dynamics play out in messy ways, they are interconnected. Authentication efforts in journalism and media facilitate people&#x27;s decisionmaking about which information they take on board during processes of identity formation. In a similar manner, perceptions of (in)authenticity within political and democratic discourse may inform people about whether the values they hold dearly will hold prominence in decisionmaking. When people discover that the current leadership is not aligned with their values, they know this may ultimately affect their capacity to express themselves authentically. We can now understand better why people ought to be protected against unjustified distortions of authenticity. Knowing that authenticity matters, we must next determine how AI undermines these dynamics in undesirable ways.</p>
+<h3>4 Authenticity and Generative AI</h3>
+<p>There is reason to treasure the ideals that authenticity represents and the signalling function it holds vis-à-vis other values, such as trust, sincerity, honesty, and autonomy. As the AI Act seeks to regulate the impact generative technologies have on these values, this Section aims to examine how developments in Generative AI (Gen AI) can influence, both positively and negatively, the mediating role authenticity plays within the aforementioned domains.</p>
+<h3>4.1 Generative AI and Journalism</h3>
+<p>The widespread availability of generative technologies facilitates malicious actors&#x27; attempts to deceive and manipulate. This replicability concerns both spatio-temporal and person-centric authenticity. Generative AI has an uncanny ability to recreate trusted objects and environments, distorting people&#x27;s capacity to correctly parse and trace the origins of a particular piece of information: it can present misinformation, including seemingly scientific-looking fake sources, as trusted information. At the same time, generative technologies can be agentic, leading people to believe they are conversing with an authentic (real) person who has reflected on their values and acts in accordance with them.</p>
+<p>The emergence of generative AI has made it more difficult to assess the spatio-temporal correspondence between two items. In 2023, a voice recording with Joe Biden&#x27;s tone and speech patterns urged American constituents not to cast their ballots during the primaries, which could have easily led recipients to believe it was the actual president speaking [55], [56]. The communication might have been artificial, fraudulent, and illusory, but it was certainly convincing enough to feel true, honest, and familiar. Even if the artificial voice was trained on Joe Biden&#x27;s soundbites, there was no factual, spatiotemporal, or value-based link between the message and Joe Biden. Of course, we might trace the origins of the message back to President Biden and draw connections in time and space between them. However, somewhere during the collection, processing, and communication of information, the direct line between the real person and the artificial message was (purposefully) distorted. Digital forgeries, such as deepfakes, will never exhibit full spatio-temporal or person-centric correspondence [57], but they will have sufficient similarities in content, style, or personality with the original to raise questions about the difference in the first place. Unsurprisingly, then, due to the increasing capabilities of generative systems, our capacity to demonstrate the opposite, that is, to prove this link is not present, might become harder. In this regard, the distinction between the authentic and the inauthentic, and perhaps more importantly, what that distinction actually means for people, becomes more challenging to make.</p>
+<p>For the media and journalism industry, fact-checking against AI-generated mis-and disinformation, especially in critical reporting areas such as elections, public health, and warfare, has become a pressing issue. In its ability to realistically portray trusted environments, generative AI can make people and experts more vulnerable to mistakes in authenticity assessments. Questions about verifying information in a synthetic era have become more prescient [58], and practitioners have called for emergent, robust authenticity infrastructures [59]. Such an infrastructure should not only be concerned with the direct falsification of information as reliable. It should also address the decrease in credibility experienced by media actors caused by the influx of fake information [59]. However, as GenAI is still a nascent technology, the search for the most effective authentication methods is ongoing. Still, if we want to trace the manipulation or unwarranted alteration of information through space and time, the skills and technologies needed to do so must be able to ascertain when AI was used, how it was used, and whether changes made through AI, if any, were legitimate, yes or no.</p>
+<p>At the same time, there is no reason why AI-generated knowledge could not satisfy or approximate specific standards or dimensions of spatio-temporal or person-centric authenticity.</p>
+<p>Consider automated news reporting. It seems plausible that an AI system could emerge that reliably scours the web in real time to automatically generate and translate newly discovered news items into an article. Through a host of measures, ranging from the aforementioned watermarks to labels, source-and message-authenticity of gathered &quot;evidence&quot; could be verified. Even a deep-fake of a contemporary or historical figure might produce claims that are authentic in some sense. Moreover, the news sector has invested in and begun experimenting with generative AI [60], [61]. The introduction of generative AI in the newsroom or other areas critical for people&#x27;s knowledge formation does not automatically lead to distrust. According to 2024 research from the Reuters Institute, there is little evidence to suggest that generative AI, even in the lead-up to elections, had a significant impact on people&#x27;s trust in the news [62, p. 24]. Moreover, although citizens indicated they were more favourable toward human-generated news, they did not outright exclude the potential of AI-generated news. While human oversight is considered critical, participants showed greater comfort with AI-generated news for soft news topics, such as sports, than for hard news topics, such as politics and international affairs [63].</p>
+<p>Of course, that does not mean that more fundamental issues regarding the desirability of AI in the newsroom should not be addressed. Given AI&#x27;s limitations and its propensity to be biased, we can surely question its introduction into journalism. However, arguments against AI in this space might be challenged if they are built around the notion of authenticity.</p>
+<h3>4.2 Generative AI and Political Discourse</h3>
+<p>If generative AI technologies make authentication more difficult, they can undoubtedly erode people&#x27;s trust in their knowledge environments. People might think twice before having a particular claim or statement inform their opinions.</p>
+<p>According to Coeckelberg [48], the risks these technologies pose are more foundational: the unbridled production of synthetic content risks eroding the scaffolding upon which wellfunctioning democracies rest.</p>
+<p>This decline is initiated through a series of interconnected psychological and social processes. Central to his claim is the assumption that, due to people&#x27;s increased exposure to realistic-looking yet fake synthetic content, their trust in their ability to confidently parse and form information, including opinions, degrades, and, in turn, affects their confidence in participating in democratic processes of deliberation and participation. More specifically, &quot;when fake news is ubiquitous, I can no longer believe others but I also can no longer believe my own eyes, and perhaps I feel a kind &#x27;epistemic shame&#x27; when confronted with technologies that can fake anything and that outperform human capacities for deception and deception detection [48].&quot; People&#x27;s epistemic agency depends on their ability to understand how information is created and where it originates. Such insights help establish trust in their informational or knowledge environment. If people can no longer distinguish between fact and fiction, they lose an anchor. A similar process might occur when people can no longer distinguish between artificial and human-made content. It makes it more difficult for them to verify the truthfulness of information and, in turn, their own opinions. The process Coeckelberg describes is one in which people gradually lose trust and confidence in their socio-epistemic environment. In a subsequent step, they then lose trust in their own ability to develop a wellinformed opinion or belief. Finally, people lose trust in their ability to engage confidently in democratic procedures such as deliberation and participation. Moreover, as Coeckelberg warns, when people&#x27;s capacity for epistemic agency is thwarted, this has social and political repercussions, as citizens lose trust in the truthfulness of the information they have access to and their own epistemic capacities. Indirectly, authenticity distortions affect people&#x27;s deliberation and participation in democratic processes. Framed thusly, the core of the problem is not whether AI can be authentic, yes or no. Instead, we want to safeguard people&#x27;s ability to distinguish uses of AI that can legitimately contribute to their knowledge formation, and those that do not.</p>
+<p>Depending on one&#x27;s perspective, generated AI content can be authentic and factual.</p>
+<p>However, because generative AI systems are (purposefully) built to realistically replicate the authentic and factual, they also have the capacity to represent the fake as authentic and factual.</p>
+<p>Even more so, some generative systems&#x27; training processes are specifically built upon this logic.</p>
+<p>Adversarial networks learn by competing between a generator and a discriminator. When the latter is consecutively deceived by the former successfully, it confirms the generator&#x27;s plausibility [64]. The distinction between the fake and the factual is therefore not the sole problem. Perhaps more worrisome are the processes and mechanisms that blur this distinction.</p>
+<p>On a more immediate level, policymakers, including the EU legislator, have been concerned about the impact of generative AI on electoral processes [65]. According to Simon and Altay, these concerns manifest in six ways [66]. Whereas the first three target more immediate risks that AI might pose, the final three highlight dynamics that could be more longlasting and profound. First, AI may facilitate the mass production of (mis)information in elections. Second, AI can be used to enhance the quality of content and form used to spread misinformation. Three, profiling techniques might enable targeted and personalised deception and misinformation on a large scale. Fourth, integrating generative AI into people&#x27;s living environments may alter their overall consumption patterns, including during election periods.</p>
+<p>Five, the influx of synthetic content creates doubt among citizens about what is real. Finally, people may start to form more profound and more persuasive relationships with AI or other agentic systems. While these concerns reflect the dynamics Coeckelberg warns about and hint at a potential shift in people&#x27;s overall sociality and identity formation (see below), Simon and Altay nonetheless believe that the current ills associated with these technologies and the influence on elections might be overestimated. Their upending of democracies, at least in the short run, is unlikely. For instance, while AI might indeed offer enhanced ways to increase the quality of generated misinformation, producers of fake content still resort to &quot;low-or even notech, low-effort approaches [66, p. 26].&quot; According to their research, &quot;high-quality false information is not even needed [as] political actors can simply twist or frame facts in a way that supports their narratives -a technique adopted with frequency, including by (political) elites [66, p. 26].&quot; In fact, they claim that high-quality content can become so polished as to feel inauthentic [66]. Still, in recent elections, such as the 2025 Dutch and New York elections, researchers demonstrated that the emotive power of generative AI has been leveraged to amplify political messaging [67], [68], [69], [70]. Even if the actual use of the technology remains limited, politicians might still use genAI as a scapegoat. Suppose a new pandemic hits society, and a politician is caught at a forbidden mass gathering. In today&#x27;s society, they could dishonestly claim that the footage was a deepfake. It should therefore not be ruled out that AI&#x27;s impact on electoral processes could increase over time.</p>
+<p>At the same time, research also shows how these generative technologies can be used to activate others in the face of political censorship. Under authoritarian regimes, images of victims of war and genocide might be more easily shadowbanned. As an act of resistance, then, generative AI has been relied on to realistically evoke experiences of suffering without triggering suspicion [71]. In Venezuela, journalists have turned to digital avatars to report their news stories [72]. More specifically, avatars have allowed journalists to conceal their identities to avoid persecution under Maduro&#x27;s dictatorship. Under these conditions, generative AI facilitates, rather than hinders, journalists in performing their political watchdog function. Put differently, it renders the politically invisible, visible. Moreover, in helping people structure their knowledge and argumentation, generative AI can improve people&#x27;s actual and perceived ability to participate in political discourse and, hence, increase their legitimacy to participate [73]. Though these examples show how technology can be leveraged to lessen social and economic power imbalances in people&#x27;s access to political institutions, they do not address the root of the problem. Rather than having a radical, transformative, dismantling, or disruptive effect, in which technology is used to accommodate and drive change, in these scenarios, generative technologies are used to adapt to the status quo. Otherwise put, they enable people to participate in political discourse as it is structured today. Nevertheless, these discussions and use cases illustrate how AI-powered tools can expand people&#x27;s ability to communicate, coordinate, and mobilise themselves [74]. Consequently, there is a danger of regulatory overreach, where, under the guise of democratic safety, legitimate forms of freedom of expression are silenced.</p>
+<h3>4.3 Generative AI and Identity Formation</h3>
+<p>Given the intricate and social dynamics that mediate person-centric authenticity claims, the influence of (generative) artificial intelligence on people&#x27;s identity formation can be manifold.</p>
+<p>In digital scholarship, concerns about technology&#x27;s impact on the creation of authentic selves have long been explored. For example, how can we discover values intrinsically important to us in an environment that is increasingly steered by choice architectures that are out of our control, and not focused on the maximisation of our individual freedoms, but rather the profit of those who deploy them [15], [53]?</p>
+<p>Due to the rise of a generative systems environment, these choice architectures are increasingly populated by content and interactions, making it increasingly difficult to assess their authenticity in both spatial and temporal senses, as well as in personal terms. If people&#x27;s authentic selves are indeed mediated through their environment, changes in these environments will exert pressure on how people discover themselves, including the values central to their identity. In this context, generative AI&#x27;s capacity to realistically replicate trusted environments for deceptive or manipulative purposes is antithetical to authenticity. For example, minors and young adults may increasingly rely on LLMs as their ever-present virtual friends during critical times of self-discovery and development, without much insight into the underlying values that shape these moments. Similarly, people might be unaware that their virtual companions can not only influence their voter behaviour through misinformation but also, more subtly, alter their view of the world through the latent normative values, such as neoliberalism, that underpin their functioning [75]. More profoundly, Dotson warns that the perceived &quot;realness&quot; of virtual encounters might lead people to overlook the value of what remains uniquely human, and therefore not replicable by machines, in our social interactions and human relationships [53].</p>
+<p>In the long run, this loss of sociality could negatively impact people&#x27;s ability to interact with and discover themselves through one another.</p>
+<p>Although AI can negatively impact people&#x27;s ability to discover themselves, it may also offer new ways for individuals to extend and express their authentic selves. As the internet enabled a new space of (anonymous) conversation and role-play, people were freer to explore certain identities they might not have been able to in an offline environment. In this context, people might become autonomous and authentic individuals by using AI in seemingly inauthentic ways. Likewise, people have experimented with creating digital doubles; deepfake personas that could function as their representative in their absence. Trained on a person&#x27;s data and image, they are positioned as &quot;authentic&quot; virtual others. Although we can question the desirability of these practices, if their real counterparts endorse them as sufficiently representing their values and desires, should we label them as inauthentic or distrust them outright? Mind you, this does not mean that we believe that virtual entities can become sentient. Even in these instances, these avatars are programmed. They did not gain the power to self-discover or self-reflect on which values they deem most important.</p>
+<h3>4.4 Intermediary Conclusion</h3>
+<p>This Section explored how generative systems may interfere with the signalling functions (perceptions of) authenticity perform within digital societies. Negatively speaking, the emergence of synthetic content could indeed undermine trust-building efforts within people&#x27;s knowledge environments. Likewise, people&#x27;s increased exposure to synthetic content and interactions could hinder their capacity for self-discovery and self-reflection. Positively speaking, generative AI might expand, enhance, or introduce renewed ways of exploring oneself, including ways to (collectively) exercise political resistance or amplify political messaging.</p>
+<h3>5 Authenticity and the AI Act</h3>
+<p>The AI Act is the linchpin within the EU&#x27;s approach to regulating AI. Recognising both the socio-economic benefits and harms that this family of technologies might introduce, the AI Act was positioned as the key regulatory instrument to ensure that the development and functioning of these applications were brought in line with Union values, rights, and principles. 4 Throughout the various stages of negotiation, the AI Act maintained its identity as a risk-based instrument.</p>
+<p>Regulatory obligations differ depending on the risks to rights posed by the development and deployment of AI systems, including generative systems. First, the law introduces a series of prohibited practices: applications that pose such a high risk to society and people&#x27;s fundamental rights that they should be banned outright. Second, the AI Act&#x27;s Annexe III highlights a series of use cases, contexts, or areas where the risk of harm is deemed most significant, such as the use of AI in employment or welfare allocation. 5 Following the emergence of generative AI, and ChatGPT in particular, the EU legislator did see the need to create an additional, sui generis risk category for general-purpose models. Recognising that some -though not all -risks perpetuated by generative systems stem from their underlying model, that is, the underlying pattern recognition program that informs the system&#x27;s functioning, additional obligations were introduced to the final AI Act that target providers of general-purpose models specifically.</p>
+<p>Systems that directly interact with people, such as chatbots and generative systems, have always been outliers within the AI Act&#x27;s multi-tiered approach. Already during the proposal and negotiation phase -long before generative systems like ChatGPT entered the public eye -the legislator intended to impose, regardless of sector or context, transparency obligations on systems that, due to their use, posed specific risks of manipulation and deception. 6 This imperative ultimately led to Article 50 AI Act.</p>
+<p>In this paper, we focus our analysis on Article 50 AI Act, given its pivotal role in shaping people&#x27;s awareness of AI interactions. Of course, the prohibitions (Article 5 AI Act) and the technical and organisational safeguards imposed on high-risk systems and models (e.g., Chapters III and V of the AI Act) may also protect people against the harms of generative AI.</p>
+<p>Unlike those provisions, however, Article 50 AI Act directly mediates people&#x27;s relationships and behaviour vis-à-vis synthetic content. Consequently, Article 50 AI Act is most closely related to the starting point of our central enquiry: does the AI Act empower people to distinguish between the artificial and the human-made as to safeguard their trust within the information society? That said, our investigation addresses the prohibited and high-risk 4 Explanatory Memorandum to the AI Act. 5 For instance, the use of AI for employment and recruitment purposes is considered high-risk due to several social factors. For one, people&#x27;s ability to seek and find employment acts as a bottleneck that significantly affects their overall social and economic freedoms (See also Creel &amp; Hellman, 2021, Recital 56 of the AI Act). Second, the employment sector is one domain of life in which certain social groups have faced historical patterns of discrimination that automation threatens to reinforce. Consequently, the Regulation focuses primarily on specific use-cases and contexts. 6 Explanatory Memorandum to the AI Act, § 5.2.4.</p>
+<p>practices, as well as the respective regulatory guidelines, insofar as they may help enrich our understanding of Article 50. In the following Sections, we scrutinise Article 50 AI Act from the perspective of the function authenticity performs in the domains of journalism, political discourse and identity formation. More specifically, we juxtapose Article 50 AI Act against the democratic risks and opportunities that generative technologies pose to the (signalling) functions of authenticity.</p>
+<p>In so doing, we test the AI Act&#x27;s effectiveness in realising its declared ambitions to safeguard the integrity of the information society. This effectiveness is challenged on three fronts. First, we address the foundations, that is, the underlying problem Article 50 claims to resolve (Section 5.1). Second, we examine the AI Act&#x27;s conceptual clarity in defining that problem (Section 5.2). Finally, we address the rulesets and measures it introduces (Section 5.3.). After critically assessing Article 50&#x27;s foundations and operationalisation, we conclude with a reflection on its relationship with the AI Act&#x27;s provisions on prohibited and high-risk systems.</p>
+<h3>5.1 Foundations: Synthetic Content as a threat to the Information Society&#x27;s Integrity</h3>
+<p>According to the EU legislator, the wide availability and ease of use of systems that produce large quantities of artificial content that is &quot;increasingly hard for humans to distinguish from human-generated or authentic content&quot; threatens to undermine the &quot;integrity and trust in the information ecosystem (Recital 133 AI Act).&quot; The AI Act&#x27;s core strategy to limit such threats can be summarised as follows: people should be informed about their interactions with AI, and provenance mechanisms that trace the artificial nature of AI and AI-generated content must be integrated.</p>
+<p>In the previous Sections, we have argued that authentication efforts, whether performed by individuals themselves or through trusted institutions, can enhance people&#x27;s confidence in knowledge environments. When people perceive a news item as authentic, they are more willing to accept its factuality and accuracy. A similar thing happens when we view others as authentic: we are more likely to believe that person is sincere. Of course, while the perception of authenticity might signal trust, it does not follow that those interactions are trustworthy.</p>
+<p>Being authentic does not mean speaking the truth or doing the (morally) right thing. Likewise, authenticity can be &quot;gamed&quot; in both the analogue and the virtual to instil trust. Only when truthfully and consistently pursued can perceptions of authenticity be relied on, not as an indicator of truth or fact, but of spatio-temporal or value-correspondence. Such indicators, though in themselves insufficient, can nonetheless help people to substantiate facts or truthful behaviour. In so doing, perceptions of authenticity serve as a partial basis for informing our future actions and behaviours, including when we parse news facts (journalism), interpret political statements (political discourse), or try to express ourselves.</p>
+<p>Crucially, however, Generative AI can be leveraged to distort people&#x27;s perceptions of authenticity. This technology has an uncanny ability to authentically replicate people&#x27;s trusted environments. Artificiality can be used to (purposefully) manipulate, deceive, or otherwise harm others by falsely leading them to believe there is congruence between what is and what is claimed. At the same time, content generated by popular AI applications, such as OpenAI&#x27;s Sora, has flooded people&#x27;s social media feeds with realistic-looking content that may not always be marked as AI [76]. Not knowing what is real and what is not, people lose trust in their capacity to parse information correctly. These developments exert pressure on the integrity of the information society and on people&#x27;s ability to participate as authentic, democratic citizens therein. Insofar as the law targets the use of generative technologies that render people more vulnerable by authentically replicating trusted environments, it has identified a legitimate concern. At the same time, our analysis above indicates that, beyond fraud and slop, generative systems can be used to strengthen and support journalistic claims, help oppressed social groups mobilise politically, and support people in their sincere and honest self-expression. In these examples, Generative AI is relied upon to maintain, establish or express dimensions of authenticity. Of course, for some, the mere reliance on AI will be sufficient to render these efforts inauthentic and deceptive by-default, regardless of the other personal, collective, or societal interests at play. Alas, such is the nature of a subjective and mediated value like authenticity.</p>
+<p>Importantly, the relationship among authenticity, artificiality, and trust is more complex than it appears at first glance. If the AI Act seeks to preserve the integrity of the information society, the critical distinction might not be between the artificial and the human-made.</p>
+<p>Similarly, authenticity might be too fuzzy a notion to serve as a reliable, fixed legal concept.</p>
+<p>Instead, citizens might benefit more if they could distinguish between legitimate and illegitimate, trustworthy and untrustworthy, and sincere and dishonest forms of artificiality.</p>
+<p>What those categories entail should be the subject of further public and legal debate. However, at this point, we can already evaluate Article 50 AI Act, including the information it provides, on its ability to address the complexity of synthetic content with sufficient nuance and its capacity to empower and instil trust in citizens as they navigate digital environments. Such efforts could help maintain the integrity of the information ecosystem. In this context, disclosure obligations, such as labels and watermarks, support people in authenticating relationships of spatio-temporal or value correspondence when they engage with AI.</p>
+<h3>5.2 Language: Artificiality, Authenticity, and Trust</h3>
+<p>Given the complex relationship between authenticity, trust, and artificiality, the law should approach their interaction with nuance. Unfortunately, the AI Act conflates artificiality with inauthenticity and untrustworthiness, thereby undermining its own efforts toward preserving the integrity of the information society. While artificiality and authenticity are not mutually exclusive notions, the law&#x27;s phrasing does not draw this distinction sharply: synthetic content, Recital 133 claims, becomes increasingly hard to distinguish from human-generated, authentic content. As authenticity is left undefined, so is its relationship with artificiality. This lack of clarity is problematic for two reasons. First, it risks reinforcing the misconception that artificial content is always inauthentic and therefore always less trustworthy. Second, as authenticity is a conceptually contested and socially mediated notion, much like truth and trust, its presence can be misused to silence content in virtual settings.</p>
+<p>Consider the emergence of deepfakes, which Article 50 AI Act wants to address. The law defines a deep fake as an &quot;AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful (Article 3 (60) AI Act).&quot; How should we interpret the presence of authenticity in this definition? Consider again the use of generative avatars by Venezuelan journalists to escape prosecution. Are these deep fakes that would falsely appear to a person to be authentic or truthful? They are inauthentic in the sense that they have no complete, but only partial, correspondence with reality. People could mistakenly think these avatars are real people. At the same time, these avatars produce factual output that aligns with values associated with the journalistic watchdog function. Admittedly, the AI Act does not prohibit the use of deepfakes. It simply requires their disclosure, and mandating it could still be a good approach. Still, the confluence of introducing authenticity as a critical notion while leaving it undefined, and a framing that risks treating artificiality as antithetical to authenticity and truthfulness, renders the definition of deep fake blurry. Even more worrisome, it opens the door to framing legitimate and trustworthy expressions of journalistic, political, and individual communicative acts through audiovisual generative technologies as suspicious. While we definitely should not underestimate the risks these technologies pose, if we want to build trust in synthetic societies, where we anticipate that people will consume more information produced entirely or in part by AI, the law should be cautious not to add to narratives of distrust.</p>
+<p>Now, one could argue that, under the AI Act, the concept of authenticity, though left undefined, has a specific meaning distinct from the nuanced, multi-layered use of authenticity we have described here. Perhaps &#x27;authentic&#x27; was meant to be synonymous with human-made, in which the human nature of the content is valued in itself. This inherent value would then motivate why users should be informed about the origins of their interactions. If this were the law&#x27;s intent, our issues are threefold. First, though humanness should be valued, we should not underestimate the interactive relationship between technologies and human beings; a relationship that is, moreover, not as easily untangled. Second, if authenticity is shorthand for human-generated, why introduce this complexity at all? Why could the AI Act not simply settle on human-generated, rather than authentic? Moreover, Recital 133 refers to human-generated and authentic content, not human-generated or authentic content. Third, if the goal of the AI Act is to warn users that a piece of content is AI-generated rather than human-made, why treat artistic content and publicly relevant information under editorial control differently? Perhaps then, the notion of authenticity should never have been introduced. Unfortunately, it was, and under its current use, it lacks clarity as much as it flattens the notion&#x27;s potential depth.</p>
+<h3>5.3 Operationalisation: Evaluating Article 50&#x27;s Disclosure and Provenance Mechanisms</h3>
+<p>Despite the AI Act&#x27;s lack of conceptual clarity, its disclosure and provenance obligations can still serve a valuable purpose. First, informing people about whom they communicate or interact with is a token of respect [77]. Our prior research supports this view: we found that not telling people they are interacting with AI is itself viewed as a form of manipulation. Second, while the distinction between human-made and synthetic content is not sacrosanct -as both can contain falsehoods -telling people the origin of their interactions still offers them scaffolding.</p>
+<p>Disclosure thus responds to the desire for people to know where they get their information from.</p>
+<p>This knowledge is necessary in helping people gain trust in their opinion formation. More specifically, it is a first step in people&#x27;s attempts to authenticate the origins and values behind their interactions, including whether they can trust the information source to use AI in a way that can be a reasonable basis for future actions. In the following sub-sections, we evaluate whether the disclosure and provenance mechanisms Article 50 AI Act imposes are sufficiently granular to enable citizens to navigate today&#x27;s information society with confidence, that is, to assess which synthetic content and interactions to trust reliably.</p>
+<h3>5.3.1 Chatbots and Disclosures</h3>
+<p>The first category of (generative) systems targeted by Article 50 AI Act are systems intended to interact directly with people, such as virtual companions or chatbots. For these systems, Art.</p>
+<p>50 § 1 AI Act mandates providers to ensure they are &quot;developed and designed in such a way that the natural persons concerned are informed that they are interacting with an AI-system.&quot; 7The provider is the natural or legal person that developed a generative system or model, has that system or model developed and put on the market, or puts a third-party system onto the market under its own trademark. 8 These actors must ensure that disclosure of artificiality is possible within interactive systems by design. This obligation does not apply where the artificial nature of the interaction is &quot;obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.&quot; 9 Unfortunately, the AI Act does not specify how those conditions must be understood [77]. Beyond this lack of definitional clarity, this disclosure obligation is questionable for three mutually reinforcing reasons.</p>
+<p>First, by setting the threshold for a reasonably well-informed person, the law lowers the general level of protection in digital environments. Even though other legal categories, such as the average or vulnerable consumer, are not immune to critique, it is remarkable that a measure intended to protect the whole of society against manipulative or deceptive uses of AI no longer applies once the well-informed are no longer fooled. Yet, in an environment where not everyone is as digitally literate and artificial interactions are intended to appear real, one might expect the law to introduce a threshold that makes exceptions less easily attainable. Second, if the problem allegedly lies in people&#x27;s inability to distinguish artificial from non-artificial content, why allow for such a broad exemption? Third, transparency regarding the artificial nature of an interaction, including the content produced by such systems, hardly suffices to protect people from illegitimate uses of generative AI, such as manipulation, deception, and misinformation: both human-and AI-generated content can be fake or truthful. In this context, a label does not signal truth or congruence with inner values: it concerns the content rather than the entity that creates it. Moreover, research demonstrates that even after people are informed about the technological workings of their virtual companion, they are quick to re-anthropomorphise their experiences [78] and develop a trust relationship. Yet, this tendency to anthropomorphise, too, renders people vulnerable to deception and manipulation [79]. Simply informing people that they interact with a chatbot will do nothing to address this risk. In the worst case, it will create the false impression that the legislator has effectively addressed a pressing societal problem.</p>
+<p>What the current disclosure obligation ultimately offers in terms of protection against manipulation is simply the following: people would feel manipulated if they were not told they were interacting with AI [77]. 10 Though valuable, to truly address concerns about deception and manipulation, or enable citizens to assess synthetic interactions properly, additional information would be needed. In previous empirical research regarding AI-generated news content, citizens highlighted source disclosure as a potential transparency strategy. Citizens&#x27; expressed need for information that can help them assess the trustworthiness of content and interactions reflects their desire to know more about the processes underlying synthetic engagement [80], [81, p. 9]. In a similar vein, citizens could be offered process-level information as to why AI was chosen as a medium for direct interaction, the data underlying those interactions, and the (professional) values of the entity responsible for synthetic interactions. Unfortunately, Article 50 AI Act does not mandate any such insights, nor does it offer citizens a right to accountability or a human explanation that can provide further context.</p>
+<p>Likewise, transparency and documentation obligations that could enable watchdog actors, such as journalists, academic institutions, or civil society organisations, to scrutinise synthetic content providers are conspicuously absent. In sum, the law offers little to authenticate the veracity of and values behind interactions and content; an observation that, unfortunately, applies to all disclosure obligations Article 50 foresees.</p>
+<h3>5.3.2 Watermarking and Labelling</h3>
+<p>A second strategy concerns the implementation of authentication mechanisms by design.</p>
+<p>Providers of (general-purpose) AI systems that can generate synthetic audio, image, video or text content must ensure that &quot;the outputs of the AI system are marked in a machine-readable 10 It bears mentioning that the obligation to disclose under Article 50 (1) AI Act rests upon the providers of the AI systems, rather than the provider of the underlying model, or its deployer. The latter is the entity that uses the &quot;AI system under its authority, except where the AI system is used in the course of a personal non-professional activity.&quot; According to Article 3(4) AI Act, the deployer entity that uses the &quot;AI system under its authority, except where the AI system is used in the course of a personal non-professional activity.&quot; A provider can also be a deployer. For example, OpenAI is both the provider and deployer of the ChatGPT system. Though one can question how responsibilities will be allocated in case the deployer is able to circumvent the provider&#x27;s efforts to ensure disclosure.</p>
+<p>format and detectable as artificially generated or manipulated.&quot; 11 Recital 133 lists several examples of techniques that could fit this description: &quot;watermarks, metadata identifications, cryptographic methods for proving provenance and authenticity of content, logging methods, fingerprints or other techniques.&quot; Moreover, these techniques should be &quot;effective, interoperable, robust and reliable (Article 50, § 2 AI Act).&quot; These measures should ensure the authenticity of content and interactions across space and time. They, too, are subject to imprecision.</p>
+<p>For one, it is unclear who the intended audience of these transparency measures is: should the output be marked as artificial for the general audience, or is it sufficient for the deployer or an external watchdog authority to be able to trace the output as artificial?</p>
+<p>Second, the provision itself only mentions that the output must be labelled as artificial. If the goal was to foster transparency, one might expect these authentication efforts also to provide clarity about the process of manipulation. For example, who or what the (initial) source of the unmanipulated content was, what interventions were made to that content, and when those interventions were made [1]. Research should investigate which provenance mechanisms could enable people to assess more effectively the purposes for which AI is used and, from this information, determine whether changes made by AI were legitimate (yes or no). Of course, when we demand farreaching spatio-temporal provenance as the default for generative systems, this might come at the cost of anonymity. This trade-off between transparency and anonymity in virtual environments is not unimportant, given that generative AI has been used as a tool of resistance in journalism and political discourse. However, it is currently unclear whether those trade-offs were ever considered during the law&#x27;s design. Hence, when set squarely against the ambition to protect people from misinformation, Article 50, §2 might falter. Though some level of provenance is expected, the AI Act does stipulate that this obligation &quot;shall not apply to the extent the AI systems perform an assistive function for standard editing or do not substantially alter the input data provided by the deployer or the semantics thereof (Article 50 (2) AI Act).&quot;</p>
+<h3>5.3.3 Generative Content: Deep fakes and text</h3>
+<p>Article 50(4) of the AI Act contains obligations for the deployers of generative AI systems.</p>
+<p>More specifically, deployers who produce or manipulate images, audio, or video content that constitutes a deepfake should disclose its artificial nature. Importantly, this obligation applies only to audiovisual media, not to text, and only when those media are deepfakes. Given the AI Act&#x27;s conceptual lack of clarity, it remains unclear exactly when an audio-visual interaction would falsely appear authentic or truthful (See also Section 5.2). In addition, we can once again question this provision&#x27;s disclosure strategy on similar grounds to those set out above (Section 5.3.1). If the core problem is people&#x27;s general inability to distinguish between artificial and nonartificial content, why focus on deepfakes only and not impose a general transparency obligation for all AI-manipulated content? Similarly, this provision&#x27;s core contribution is to protect people against the deception of not knowing the true nature of what they interact with.</p>
+<p>It does not provide people with any subsequent protection regarding the trustworthiness of their interactions. 12Article 50 (4), § 2 AI Act also mandates disclosure where AI is used to produce text published to inform the public on matters of the public interest. To ensure the freedom of the press, this obligation does not apply where &quot;the AI-generated content has undergone a process of human review or editorial control and where a natural or legal person holds editorial responsibility for the publication of the content.&quot; Put differently, the law institutionalises news outlets as the trusted party to ensure that AI-driven news maintains its integrity and to define, under what conditions (if ever), transparency would be necessary. While this exemption is meant to safeguard the freedom of the press, given the AI Act&#x27;s overall ambition to increase trust in the integrity of the information society, the envisaged approach can be questioned.</p>
+<p>Admittedly, the media-and journalism industry face a Catch-22. On the one hand, prior research indicates that people would prefer to know their news was created (in part) by AI [82].</p>
+<p>Even more so, citizens favoured contextual strategies, in which different forms of disclosure are expected depending on how AI was used (e.g., proofreading versus generation) and the topic at hand (e.g., entertainment versus political news) [83]. On the other hand, studies also indicate that labelling content as AI-generated reduces trust. In an era where trust in journalism is low overall, and AI can legitimately contribute to high-quality journalistic content, being transparent about the use of AI might cause more harm than it does good, a paradox Schilke and Reimann denote as the transparency dilemma [84], [85]. From this perspective, placing trust in journalism and its ability to self-govern might enable better navigation of these intricacies. Still, much depends on what the AI Act considers human review or editorial control.</p>
+<p>Editorial oversight does not entail the verification of a news item&#x27;s authenticity, neither from a spatio-temporal nor a value-driven sense. For instance, when AI is used to translate the claims made by an anonymous source, does it maintain the integrity of the message? Moreover, how does the underlying model reflect journalistic values, like impartiality? For instance, suppose an LLM is used to parse information from interviewees. Did it give sufficient space to minority views [86]? Currently, there are few safeguards in the law to ensure that human oversight and editorial control introduce authentication.</p>
+<h3>5.4 Prohibited and High-Risk Content: Lessons for Article 50 AI Act?</h3>
+<p>By mandating disclosures, Article 50 AI Act directly targets citizens&#x27; inability to distinguish synthetic from human-made content. It does so, however, under the mistaken assumption that transparency alone is sufficient for people to assess the trustworthiness of their interactions.</p>
+<p>Moreover, by focusing on the labelling and traceability of artificial content for individuals, the AI Act, including Article 50 AI Act, might fail to address the cumulative democratic effects that generative AI may have, or how public communication might change as the use of generative AI to communicate becomes more widespread. That said, the AI Act&#x27;s provisions on prohibited and high-risk systems also impose technical and organisational safeguards intended to protect people against the epistemic and democratic risks associated with generative AI. For instance, recently, the Dutch Data Protection Authority warned that chatbots that give electoral or political advice could constitute a high-risk purpose under Annex III (8)b AI Act [87]. In the latter scenario, providers might be expected to implement data quality assurances to ensure generated electoral claims are authenticatable and sufficiently representative of the political landscape. In a similar vein, when responding to the question whether so-called &quot;hallucinations&quot; could be qualified as deceptive, the Commission&#x27;s guidelines on prohibited AI practices clarify that the incidental presentation of false or misleading information may be tolerated insofar as providers of generative systems inform their users about the system&#x27;s limitations, &quot;[integrate] appropriate safeguards […] to minimise such [risks]&quot; and &quot;[the] system is not intended for, nor deployed in, sensitive contexts [including elections] where serious, harmful consequences are likely to occur [88].&quot; 13Our goal here is not to analyse the material conditions under which systems are classified as prohibited or high-risk. Importantly, these additions clarify that at least in certain contexts where the authentication of information is important, like the administration of democratic processes and elections, extra caution is warranted. Even more so, the Commission&#x27;s guidelines on prohibited practices could be interpreted as implying that generative systems could be reclassified as prohibited when certain risks, such as the incidental misinformation inherent to their functioning, are not sufficiently addressed by state-of-the-art measures. Those measures may include both procedural measures, such as increased transparency, and design strategies, such as tracing techniques. As the guidelines stipulate that providers should communicate their systems&#x27; limitations, they encourage levels of transparency higher than those foreseen under Article 50 AI. Indeed, the latter does not mandate risk disclosures even when doing so could improve citizens&#x27; authentication efforts. It remains to be seen whether providers and deployers of generative systems, out of fear of reclassification, would adopt more far-reaching transparency efforts. At the same time, if context is indeed decisive in assessing the level of protection providers and deployers should offer to avoid the deception and manipulation of citizens, one can only wonder why the AI Act did not, by default, identify the use of generative AI for journalistic or political communication purposes as highrisk.</p>
+<h3>6 Conclusion</h3>
+<p>The AI Act sought to address the democratic risks arising from people&#x27;s growing inability to distinguish inauthentic from human-made content. Taking the law&#x27;s ambition as our point of departure, our study had a dual ambition. We wanted to investigate the apparent relationship between artificiality and authenticity: What functions does authenticity perform within a synthetic society, and democratic discourse in particular, and when do generative technologies unjustifiably interfere with these functions? In addition, we wanted to explore the law&#x27;s effectiveness in mitigating the epistemic and democratic risks when such an interference occurs.</p>
+<p>In a first step, we articulated the core meanings of authenticity. In our study, authenticity emerged as a complex, multi-layered ideal. Generally speaking, the concept denotes a degree of truth and verification, that is, a relationship of correspondence between what something or someone is and what it claims to be. This relationship, however, may be approached from various angles. First, we can emphasise the spatio-temporal link or provenance between two items. Second, we can focus on the values an object or person claims to represent, and their actual representation in communications, actions and behaviours. Finally, we can use the term less stringently and consider whether an object, person, or situation sufficiently corresponds to the preconceived notions people hold about it. Critically, as people approach items, experiences, claims, persons, or situations from various perspectives, their assessments of authenticity will inevitably differ. A deep fake is an excellent case in point. Deep fakes are authentic in their ability to realistically replicate a person&#x27;s image and speech patterns, but inauthentic insofar as those behaviours are performed by a virtual double whose relationship to physical reality is only partial. This relationality indicates a first difficulty in making authenticity an object of regulation: to avoid confusion when applying the notion to content or interactions, we must approach the concept with sufficient nuance, either by defining its specific meaning in the law or by capturing its multiple layers of complexity.</p>
+<p>To understand why legislators may be concerned with people&#x27;s authentic interactions in synthetic democracies, we investigated the functions authenticity may serve in areas of life particularly relevant to democratic and public discourse: journalism, political communication, and individual self-expression. Perceptions of authenticity often signal to people other values they deem important, such as sincerity, truthfulness, and accuracy. Perceptions of authenticity thus inform people&#x27;s judgments about the objective factuality or accuracy of the information they consume (journalism) as well as the sincerity, integrity, and honesty of those they communicate with (politics). In doing so, perceptions of authenticity shape people&#x27;s trust in their knowledge environments. This trust allows people to pursue their own authentic selves and to interact with others in the public sphere with confidence and in a well-informed manner (identity formation). As to how AI might interfere with these functions, the relationship between artificiality and authenticity is double-edged. On the one hand, generative technologies may be used to authentically replicate trusted environments with the purpose or effect of hindering people&#x27;s capacity for self-discovery and self-reflection. On the other hand, generative AI may be used to expand, enhance, or introduce novel ways of self-expression. Above all, however, artificiality and authenticity are not mutually exclusive notions.</p>
+<p>Article 50 AI Act ultimately aspires to limit the negative impact generative systems may exert &quot;on the integrity and trust in information ecosystem[s] (Recital 133)&quot;. To realise the latter ambition, the law should approach synthetic content with clarity and nuance and empower citizens in digital knowledge environments. Unfortunately, Article 50 fails on both accounts.</p>
+<p>At a foundational level, the law conflates artificiality with inauthenticity, which risks fostering distrust of AI where it is unwarranted. At an operational level, Article 50&#x27;s disclosure obligations lack sufficient granularity for citizens to engage critically with artificial systems. In particularly sensitive contexts, such as the use of AI in journalism and political communication, information could be provided about why AI was used and to what ends, which data were used in the content production process, and the (professional) values of the entity that produced the content. Put differently, information that enables citizens to authenticate their interactions, both in a spatio-temporal and value-laden sense. That said, additional research is still needed. For one, citizens and political movements might rely on the anonymity that AI affords to express themselves or spread political messages. In these cases, far-reaching disclosure obligations would equally be counterproductive. Likewise, additional guidelines on when and under what conditions generative systems could be prohibited from producing content that cannot be trusted, such as incidental misinformation, would be welcome too. What remains clear throughout is that we should be cautious about introducing authenticity as a label that protects people against illegitimate artificial content online. Insofar as we want to aid people in identifying the latter, transparency obligations alone are insufficient.</p>
+<p>Acknowledgements: The authors would like to thank Plixavra Vogiatzoglou for input on prior versions of the manuscript. This paper has greatly benefited from discussions held with colleagues from the AI, Media &amp; Democracy Lab, including Abdallah El Ali, Karthikeya Venkatraj, Hannes Cools, Claes de Vreese, Nicolas Mattis, Teresa Weikmann and Pooja Prajod. We are also grateful for all the input offered by the participants in the 2025 AoIR Flashpoint Symposium, &quot;From Platform Governance to Generative AI: Concepts, Methods, and Data for Studying Tech Governance.&quot; This publication has been supported via the AI, Media &amp; Democracy Lab -Dutch Research Council project number: NWA.1332.20.009 and the Amsterdam Institute for Legal Studies and the Amsterdam Law School Impact Fund for Research</p>
+<p>Author contributions: LN is the paper&#x27;s lead author. He led this paper&#x27;s conceptualisation, methodology, normative framing, legal analysis, and overall argumentation. NH contributed to the paper&#x27;s legal analysis. NH and SM contributed to the paper&#x27;s argumentation and structuring.</p>
+<h3>References</h3>
+<p>B. Jacobs, &#x27;The authenticity crisis&#x27;, Computer Law &amp; Security Review, vol. 53, p. 105962, Jul. 2024, doi: 10.1016/j.clsr.2024.105962.</p>
+<p>T. Dodds, R. Zamith, and S. C. Lewis, &#x27;The AI turn in journalism: Disruption, adaptation, and democratic futures&#x27;, Journalism, p. 14648849251343518, May 2025, doi: 10.1177/14648849251343518.</p>
+<p>M. Pollet and Haeck, Pieter, &#x27;Commission says disinformation efforts failed to sway EU election&#x27;, POLITICO. Accessed: Jan. 22, 2026. [Online]. Available: https://www.politico.eu/article/commission-says-disinformation-efforts-failed-to-sway- eu-election-vera-jourova/</p>
+<p>C. Goujard, &#x27;EU charges Elon Musk&#x27;s X for letting disinfo run wild&#x27;, POLITICO. Accessed: Jan. 22, 2026. [Online]. Available: https://www.politico.eu/article/eu-charges- musks-x-for-letting-disinfo-run-wild/</p>
+<p>J. Rankin, &#x27;EU plans hub to tackle disinformation threat from Russia and others&#x27;, The Guardian, Nov. 07, 2025. Accessed: Jan. 22, 2026. [Online]. Available: https://www.theguardian.com/world/2025/nov/07/eu-plans-centre-for-democratic- resilience-to-fight-online-disinformation</p>
+<p>J. Calvet-Bademunt, &#x27;The AI Election Panic: How Fear-Driven Policies Could Limit Free Expression&#x27;, Tech Policy Press. Accessed: Jan. 22, 2026. [Online]. Available: https://techpolicy.press/the-ai-election-panic-how-feardriven-policies-could-limit-free- expression</p>
+<p>Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance). 2024. Accessed: Feb. 02, 2026. [Online]. Available: http://data.europa.eu/eli/reg/2024/1689/oj</p>
+<p>O. Hahl, M. Kim, and E. W. Zuckerman Sivan, &#x27;The Authentic Appeal of the Lying Demagogue: Proclaiming the Deeper Truth about Political Illegitimacy&#x27;, Am Sociol Rev, vol. 83, no. 1, pp. 1-33, Feb. 2018, doi: 10.1177/0003122417749632.</p>
+<p>M. Ward, &#x27;Can Chatbots Be Authentic?&#x27;, Public Humanities, vol. 1, p. e37, Jan. 2025, doi: 10.1017/pub.2024.29.</p>
+<p>M. B. Beverland and F. J. Farrelly, &#x27;The quest for authenticity in consumption: Consumers&#x27; purposive choice of authentic cues to shape experiences outcomes&#x27;, Journal of Consumer Research, vol. 36, no. 5, pp. 838-856, 2010, doi: 10.1086/615047.</p>
+<p>G. E. Newman and R. K. Smith, &#x27;Kinds of Authenticity&#x27;, Philosophy Compass, vol. 11, no. 10, pp. 609-618, 2016, doi: 10.1111/phc3.12343.</p>
+<p>D. Dutton, &#x27;Authenticity in Art&#x27;, in The Oxford handbook of aesthetics, J. Levinson, Ed., Oxford University Press, 2003, pp. 258-274.</p>
+<p>K. Grayson and R. Martinec, &#x27;Consumer perceptions of iconicity and indexicality and their influence on assessments of authentic market offerings&#x27;, Journal of Consumer Research, vol. 31, no. 2, pp. 296-312, 2004, doi: 10.1086/422109.</p>
+<p>G. E. Newman, &#x27;The Psychology of Authenticity&#x27;, Review of General Psychology, vol. 23, no. 1, pp. 8-18, 2019, doi: 10.1037/gpr0000158.</p>
+<p>S. Beerends and C. Aydin, &#x27;Negotiating Authenticity in Technological Environments&#x27;, Philos. Technol., vol. 34, no. 4, pp. 1665-1685, Dec. 2021, doi: 10.1007/s13347-021-00480-5.</p>
+<p>L. Sorensen and B. Krämer, &#x27;The shift to authenticity: a framework for analysis of political truth claims&#x27;, Communication Theory, vol. 34, no. 3, pp. 118-129, Aug. 2024, doi: 10.1093/ct/qtae013.</p>
+<p>K. Grayson and R. Martinec, &#x27;Consumer Perceptions of Iconicity and Indexicality and Their Influence on Assessments of Authentic Market Offerings&#x27;, J Consum Res, vol. 31, no. 2, pp. 296-312, Sep. 2004, doi: 10.1086/422109.</p>
+<p>S. Varga and C. Guignon, &#x27;Authenticity&#x27;, in The Stanford Encyclopedia of Philosophy, Spring 2020., E. N. Zalta, Ed., Metaphysics Research Lab, Stanford University, 2020. Accessed: Apr. 24, 2023. [Online]. Available: https://plato.stanford.edu/archives/spr2020/entries/authenticity/</p>
+<p>P. Bourdieu, Distinction: A Social Critique of the Judgement of Taste. Harvard University Press, 1984.</p>
+<p>B. Jones, &#x27;Authenticity in Political Discourse&#x27;, Ethical Theory and Moral Practice, vol. 19, no. 2, pp. 489-504, 2016, doi: 10.1007/s10677-015-9649-6.</p>
+<p>S. M. Luebke, &#x27;Political Authenticity: Conceptualization of a Popular Term&#x27;, The International Journal of Press/Politics, vol. 26, no. 3, pp. 635-653, Jul. 2021, doi: 10.1177/1940161220948013.</p>
+<p>S. M. Luebke and D. Steffan, &#x27;Who Values Political Authenticity? The Antecedents and Electoral Consequences of Voters&#x27; Preference for Authentic Politicians&#x27;, Polity, vol. 57, no. 2, pp. 328-349, Apr. 2025, doi: 10.1086/734727.</p>
+<p>V. Valgarðsson, W. Jennings, G. Stoker, L. McKay, D. Devine, and N. Clarke, &#x27;The Good Politician: Competence, Integrity and Authenticity in Seven Democracies&#x27;, Political Studies, vol. 73, no. 2, pp. 631-656, May 2025, doi: 10.1177/00323217241261180.</p>
+<p>C. Baraniuk, &#x27;China&#x27;s Xinhua agency unveils AI news presenter&#x27;, BBC. Accessed: Oct. 16, 2025. [Online]. Available: https://www.bbc.com/news/technology-46136504</p>
+<p>L. Kuo, &#x27;World&#x27;s first AI news anchor unveiled in China&#x27;, The Guardian, Nov. 09, 2018. Accessed: Oct. 16, 2025. [Online]. Available: https://www.theguardian.com/world/2018/nov/09/worlds-first-ai-news-anchor-unveiled- in-china</p>
+<p>Xinhua Agency, &#x27;World&#x27;s first AI news anchor makes &quot;his&quot; China debut&#x27;, Xinhua. Accessed: Oct. 16, 2025. [Online]. Available: http://www.xinhuanet.com/english/2018- 11/08/c_137591813.htm</p>
+<p>T. J. Thomson and K. Greenwood, &#x27;Beyond Framing: Influences of subject- photographer interactions on visual journalism&#x27;, Journalism Practice, vol. 11, no. 5, pp. 625-644, May 2017, doi: 10.1080/17512786.2016.1152908.</p>
+<p>K. Holt, &#x27;Authentic Journalism? A Critical Discussion about Existential Authenticity in Journalism Ethics&#x27;, Journal of Mass Media Ethics, vol. 27, no. 1, pp. 2-14, Jan. 2012, doi: 10.1080/08900523.2012.636244.</p>
+<p>V. D. P. Matthijs, &#x27;Echt gemaakt: camp, barok en de culturele productie van het echte&#x27;, Sociologie, vol. 6, no. 2, Oct. 2010, doi: 10.38139/sociologie.89851.</p>
+<p>L. Russell, &#x27;Digital Dualism And The Glitch Feminism Manifesto -Cyborgology&#x27;, The Society Pages. Accessed: Sep. 17, 2025. [Online]. Available: https://thesocietypages.org/cyborgology/2012/12/10/digital-dualism-and-the-glitch- feminism-manifesto/</p>
+<p>S. Sawhney, &#x27;Feminism and Hybridity: Roundtable 4&#x27;, Surfaces, vol. 7, p. 1064812ar, 1997, doi: 10.7202/1064812ar.</p>
+<p>Regulation (EU) No 910/2014 of the European Parliament and of the Council of 23 July 2014 on electronic identification and trust services for electronic transactions in the internal market and repealing Directive 1999/93/EC, vol. 257.2014. Accessed: Feb. 02, 2026. [Online]. Available: http://data.europa.eu/eli/reg/2014/910/oj</p>
+<p>R. S. Sandhu, &#x27;On Five Definitions of Data Integrity&#x27;, in Proceedings of the IFIP WG11.3 Working Conference on Database Security VII, NLD: North-Holland Publishing Co., Sep. 1993, pp. 257-267.</p>
+<p>C. Porlezza, &#x27;Accuracy in Journalism&#x27;, in Oxford Research Encyclopedia of Communication, Oxford University Press, 2019. doi: 10.1093/acrefore/9780190228613.013.773.</p>
+<p>B. Kovach and T. Rosenstiel, The elements of journalism, revised and updated 4th edition: What newspeople should know and the public should expect. Crown, 2021.</p>
+<p>L. Hermans and C. Gyldensted, &#x27;Elements of constructive journalism: Characteristics, practical application and audience valuation&#x27;, Journalism, vol. 20, no. 4, pp. 535-551, Apr. 2019, doi: 10.1177/1464884918770537.</p>
+<p>C. Beckett and M. Deuze, &#x27;On the Role of Emotion in the Future of Journalism&#x27;, Social Media + Society, vol. 2, no. 3, p. 2056305116662395, Jul. 2016, doi: 10.1177/2056305116662395.</p>
+<p>J. Freedland and G. Schwarz, &#x27;&quot;It never happened -but the picture says it did&quot;: 28 fake images that fooled the world&#x27;, The Guardian, Apr. 12, 2025. Accessed: Feb. 02, 2026. [Online]. Available: https://www.theguardian.com/artanddesign/2025/apr/12/28-fake- images-that-fooled-the-world</p>
+<p>J. Butler, &#x27;Photography, War, Outrage&#x27;, PMLA, vol. 120, no. 3, pp. 822-827, May 2005, doi: 10.1632/003081205X63886.</p>
+<p>S. Sontag, &#x27;Regarding the pain of others&#x27;, Diogène, vol. 201, no. 1, pp. 127-139, 2003.</p>
+<p>S. Sontag, &#x27;On photography&#x27;, in Illuminations, Routledge, 2021, pp. 230-234.</p>
+<p>J. C. Merrill, Existential Journalism. Hastings House, 1977.</p>
+<p>T. W. Adorno, The Jargon of Authenticity. Evanston, Ill.,: Northwestern University Press, 1973.</p>
+<p>C. Taylor, The Ethics of Authenticity. Harvard University Press, 1991.</p>
+<p>M. Riedl, C. Schwemmer, S. Ziewiecki, and L. M. Ross, &#x27;The Rise of Political Influencers-Perspectives on a Trend Towards Meaningful Content&#x27;, Front. Commun., vol. 6, Dec. 2021, doi: 10.3389/fcomm.2021.752656.</p>
+<p>J. Arnesson, &#x27;Influencers as ideological intermediaries: promotional politics and authenticity labour in influencer collaborations&#x27;, Media, Culture &amp; Society, vol. 45, no. 3, pp. 528-544, Apr. 2023, doi: 10.1177/01634437221117505.</p>
+<p>D. Harff and D. Schmuck, &#x27;Is authenticity key? Mobilization by social media influencers versus celebrities and young people&#x27;s political participation&#x27;, Psychology &amp; Marketing, vol. 41, no. 11, pp. 2757-2771, 2024, doi: 10.1002/mar.22082.</p>
+<p>M. Coeckelbergh, &#x27;Democracy, epistemic agency, and AI: political epistemology in times of artificial intelligence&#x27;, AI and Ethics, vol. 3, no. 4, pp. 1341-1350, Nov. 2023, doi: 10.1007/s43681-022-00239-4.</p>
+<p>C. B. Guignon, On being authentic, 1st ed. in Thinking in action. London New York: Routledge, 2004.</p>
+<p>J. Christman, &#x27;Autonomy in Moral and Political Philosophy&#x27;, in The Stanford Encyclopedia of Philosophy, Spring 2018., E. N. Zalta, Ed., Metaphysics Research Lab, Stanford University, 2018. Accessed: Jul. 19, 2018. [Online]. Available: https://plato.stanford.edu/archives/spr2018/entries/autonomy-moral/</p>
+<p>M. Sax, N. Helberger, and N. Bol, &#x27;Health as a Means Towards Profitable Ends: mHealth Apps, User Autonomy, and Unfair Commercial Practices&#x27;, J Consum Policy, vol. 41, no. 2, pp. 103-134, Jun. 2018, doi: 10.1007/s10603-018-9374-3.</p>
+<p>J. Ahlin Marceta, &#x27;A non-ideal authenticity-based conceptualization of personal autonomy&#x27;, Med Health Care and Philos, vol. 22, no. 3, pp. 387-395, Sep. 2019, doi: 10.1007/s11019-018-9879-1.</p>
+<p>T. Dotson, &#x27;Authentic Virtual Others? The Promise of Post-Modern Technologies&#x27;, AI and Society, vol. 29, no. 1, pp. 11-21, 2014, doi: 10.1007/s00146-012-0435-x.</p>
+<p>Z. A. Clements, C. P. Dotson, and S. S. Rostosky, &#x27;&quot;I feel complete … and I can breathe easy&quot;: Transgender and nonbinary people&#x27;s experiences of authenticity&#x27;, Psychology of Sexual Orientation and Gender Diversity, 2025, doi: 10.1037/sgd0000866.</p>
+<p>S. Bond, &#x27;How AI deepfakes polluted elections in 2024&#x27;, NPR, Dec. 21, 2024. Accessed: Sep. 19, 2025. [Online]. Available: https://www.npr.org/2024/12/21/nx-s1- 5220301/deepfakes-memes-artificial-intelligence-elections</p>
+<p>M. Sainato, &#x27;Consultant behind deepfaked Biden robocall fined $6m as new charges filed&#x27;, The Guardian, May 23, 2024. Accessed: Sep. 19, 2025. [Online]. Available: https://www.theguardian.com/us-news/article/2024/may/23/biden-robocall-indicted- primary</p>
+<p>L. Floridi, &#x27;Artificial Intelligence, Deepfakes and a Future of Ectypes&#x27;, in Ethics, Governance, and Policies in Artificial Intelligence, L. Floridi, Ed., in Philosophical Studies Series. , Cham: Springer International Publishing, 2021, pp. 307-312. doi: 10.1007/978-3-030-81907-1_17.</p>
+<p>R. Cazzamatta and A. Sarısakaloğlu, &#x27;AI-Generated Misinformation: A Case Study on Emerging Trends in Fact-Checking Practices Across Brazil, Germany, and the United Kingdom&#x27;, Emerging Media, vol. 3, no. 2, pp. 214-251, Jun. 2025, doi: 10.1177/27523543251344971.</p>
+<p>S. Gregory, &#x27;Deepfakes, misinformation and disinformation and authenticity infrastructure responses: Impacts on frontline witnessing, distant witnessing, and civic journalism&#x27;, Journalism, vol. 23, no. 3, pp. 708-729, Mar. 2022, doi: 10.1177/14648849211060644.</p>
+<p>H. Cools and N. Diakopoulos, &#x27;Uses of Generative AI in the Newsroom: Mapping Journalists&#x27; Perceptions of Perils and Possibilities&#x27;, Journalism Practice, vol. 0, no. 0, pp. 1-19, 2023, doi: 10.1080/17512786.2024.2394558.</p>
+<p>C. Beckett, &#x27;What have we learnt about generative AI and journalism -Polis&#x27;, Polis - LSE&#x27;s Journalism and Society Think Tank. Accessed: Sep. 19, 2025. [Online]. Available: https://blogs.lse.ac.uk/polis/2024/06/12/what-have-we-learnt-about- generative-ai-and-journalism/</p>
+<p>N. Newman, R. Fletcher, C. T. Robertson, A. Ross Arguedas, and R. K. Nielsen, &#x27;Reuters Institute digital news report 2024&#x27;, Reuters Institute for the Study of Journalism, 2024. doi: 10.60625/RISJ-VY6N-4V57.</p>
+<p>R. Fletcher and R. K. Nielsen, &#x27;What does the public in six countries think of generative AI in news?&#x27;, Reuters Institute for the Study of Journalism. Accessed: Sep. 19, 2025. [Online]. Available: https://reutersinstitute.politics.ox.ac.uk/what-does-public-six- countries-think-generative-ai-news</p>
+<p>E. Jones, &#x27;What is a foundation model?&#x27;, Ada Lovelace Institute. Accessed: Jul. 17, 2024. [Online]. Available: https://www.adalovelaceinstitute.org/resource/foundation- models-explainer/</p>
+<p>Communication from the Commission -Commission Guidelines for providers of Very Large Online Platforms and Very Large Online Search Engines on the mitigation of systemic risks for electoral processes pursuant to Article 35(3) of Regulation (EU) 2022/2065.2024. Accessed: Jan. 29, 2026. [Online]. Available: http://data.europa.eu/eli/C/2024/3014/oj</p>
+<p>F. Simon and S. Altay, &#x27;Don&#x27;t Panic (Yet): Assessing the Evidence and Discourse Around Generative AI and Elections&#x27;, Knight First Amendment Institute. Accessed: Sep. 19, 2025. [Online]. Available: http://knightcolumbia.org/content/dont-panic-yet- assessing-the-evidence-and-discourse-around-generative-ai-and-elections</p>
+<p>Haeck, Pieter and E. Hartog, &#x27;The week that AI deepfakes hit Europe&#x27;s elections&#x27;, POLITICO. Accessed: Jan. 22, 2026. [Online]. Available: https://www.politico.eu/article/elections-europe-ai-deepfakes-social-media/</p>
+<p>M. W. Messina Christina Walker, Alena Birrer, Kaylyn Jackson Schiff, Daniel Schiff, JP, &#x27;Scrutinizing the Many Faces of Political Deepfakes | TechPolicy.Press&#x27;, Tech Policy Press. Accessed: Nov. 18, 2025. [Online]. Available: https://techpolicy.press/scrutinizing-the-many-faces-of-political-deepfakes</p>
+<p>S. Kruschinski and F. Votta, &#x27;CampAIgnTracker.de: Detection and Analysis of Visual GenAI in the 2025 German Federal Election&#x27;, Nov. 2025, Accessed: Jan. 22, 2026. [Online]. Available: https://osf.io/czeb6</p>
+<p>F. Votta and S. Kruschinski, &#x27;CampAIgnTracker.nl: Detection and Analysis of Visual GenAI in the 2025 Dutch Parliamentary Election&#x27;, Nov. 2025, Accessed: Jan. 22, 2026. [Online]. Available: https://osf.io/sjc2b</p>
+<p>T. Divon and C. Pentzold, &#x27;Artificially alive: An exploration of AI resurrections and spectral labor modes in a postmortal society&#x27;, New Media &amp; Society, p. 14614448251397518, Dec. 2025, doi: 10.1177/14614448251397518.</p>
+<p>T. Phillips and P. Torres, &#x27;&quot;Being on camera is no longer sensible&quot;: persecuted Venezuelan journalists turn to AI&#x27;, The Guardian, Aug. 27, 2024. Accessed: Oct. 30, 2025. [Online]. Available: https://www.theguardian.com/world/article/2024/aug/27/venezuela-journalists-nicolas- maduro-artificial-intelligence-media-election</p>
+<p>J. Danaher, &#x27;Generative AI and the future of equality norms&#x27;, Cognition, vol. 251, p. 105906, Oct. 2024, doi: 10.1016/j.cognition.2024.105906.</p>
+<p>S. Tanner, &#x27;THE IMPACT OF GENERATIVE AI ON PROTESTS: A NEW PARADIGM IN DIGITAL RESISTANCE&#x27;, Mar. 21, 2024, Social Science Research Network, Rochester, NY: 5235594. doi: 10.2139/ssrn.5235594.</p>
+<p>R. Leingang, &#x27;X&#x27;s AI chatbot spread voter misinformation -and election officials fought back&#x27;, The Guardian, Sep. 12, 2024. Accessed: Oct. 17, 2025. [Online]. Available: https://www.theguardian.com/us-news/2024/sep/12/twitter-ai-bot-grok-election- misinformation</p>
+<p>S. L. Myers and S. A. Thompson, &#x27;A.I. Videos Have Flooded Social Media. No One Was Ready.&#x27;, The New York Times, 2025. Accessed: Jan. 27, 2026. [Online]. Available: https://www.nytimes.com/2025/12/08/technology/ai-slop-sora-social-media.html</p>
+<p>S. Piasecki, S. Morosoli, N. Helberger, and L. Naudts, &#x27;AI-generated journalism: Do the transparency provisions in the AI Act give news readers what they hope for?&#x27;, Internet Policy Review, vol. 13, no. 4, Oct. 2024, Accessed: Oct. 30, 2024. [Online]. Available: https://policyreview.info/articles/analysis/ai-generated-journalism-transparency- provisions</p>
+<p>S. Turkle, &#x27;Authenticity in the age of digital companions&#x27;, 2007.</p>
+<p>P. Dewitte, &#x27;Better alone than in bad company: Addressing the risks of companion chatbots through data protection by design&#x27;, Computer Law &amp; Security Review, vol. 54, p. 106019, Sep. 2024, doi: 10.1016/j.clsr.2024.106019.</p>
+<p>C. Wittenberg, Z. Epstein, A. J. Berinsky, and D. G. Rand, &#x27;Labeling AI-Generated Content: Promises, Perils, and Future Directions&#x27;, An MIT Exploration of Generative AI, Mar. 2024, doi: 10.21428/e4baedd9.0319e3a6.</p>
+<p>S. Morosoli, L. Naudts, H. Cools, K. Venkatraj, N. Helberger, and C. de Vreese, &#x27;Public accountability and regulatory expectations for AI in journalism: qualitative evidence from focus groups with Dutch citizens&#x27;, AI &amp; Soc, Sep. 2025, doi: 10.1007/s00146-025-02591-5.</p>
+<p>S. Morosoli, L. Naudts, H. Cools, K. Venkatraj, N. Helberger, and C. de Vreese, &#x27;Individuals&#x27; need for rights and their sense of accountability connected to AI disclosures. Qualitative evidence from group interviews&#x27;, Apr. 18, 2025, OSF. doi: 10.31235/osf.io/768zc_v1.</p>
+<p>H. Cools, S. Morosoli, L. Naudts, K. Venkatraj, C. de Vreese, and N. Helberger, &#x27;&quot;Transparency is More Than a Just Label&quot;: Audiences&#x27; Information Needs for AI use Disclosures in News&#x27;, Oct. 20, 2025, SocArXiv: cw63p_v1. doi: 10.31235/osf.io/cw63p_v1.</p>
+<p>O. Schilke and M. Reimann, &#x27;The transparency dilemma: How AI disclosure erodes trust&#x27;, Organizational Behavior and Human Decision Processes, vol. 188, p. 104405, May 2025, doi: 10.1016/j.obhdp.2025.104405.</p>
+<p>N. M. Mattis, K. Kieslich, and C. de Vreese, &#x27;Feeling iffy about generative AI: When journalists disclose AI use, trust in news is lower&#x27;, Apr. 24, 2025, OSF Preprints: tmzq4_v1. doi: 10.31219/osf.io/tmzq4_v1.</p>
+<p>S. Lazar and L. Manuali, &#x27;Can LLMs advance democratic values?&#x27;, May 12, 2025, arXiv: arXiv:2410.08418. doi: 10.48550/arXiv.2410.08418.</p>
+<p>&#x27;RAN Special: AI chatbots as voting aid&#x27;, Autoriteit Persoonsgegevens: Department for the Coordination of Algorithmic Oversight (DCA), Oct. 2025. Accessed: Feb. 02, 2026. [Online]. Available: https://www.autoriteitpersoonsgegevens.nl/en/current/ap-warns- chatbots-give-biased-voting-advice</p>
+<p>European Commission, Commission Guidelines on prohibited artificial intelligence practices established by Regulation (EU) 2024/1689 C(2025) 5052 Final. 2025, p. 134. [Online]. Available: https://digital-strategy.ec.europa.eu/en/library/commission- publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act</p>
+<p>Article 50 (1) AI Act</p>
+<p>Article 3 (3) AI Act</p>
+<p>Article 50 (1) AI Act</p>
+<p>Article 50 (2) AI Act. Moreover, the article stipulates that such measures must &quot;be effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art, as may be reflected in relevant technical standards.&quot;</p>
+<p>Interestingly, where deep fakes are used for artistic purposes, disclosure remains necessary, but they can be more subtle so as not to hamper the enjoyment of the work. This exception therefore acknowledges how deepfakes might serve legitimate purposes, but fails to introduce safeguards to help people make that distinction in other, non-artistic areas. In addition, law enforcement authorities need not disclose the use of deepfakes (when authorised by law).</p>
+<p>Communication from the Commission. Commission guidelines on prohibited artificial intelligence practices established by Regulation (EU) 2024/1689 (AI Act), § 73</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
