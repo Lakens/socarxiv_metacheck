@@ -98,6 +98,7 @@
   "jtvea_v1",
   "jwbzu_v1",
   "k4ecz_v1",
+  "k8yz7_v3",
   "kacx8_v1",
   "kd2wm_v1",
   "kj8br_v1",
@@ -5153,6 +5154,197 @@
    "light": "yellow",
    "summary": "-  We found no files to analyse.\n-  We could not list every file of 2 repositories, so the checks did not see all their files: https://zenodo.org/records/24532445?preview=1&token=[key removed] (could not be listed: unfound); https://zenodo.org/records/24532445 (could not be listed: unfound).",
    "findings": []
+  },
+  {
+   "id": "k8yz7_v3",
+   "title": "Что такое жертва? Концептуализация виктимизации в опросах",
+   "url": "https://osf.io/preprints/socarxiv/k8yz7_v3/",
+   "published": "2026-12-01T12:33:34.626899",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 76 files: 25 data, 25 code, 7 documentation, 19 materials.\n-  We found 25 tabular data files and extracted 878 columns from 20 of them.\n-  We grouped the files into 1 study group (ex1), plus 2 collection-level files (README/ro-crate metadata).\n-  5 files read as a table but are not a usable rectangular dataset (all_var_names_fixed.csv: 100% of columns are free text, not variables; rcvs_regions_iso_keys.xlsx: 100% of columns are free text, not variables; key_pairs_panel.csv: 100% of columns are free text, not variables; key_pairs_rdd.csv: 100% of columns are free text, not variables; panels_var_names_fixed.csv: 100% of columns are free text, not variables). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: all_var_names_fixed.csv, rcvs_regions_iso_keys.xlsx, key_pairs_panel.csv, key_pairs_rdd.csv, panels_var_names_fixed.csv. We ran automated data-quality checks on 878 columns; 24 columns have at least one potential issue (14 columns with numeric values stored as text; 6 columns with inconsistent category casing; 2 columns with no observed values (entirely empty); 2 columns with values in a legacy (non-UTF-8) encoding; 2 columns with leading/trailing whitespace). We detected demographic columns for Age, Gender. 2 of 6 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "srednee_professionalnoe",
+     "label": "Numeric as text",
+     "detail": "Column is 82% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "specialist_srednego_zvena",
+     "label": "Numeric as text",
+     "detail": "Column is 80% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "kvalificirovannyj_rabochij",
+     "label": "Numeric as text",
+     "detail": "Column is 82% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "srednee",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "osnovnoe",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "nachalnoe",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "ne_imejushhie_obrazovanija",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "region_educ_population_census.csv",
+     "column": "iz_nih_negramotnye",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"-\""
+    },
+    {
+     "file": "rcvs_2018_dataset_2026-08-11.Rds",
+     "column": "Q5_1T",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: мошенничество /МОШЕННИЧЕСТВО ; мошенничество/ Мошенничество; кража квартиры/ Кража квартиры; мошеничество /Мошеничество ; мошеничество/ Мошеничество; кража /Кража ; угрожали /Угрожали ; Украли деньги/ украли деньги; Кража из автомобиля /кража из автомобиля /КРАЖА …"
+    },
+    {
+     "file": "rcvs_2018_dataset_2026-08-11.Rds",
+     "column": "Q5_1T",
+     "label": "Whitespace",
+     "detail": "2603 values with leading/trailing whitespace: \"полтора года тому назад \", \"открытый грабеж-выхватили сумку с документами и деньгами средь бела дня на открытой детской площадке во дворе \", \" покупка на авито ,мы отправили деньги ,но нам ничего не пришло\", \" украли телефон\", \"мошенничество,говорят и …"
+    },
+    {
+     "file": "rcvs_2018_dataset_2026-08-11.Rds",
+     "column": "Q20_88",
+     "label": "Empty column",
+     "detail": "Column is empty: all 16818 values are missing."
+    },
+    {
+     "file": "rcvs_2018_dataset_2026-08-11.Rds",
+     "column": "Q20_999",
+     "label": "Empty column",
+     "detail": "Column is empty: all 16818 values are missing."
+    },
+    {
+     "file": "rcvs_2021_dataset_2026-08-11.Rds",
+     "column": "Q5_1T",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: побои /Побои ; Кража /кража ; Мошенничество /мошенничество /МОШЕННИЧЕСТВО ; кража/ Кража; Украли телефон /УКРАЛИ ТЕЛЕФОН /украли телефон ; Пытались снять деньги с карты /пытались снять деньги с карты /ПЫТАЛИСЬ СНЯТЬ ДЕНЬГИ С КАРТЫ ; обокрали квартиру/ ОБОКРАЛИ КВА…"
+    },
+    {
+     "file": "rcvs_2021_dataset_2026-08-11.Rds",
+     "column": "Q5_1T",
+     "label": "Whitespace",
+     "detail": "2691 values with leading/trailing whitespace: \"нападение в магазине родительницы из учеников школы ( шантаж и угрозы) \", \" мама впустила одного мужчина пожить в домик, а он из мест лишения свободы, этот человек жил потом начали проявляться недостаки, нашел других заключенн, взял некоторые вещи обок…"
+    },
+    {
+     "file": "rcvs_panel_2024_2026-03-14.Rds",
+     "column": "Q5_1T",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: избиение/Избиение; мошенничество/Мошенничество"
+    },
+    {
+     "file": "rcvs_panel_2024_2026-03-14.Rds",
+     "column": "Q55",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"Затрудняюсь ответить\""
+    },
+    {
+     "file": "rcvs_panel_2024_2026-03-14.Rds",
+     "column": "Q572",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"Затрудняюсь ответить\""
+    },
+    {
+     "file": "rcvs_panel_2024_2026-03-14.Rds",
+     "column": "Q743",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"Затрудняюсь ответить\""
+    },
+    {
+     "file": "rcvs_rdd_2024_2026-08-11.Rds",
+     "column": "Q5_1T",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Угрожали/угрожали; телефонное мошенничество/Телефонное мошенничество; Мошенничество/мошенничество; Телефонное мошеничество/телефонное мошеничество; мошеннические действия/МОШЕННИЧЕСКИЕ ДЕЙСТВИЯ/Мошеннические действия; Интернет мошенничество/интернет мошенничество;…"
+    },
+    {
+     "file": "rcvs_rdd_2024_2026-08-11.Rds",
+     "column": "Q55",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"Затрудняюсь ответить\""
+    },
+    {
+     "file": "rcvs_rdd_2024_2026-08-11.Rds",
+     "column": "Q572",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"Затрудняюсь ответить\""
+    },
+    {
+     "file": "rcvs_rdd_2024_2026-08-11.Rds",
+     "column": "Q743",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"Затрудняюсь ответить\""
+    },
+    {
+     "file": "all_waves_values.xlsx",
+     "column": "factor_label_rus",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Нет данных/нет данных"
+    },
+    {
+     "file": "panels_values.xlsx",
+     "column": "factor_label_rus",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Нет данных/нет данных"
+    },
+    {
+     "file": "qof_changes.csv",
+     "column": "Çíà÷åíèå ïåðåìåííîé",
+     "label": "Mixed encoding",
+     "detail": "155 values are not valid UTF-8 (bytes from a legacy encoding such as Latin-1/Windows-1252, e.g. a mis-encoded accent or apostrophe); metacheck re-interpreted them as Latin-1 to continue. Such characters corrupt silently when the file is opened on another system. Re-save the file with UTF-8 encoding…"
+    },
+    {
+     "file": "qof_changes.csv",
+     "column": "Variable label",
+     "label": "Mixed encoding",
+     "detail": "3 values are not valid UTF-8 (bytes from a legacy encoding such as Latin-1/Windows-1252, e.g. a mis-encoded accent or apostrophe); metacheck re-interpreted them as Latin-1 to continue. Such characters corrupt silently when the file is opened on another system. Re-save the file with UTF-8 encoding: …"
+    },
+    {
+     "file": "official_crime_rate.xlsx",
+     "column": null,
+     "label": "egs4",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "official_crime_rate.xlsx",
+     "column": null,
+     "label": "egs4",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "official_crime_rate.xlsx",
+     "column": null,
+     "label": "egs5",
+     "detail": "18 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "rcvs_regions_iso_keys.xlsx",
+     "column": null,
+     "label": "Not a rectangular dataset",
+     "detail": "This file reads as a table but is not a usable dataset (100% of columns are free text, not variables). Store the data as a plain rectangular table (one header row, one column per variable) with a codebook."
+    }
+   ]
   }
  ]
 }
