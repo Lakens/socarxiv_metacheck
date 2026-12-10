@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: On the measurement and monitoring of social and
+behavioral elements of wildfire adaptation</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: On the measurement and monitoring of social and behavioral elements of wildfire adaptation">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/ybnw8_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/ybnw8_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: On the measurement and monitoring of social and behavioral elements of wildfire adaptation">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+On the measurement and monitoring of social and behavioral elements of
+wildfire adaptation
+</p>
+<p class="meta">
+2026-12-10 · Metacheck 0.5.2.32
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to analyse an open resource, which needs no ethics
+statement of its own.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>To fill this gap, this paper documents the growth in this literature
+base, extracts core concepts and theoretical structures across the
+literature, and proposes a comprehensive survey instrument for public
+use.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 46 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 46 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 46 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Wildfire is widely recognized as a hazard driven by physical processes linked to climate change, on the one hand, and human actions and behavior, on the other. The associated human actions and behavior include mesoscale features such as the location and morphology of settlements with respect to wildlands, as well as micro-or site-scale features such as power lines and construction materials. Adaptation to wildfire is similarly comprised; physical processes including burn-adapted vegetation and regrowth, and human social and behavioral elements such as engagement in mitigation activities. The literature focused on social and behavioral aspects of wildfire adaptation has been growing over the past decades and has an emerging consensus around the core concepts that should be represented. However, there is no standardization regarding measurement of those concepts nor how best to design survey instruments for affected communities. This lack of standardization impedes comparisons across micro-or site-scale features, cannot support inference to broader mesoscale features, and presents a challenge for the many stakeholders for whom a standard set of questions/survey design would serve to inform local practice and policy. To fill this gap, this paper documents the growth in this literature base, extracts core concepts and theoretical structures across the literature, and proposes a comprehensive survey instrument for public use. The review, concepts and survey instrument are offered to the community as a resource to use, evaluate, and improve with the hope that future studies will benefit from consistent measures across surveys.</p>
+<h3>1 Introduction</h3>
+<p>The number and scale of wildfires is increasing each year, with the associated losses and social disruption capturing headlines in North America, Europe, and Australia (Barrágan, 2026; Ghaffar &amp; Kim, 2026; Karlamangla et al., 2025; Silva, 2026). Wildfire is widely recognized as a hazard driven by physical processes linked to climate change on the one hand, and human actions and behavior on the other. Climate change continues to reshape the environmental conditions under which wildfires occur, with rising temperatures, changes in precipitation patterns, increased fuel aridity, and longer fire seasons, thereby increasing the likelihood of extreme fire events (Jones et al., 2022). The associated human actions and behavior include mesoscale features such as the location and morphology of settlements with respect to wildlands, as well as micro-or property-scale features such as powerlines and construction materials. Adaptation to wildfire is similarly comprised; physical processes including burn-adapted vegetation and regrowth, and human social and behavioral elements such as engagement in mitigation activities. Academic research and policy is increasingly focused on changing these meso-and micro-scale human behaviors to adapt to our changing natural environments that will increasingly feature wildfire.</p>
+<p>Wildfire adaptation is dual faceted; it involves public agency action and private, residential action. Public agencies, such as fire departments, the US Forest Service and Bureau of Land Management, take actions including resource pre-positioning, prescribed burns, and clearing permits to mitigate wildfire hazard. From a residential perspective, such actions encompass preparedness and mitigation strategies that aim to reduce the likelihood of property destruction or damage during a wildfire. There are three actions that residents can take to increase the resilience of their home and property to wildfire: 1) &quot;Home hardening&quot; focuses on modification of the construction materials to reduce the probability of ignition, even in long durations of high levels of heat or ember storms; 2) &quot;Defensible space&quot; focuses on the landscape surrounding a property to reduce the proximity and mass of combustible fuels, which also reduces the heat signature that the home experiences in the event of a wildfire; 3) &quot;Local collective coordinated action&quot; which focuses on community resilience activities. Because wildfire propagates without regard to property lines, an individual structure&#x27;s resilience to wildfire depends on mitigation activities conducted by proximate residents and landowners or land managers within the immediate neighborhood and community. This third level of resilience requires neighborhoods and communities to coordinate their preparedness and mitigation activities and think beyond individual property ownership. 1Fostering community engagement and action in support of community-level wildfire mitigation and preparedness is critically important but is also the most complex social process to understand, initiate and sustain. Conceptually, communities can be viewed as a geographically bounded population constituted by social interactions and person-institution interactions (Flint &amp; Luloff, 2005; Wilkinson, 2023). By building up from these interactions, communities can be understood as having a shared identity and community-level risk perception (Flint &amp; Luloff, 2005). Communities can also be understood to have varying levels of capacity to work in a coordinated manner to mitigate against a community risk such as wildfire.</p>
+<p>Ultimately, the set of conditions that guide the trajectory of community adaptation and action is complex and will depend on the density of social ties, the ability of key actors to understand wildfire mitigation knowledge and guide actions, community level resources, and support of internal and external institutions (Flint &amp; Luloff, 2005; Paveglio et al., 2009). As noted by Flint et al. (2010), communities themselves are embedded in broader spatial scales of interaction such that a community&#x27;s evolution depends also on similar forms of social embedding and institutional ties beyond the community.</p>
+<p>Programs such as the National Fire Protection Agency (NFPA) Firewise USA community designation and federally-established Community Wildfire Protection Plans can both be seen as external mechanisms that are designed to initiate and foster the beneficial effects of community wildfire preparedness and mitigation by institutions outside of a given community (Paveglio et al., 2009). Viewed from this perspective, communities and their associated actions should be understood as ongoing processes that can evolve or devolve their wildfire resilience depending on the complex social and institutional interactions guiding the process (Flint et al., 2010). There is a documented need for longitudinal studies that would track community resilience and associated characteristics systematically through time (Flint &amp; Luloff, 2005).</p>
+<p>The academic literature focused on social and behavioral aspects of wildfire has been growing over the past several decades and has split into two mature research threads.</p>
+<p>One thread is based on detailed qualitative case studies, which explore how communities and individual actors within those communities come together to adapt to wildfire and increase resilience. These studies often use focus groups, interviews and ethnographic methods to understand the social dynamics, historical legacies and local capacities that shape wildfire adaptation pathways (Paveglio et al., 2018; Prior &amp; Eriksen, 2013). A consistent finding from this thread is that there is a great deal of social diversity and place-based history that impacts the path taken toward fire adaptation, the level of success, and whether it can be sustained (Paveglio, 2021). Born of this heterogeneity, there have been efforts to develop a qualitative typology of wildfire risk and preparedness in order to classify wildfire communities (Paveglio et al., 2024). This research has also birthed conceptual theories of community change, which have a clear role in understanding community preparedness, vulnerability and resilience over time (Paveglio et al., 2024). These in-depth investigations of wildfire and community adaptation and change theories provide important insights into key constructs and inform quantitative measures of change.</p>
+<p>The other thread is based on quantitative sample surveys or geographic/areal data and attempts to relate characteristics of the population to either risk exposure or en-gagement in specific interventions (ex. home hardening) (Martin et al., 2009; Meldrum et al., 2018). These studies have highlighted important predictors such as self-efficacy, perceived responsibility and subjective knowledge as key drivers of preparedness behavior (Bourque et al., 2013; Martin et al., 2009), while also noting that actual fire experience often has limited or inconsistent effects. However, this body of research tends to rely on cross sectional data, often with small samples or limited spatial extent and can suffer from coarse resolution or misalignment with the social diversity present in the communities studied (Paveglio et al., 2016). Despite the emergence of conceptual models of adaptive capacity and community resilience (Norris et al., 2008; Wilson et al., 2020), there remains a clear need for systematic, longitudinal research on wildfire adaptation, especially at the community level.</p>
+<p>Despite the heterogeneity of social science literature on wildfire, there appears to be broad consensus on a set of five core constructs that meaningfully contribute to understanding community wildfire preparedness, mitigation activities, and residential action. These core constructs include (1) risk perception, knowledge and efficacy; (2) prior experience, mitigation, and preparedness; (3) social capital, community cohesion and collective action; (4) community resilience, community adaptive capacity and governance; and (5) social vulnerability, geographic exposure, and residential context. However, though there is widespread agreement of the core constructs, the actual measures of constructs are inconsistent across studies and in some cases have low construct validity. As wildfires continue to affect seasoned and new communities across the globe, this literature needs to be synthesized and measures coalesced such that researchers, policymakers, community leaders and residents can learn and prepare from best practices and effective actions across locations. From a social science research perspective, such standardization of measures would better support meta-analyses, cross-case analyses and longitudinal study designs.</p>
+<p>In this paper, we first define each of these core constructs in the literature including a description of existing measures (e.g. survey questions). We then propose a tested, modular survey instrument that aligns existing questions with constructs designed for public use. We describe several implementations of the survey to demonstrate how it can be used in a variety of contexts. Ultimately, we offer the survey instrument to the community as a resource to use, evaluate, and improve with the hope that future community efforts will benefit from consistent survey measures.</p>
+<h3>2 Wildfire Social Science Literature &amp; Core Constructs</h3>
+<p>Wildfire risk is shaped not only by environmental conditions and characteristics of the built environment, but also by the ways individuals and communities perceive, prepare for, and respond to potential threats. 2 Although biophysical conditions influence the likelihood and potential severity of wildfire, the consequences experienced by households and communities also depends on perceptions of risk, access to resources, capacity to undertake protective actions, and relationships with neighbors and institutions.</p>
+<p>Reflecting the growing recognition of these social and behavioral dimensions, wildfire social science has expanded considerably over the past decade. As illustrated in Fig- While mitigation and preparedness generally involve anticipatory actions undertaken to reduce potential losses, evacuation decisions are made in response to an imminent or perceived threat and shaped by rapidly changing conditions, risk perceptions, household circumstances and resource access. Evacuation decisions occur under rapidly changing conditions and involve immediate trade-offs between personal safety, property protection, household responsibilities, and available transportation and/or sheltering resources. Research has examined evacuation preferences, intended responses, actual behavior, and factors influencing decisions to leave, delay departure, or forgo evacuation to remain at home (Paveglio et al., 2014; Wong et al., 2020 Wong et al., , 2023)). Social relationships may also influence evacuation responses by shaping access to assistance and willingness to share transportation or sheltering resources (Wong et al., 2021). Such research reinforces the distinction between anticipated and observed behavior, demonstrating that household preparedness cannot be fully characterized through mitigation activities alone.</p>
+<p>Although a critical component of wildfire response, evacuation measurement presents distinct temporal and methodological challenges as decisions are made under rapidly evolving conditions specific to events. Therefore, retrospective accounts of evacuation behavior may be subject to extreme recall bias that increases with time passed since the event. Given our emphasis on measures suitable for systematic and longitudinal monitoring, we do not attempt to reconstruct the evacuation decision-making process, and instead consider prior evacuation experiences in relation to subsequent risk perceptions, preparedness, and mitigation behaviors. ception, preparedness, mitigation, and community adaptation.</p>
+<p>[Figure 1 This expanding body of scholarship encompasses several complementary research domains, including risk perception and preparedness behaviors, social capital and collective action, and community resilience and adaptive capacity (Bourque et al., 2013; Martin et al., 2009; McCaffrey, 2015; Meldrum et al., 2018; Paveglio et al., 2012 Paveglio et al., , 2015 Paveglio et al., , 2018)). Despite considerable conceptual overlap, these research traditions differ in their theoretical emphases, units of analysis, and approaches to defining, operationalizing and measuring related constructs. Synthesizing these concepts provides a foundation for understanding their relationships allowing for the development of integrated approaches to examining and understanding wildfire preparedness and mitigation behaviors. Table 1 presents this literature organized around five core themes, identifies the specific dimensions through which each theme has been examined, and lists the empirical studies measuring dimensions within each theme.</p>
+<p>[Table 1 about here]</p>
+<h3>2.1 Risk Perception, Efficacy and Knowledge</h3>
+<p>A central focus of wildfire social science has aimed to examine the relationship between perceived risk and protective behaviors. Perceived risk is frequently hypothesized to engender protective actions, though the relationship has not been empirically demonstrated to be direct or even monotonic (McCaffrey, 2015; Paveglio et al., 2016; van Valkengoed &amp; Steg, 2019; Wilson et al., 2020). Some research on wildfire mitigation (a form of protective behavior) suggests that awareness of hazard alone is insufficient in explaining why some households undertake protective measures, particularly when actions require substantial financial resources, physical labor, technical knowledge or sustained maintenance (Bourque et al., 2013; Brenkert-Smith et al., 2012; Martin et al., 2009). The literature also suggests the link between perceived risk and protective behaviors is further filtered through personal assessments of efficacy, namely self-efficacy and response efficacy (Bourque et al., 2013; Martin et al., 2009; Paveglio et al., 2014; Wilson et al., 2020). Self-efficacy is the confidence in one&#x27;s ability to undertake protective actions, and response-efficacy is the belief that those actions will effectively reduce potential harm. A household may, for example, recognize the benefits of defensible-space maintenance but lack the resources or confidence to implement it, while another may have the necessary capacity but not have confidence that such efforts will meaningfully reduce their wildfire risks or potential damages. Protective decisions are further shaped by perceived responsibility, particularly whether residents view wildfire risk reduction as an individual obligation, a shared community responsibility, or a function of government and public agencies (Bourque et al., 2013; Martin et al., 2009; Paveglio et al., 2014; Wilson et al., 2020).</p>
+<p>In the literature, risk perception is frequently measured using ordinal scales ranking the respondent&#x27;s perception of the (a) event likelihood, (b) event severity or (c) potential consequences of the event (Berlin Rubin &amp; Wong-Parodi, 2022; Bourque et al., 2013; Champ &amp; Brenkert-Smith, 2016; Martin et al., 2009). Within each of these dimensions of risk perception, there are many variations in question wording and thematic framing. For example, questions addressing the potential for property damage may elicit different judgments than those concerning potential impacts on personal safety or disruption to daily activities. Such variations in question wording make comparison of constructs across studies very difficult. Though purporting to measure &#x27;risk perception&#x27; these are fundamentally different framings -and may account for some of the variation in relationship between perceived risk and protective actions.</p>
+<p>Prior research has also investigated the psychological factors influencing whether perceived risk translates into action. Martin et al. (2009) and Brenkert-Smith et al. (2012) examined beliefs and circumstances associated with household mitigation decisions, while Berlin Rubin and Wong-Parodi (2022) investigated psychological dimensions of wildfire risk and protective responses. Related research on disaster preparedness has measured self-efficacy through confidence in one&#x27;s ability to undertake protective activities and response efficacy through beliefs about the effectiveness of those activities (Bourque et al., 2013). While these constructs are conceptually distinct, their empirical measures generally vary depending on whether respondents are asked about general preparedness, specific mitigation actions, or their perceived ability to reduce potential losses. For example, a measure of confidence in maintaining defensible space is not necessarily equivalent to confidence in an individual&#x27;s ability to properly evacuate in the case of a hazard. Similarly, beliefs about the effectiveness of vegetation management may differ from beliefs about the effectiveness of structure hardening.</p>
+<p>Knowledge and perceived responsibility introduce additional measurement variability. Knowledge may be represented through self-reported familiarity with wildfire risks and recommended practices, or through questions assessing understanding of specific preparedness and mitigation activities (Martin et al., 2009; Wilson et al., 2020). Selfassessed knowledge and demonstrated knowledge are not interchangeable, as individuals may perceive themselves as well-informed without possessing accurate information about actual specific protective behaviors. Measures of perceived responsibility similarly may differ in whether they emphasize the obligations of homeowners, neighbors, communities, or public agencies (Martin et al., 2009; Paveglio et al., 2014; Wilson et al., 2020). Although these constructs have relatively established conceptual meanings, differences in their operationalization complicate direct comparisons. Greater measurement consistence therefore requires distinguishing among related psychological dimensions and specifying the particular behaviors, responsibilities, and outcomes of interest.</p>
+<h3>2.2 Prior Experience, Mitigation, and Preparedness</h3>
+<p>Prior wildfire experience is frequently examined as a driver of mitigation and preparedness behaviors, hypothesized to operate both directly, by providing practical knowledge about emergency response, and indirectly, through its influence on risk perception. Studies have considered direct experiences such as evacuation, property damage, and proximity to active fires, as well as indirect experiences such as observations of wildfire or information shared through family, friends, and neighbors (Brenkert-Smith et al., 2012; Champ &amp; Brenkert-Smith, 2016; Martin et al., 2009). Evidence has been associated with greater mitigation in some studies (Champ et al., 2013), but showed no direct effect on the risk perception process in others (Martin et al., 2009) and in others studies, having little effect (McCaffrey et al., 2020).</p>
+<p>Its influence also can depend on the type of experience, such as losing a home, evacuating, or staying to defend (McGee et al., 2009), and a meta-analysis of climate adaptation behaviors found only a weak association between experience and adaptive action (van Valkengoed &amp; Steg, 2019). Residents of fire-prone communities may report extensive wildfire experience yet simultaneously report low compliance with recommended mitigation (Absher &amp; Kyle, 2007), and a recent fire can even reduce the perceived likelihood of another (Cohn et al., 2007). Part of this inconsistency may reflect differences in measurement. Some studies have measured experience through a general indicator of prior wildfire exposure (Paveglio et al., 2014; Wong et al., 2023), while others distinguish specific events or outcomes (Absher &amp; Kyle, 2007; Prior, 2010). Experiencing property damage may produce different perceptions and behavioral responses than receiving an evacuation warning or observing a nearby wildfire without direct losses. Furthermore, previous exposure does not necessarily result in continued sustained mitigation or preparedness, particularly among households facing resource constraints or perceived limited control over future outcomes.</p>
+<p>As such, wildfire mitigation and preparedness represent distinct dimensions of wild-fire adaptation. Wildfire mitigation refers to actions intended to reduce the likelihood or severity of damage, including defensible-space maintenance, vegetation management, structural hardening, and the reduction of combustible materials near structures. Emergency preparedness, by contrast, includes actions intended to improve the capacity to respond when a wildfire occurs such as developing evacuation plans, assembling emergency supplies, safeguarding important documents, and establishing communication procedures. Both aspects contribute to wildfire risk reduction, but their determinants and practical implications may differ (Berry et al., 2016; Brenkert-Smith et al., 2012; Mc-Caffrey, 2015).</p>
+<p>Existing studies tend to use self-reported mitigation or preparedness activities, counts of completed activities (or actions), and other composite measures of household preparedness and mitigation (Bourque et al., 2013; Brenkert-Smith et al., 2012; Martin et al., 2009). Where some studies use binary indicators of whether a household has completed a particularly activity (Absher &amp; Vaske, 2011; Kyle et al., 2010; Paveglio et al., 2014), others assess the extent or intensity of mitigation efforts (Paveglio et al., 2016; Prior, 2010). Such counts and aggregate indices provide convenient measures of overall participation, but they may obscure meaningful and significant differences among behaviors. For example, maintaining vegetation around a residence, retrofitting a roof, assembling emergency supplies, and participating in a community evacuation exercise involve different costs, skills, responsibilities and time commitments. Some actions can be completed independently whereas others depend on property ownership, access to professional services, cooperation among neighbors, or assistance from public agencies. Additionally, self-reported mitigation does not establish that an activity has been implemented according to recommended standards.</p>
+<p>Variability in empirical conclusions may also arise because summed counts of completed actions implicitly treat different activities as equivalent contributions to an overall measure, although their potential effectiveness and implementation requirements may substantially differ. As a result, households reporting similar numbers of total protective activities may differ substantially in their actual preparedness, exposure reduction, and capacity to respond from how individual preparedness and mitigation behaviors are measured.</p>
+<h3>2.3 Social Capital, Community Cohesion and Collective Action</h3>
+<p>Research on social capital, social cohesion and collective action has emphasized how interpersonal relationships, trust, communication, and participation in community organizations can influence the capacity of residents to coordinate wildfire protective activities (Bihari &amp; Ryan, 2012; Flint et al., 2010; Paveglio et al., 2012; Prior &amp; Eriksen, 2013). Such concepts describe related but distinct aspects of community social organization. Social capital emphasizes the resources, information, and opportunities that individuals and groups can access through social networks. Social cohesion characterizes the strength of interpersonal relationships, shared identification, and solidarity among community members. Collective efficacy concerns the shared capacity to organize and undertake actions toward common objectives, while collective action refers to coordinated activities through which such objectives are pursued. In the context of wildfire, these processes may be reflected in neighbor communication, participation in community preparedness, assistance with defensible space maintenance, information sharing, and the coordination of mitigation activities across property boundaries. Although these behaviors may be mutually reinforcing, social cohesion does not necessarily imply participation in wildfire-specific activities, and membership in formal organizations does not necessarily indicate strong interpersonal trust or cooperation.</p>
+<p>Interactional theories of community provide a useful foundation for understanding how these relationships emerge and influence adaptation. Wilkinson&#x27;s (2023) interaction perspective conceptualizes community through social interactions and the development of relationships organized around shared local interests and activities. Build-ing on related perspectives, Paveglio et al. (2009) and Paveglio et al. (2012) examined how community relationships, local knowledge, social organization and institutional arrangements shape responses to wildfire, emphasizing that adaptation is influenced by the ways residents interact with one another and with the surrounding landscape, rather than solely by individual demographic characteristics or hazard perceptions. Empirical research has further demonstrated that wildfire-related attitudes and behaviors can vary both within and across communities. Meldrum et al. (2018), examined residents across southwestern Colorado communities, identifying variation in residents&#x27; relationships with wildfire that could not be explained exclusively through individual-level characteristics. Such heterogeneity challenges assumptions that communities exposed to similar environmental hazards will necessarily exhibit similar perceptions, priorities, or mitigation practices. Likewise, research on social relationships and wildfire preparedness suggests that neighborhood networks and community organizations may facilitate information exchange and coordinated action, but their influence depends on local social conditions and the nature of community participation (Bihari &amp; Ryan, 2012; Flint et al., 2010; Prior &amp; Eriksen, 2013). Accordingly, social context should be understood as a potentially important influence on household behavior rather than a uniform characteristic of communities.</p>
+<p>The measurement of social and community dimensions of wildfire adaptation has been particularly heterogeneous, reflecting both the breadth of the underlying concepts and the diversity of approaches used to quantify them. Research on social capital, social cohesion, and collective action has employed measures of interpersonal trust, neighborhood relationships, communication, organizational participation, mutual assistance, and coordinated mitigation activities (Bihari &amp; Ryan, 2012; Flint et al., 2010; Paveglio et al., 2012; Prior &amp; Eriksen, 2013). These indicators provide complementary perspectives on the social organization of a community, but do not necessarily represent interchangeable measures of a single construct. While some studies have emphasized perceived social relationships using questions on trust, neighborhood connectedness and the availability of assistance (Prior, 2010; Wong et al., 2021), others have focused on observable forms of participation, such as involvement in community organizations, attendance at preparedness meetings, or cooperation with neighbors in wildfire mitigation activities (Absher &amp; Kyle, 2007; Kyle et al., 2010; Meldrum et al., 2018). Qualitative approaches have additionally examined how community relationships, shared identity, and local interactions influence adaptation processes (Flint et al., 2010; Paveglio et al., 2012 Paveglio et al., , 2015;; Prior &amp; Eriksen, 2013). Although these approaches address related social processes, they differ in the dimensions of community they capture. Similarly, studies examining collaborative planning and knowledge exchange often rely on qualitative assessments of interactions among residents, agencies, and other stakeholders rather than standardized survey scales to measure community (Essen et al., 2023; Paveglio et al., 2024). While such approaches are valuable for understanding how communities develop shared knowledge and adjust their practices, they are not readily comparable with measures of individual participation or institutional trust.</p>
+<p>Thus, these differences and challenges highlight the need for more consistent measures of community participation, institutional relationships, and collaborative learning that can support comparison across communities while accounting for the local social and institutional contexts that shape wildfire adaptation.</p>
+<h3>2.4 Community Resilience, Community Adaptive Capacity, and Local Governance</h3>
+<p>Research on community resilience and adaptive capacity extends the analysis of social relationships to broader resources, institutions, and processes that enable communities to manage wildfire risk. Community resilience is commonly understood as a multidimensional capacity involving the resources and relationships through which communities anticipate, withstand, respond to, and recover from disturbances (Cutter, 1996; Norris et al., 2008). This perspective emphasizes that resilience is not just an outcome observed after a disaster, but is also shaped by community capacity developed through ongoing social and institutional processes.</p>
+<p>The multidimensional nature of community resilience and adaptive capacity within the wildfire literature complicates translation into a standardized set of quantitative indicators. Existing research has assessed community resilience and adaptation through combinations of survey responses, qualitative interviews, organizational characteristics, and case-study analyses. Relevant indicators have included participation in local planning, relationships with fire agencies, access to mitigation assistance, institutional coordination, and opportunities for community involvement (Paveglio et al., 2009 (Paveglio et al., , 2012 (Paveglio et al., , 2018)). However, these measures often capture particular components of adaptive capacity rather than the broader construct.</p>
+<p>For example, Norris et al. (2008) conceptualized community resilience as a process through which four sets of adaptive capacities (economic development, social capital, information and communication, and community competence) facilitate successful adaptation following a shock to the system. Within this framework, resilience is not directly measured through any single indicator, but instead is understood through the availability, accessibility, and mobilization of resources enabling communities to respond to changing conditions. In the context of wildfire, empirical research has examined these capacities through qualitative assessments of local knowledge, social relationships, and organizational resources (Paveglio et al., 2009 (Paveglio et al., , 2012 (Paveglio et al., , 2015)), as well as through quantitative measures of community participation, collective efficacy, trust and resource accessibility (Meldrum et al., 2018; Prior, 2010). Although these measures provide insights into conditions that may facilitate resilience, they do not establish whether communities can successfully mobilize these capacities in response to wildfire events or sustain adaptation over time. Furthermore, measures of individual perception of community capacity are not necessarily equivalent to measures of the collective capacity of a community. Thus an important distinction exists between measuring resilience as a process or outcome of adaptation and measuring the underlying adaptive capacities that may enable communities to achieve and sustain that outcome.</p>
+<p>Adaptive capacity has been examined through the characteristics that enable communities to recognize changing conditions, mobilize resources, coordinate mitigation, and adjust management strategies over time (Norris et al., 2008; Paveglio et al., 2012 Paveglio et al., , 2015)). Paveglio et al. (2012) identified social characteristics at the individual, community and organizational/governance levels relevant to wildfire adaptation, including local knowledge, community relationships and organizational conditions. Subsequent work has developed community archetypes and pathways for fire adaptation, emphasizing that communities differ in their social characteristics, institutional arrangements, relationships with wildfire, and capacities for coordinated action (Paveglio et al., 2015 (Paveglio et al., , 2018)). Rather than assuming a single management strategy will be equally appropriate across settings, these frameworks suggest that adaptation efforts should account for differences in community organization, local priorities, and the social processes through which residents engage with wildfire management. More recent work on fireadapted community pathways further emphasizes the importance of context-sensitive approaches to evaluating and supporting community adaptation (Paveglio et al., 2024).</p>
+<p>Local governance and institutional relationships are also highly interconnected with a community&#x27;s resilience and adaptive capacity. Institutional arrangements can influence access to technical assistance, mitigation programs, emergency information, and collective resources, while relationships between residents and agencies may shape trust, participation and willingness to adopt recommended practices (McCaffrey, 2015; Meldrum et al., 2018; Paveglio et al., 2009 Paveglio et al., , 2012 Paveglio et al., , 2018)). However, the presence of organi-zations or programs does connote equal opportunity to participate or benefit. Understanding the contribution of local governance to community adaptive capacity therefore requires measures capturing not only the presence of institutional resources, but also how residents access, interact with, and participate within these institutions.</p>
+<p>The measurement of local governance and institutional relationships within the wildfire social science literature has varied considerably, reflecting differences in whether studies emphasize institutional structures, relationships between residents and agencies, or the processes through which collective decisions are made and implemented.</p>
+<p>Qualitative research has examined governance through interviews, focus groups, and case studies documenting relationships among residents, lang managers, fire agencies, and community organizations, paying particular attention to institutional coordination, local leadership and opportunities for participation in wildfire management (Paveglio et al., 2009 (Paveglio et al., , 2012 (Paveglio et al., , 2018 (Paveglio et al., , 2019)). Quantitative approaches have examined related dimensions through measures of institutional trust, perceived responsibility for wildfire risk reduction, interactions with public agencies, and participation in mitigation programs (Martin et al., 2009; Meldrum et al., 2018). These measures capture distinct aspects of governance that are not necessarily interchangeable. Residents may express considerable trust in local fire agencies while having limited opportunities to participate in wildfire planning. Similarly, the existence of a community wildfire protection plan does not directly indicate effective institutional coordination or meaningful resident participation. More consistent measurement of local governance therefore requires distinguishing between the presence of institutional structures, the accessibility of institutional resources, residents&#x27; perceptions of institutional effectiveness, and their participation in governance processes. These considerations are important to understand how local governance and institutions contribute to community adaptive capacity and may facilitate or constrain collective wildfire adaptation.</p>
+<h3>2.5 Social Vulnerability, Geographic Context and Residential Characteristics</h3>
+<p>Research incorporating parcel and household-level characteristics demonstrates the importance of jointly examining social vulnerability, geographic context and built environment conditions. The geographic context of wildfire hazard provides an additional dimension linking social vulnerability and residential characteristics across a landscape.</p>
+<p>Wildfire hazard and potential for ignition vary spatially according to vegetation, topography, climate, development patterns, and the distribution and characteristics of residential structures. Paveglio et al. (2016) investigated social vulnerability through demographic characteristics, perceptions, and parcel attributes, illustrating how multiple dimensions of vulnerability may coexist within the same geographic context. More broadly, studies integrating environmental and geographic indicators with social characteristics have underscored the distinction between the presence of a hazard, the exposure of people and property, and the resources available to reduce potential harm (Collins, 2012; Iglesias et al., 2022; Johnston et al., 2020). This distinction is especially relevant in residential wildfire contexts, where opportunities for defensible-space maintenance or structure modification may depend on property ownership, building characteristics, household resources, and the actions of neighboring property owners.</p>
+<h3>Geographic context further intersects with the social organization of communities.</h3>
+<p>Neighborhood boundaries, residential density, road connectivity, and the spatial distribution of properties can influence opportunities for interaction, coordination and collective mitigation (Spielman &amp; Logan, 2013). At the same time, socially defined communities do not necessarily correspond to administrative boundaries or spatially contiguous areas (Goodchild, 2018). Residents may participate in overlapping formal and informal networks that extend beyond their immediate neighborhood, while geographically proximate households may have limited social interactions between themselves.</p>
+<p>Integrating spatial measures of exposure and residential contexts with individual and community survey data therefore offers opportunities to examine how geographic and social conditions jointly related to wildfire preparedness and mitigation, while avoiding the assumption that physical proximity necessarily implies shared perceptions or collective capacity. Geographic exposure and social vulnerability are commonly quantified through approaches that differ from the perceptual and behavioral measures used in household surveys. Prior work has incorporated modeled wildfire hazard, environmental characteristics, residential development, housing attributes, and spatially aggregated demographic or socioeconomic indicators to characterize differences in exposure and vulnerability (S. D. Arabadjis et al., 2026; Collins, 2012; Iglesias et al., 2022; Johnston et al., 2020; Pludow, 2024). These measures may be derived from geographic information systems, environmental models, census data, or property-level observations and provide spatially explicit information that complements household-reported perceptions and behaviors. However, studies differ in the environmental variables included, the spatial units of analysis, and scales at which exposure or vulnerability is evaluated. The integration of spatial and survey-based measures offers opportunities to examine how environmental conditions and social characteristics jointly influence wildfire adaptation. Meaningful comparison requires consistent definitions of geographic scale, spatial resolution, and the resulting interpretation of derived indicators (S. D. Arabadjis et al., 2026). It also requires distinguishing household-level attributes from characteristics of the surrounding neighborhood or community. Greater standardization of spatially referenced survey information, alongside transparent documentation of geographic measures, would improve the capacity to investigate variation in preparedness and mitigation across different environmental and social contexts.</p>
+<h3>2.6 Synthesis and Conclusion</h3>
+<p>In conclusion, wildfire social science has developed a substantial body of research examining risk perception, knowledge and efficacy; mitigation, preparedness and prior experience; social capital, community cohesion and collective action; community resilience, adaptive capacity and governance; and social vulnerability, geographic exposure, and residential context (see Figure 2). Considerable disagreement exists regarding how these concepts should be measured and studies have employed diverse survey instruments, question wording, response scales, reference periods, and analytical approaches to quantify similar social and behavioral processes (Bourque et al., 2013; Brenkert-Smith et al., 2012; Martin et al., 2009; Meldrum et al., 2018; Paveglio et al., 2012 Paveglio et al., , 2018)). While these methodological differences often reflect the specific objectives and contexts of individual studies, they complicate comparisons across populations and geographic settings, limiting opportunities to synthesize findings, monitor changes over time, or generalize to other similar landscapes and populations. Our reading of the literature echoes Meldrum et al. (2018), who explicitly identifies the difficulty of generalizing findings across geographically dispersed wildfire case studies in the absence of consistent survey instruments and methods.</p>
+<p>[Figure 2 about here.]</p>
+<h3>3 Measurement Harmonization and Implications for Survey Development</h3>
+<p>Prior work demonstrates considerable conceptual convergence on these five core constructs, but substantial variation in empirical measurement. Table 1 summarizes representative studies; for each core construct it traces common dimensions to each study. 3 Some constructs, especially social capital, community resilience, and adaptive capacity, encompass multiple dimensions that have been investigated using diverse quantitative and qualitative approaches. Similarly, measures of prior experience, preparedness and mitigation vary in the specific activities or events included and the methods used to 3 Table 2 in the supplementary materials provides a more extensive summary of the measures in the literature review. That table traces each construct through its operational domain, survey indicators and representation in the EMPOWER survey.</p>
+<p>summarize them. Within each construct, some dimensions, including self-efficacy and response efficacy, have relatively consistent theoretical definitions, although the particular behaviors and outcomes referenced in survey questions may differ.</p>
+<p>Table 1 highlights the importance of distinguishing conceptual harmonization from measurement equivalence. Studies may examine the same broad construct while using different questions, response categories, or reference periods. Conversely, apparently similar indicators may represent different underlying processes depending on the geographic and social contexts in which they are measured. The existence of a shared conceptual vocabulary does not necessarily establish that findings can be directly compared or combined. This distinction is particularly relevant for research seeking to compare wildfire preparedness across communities and/or monitor changes over time (Mc-Caffrey, 2015; Meldrum et al., 2018; Webster et al., 2025). Differences in survey design may contribute to observed variation independently of differences in household behavior or community conditions. Without consistent measures and clearly documented operational definitions, it becomes difficult to distinguish substantive differences in wildfire adaptation from variation introduced through the measurement process.</p>
+<p>Taken together, prior empirical work on wildfire social science suggests that advancing comparative wildfire adaptation research requires more than agreement on a common set of theoretical concepts. It also requires translating those concepts into clearly defined, reproducible measures that distinguish related dimensions of individual perceptions, household behaviors, community relationships and institutional participation. A standardized survey framework should therefore prioritize consistent survey language and questions, response categories, temporal references, and units of observations while preserving distinctions among constructs that are conceptually related but not empirically interchangeable. Furthermore, such a framework should balance comprehensiveness with respondent burden by identifying a minimum set of core measures suitable for repeated implementation alongside supplementary modules that ad-dress more detailed or context-specific research questions. Building on this synthesis, we propose a comprehensive survey instrument designed to promote greater consistence in the measurement of social and behavioral dimensions of wildfire adaptation while accommodating variation across communities and geographic contexts.</p>
+<h3>4 EMPOWER: A Modular Survey</h3>
+<p>The prior sections have reviewed social science wildfire concepts and proposed a harmonized approach to measurement. In light of this review, we identified a need among wildfire researchers and service practitioners for a set of shared measures that are readily available for use in local efforts. Our goal is to three-fold: ( 1 The survey is encoded in Qualtrics (2026) and the interface is optimized for deployment on cell phone or tablet, in addition to stationary computer or laptop. Median completion time is roughly 30 minutes, but the modular nature of the survey means sections can be deployed separately in shorter bursts to accommodate study designs/local data collection efforts.</p>
+<p>Survey development was iterative. Initially, the survey was based on collated themes and questions or items (as available) from the literature previously outlined. Then community members and wildfire subject matter experts piloted the survey (using cognitive interviewing methods and written feedback). Reviewers also piloted different formats of the survey including tablet-based, computer-based and paper-based versions. Graphical items, in particular, were further refined for community members to provide quick and accessible definitions.</p>
+<p>A novel aspect of our implementation was to purposefully introduce flexibility in the way that a respondent&#x27;s location is captured and stored. Collecting geographic location is critical to identifying a housing units environmental risk and is integrated into module 8 (Community Engagement and Cohesion) as well as our sampling designs. To accommodate potential hesitancy in sharing exact address (Kaloper et al., 2026), we have customized modules that allow an individual to select their address directly from a map, or to select a coarser areal unit within which their address is located (for Qualtrics-based distribution, written in Python and html).</p>
+<p>Additionally, we have experimented with different modes of distribution including mail-based flyers, in-person event distribution (paper), and event-based tabling, as well several incentive structures including modular-based incentives. 4 To date, the survey has been deployed in Santa Barbara County, California and Missoula County, Montana. 5Both paper and electronic versions were distributed to accommodate diverse population needs with a serviced helpline and interviewer-based survey collection option. In both cases, we worked closely with local government and fire agencies to administer and refine the modules for distribution.</p>
+<p>In addition to the core survey, we have also developed statistical support scaffolding for survey implementation including directed community sampling (and clustered comparison sampling) as well as sampling support for inference to an at-risk populationlandscape. This scaffolding includes flexible sampling designs, power calculations, and sample selection; it specifically incorporates varying-size clustered sampling to capture community cohesion and varying environmental risk across a landscape (S. Arabadjis et al., 2026).</p>
+<p>We recognize that the EMPOWER survey is not the only survey attempting to establish shared measures to address wildfire risk and community cohesion. In addition to the surveys reviewed in the literature above, the University of Colorado Boulder and the University of Idaho both have wildfire risk surveys either in-progress or already in use (Center for Sustainable Landscapes and Communities, n.d. ; University of Idaho, n.d.).</p>
+<p>The University of Colorado in particular has both a wildfire recovery survey and a defensible space survey (Center for Sustainable Landscapes and Communities, n.d.), though they do not (at this time) appear to be publicly available.</p>
+<p>The EMPOWER survey instrument has been published on the Open Science Framework (https://www.cos.io/products/osf) and is also available on the University of Santa Barbara&#x27;s Wildfire Resilience Initiative website (UCSB WRI). Additionally, the broader scientific effort to evaluate sampling designs, deployment methods, and results of survey data collection are also available (https://wri.ucsb.edu). Collaborations are welcome; the WRI may provide statistical sampling and survey administration support upon request.foot_4</p>
+<h3>5 Conclusion</h3>
+<p>The social science literature focused on human actions and behavior in response to increasing wildfire risk has grown tremendously over the last several decades. The literature has coalesced around a set of theoretical frameworks for understanding individual behaviors as well as community level dynamics that condition those behaviors. There is also widespread agreement within this literature on the core concepts that need to be measured to test these theories and, more generally, to monitor the state of preparedness and adaptation among individuals and communities exposed to wildfire risk.</p>
+<p>A significant impediment to the maturation of this literature is the lack of coherence and standardization of measures. As we have noted above, for each of the major concepts there are diverse approaches to measurement. This is not a unique or unusual problem within the social science but it does impose real limits on the potential to develop generalizable results based on meta-analyses. Because mitigation and adaptation behaviors are conditioned by both physical risks inherent to the local natural landscape and social-institutional context provided by the local community, there is a need to pool results across a broad set of natural environments and communities. National funding mechanisms are such that it is unlikely any single research team will be able to get sufficient funding to mount such a multi-site longitudinal study on their own. What is needed instead is increased attention to coordination on measurement among researchers.</p>
+<p>We are offering a framework to support this type of collaboration and coordination by making our survey instrument and associated scaffolding available to other researchers.</p>
+<p>While our instrument underwent extension development and reflects both lessons from the current literature as well as expert and community feedback, we also recognize that it can be improved through collaboration with other wildfire researchers and look forward to such collaborations. For doctoral students and other researchers who are new to this field of study, we hope our materials will support more rapid integration into the Figure 2: The 5 core concepts related to wildfire protective behaviors and their interrelationships are mapped in this figure: (1) perceived risk informs wildfire protective behavior through action requirements, self-efficacy, responseefficacy, and perceived responsibility; (2) prior experience impacts mitigation and preparedness, though not strictly monotonically; (3) social capital, community cohesion and collective action act in tandem creating a feedback loop to inform wildfire protective behaviors; (4) community resilience and community adaptive capacity are correlated but not perfect reflections of each other -each linked with governance structure; and (5) the geographic context links social vulnerability and residential characteristics to wildfire protective behavior. Table 1: Core constructs of wildfire adaptation, their dimensions, and their operationalization</p>
+<h3>Construct Dimension Study</h3>
+<h3>Risk perception, knowledge and efficacy</h3>
+<p>Perceived likelihood of wildfire or damage Ackerman and McCaffrey, 2007; Bourque et al., 2013; Champ and Brenkert-Smith, 2016; Collins, 2012; Martin et al., 2009; Meldrum et al., 2018; Paveglio et al., 2014 Paveglio et al., , 2016;; Prior, 2010; Wong et al., 2023 Perceived severity, consequences, and concern Ackerman and McCaffrey, 2007; Berlin Rubin and Wong-Parodi, 2022; Bourque et al., 2013; Champ and Brenkert-Smith, 2016; Martin et al., 2009; Meldrum et al., 2018; Wong et al., 2023 Causal attribution of risk and damage Cohn et al., 2007 Self-efficacy Bourque et al., 2013; Martin et al., 2009; Prior, 2010 Response efficacy and outcome expectancy Absher and Vaske, 2011; Bourque et al., 2013; Brenkert-Smith et al., 2012; Meldrum et al., 2018; Prior, 2010 Perceived responsibility Bourque et al., 2013; Martin et al., 2009; Meldrum et al., 2018; Paveglio et al., 2014; Prior, 2010 Wildfire knowledge (self-rated or tested) Collins, 2012; Martin et al., 2009; Prior, 2010</p>
+<h3>Prior experience, mitigation and preparedness</h3>
+<p>Defensible space and vegetation management Absher and Vaske, 2011; Absher et al., 2007; Ackerman and McCaffrey, 2007; Brenkert-Smith et al., 2012; Collins, 2012; Kyle et al., 2010; Martin et al., 2009; Meldrum et al., 2018; Paveglio et al., 2014 Paveglio et al., , 2016 Structural home hardening Absher and Vaske, 2011; Absher et al., 2007; Collins, 2012; Kyle et al., 2010 Emergency preparedness and evacuation planning Absher et al., 2007; Bourque et al., 2013; Kyle et al., 2010; Meldrum et al., 2018; Prior, 2010; Rhodes, 2007 Direct and indirect wildfire experience Absher and Kyle, 2007; Brenkert-Smith et al., 2012; Champ and Brenkert-Smith, 2016; Martin et al., 2009; Paveglio et al., 2014; Prior, 2010; Wong et al., 2023 Evacuation behavior during actual events Rhodes, 2007; Wong et al., 2020 Wong et al., , 2023 Evacuation intentions and hypothetical scenarios Paveglio et al., 2014; Wong et al., 2021</p>
+<h3>Social capital, community cohesion and collective action</h3>
+<p>Interpersonal and institutional trust Absher and Vaske, 2011; Bihari and Ryan, 2012; Prior, 2010; Wong et al., 2021 Continued on next page Table 1 continued</p>
+<h3>Construct Dimension Study</h3>
+<p>Social ties, cohesion, and sense of community Bihari and Ryan, 2012; McFarlane and McGee, 2007; Paveglio et al., 2012; Prior, 2010; Prior and Eriksen, 2013 Place and community attachment Kyle et al., 2010; Paveglio et al., 2015 Social norms Prior, 2010 Information sources and risk communication Ackerman and McCaffrey, 2007; Brenkert-Smith et al., 2013; Meldrum et al., 2018; Paveglio et al., 2009 Paveglio et al., , 2015;; Prior, 2010; Steelman et al., 2015 Neighbor cooperation and collective action Absher and Kyle, 2007; Bihari and Ryan, 2012; Kyle et al., 2010; Meldrum et al., 2018; Prior, 2010</p>
+<h3>Community resilience, community adaptive capacity and governance</h3>
+<p>Adaptive-capacity characteristics and community archetypes Paveglio et al., 2009 Paveglio et al., , 2012 Paveglio et al., , 2015 Local institutions, collaborative planning, and social learning Jakes, 2007; Paveglio et al., 2012 Community support for adaptation strategies Paveglio et al., 2019 Barriers and resources for mitigation Absher et al., 2007; Ackerman and McCaffrey, 2007; Brenkert-Smith et al., 2012; Meldrum et al., 2018; Prior, 2010</p>
+<h3>Social vulnerability, geographic exposure, and residential context</h3>
+<p>Modeled or GIS-derived hazard exposure Iglesias et al., 2022; Johnston et al., 2020; Kaval, 2007; Kyle et al., 2010; Paveglio et al., 2016 Parcel-level hazard assessment Collins, 2012; Meldrum et al., 2018 Perceived compared with assessed exposure Collins, 2012; Kaval, 2007; Paveglio et al., 2016 Self-reported hazard zone Wong et al., 2023 Demographic and community socioeconomic context Flint, 2007; Paveglio et al., 2016 Residential tenure and seasonal residency Ackerman and McCaffrey, 2007; Collins, 2012; Paveglio et al., 2016; Wong et al., 2023 literature and development of survey instruments.</p>
+<p>641 7 Supplementary Materials</p>
+<h3>References</h3>
+<p>Absher, J. D., &amp; Kyle, G. T. (2007). An exploration of WUI residents&#x27; FireSafe attitudes and be- haviors. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 84-85.</p>
+<p>Absher, J. D., &amp; Vaske, J. J. (2011). The role of trust in residents&#x27; fire wise actions. International Journal of Wildland Fire, 20(2), 318-325. https://doi.org/10.1071/WF09049</p>
+<p>Absher, J. D., Vaske, J. J., Don Carlos, A. W., &amp; Bright, A. D. (2007). Understanding obstacles to FireWise implementation. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 66-67.</p>
+<p>Ackerman, J., &amp; McCaffrey, S. (2007). One year after the Cottonville fire: Wisconsin wildfire perceptions survey. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 92-93.</p>
+<p>Arabadjis, S., Kaloper, S., &amp; Sweeney, S. (2026). Approaches to Surveying Wildfire Risk Perception and Adaptation: A Unique Spatial Sampling Problem. Proceedings of the 2026 Annual Meeting of the Population Association of America. https://submissions.mirasmart.com/ PAA2026/Itinerary/PresentationDetail.aspx?evdid=127</p>
+<p>Arabadjis, S. D., Zheng, Z., Strange, L. P., Murray, A. T., &amp; Sweeney, S. H. (2026). Social vulnerability, locational vulnerability, and uncertainty in wildfire risk index construction. Annals of the American Association of Geographers, 116(5), 1211-1234.</p>
+<p>Barrágan, C. (2026, July). Wildfires in france and spain drive tens of thousands from their homes. %5Curl%7Bhttps://nytimes.com%7D</p>
+<p>Berlin Rubin, N., &amp; Wong-Parodi, G. (2022). As california burns: The psychology of wildfire-and wildfire smoke-related migration intentions. Population and Environment, 44(1), 15-45.</p>
+<p>Berry, F., Deaton, L., &amp; Steinberg, M. (2016). Firewise: The value of voluntary action and standard approaches to reducing wildfire risk. Ariz. St. LJ, 48, 181.</p>
+<p>Bihari, M., &amp; Ryan, R. (2012). Influence of social capital on community preparedness for wildfires. Landscape and Urban Planning, 106, 253-261. https://doi.org/10.1016/j.landurbplan.2012.03.011</p>
+<p>Bourque, L. B., Regan, R., Kelley, M. M., Wood, M. M., Kano, M., &amp; Mileti, D. S. (2013). An examination of the effect of perceived risk on preparedness behavior. Environment and Behavior, 45(5), 615-649. https://doi.org/10.1177/0013916512437596</p>
+<p>Brenkert-Smith, H., Champ, P. A., &amp; Flores, N. (2012). Trying not to get burned: Understanding homeowners&#x27; wildfire risk-mitigation behaviors. Environmental Management, 50(6), 1139-1151.</p>
+<p>Brenkert-Smith, H., Dickinson, K. L., Champ, P. A., &amp; Flores, N. (2013). Social amplification of wildfire risk: The role of social interactions and information sources. Risk Analysis, 33(5), 800-817. Center for Sustainable Landscapes and Communities. (n.d.). Fire-adapted boulder survey. Uni- versity of Colorado Boulder. Retrieved December 7, 2026, from https://cslc.colorado.edu/ boulder-fire-survey</p>
+<p>Champ, P. A., &amp; Brenkert-Smith, H. (2016). Is seeing believing? perceptions of wildfire risk over time. Risk Analysis, 36(4), 816-830.</p>
+<p>Champ, P. A., Donovan, G. H., &amp; Barth, C. M. (2013). Living in a tinderbox: Wildfire risk perceptions and mitigating behaviours. International Journal of Wildland Fire, 22(6), 832-840. https://doi.org/10.1071/WF12093</p>
+<p>Cohn, P. J., Williams, D. R., &amp; Carroll, M. S. (2007). Wildland-urban interface residents&#x27; views on risk and attribution. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 80-81.</p>
+<p>Collins, T. W. (2012). Spatial scale and hazard perception: An exploratory analysis. Society &amp; Natural Resources, 25(11), 1134-1151. https://doi.org/10.1080/08941920.2012.665985</p>
+<p>Cutter, S. L. (1996). Vulnerability to environmental hazards. Progress in Human Geography, 20(4), 529-539.</p>
+<p>Essen, M., McCaffrey, S., Abrams, J., &amp; Paveglio, T. (2023). Improving wildfire management outcomes: Shifting the paradigm of wildfire from simple to complex risk. Journal of Environmental Planning and Management, 66(5), 909-927. https://doi.org/10.1080/09640568.2021.2007861</p>
+<p>Flint, C. G. (2007). Situating risk perceptions of forest fire within a broader context of forest health disturbance in Colorado. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 90-91.</p>
+<p>Flint, C. G., &amp; Luloff, A. E. (2005). Natural resource-based communities, risk, and disaster: An intersection of theories. Society &amp; Natural Resources, 18(5), 399-412. https://doi.org/10.1080/08941920590924747</p>
+<p>Flint, C. G., Luloff, A. E., &amp; Theodori, G. L. (2010). Extending the concept of community interaction to explore regional community fields. Journal of Rural Social Sciences, 25(1), Article Article 3. https://egrove.olemiss.edu/jrss/vol25/iss1/3</p>
+<p>Ghaffar, N., &amp; Kim, V. (2026, January). Three reported missing in australia as fires rage in &#x27;catas- trophic&#x27; conditions. %5Curl%7Bhttps://nytimes.com%7D</p>
+<p>Goodchild, M. F. (2018). A giscience perspective on the uncertainty of context. Annals of the American Association of Geographers, 108(6), 1476-1481.</p>
+<p>Iglesias, V., Stavros, N., Balch, J. K., Barrett, K., Cobian-Iñiguez, J., Hester, C., Kolden, C. A., Leyk, S., Nagy, R. C., Reid, C. E., Wiedinmyer, C., Woolner, E., &amp; Travis, W. R. (2022). Fires that matter: Reconceptualizing fire risk to include interactions between humans and the natural environment. Environmental Research Letters, 17, Article 045014. https://doi.org/10.1088/1748-9326/ac5c0c</p>
+<p>Jakes, P. (2007). Community wildfire protection plans: Enhancing collaboration and building social capacity-Project overview. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 56-57.</p>
+<p>Johnston, L. M., Wang, X., Erni, S., Taylor, S. W., McFayden, C. B., Oliver, J. A., Stockdale, C., Christianson, A., Boulanger, Y., Gauthier, S., Arseneault, D., Wotton, B. M., Parisien, M.-A., &amp; Flannigan, M. D. (2020). Wildland fire risk research in Canada. Environmental Reviews, 28, 164-186. https://doi.org/10.1139/er-2019-0046</p>
+<p>Jones, M. W., Abatzoglou, J. T., Veraverbeke, S., Andela, N., Lasslop, G., Forkel, M., Smith, A. J. P., Burton, C., Betts, R. A., van der Werf, G. R., Sitch, S., Canadell, J. G., Santín, C., Kolden, C., Doerr, S. H., &amp; Le Quéré, C. (2022). Global and regional trends and drivers of fire under climate change. Reviews of Geophysics, 60(3), Article e2020RG000726. https://doi.org/10.1029/2020RG000726</p>
+<p>Kaloper, S., Arabadjis, S., &amp; Sweeney, S. (2026). EMPOWER SB: Surveying Wildfire Risk Perception and Adaptation in Santa Barbara County. Proceedings of the 2026 Annual Meeting of the Population Association of America. https://submissions.mirasmart.com/PAA2026/ Itinerary/PresentationDetail.aspx?evdid=135</p>
+<p>Karlamangla, S., Jiménez, J., Zhuang, Y., Selig, K., &amp; Nostrant, R. (2025, January). What we know about the wildfires in southern california. %5Curl%7Bhttps://nytimes.com%7D</p>
+<p>Kaval, P. (2007). The link between perceived and actual wildfire danger: An economic and spatial analysis study in Colorado (USA). Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 109-110.</p>
+<p>Kyle, G. T., Theodori, G. L., Absher, J. D., &amp; Jun, J. (2010). The influence of home and community attachment on Firewise behavior. Society &amp; Natural Resources, 23(11), 1075-1092. https://doi.org/10.1080/08941920902724974</p>
+<p>Martin, W. E., Martin, I. M., &amp; Kent, B. (2009). The role of risk perceptions in the risk mitiga- tion process: The case of wildfire in high risk communities. Journal of Environmental Management, 91, 489-498. https://doi.org/10.1016/j.jenvman.2009.09.007</p>
+<p>McCaffrey, S. (2015). Community wildfire preparedness: A global state-of-the-knowledge sum- mary of social science research. Current Forestry Reports, 1, 81-90. https://doi.org/10.1007/s40725-015-0015-7</p>
+<p>McCaffrey, S., McGee, T. K., Coughlan, M., &amp; Tedim, F. (2020). Social science contributions to understanding human response to wildfire. In Extreme wildfire events and disasters. Elsevier. https://doi.org/10.1016/B978-0-12-815721-3.00008-4</p>
+<p>McFarlane, B. L., &amp; McGee, T. K. (2007). Factors that influenced citizen engagement in the FireSmart-ForestWise community protection and forest restoration project: Citizen, com- munity, and project characteristics. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 48-49.</p>
+<p>McGee, T. K., McFarlane, B. L., &amp; Varghese, J. (2009). An examination of the influence of hazard experience on wildfire risk perceptions and adoption of mitigation measures. Society &amp; Natural Resources, 22(4), 308-323. https://doi.org/10.1080/08941920801910765</p>
+<p>Meldrum, J. R., Brenkert-Smith, H., Champ, P. A., Falk, L., Wilson, P., &amp; Barth, C. M. (2018).</p>
+<p>Wildland-urban interface residents&#x27; relationships with wildfire: Variation within and across communities. Society &amp; Natural Resources, 31(10), 1132-1148. https://doi.org/10.1080/08941920.2018.1456592</p>
+<p>Norris, F. H., Stevens, S. P., Pfefferbaum, B., Wyche, K. F., &amp; Pfefferbaum, R. L. (2008). Community resilience as a metaphor, theory, set of capacities, and strategy for disaster readiness. American Journal of Community Psychology, 41, 127-150. https://doi.org/10.1007/s10464-007-9156-6</p>
+<p>Paveglio, T. B. (2021). From checkers to chess: Using social science lessons to advance wildfire adaptation processes. Journal of Forestry. https://doi.org/10.1093/jofore/fvab028</p>
+<p>Paveglio, T. B., Carroll, M. S., Jakes, P. J., &amp; Prato, T. (2012). Exploring the social characteristics of adaptive capacity for wildfire: Insights from Flathead County, Montana. Human Ecology Review, 19(2), 110-124. https://www.jstor.org/stable/24707750</p>
+<p>Paveglio, T. B., Carroll, M. S., Stasiewicz, A. M., Williams, D. R., &amp; Becker, D. R. (2018). Incorporat- ing social diversity into wildfire management: Proposing pathways for fire adaptation. Forest Science, 64(5), 515-532. https://doi.org/10.1093/forsci/fxy005</p>
+<p>Paveglio, T. B., Edgeley, C. M., Carroll, M., Billings, M., &amp; Stasiewicz, A. M. (2019). Exploring the influence of local social context on strategies for achieving fire adapted communities. Fire, 2(2), Article 26. https://doi.org/10.3390/fire2020026</p>
+<p>Paveglio, T. B., Jakes, P. J., Carroll, M. S., &amp; Williams, D. R. (2009). Understanding social complexity within the wildland-urban interface: A new species of human habitation? Environmental Management, 43, 1085-1095. https://doi.org/10.1007/s00267-009-9282-z</p>
+<p>Paveglio, T. B., Moseley, C., Carroll, M. S., Williams, D. R., Davis, E. J., &amp; Fischer, A. P. (2015). Categorizing the social context of the wildland urban interface: Adaptive capacity for wildfire and community archetypes. Forest Science, 61(2), 298-310. https://doi.org/10.5849/forsci.14-036</p>
+<p>Paveglio, T. B., Prato, T., Dalenberg, D., &amp; Venn, T. (2014). Understanding evacuation preferences and wildfire mitigations among Northwest Montana residents. International Journal of Wildland Fire, 23, 435-444. https://doi.org/10.1071/WF13057</p>
+<p>Paveglio, T. B., Prato, T., Edgeley, C., &amp; Nalle, D. (2016). Evaluating the characteristics of social vulnerability to wildfire: Demographics, perceptions, and parcel characteristics. Environ- mental Management, 58, 534-548. https://doi.org/10.1007/s00267-016-0719-x Paveglio, T. B., Schmidt, A., &amp; Medley-Daniel, M. (2024). The Fire Adapted Communities Pathways Tool: Facilitating social learning and a science of practice. Journal of Forestry, 122(2), 194- 205. https://doi.org/10.1093/jofore/fvad044</p>
+<p>Pludow, B. A. (2024). Considerations of space for prioritizing wildfire risk reductions in the wildland-urban interface [Doctoral dissertation, University of California, Santa Barbara].</p>
+<p>Prior, T. (2010). Householder bushfire preparation: Decision-making and the implications for risk communication [Thesis]. University of Tasmania. https://doi.org/10.25959/23210675.v1</p>
+<p>Prior, T., &amp; Eriksen, C. (2013). Wildfire preparedness, community cohesion and social-ecological systems. Global Environmental Change, 23, 1575-1586. https : / / doi.org / 10.1016/j.gloenvcha.2013.09.016</p>
+<p>Qualtrics. (2026). Qualtrics (Version December 2026). Provo, UT. https://www.qualtrics.com</p>
+<p>Rhodes, A. (2007). The Australian &#x27;stay or go&#x27; approach: Factors influencing householder de- cisions. Extended Abstracts from the Human Dimensions of Wildland Fire Conference, 70-71.</p>
+<p>Silva, C. (2026, August). Canadian wildfire forces thousands to evacuate. %5Curl % 7Bhttps : //nytimes.com%7D</p>
+<p>Spielman, S. E., &amp; Logan, J. R. (2013). Using high-resolution population data to identify neighbor- hoods and establish their boundaries. Annals of the Association of American Geographers, 103(1), 67-84.</p>
+<p>Steelman, T. A., McCaffrey, S. M., Velez, A.-L. K., &amp; Briefel, J. A. (2015). What information do people use, trust, and find useful during a disaster? Evidence from five large wildfires. Natural Hazards, 76(1), 615-634.</p>
+<p>University of Idaho. (n.d.). Wildland Fire Center. Retrieved December 7, 2026, from https://www. uidaho.edu/natural-resources/research/wildland-fire-center</p>
+<p>van Valkengoed, A. M., &amp; Steg, L. (2019). Meta-analyses of factors motivating climate change adaptation behaviour. Nature Climate Change, 9, 158-163. https://doi.org/10.1038/s41558-018-0371-y</p>
+<p>Webster, G., Brenkert-Smith, H., Champ, P. A., Meldrum, J. R., Wallace, K., Donovan, C., Wagner, C., Barth, C. M., Kuehn, J., Wittenbrink, S., &amp; Taniguchi, C. (2025). Are wildfire risk mitiga- tors more prepared to evacuate? insights from communities in the western united states. Ecological Economics, 236, 108638. https://doi.org/10.1016/j.ecolecon.2025.108638</p>
+<p>Wilkinson, K. P. (2023). The community in rural America. University Press of Colorado. https://doi.org/10.5876/9781646424009</p>
+<p>Wilson, R. S., Herziger, A., Hamilton, M., &amp; Brooks, J. S. (2020). From incremental to transforma- tive adaptation in individual responses to climate-exacerbated hazards. Nature Climate Change, 10, 200-208. https://doi.org/10.1038/s41558-020-0691-6</p>
+<p>Wong, S. D., Broader, J. C., &amp; Shaheen, S. A. (2020). Review of California wildfire evacuations from 2017 to 2019 (UC-ITS-2019-19-b). University of California Institute of Transportation Studies. https://doi.org/10.7922/G29G5K2R</p>
+<p>Wong, S. D., Broader, J. C., Walker, J. L., &amp; Shaheen, S. A. (2023). Understanding California wildfire evacuee behavior and joint choice making. Transportation, 50, 1165-1211. https://doi.org/10.1007/s11116-022-10275-y</p>
+<p>Wong, S. D., Walker, J. L., &amp; Shaheen, S. A. (2021). Trust and compassion in willingness to share mobility and sheltering resources in evacuations: A case study of the 2017 and 2018 California wildfires. International Journal of Disaster Risk Reduction, 52, Article 101900. https://doi.org/10.1016/j.ijdrr.2020.101900</p>
+<p>ure 1, the cumulative volume of wildfire-related social science literature has increased substantially since 2011, with growth across research themes concerned with risk per-2 Evacuation represents an important but distinct dimension of protective behavior in the context of wildfire.</p>
+<p>about here.]</p>
+<p>An important distinction concerns general social cohesion and wildfire-specific collective action. Strong neighborhood relationships may facilitate information sharing or mutual assistance, but do not necessarily indicate participation in wildfire preparedness or mitigation. Similarly, involvement in a formal organization may provide access to resources or information without implying strong interpersonal relationships among participants. Measurements of neighborhood trust, organizational membership, wildfire-related communication, and direct assistance with mitigation therefore capture different aspects of social organization. Treating these indicators as equivalent measures of community cohesion risks obscuring the specific mechanisms through which social relationships may influence protection behaviors. Meldrum et al. (2018) provides an important example of efforts to quantify variation in wildfire-related attitudes and behavior across geographic contexts, incorporating survey responses from multiple communities and using hierarchical statistical models to examine variation at individual, community, and county levels. Attitudinal measures included agreement with statements assessed using five-point response scales, while other variables captured household and contextual characteristics. Such approaches demonstrate the value of implementing common measures across multiple locations to distinguish individual heterogeneity from variation associated with broader geographic contexts. At the same time, Meldrum et al. (2018) further identified the limitations of comparing findings from studies that use different instruments and methods, reinforcing the need for more consistent measurement across wildfire-affected communities. The distinction between individual and community-level measurement is especially important for social constructs. Individual respondents can report their own relationships, perceptions, and participation, but these responses do not necessarily provide direct measures of community-level social capital or collective capacity. Aggregating individual responses may characterize the distribution of attitudes or behaviors within a community, but the interpretation of such aggregates depends on how communities are defined and whether the measures adequately represent shared social processes. More consistent approaches require explicit identification of the unit of observation and differentiation between individual perceptions of community relationships and collective characteristics of the community itself.</p>
+<p>) to encourage collaboration among wildfire researchers, policy makers and local stakeholders; (2) to enable comparisons across places through a shared measurement base; and (3) to enable evaluation of wildfire mitigation interventions on perceived risk, hazard mitigation and preparedness. Towards that end, we have developed a full survey implementation, called EMPOWER (Engagement with Mitigation and Preparedness fOr Wildfire Effects with Residents). EMPOWER includes eight modules with 109 items that can be variously configured and implemented depending on local needs and interests. The modules consist of: A) geographic location [5 questions] B) demographics [7 questions + 26 questions on residence and insurance], C) risk perception [15 questions], D) defensible space [21 questions], E) mitigation activities [5 multipart questions] F) home hardening [2 multipart questions]), G) preparedness [2 multipart questions], and H) community engagement and cohesion [16 questions plus 10 questions framed as scenarios using a geographic interface]. Each of the survey modules links to the core concepts outlined in the review of the literature, as illustrated by Figure 3. [Figure 3 about here]</p>
+<p>Figure 1: Citation analysis</p>
+<p>Figure 3: The 5 core constructs outlined in the literature review are incorporated into different modules of the EMPOWER survey as illustrated in this figure. For example, modules C (Risk Perception), D (Defensible Space), F (Home Hardening) and G (Preparedness) capture elements of Risk Perception, Knowledge and Efficacy.</p>
+<p>Table 2: Operationalization of Wildfire Adaptation Concepts in EMPOWER SBCore items appear in the short form (about 5 minutes) and Extended items in the optional extension (about 25 minutes); Q115, Q126, Q129, Q320, and Q523 appear in both. Derived indicators are computed from the respondent&#x27;s selection and stored as embedded data.</p>
+<p>Acknowledgments: The generous support of Yardi Systems through their Wildfire Resilience Initiative at the University of California, Santa Barbara, is gratefully acknowledged. The Academic Senate&#x27;s Pearl Chase Fund also supported the development of this research.</p>
+<p>For example, the national FIREWISE program provides a framework to support community organization of this third type.</p>
+<p>SeeKaloper et al. (2026) for additional details.</p>
+<p>The surveys differed slightly to accommodate the different settings. For example, defensible space guidelines and the associated language is different in Montana and California. Also, in Missoula, issues related to prescribed burns were quite important whereas in Santa Barbara wildfire insurance is an acute concern. In each case, the overall surveys maintained breadth of topical coverage while making space to drill down on key concerns, highlighted by local officials, while still maintaining the 30 minute average completion time.</p>
+<p>Please email any of the authors of this paper, or reach out to WRI staff, if you are interested in collaborating or have questions about accessing our materials.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
