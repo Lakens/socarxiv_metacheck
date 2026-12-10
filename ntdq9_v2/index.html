@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Cross-language friendship deficits, migration
+sentiment and radical right support in Great Britain</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Cross-language friendship deficits, migration sentiment and radical
+right support in Great Britain
+</p>
+<p class="meta">
+2026-12-10 · Metacheck 0.5.2.32
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>1</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>14</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(1)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 5 imprecise <em>p</em> values out of 14 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:8em;overflow:auto;"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>p &lt; 0.1</td><td>No No Yes No Statistical Region Random Slopes No No Yes No Welsh Language Control Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A2: Results for Models 1-3 and Model 2 without random intercepts No Yes Yes Yes Yes Statistical Region Fixed Effects No No No No No Yes No No No N…</td></tr><tr><td>p &lt; 0.1</td><td>No No Yes No Statistical Region Random Slopes No No Yes No Welsh Language Control Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A2: Results for Models 1-3 and Model 2 without random intercepts No Yes Yes Yes Yes Statistical Region Fixed Effects No No No No No Yes No No No N…</td></tr><tr><td>p &lt; 0.1</td><td>p &lt; 0.1</td></tr><tr><td>p &lt; 0.05</td><td>p &lt; 0.05</td></tr><tr><td>p &lt; 0.01</td><td>p &lt; 0.01</td></tr></tbody></table></div></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 3 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>Text</th><th>Sentence</th></tr></thead><tbody><tr><td>p &lt; 0.1</td><td>No No Yes No Statistical Region Random Slopes No No Yes No Welsh Language Control Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A2: Results for Models 1-3 and Model 2 without random intercepts No Yes Yes Yes Yes Statistical Region Fixed Effects No No No No No Yes No No No N…</td></tr><tr><td>p &lt; 0.1</td><td>No No Yes No Statistical Region Random Slopes No No Yes No Welsh Language Control Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A2: Results for Models 1-3 and Model 2 without random intercepts No Yes Yes Yes Yes Statistical Region Fixed Effects No No No No No Yes No No No N…</td></tr><tr><td>p &lt; 0.1</td><td>p &lt; 0.1</td></tr></tbody></table></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(14)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: figures about groups or things), so we do not expect
+an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Whilst our analysis and inference in this study are solely at the
+constituency level, the aggregated data we use reflects the behaviour of
+individual users, not assumptions around how individuals may behave
+given potential opportunities for social contact.</p>
+</blockquote>
+<blockquote>
+<p>The advantage of the UKSCA data used in this study, on the other
+hand, is the size of the sample upon which it draws, which can describe
+near-population-scale trends at the aggregate level whilst remaining
+derived from individual-level friendship links.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 47 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 47 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 47 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Exposure to migrant communities is often cited as a key variable associated with sentiment toward migration. Past empirical studies have examined this relationship largely using demographic or proximity-based measures, evaluating results against theorised contact and group threat mechanisms. This approach, however, is generally unable to disentangle the distinct influences of mere exposure to out-groups, and the subsequent realisation of intergroup social connections. Using novel data on Facebook friendships, this study investigates the association between an area&#x27;s level of cross-language connections and electoral support for the British radical right, used as a behavioural correlate of migration sentiment, at the UK 2024 General Election. Results show that areas where users&#x27; social settings imply greater exposure to linguistically diverse communitiesand hence have higher opportunity for cross-language connections -radical right vote share in lower. Where this opportunity does not translate into intergroup friendships, however, the opposite association is seen. Model results remain robust to alternative specifications and the inclusion of demographic variables, such as the share of migrant residents. This study&#x27;s findings demonstrate the analytical utility of digital friendships data in separating the distinct influence of exposure and social contexts from the realisation of intergroup connections.</p>
+<h3>1 Introduction</h3>
+<p>Across many contemporary democracies, migration has become one of the most politically salient issues, influencing both public discourses and electoral outcomes. In Europe, as migration levels and media interest in this have risen, debate around immigration and integration policy has intensified. The increased salience of migration has been associated with the electoral success of radical right political parties that place opposition to migration at the heart of their campaigns (Dennison and Geddes, 2019; Ferrari, 2021; Shehaj et al., 2021). Hence, support for these parties is often treated as an indicator of public concern -and negative sentiment -toward migration. Such interpretation is supported by academic research that demonstrates links between the likelihood of voting for these parties and hostility toward migration across Europe societies (Werts et al., 2013; Baur et al., 2016; Erisen and Vasilopoulou, 2022), though anti-migration attitudes are not the sole determiner of the electoral support for radical right parties (Erisen and Vasilopoulou, 2022). In the specific research context of the present study, polling data shows that over 8 in 10 Reform UK voters at the 2024 UK General Election cited migration and asylum as one of issues they deemed most important; 68% saw it as the single most important issue facing the UK (Smith, 2024).</p>
+<p>Within this context, social scientists have become increasingly interested in the impact of exposure to migrants on the formation of attitudes toward migration and related political behaviour, such as support for radical right parties. Empirical work in this area has generally worked within two broad theoretical frameworks for explaining revealed associations between exposure and public sentiment: first, contact theory, which posits that exposure, if leading to meaningful interactions between groups, fosters positive attitudes (Allport, 1954); and second, group threat theory, which hypothesises that exposure can, particularly when intergroup connections are not formed, lead to negative feelings being triggered (Quillian, 1995). What is common to most larger-scale empirical studies, however, is that exposure is conceptualised and measured in terms of demographic variables or geographic proximity; some notable exceptions that measure individual-level interactions directly exist, but are in the minority within the empirical literature (Yaylacı and Bakiner, 2025). Quantitative analysis mostly relies on variables constructed from census data, such as the residential stock and flows of those with migrant backgrounds within a spatial unit (Schneider, 2007; Dražanová and Gonnot, 2023), data on refugee arrivals and routes (Hangartner et al., 2019; Steinmayr, 2021) or proximity to asylum reception centres (Pettrachin et al., 2023). These measures, however, have a major limitation in that they provide only an approximation of exposure to migrant communities; spatial proximity is a necessary condition for physical exposure, but it is not sufficient in itself. Analyses that use migrant stock data as an approximation for exposure can also obscure actual levels, especially when the spatial units of analysis are coarse and migrant populations are unevenly distributed within them. This is a particularly relevant consideration for contact theory-based theoretical explanations, which posit that sustained and meaningful contact is required for a positive influence on attitudes (Allport, 1954; Valentine, 2008). A high share of migrant residents within an area is unlikely to translate into opportunities for positive contact if these areas are highly segregated, for example (Semyonov and Glikman, 2009; Dixon et al., 2020). Demographic-based measures are therefore not only imperfect approximations of exposure, but also of the levels of contact that take place.</p>
+<p>Whilst empirical work has shown that an area&#x27;s proportion of migrants is predictive of contact opportunities (Wagner et al., 2006), demographic and proximity-type measures may in some cases capture only opportunities, not realised intergroup interactions. Exposure without meaningful contact may trigger threat responses and negative sentiments (Schlueter and Scheepers, 2010; Tolsma et al., 2021). Past empirical analyses have operationalised measures to more precisely capture either intergroup contact or mere exposure. For example, Gessler et al. (2022) examine support for far-right parties in areas through which asylum seekers travelled, but did not settle within, in order to measure short-term exposure; this is to say, exposure without the necessary conditions for longer-term or meaningful contact. In a similar vein, many studies on migration sentiment or closely related political behaviour include measures based on both the proportion of migrant residents within an area, and the inflow of migration (Coenders and Scheepers, 2008; Hopkins, 2010; Teney, 2012). The former is operationalised to account for the potential for intergroup connections to be formed; the latter measures the potential for threat responses because of increased migration, not yet mediated by future contact between non-migrants and new arrivals (Dražanová and Gonnot, 2023). The methodological gap remains, however, that demographic and proximity measures do not provide insight into any observed social ties between groups, only approximations for these. Indeed, the question of whether exposure has led to integration or segregation, resulting in more positive or hostile attitudes, respectively, is not able to be answered by these measures.</p>
+<p>In this study, we utilise novel data on Facebook friendship links, namely the UK Social Capital Atlas (UKSCA) (Harris et al., 2025), to fill the gap between theory and empirical analysis. These data measure the proportion of Facebook friendships that occur across different social and language groups amongst users, aggregated at spatially granular levels, based on analysis of data from 20.5 million Facebook users in the UK. In this study, we focus our analysis on the proportion of cross-language friendships -that is, connections between those who use Facebook in English and those who use it in a different language. We leverage the expected proportion of cross-language friendships in the data -based on users&#x27; social settings -to capture the implied exposure to non-English speaking users and hence the opportunity for intergroup connections. Using this, we then compute the difference between the expected and observed proportion to construct a cross-language friendship deficit measure. In areas with higher deficits, observed cross-language friendship falls further below the benchmark implied by users&#x27; social settings. This measure is then modelled against electoral support for the radical right party, Reform UK, in the 2024 UK General Election.</p>
+<p>Our analysis rests on a theoretical chain that links intergroup connections to political behaviour through migration sentiment. Cross-group friendships are the form of intergroup contact most consistently associated with more positive attitudes towards out-groups (Pettigrew and Tropp, 2006; Davies et al., 2011). More positive attitudes towards migration are, in turn, associated with lower support for radical right parties. If cross-language friendship captures realised intergroup contact, places in which the opportunity for such friendship is not realised should exhibit less favourable migration sentiment and, consequently, higher radical right support. We do not observe migration sentiment directly. Instead, we use Reform UK vote share as a behavioural correlate of migration sentiment and estimate the association between the two ends of this chain -crosslanguage friendship and the radical right vote -at the constituency level. The intermediate link is therefore inferred rather than observed, and our results should be read as a test of whether the friendship measures carry information consistent with this chain, not as evidence of the mechanism itself.</p>
+<p>It is important to note that whilst cross-language friendships may often connect UK-born and migrant users, language settings do not identify migration status explicitly. According to the latest census data, in England, 89.8% of those with English as their main language were born in the UK, and 93.0% of those with a non-English main language were born elsewhere; in Scotland the figures are 94.1% and 87.0%, respectively. Welsh census data does not allow one to distinguish between English and Welsh as a respondent&#x27;s main language, but the patterns are consistent with England on this combined measure (95.8% of those with English or Welsh as their main language were UKborn; 92.0% of those with a different main language were foreign-born). The methodological issues raised by the use of Welsh are discussed at length in this study&#x27;s methods section and accounted for in the analysis. Comparison of these data provides contextual evidence for the interpretation that cross-language connections broadly capture friendships between migrant and UK-born users, but not any direct validation, which is not available from the UKSCA.</p>
+<p>The linguistic homogeneity of the majority of Great Britain does mean, however, that the use of a non-English language is a salient marker of cultural difference. Hence, cross-language friendships and exposure to those who speak a non-English language represent meaningful intergroup connections and exposure that contact and threat-based theories would expect to influence both attitudes and political behaviour. Indeed, many previous studies have used theoretical frameworks related to intergroup contact and threat in the interpretation of analysis of the influence of linguistic differences on attitudes towards migrants (Harrison and Peacock, 2010; Tekin and Trofimovich, 2024).</p>
+<p>This study examines whether distinguishing between expected and observed cross-language friendship provides useful information for understanding differences in radical right support across constituencies. By leveraging the UKSCA data, our analysis is able to disentangle the difference between the opportunity for -and the realisation of -intergroup connectedness using a dataset based on a very large sample capturing over a third of UK adults and roughly 58% of the population in the age group it explicitly captures (25-64 year olds). Through its use of digital trace data to address pertinent social-scientific questions, this study contributes to the rapidly growing literature utilising this type of data and computational methods in the field of migration studies (Tjaden, 2021; Drouhot et al., 2023; Mason and Rowe, 2026).</p>
+<h3>2 Results</h3>
+<h3>2.1 Variable distributions and correlations</h3>
+<p>The distributions of key variables used in this study&#x27;s analysis are presented in Figure 1. The expected and observed non-English language ratios (the average proportion of connections between English language users and non-English language users) show similar patterns. Both exhibit rightskewed distributions (Figure 1b and Figure 1d); geographically, high values of both variables are concentrated in Greater London, northern and western Wales, parts of southern Lincolnshire, and urban centres, particularly for observed cross-language connections (Figure 1a and Figure 1c).</p>
+<p>Across Great Britain, levels of observed cross-language connectedness are generally below expected levels, so the computed friendship deficit variable is positive in most areas (Figure 1f).</p>
+<p>Geographically, areas of low and high friendship deficit naturally correspond to those with higher values of the observed non-English language ratio, but differ in their sign and magnitude. Negative values of friendship deficit, or those close to zero compared to other parts of Great Britain, are concentrated in urban centres, especially in North London, as well as in northern and western Wales (Figure 1e).</p>
+<p>Figure 1: Geographic distribution and density plots of key measures. a. Geographic distribution of expected non-English language ratio by parliamentary constituency; b. Density plot of expected non-English language ratio by parliamentary constituency; c. Geographic distribution of observed non-English language ratio by parliamentary constituency; d. Density plot of observed non-English language ratio by parliamentary constituency; e. Geographic distribution of friendship deficit by parliamentary constituency; f. Density plot of friendship deficit by parliamentary constituency</p>
+<p>Figure 2 shows the correlation of the key measures used in regression analysis. As it is calculated from the social settings users have engaged in, it is unsurprising that the expected non-English language ratio exhibits a strong positive correlation with the proportion of migrant residents, given the overlap between primary language and migrant status described from census data in the previous section (Figure 2a; all constituencies: r = 0.739; excluding Wales: r = 0.782). In contrast, the friendship deficit has a weaker relationship with the relative number of migrants in a constituency (Figure 2b; all constituencies: r = -0.398; excluding Wales: r = -0.475).</p>
+<p>Therefore, whilst the variance in the opportunity for cross-language contact is largely explained at the constituency level by the proximity to migrant communities (all constituencies: r² = 0.546; excluding Wales: r² = 0.612), the deficit between this and the observed proportion of connections is not (all constituencies: r² = 0.158; excluding Wales: r² = 0.226). Similarly, the relationship between the expected non-English language ratio and friendship deficit exhibits a weak correlation and the former accounts for little of the latter&#x27;s variance (Figure 2e; all constituencies: r = -0.194; r² = 0.038). The friendship deficit measure is therefore not reducible to a constituency&#x27;s share of migrant residents or to the opportunity for cross-language connections. Instead, we find that constituencies with similar levels of implied exposure to linguistic out-groups exhibit markedly different observed connection levels, resulting in variation in the friendship deficit measure across these areas. In short, the expected non-English language ratio is strongly associated with migrant share, whereas the deficit has a weaker bivariate association. We examine the extent to which the deficit adds information beyond migrant composition in regression modelling in the main analysis below.</p>
+<p>Figure 2 demonstrates how the Welsh language impacts the variance of both the expected non-English language ratio and the friendship deficit measures. The Pearson correlation coefficient between the proportion of migrant residents and both connectedness variables (Figure 2a and Figure 2b) increases after Welsh constituencies are excluded, indicating that an additional factor influences areas in Wales compared to the rest of Great Britain. Figure 2c and Figure 2d plot connectedness variables against the proportion of the population able to read Welsh, for Welsh constituencies only (no comparable data exists for other parts of Great Britain). In both cases, the correlation is strong (expected non-English language ratio: r = 0.843; friendship deficit: r = -0.902), indicating that much of the variance in connectedness measures in Wales is attributable to the spatial patterns of the Welsh language. This is most clearly the case in constituencies with higher levels of Welsh language ability, specifically in northern and western Wales, where connectedness measures are generally outliers compared with other parts of the country. Correlation plot between expected non-English language ratio and proportion of residents able to read Welsh (Welsh constituencies only); d. Correlation plot between friendship deficit and proportion of residents able to read Welsh (Welsh constituencies only); e. Correlation plot between expected non-English language ratio and friendship deficit (all constituencies in Great Britain)</p>
+<h3>2.2 Main analysis</h3>
+<p>Figure 3 shows the results of this study&#x27;s primary regression analyses. The figure is a dot-andwhisker plot showing each model&#x27;s fixed-effects estimates as dots representing odds ratios, with 95% confidence intervals as whiskers. In all models, all independent variables were transformed to a percentage scale (0-100) prior to modelling. Hence, coefficients represent the odds ratio associated with a 1-percentage-point change in an independent variable. To serve as a descriptive benchmark, the observed non-English language ratio was first included alongside regional random intercepts and control variables (Model 1). The model reports an odds ratio of &lt;1 for the observed proportion of cross-language connections (OR = 0.880, 95% CI [0.856, 0.906]), indicating a negative relationship with Reform UK vote share.</p>
+<p>The main model specification includes all controls and random intercepts for statistical regions (Model 2). Controls for education and occupation are found to be significant and align with previous analyses in their association with Reform UK vote share at the 2024 election (Heath et al., 2025; Curtice et al., 2026). The expected non-English language ratio is found to be statistically significant, with a negative association with Reform UK share (OR = 0.920, 95% CI [0.893, 0.948]); conversely, the friendship deficit is found to have a significant positive relationship with Reform UK support (OR = 1.292, 95% CI [1.231, 1.355]). Results therefore imply that constituencies with higher implied exposure to linguistic out-groups exhibit less support for Reform UK, whereas those with larger friendship deficits have higher Reform UK vote shares, conditional on the other variables included in this model. Further, Model 2 represents a significant improvement to model fit compared to the baseline model on both AIC and BIC metrics. The former reduces from -2555.2 to -2594.2 in Model 2; the latter from -2511.0 to -2545.7).</p>
+<p>To aid interpretability of results of Model 2, average marginal effects (AME) were calculated for variables of interest, averaging over the estimated random intercepts. The AME of the expected non-English language ratio is -0.0106 (95% CI [-0.0146, -0.0066]), implying that a one percentage point increase in this variable is associated with a reduction in Reform UK vote share of 1.06% points. For the friendship deficit, the AME is 0.0325 (95% CI [0.0251, 0.0399]). This suggests that an increase in the friendship deficit of one percentage point is associated with an increase in Reform UK support by 3.25% points. It should be noted, however, that a one percentage point increase in the friendship deficit represents a large increase compared to the variable&#x27;s distribution of values (equivalent to almost two standard deviations, SD = 0.513), so this figure should not be overstated. Holding the observed level of cross-language friendship fixed, a one-point increase in expected friendships (and therefore in the friendship deficit also) is associated with a statistically significant and positive combined odds ratio (OR = 1.188, 95% CI [1.128, 1.252]). The AME of both variables increasing by one percentage point is 0.0232 (95% CI [0.0153, 0.0311]), implying an increase of Reform UK vote share of 2.32% points.</p>
+<p>Finally, the main specification is altered to include a statistical region random slope for the friendship deficit variable (Model 3). Across all variables, results for the fixed part of the model remain stable, though the inclusion of a random slope widens the confidence interval for the coefficient estimate of the friendship deficit (OR = 1.291, 95% CI [1.182, 1.409]). Figure 4 shows the predicted Reform UK vote share across different levels of the friendship-deficit variable for selected statistical regions, accounting for the random intercepts and slopes. Scotland&#x27;s intercept is the smallest, and intercept the largest, among statistical regions; the East of England has the shallowest slope of all statistical regions, whereas the West Midlands has the steepest after Scotland. The figure shows only selected random intercepts and slopes; Figure A1 shows the intercept and slope for all statistical regions.</p>
+<p>The addition of a random slope does not improve model fit substantially on either the AIC (Model 2: -2594.23; Model 3: -2595.1), nor the BIC measures (Model 2: -2545.7; Model 3: -2537.8). Critically, the correlation parameter between the random intercepts and slopes is very strong (r = -0.72), indicating a weakly identified random-effects structure given the relatively small number of statistical regions on which the random effects are based. As this suggests a model that is overparameterised and overfitted, Model 2 (with random intercepts only), is retained as the main specification for the analysis.</p>
+<h3>2.3 Additional analysis</h3>
+<p>Table 2 presents a series of additional models, alongside the main model specification (Model 2).</p>
+<p>Models 4-6 change the sample specification. Model 4 and Model 5 exclude specific parts of Great Britain to assess the robustness of the friendship deficit measure outside of areas that exhibit relatively unique connectedness patterns. The former excludes Wales, given the large influence the use of Welsh exhibits on the UKSCA&#x27;s language measures (see Figure 2). The latter excludes Greater London, as much of the concentration of extreme values of both the expected non-English language ratio and the friendship deficit is centred within the region (Figure 1a and Figure 1e).</p>
+<p>Similarly, Model 6 excludes the end of the right tail of the distribution of the observed non-English language ratio (Figure 1d); specifically values above the 90th percentile (the top 10% of observed cross-language connections) are excluded. Whilst the coefficients for the friendship deficit and the expected non-English language ratio vary across models, they retain their signs and remain statistically significant in all cases. Hence, the substantive results in Model 2 remain robust, despite changes to the study area.</p>
+<p>Models 7 and 8 alter the specifications of the main model: Model 7 replaces the friendship deficit measure with the alternative deficit measure, as described in the Variables subsection; Model 8 removes the region random intercepts and instead includes region fixed effects. In both cases, both connectedness measures remain significant and retain their sign. Model 8&#x27;s coefficients change minimally compared to Model 2, whereas Model 7&#x27;s coefficients change more dramatically. This is due to the change in the friendship deficit scale from an absolute percentage to a relative one. The substantive conclusions of the main specification regarding the association between Reform UK vote share and the connectedness measures, however, remain. Models 9 and 10 include as an independent variable the proportion of migrant residents. The former adds this alongside all other variables included in the main specification; the latter replaces the expected non-English language ratio with the proportion of migrant residents. This new variable is statistically significant and, as expected from previous literature (Barone et al., 2016; Sørensen, 2016), is negatively associated with support for Reform UK across both models -Model 9: OR = 0.984, 95% CI [0.979, 0.989]; Model 10: OR = 0.983, 95% CI [0.979, 0.987]. Model 9 does see the variance inflation factor for the migrant share rise to above 5 (V IF = 5.44), though this is not the case in Model 10; across robustness specifications, in a minority of cases some variables are found to have a VIF of above 5, though in the main specification (Model 2) all included variables have a VIF value below this threshold (see Table A4).</p>
+<p>As a result of the inclusion of the proportion of migrant residents, the estimate for the friendship deficit variable retains an odds-ratio above 1, but its strength becomes weaker in both cases. In Model 9, the friendship deficit&#x27;s odds ratio falls from 1.292 in Model 2 to 1.146 (95% CI [1.079, 1.218]); in Model 10 it falls to 1.134 (95% CI [1.076, 1.195]). In addition, in Model 9, the estimate for the expected non-English language ratio falls out of significance. Further, model fit improves in both Models 9 and 10 compared to Model 2 on both AIC and BIC measures. Figure 5 shows the interquartile contrast of the friendship deficit variable in the main specification and additional models (Model 7 shows the estimate for the alternative friendship deficit measure). For all models, all other variables are set to the mean value across all constituencies in the analysis dataset (i.e. those where Reform UK stood) and random intercepts are averaged over. The mean value for each independent variable is therefore as follows in models where the full analysis dataset is used: friendship deficit (1.58%); lagged friendship deficit (1.61%); expected non-English language ratio (3.38%); lagged expected non-English language ratio (3.33%); proportion aged 65 plus (19.13%); proportion with higher education qualifications (33.37%); proportion in routine and manual occupations (29.27%); economic inactivity rate (21.49%); population density (21.74); proportion of migrant residents (15.21%); lagged migrant resident share (14.41%); proportion of residents who can read Welsh (17.67% in Welsh constituencies included within the model).</p>
+<p>The interquartile range for the friendship deficit variable in models including all constituencies where Reform UK stood is 0.452 (Q1: 1.421, Q3: 1.872).</p>
+<p>The estimate for the main specification (Model 2) shows that moving from the 25th to the 75th percentile of friendship deficit is associated with an increase in Reform UK&#x27;s estimated vote share of 1.50% points (95% CI [1.15%, 1.84%]). The predicted vote share at Q1 was 14.53% and at Q3 16.03%. Across Models 4-10, the interquartile contrasts imply increases of between 0.73% points and 2.43% points, with all estimates statistically significant. In each model, different interquartile ranges for the friendship deficit variable are calculated based on the sample and the model specification. Models 9-12 have the lowest interquartile contrast estimates.</p>
+<h3>2.4 Robustness analysis</h3>
+<p>As a final addition to the main specification, we run two models that capture spatial spillover effects of key independent variables. We compute the spatially lagged for the expected non-English language ratio, the friendship deficit and the proportion of migrant residents. Model 11 is the same specification as Model 9 with the addition of all three spatially lagged variables; Model 12 is the same as Model 10, with the inclusion of the lagged friendship deficit and proportion of migrant residents. In both cases, the spatially lagged language connectedness measures are found to be insignificant. In contrast, the lagged share of migrant residents is found to have a positive association with Reform UK support in both Model 11 and 12, though only statistically significant at the 95% level in the former. Additionally, in neither case does the Moran&#x27;s I of the model&#x27;s residuals significantly change (Table A3).</p>
+<p>Finally, two robustness tests were run on the analysis presented above, as detailed in the data and methods section. First, the models in Table 1 were rerun using estimates derived from the UKSCA that relate to locatable friendships only (Table A6). Across all models, results reflect those presented in this section using the primary UKSCA dataset; all variables of interest mentioned above retain their direction and significance. Rerunning the main specification (Model 2), produces an odds ratio estimate for the friendship deficit substantively similar to presented in this section (OR = 1.266, 95% CI [1.196, 1.340]). Second, a spatial error model specification with statistical region fixed effects was applied to models in Table 1, with the exception of Model 8, which given this robustness design was redundant. As before, the substantive conclusions of the main and additional analysis are reflected in robustness models (Table A8). Across all models the Moran&#x27;s I statistic on residuals was reduced to zero and insignificance (Table A9).</p>
+<h3>3 Discussion</h3>
+<p>This study has used novel measures of cross-language Facebook friendship to examine the association between these and support for the radical right party Reform UK in the UK 2024 General Election. In doing so, we argue that digital connectedness measures provide additional empirical insights and can serve as an additional methodological tool for researchers assessing the influence of exposure to out-groups on political behaviours. Specifically, we argue that the expected proportion of cross-language connections, and the friendship deficit measure we calculate, offer both theoretical and analytical utility in identifying the distinct influence of intergroup exposure and realised connections compared to variables used in many empirical studies. Results demonstrate that as well as being analytically useful in separating these two separate factors, digital connection data contribute substantive empirical insights that contribute to the wider literature on contact and group threat dynamics.</p>
+<p>Descriptive results demonstrate the advantages of the connectedness measures proposed in the present study over demographic or proximity-based measures. Whilst at the constituency level we find the opportunity for cross-language connectedness shares most of its variance with an area&#x27;s proportion of migrant residents, the friendship deficit does not. Although this variable is a function of the expected proportion of cross-language connections, the correlation between them is weak, demonstrating that the friendship deficit variable is a distinct measure of connectedness. This finding speaks to the core methodological contributions of this study: that digital connection data can be used to tease out separate components of intergroup connection into mere exposure -or opportunity for social connections to be made -and their actual realisation. This ability provides a significant advantage over measures based on demographic variables such as the share of migrant residents which are unable to untangle these two separate phenomena, nor measure the actual formation of social connections. In regression analysis, we find that variables representing both phenomena -the friendship deficit and the opportunity for cross-language connection -are both associated with Reform UK support in opposite directions. Whilst findings from the descriptive model (Model 1) show that the observed proportion of cross-language connections has a similar effect in regression analysis to that of the expected proportion in the main specification (Model 2), the inclusion of the deficit measure adds explanatory power, suggesting an analytical utility in the distinction we draw out in our analysis.</p>
+<p>Our main specification shows that larger friendship deficits are associated with higher Reform UK vote shares, conditional on expected friendship and the included controls. This pattern is consistent with contact and threat-based explanations. A way to interpret the friendship deficit measure is as a measure of segregation: areas with high values exhibit proximity between linguistic communities but little formalised social connections. This is especially important in the context of contact-based theories, as mere exposure to out-groups without meaningful interaction has often been theorised -and found to be -associated with negative feelings toward them (Steinmayr, 2021; Tolsma et al., 2021). The negative association of the opportunity for cross-language connections is consistent with capturing the positive effects on public sentiments theorised by contact theory. Indeed, Model 2&#x27;s results suggest the radical right vote share decreases when there is an increase in the implied exposure to non-English language users, holding the friendship deficit constant; in other words, when there is a higher proportion of the opportunity for cross-language connection that is realised. Conversely, when the opposite occurs -that the deficit increases with no change in expected connections -support for the radical right increases. In cases where meaningful contact does not occur despite intergroup exposure, then, our findings are consistent with theoretical expectations of group threat theory (Laurence et al., 2019; Dixon et al., 2020).</p>
+<p>An alternative reading of the friendship deficit should also be considered. Intergroup contact and prejudice are mutually reinforcing: contact can reduce prejudice, but prejudiced individuals are also less likely to form cross-group ties (Binder et al., 2009). Because the deficit captures the extent to which users befriend people with different language settings less often than their social settings would imply, it reflects preferences in friendship formation as well as the structure of the settings in which friendships form (Chetty et al., 2022). The deficit may therefore be not only a potential cause of less favourable migration sentiment, but also a behavioural expression of social distance from linguistic out-groups. Both readings are consistent with the positive association observed in the main specification, and our data do not allow us to distinguish between them.</p>
+<p>Read in this way, the friendship deficit offers a revealed-behaviour indicator of intergroup social distance that complements survey and text-based measures of migration sentiment.</p>
+<p>Results from the random slope model (Model 3) provide additional insight. Of most interest are the findings for the East of England and the West Midlands, which show the shallowest and steepest slopes for friendship deficit, respectively. A key difference between these two regions -both with similar migrant population shares -is the origin countries of migrants; the West Midlands is home to the highest relative number of non-EU migrants outside of London, for example (Kierans et al., 2026). Given that public attitudes toward migrants have been shown to vary based on migrants&#x27; country of origin (Ford, 2011; Heath and Richards, 2019), the makeup of migrant groups within a region may affect the dynamics of exposure or feelings of cultural threat or difference. This said, drawing concrete conclusions about the reasons for the variation in random slope values is difficult within our analysis.</p>
+<p>When the proportion of migrant residents in a constituency is included in the model specification, the friendship deficit measure&#x27;s magnitude diminishes and model fit is improved compared to the main model specification. The statistical power of the migrant proximity measure in Models 9 and 10 demonstrate its utility in explaining variance in Reform UK vote share, aligning with previous research that has used this type of variable with regard to electoral support for the radical right (Barone et al., 2016; Sørensen, 2016; Pettrachin et al., 2023). The inclusion of spatially lagged variables adds additional insight regarding migrant share; whilst the proportion of migrant residents in a constituency is negatively associated with radical right support, the opposite is true of the lag of this measure. This finding is consistent with the so-called halo effect documented in previous analyses (Evans and Ivaldi, 2021; Vasilopoulos et al., 2022). Models 9-12 demonstrate that even when migrant share is included, the friendship deficit measure still remains positively and significantly associated with constituency-level support for Reform UK. This indicates the added value digital connectedness measures can provide beyond demographic-based variables in assessing radical right support, and the additional explanatory insight they can provide. Whilst the magnitude of the friendship deficit is lessened in these models, its impact on vote share remains and should be seen within the context of an overall vote share across the UK of 14.3% achieved by Reform UK in 2024. Hence, whilst the increase in vote share implied by increases in the friendship deficit in Models 9-12 are modest in absolute terms, they are practically meaningful, particularly in the increasingly fragmented British electoral landscape.</p>
+<p>The digital data we use provides an advantage over measures taken from demographic data to measure exposure to out-groups, such as the share of migrant residents, it that they are derived from user-level friendship links and based on individuals&#x27; social settings and environments. Whilst our analysis and inference in this study are solely at the constituency level, the aggregated data we use reflects the behaviour of individual users, not assumptions around how individuals may behave given potential opportunities for social contact. Studies that capture intergroup interaction from individual-level data have been conducted (Yaylacı and Bakiner, 2025), but these are not the norm and rely on surveys that capture only a fraction of the population. The advantage of the UKSCA data used in this study, on the other hand, is the size of the sample upon which it draws, which can describe near-population-scale trends at the aggregate level whilst remaining derived from individual-level friendship links.</p>
+<p>It should be noted that ours is not the first analysis to employ digital data to measure intergroup connections and their impact on attitude and behaviour. Previous studies have found a negative association between expressed negative sentiments toward migrants and digital exposure to users from different ethnic backgrounds, in the form of follower/following-type relationships on Twitter/X (Menshikova and Van Tubergen, 2022). The data we have used, however, have strong theoretical reasons for being preferred. Facebook primarily employs a system of digital linkages between users that are mostly bilateral: users can only become friends if both parties agree to this status. In contrast, platforms such as Instagram and Twitter/X allow unilateral connections to be formed (i.e. becoming a follower of an account). Whilst both require users to make an active choice, the former has the advantage of being a mutually agreed-upon connection and is therefore more likely to represent a connection between two users who share some actual mutual social tie.</p>
+<p>Moreover, in general, on popular platforms that primarily use bilateral connections, users&#x27; real names are required and displayed, anchoring accounts to the offline world; on platforms which prioritise unilateral links, this is not consistently the case. Whilst past research has shown that Facebook users can name roughly three-quarters of their friends on the platform (Croom et al., 2016), the nature of connection-making and user naming conventions on the platform means this figure is likely significantly higher than on platforms where unilateral links are the norm. This is not to say that measuring intergroup exposure in other ways is not an important contribution to the literature, but that the online links measured in our analysis provide a stronger basis for assessing intergroup connections in line with the theorised mechanisms the contact hypothesis holds to be important.</p>
+<p>When interpreting this study&#x27;s findings, several key limitations should be kept in mind. First, our analysis is at the level of the constituency, and hence we are not able to generate conclusions of the behaviour of -or impact of intergroup exposure and connections on -individuals. Our findings can be seen as aligned with both the theoretical expectations and findings of the contact and group threat literature, but they do not confirm them. Further research using the type of digital connection data we have at the individual level would add to this study&#x27;s results and make a further case for the use of these data. Second, the UKSCA data does not provide a complete picture of social connections. Its measures are derived from a single platform (Facebook) and do not capture connections from users outside the 25-64 age range. Nevertheless, the UKSCA is based on data from over 20 million users, capturing roughly 58% of the British residents in this age group, and over a third of the total adult population. Whilst this is a substantial sample, future research should endeavour to incorporate data from other platforms -particularly those with differing demographic patterns amongst users -to improve the representativeness of online connection data and resulting findings.</p>
+<p>Third, Reform UK vote share is an imperfect proxy for migration sentiment: it reflects the salience of migration as well as attitudes towards it, alongside anti-establishment and economic motivations. Moreover, vote share data is based on election data from July 2024; the UKSCA snapshot dates from October 2025. We therefore cannot establish that the measured friendship structure preceded the vote, and the campaign and its aftermath may themselves have shaped friendship formation. Finally, whilst we argue that cross-language friendships in this study&#x27;s context represent a form of meaningful intergroup connection, this will not universally be the case.</p>
+<p>Future research seeking to build on our analysis should seek to use digital data that represents more precisely cross-group connections theorised to influence political attitudes and behaviour, such as those between migrant and non-migrant users. Recent work has used data on Facebook friendships between Germans and Syrian migrants in Germany to measure integration (Bailey et al., 2026), for example. Access to datasets that extend cross-nationality connection estimates to other country contexts and to other national groups would enable future research to further examine how intergroup exposure and connections are associated with political behaviour. This study&#x27;s analysis has shown the potential of digital data to better measure intergroup connectedness and bolster the case for making future datasets available to researchers.</p>
+<h3>4 Data and Methodology</h3>
+<h3>4.1 Data</h3>
+<p>This study&#x27;s analysis relies on three data sources: the UK Social Capital Atlas (UKSCA) on language connectedness (Harris et al., 2025), the results of the 2024 UK General Election (House of Commons Library, 2024) and demographic data for parliamentary constituencies, mostly provided by the House of Commons Library (2025). Summary statistics for all variables are provided in Table A1.</p>
+<p>Parliamentary constituencies are used as our unit of analysis, as this is the level at which general election results are available in the UK. There are a total of 650 constituencies in the UK, though Reform UK fielded candidates in 609 at the 2024 General Election. Because we use Reform UK&#x27;s share of the vote as the dependent variable across all models, our analysis is based only on these constituencies (Figure 6). Hence, as Reform UK fielded no candidates in Northern Ireland, this study is limited to Great Britain. Overall, across the UK, the party achieved an overall vote share of 14.3%, though this varied significantly by the devolved nations and English regions. Scotland and Greater London displayed relatively little support for the party, whereas regions in the north and east of England (such as the North East and East Midlands) showed the highest. The UKSCA provides measures of social capital and connectedness based on analysis of UK Facebook users. Measures include rates of volunteering, civic engagement, social clustering and cross-group connectedness. These are derived from an analysis of the friendship connections of 20.5 million Facebook users aged 25-64 who were UK residents. The UKSCA is a snapshot dating from October 2025, fifteen months after the July 2024 election. We therefore cannot establish that the measured friendship structure preceded the electoral outcome or remained unchanged across this period. Further, it is possible that the election campaign and its aftermath shaped friendship dynamics on Facebook, though we possess no data to test this. Associations found in the analysis therefore cannot be directly read as based on friendship structures that preceded the election date.</p>
+<p>Measures are provided at their most granular at the Middle Layer Super Output Area (MSOA) and Intermediate Zone (IZ) levelsfoot_0 . A full methodological breakdown of these data can be found in Harris et al. (2025).</p>
+<p>In terms of language connectedness, the UKSCA provides three measures for each spatial unit: the English language ratio, the expected English language ratio and the average friending bias.</p>
+<p>The first is the average proportion of users&#x27; friends who use English-language settings on Facebook.</p>
+<p>The second estimates the same ratio but assumes users form friendships relative to the language settings of other users within the social settings they are part of (e.g., their local area, school or university, workplace, and activist, faith, or other communities). The final measure calculates the relative difference between the two to construct a bias variable; the details are explained further in the variable construction section of this paper. For all measures, only the connectedness of users with English language settings enabled is used, meaning the measures focus on users that use Facebook in English.</p>
+<h3>4.2 Variables</h3>
+<h3>4.2.1 Main variables</h3>
+<p>This study&#x27;s analysis relies on two independent variables related to cross-language connections, derived from language-connectedness measures in the UKSCA. Since these data are not available for parliamentary constituencies, MSOA/IZ data were aggregated to this spatial level for both measures to match them with election results data. This was achieved by creating a populationweighted spatial lookup using MSOA and constituency polygons alongside gridded UK population data for 2021 at 1 km resolution (Carnell et al., 2025). The population weight wij for each MSOA/IZ-constituency pair was defined as the share of constituency j&#x27;s population that is contributed by MSOA/IZ i:</p>
+<p>These weights were used to compute a population-weighted average of both English language ratio (ELRatioj) and expected English language ratio (EELRatioj) at the constituency-level:</p>
+<p>For some MSOA/IZs (373, or 4.3%), the data on language connectedness is suppressed due to privacy concerns. In these cases, constituency-level data are computed using only the population covered by MSOA/IZs with non-missing data, rather than the constituency&#x27;s total population.</p>
+<p>To better match this study&#x27;s focus on cross-language connections, both the ELRatioj and ExpELRatioj were transformed by computing their inverses to generate each constituency&#x27;s observed (Oj) and expected (Ej) non-English language ratios:</p>
+<p>Next, the friendship deficit was computed for each constituency (Dj). This provides a measure of the absolute difference between the Ej and Oj:</p>
+<p>Consequently, when Dj is positive, this indicates an area where users have fewer friends with non-English language settings on Facebook than expected. For example, an area in which residents exhibit significant linguistic diversity but few online connections between people with different language settings. Conversely, negative values denote areas where users, on average, have a relatively larger number of friends using non-English language settings than expected; negative values are thereby indicative of places where demographics do not capture -and indeed obscure -the level of cross-language connections between residents. The advantage of an absolute measure is that it captures the deficit between expected and realised connections on the same percentage-point scale as other connectedness measures, thereby providing a more direct interpretation of its association with support for Reform UK.</p>
+<h3>4.2.2 Alternative friendship deficit specification</h3>
+<p>For the purpose of the study&#x27;s additional analysis section, an alternative friendship deficit measure was computed. The alternative friendship deficit (ADj) is a relative rather than absolute measure and represents the formulation of the average bias variable available from the UKSCA. The alternative deficit measure is given as:</p>
+<p>Thus, the interpretation of the sign of the measure is retained. Positive values denote con-stituencies where there exists a deficit; that is, the observed number of cross-language connections is below what is expected. Negative values are the inverse: that there are more cross-language connections than is expected.</p>
+<h3>4.2.3 Welsh language control</h3>
+<p>Manual inspection of Figure 1 shows that many parts of Wales are clear outliers compared to other parts of Great Britain on both language-connectedness measures. This is primarily as a result of the Welsh language being used in these areas: within Welsh constituencies, both cross-language friendship measures correlate strongly (r = 0.844) with the proportion of residents able to read Welsh (Figure 2c and Figure 2d).</p>
+<p>As Welsh is a native language of the UK, cross-language friendships between users that use Facebook in English and Welsh are unlikely to reflect the intergroup connections we aim to capture in this study. Indeed, the correlation coefficient between the proportion of migrant residents and both cross-language friendship measures increases once Welsh constituencies are excluded (Figure 2a and Figure 2b), indicating that much of the spatial distribution of these measures in Wales are driven by additional factors from those in the rest of Great Britain. To control for this, a control variable, Wj, is included within this study&#x27;s regression analysis. This is derived by calculating the interaction between the proportion of the population that can read Welsh, taken from the 2021 Census (W elshReadj), and a binary variable for constituencies within Wales (W alesj):</p>
+<h3>4.2.4 Socioeconomic and demographic variables</h3>
+<p>Also included in the models are additional variables identified in previous empirical analyses as influencing support for Reform UK. These data were taken from the latest census for each country Hence, this was included also as an independent variable to models. Finally, population density was included in models to account for differences between rural and urban constituencies. This variable was operationalised in models as 100 residents per km2 to ensure its coefficient was readily interpretable alongside other independent variables.</p>
+<h3>4.3 Analytical strategy</h3>
+<p>We estimate the association of the two cross-language Facebook friendship measures, Ej and Dj at the constituency level, j, on the vote share for Reform UK (yj) using a mixed beta regression specification. A beta model was chosen because it is suitable when the dependent variable is continuous and bounded between 0 and 1, and it ensures that predicted values do not fall outside the range of possible outcomes for a percentage variable. The Reform UK vote share variable was therefore divided by 100 to ensure it fell within the required range of 0 to 1.</p>
+<p>As discussed in the data section of this study, there was significant regional variation in support for Reform UK at the 2024 general election (Figure 15). A random intercept for region is included in all models to ensure that shared regional variation is accounted for within the specification.</p>
+<p>This is a particularly important consideration in the case of Scotland and Greater London, where Reform UK&#x27;s vote share was substantially lower than in other parts of the UK.</p>
+<p>Let yj denote vote share expressed as a proportion. The preferred main specification is a mixed beta regression with a regional random intercept:</p>
+<p>Xj contains the pre-specified controls. The term b r[j] is a random intercept for the region containing constituency j.</p>
+<p>The inclusion of a regional random intercept substantially reduces the spatial autocorrelation of model residuals. The Pearson residuals of the main model (Model 2 in the analysis section), when run without a random intercept, yields a Moran&#x27;s I statistic of 0.598 [p-value &lt; 0.001]. After the inclusion of the regional random intercept, this value reduces to 0.301 [p-value &lt; 0.001]. Hence, spatial autocorrelation of residuals is still present in the main specification, but it has been reduced in comparison to a model that does not account for shared regional variation.</p>
+<p>Further, the main specification reduces the AIC (-2074.5 to -2594.2) and BIC (-2030.4 to -2545.7) compared to a model with no random intercept, indicating improved model fit. The results of both models shown side-by-side, along with Moran&#x27;s I statistics, are shown in Tables A2 and A3. Moran&#x27;s I statistics, and indeed spatial lags, are calculated using a Queen contiguity spatial weights matrix compute across all constituencies in Great Britain, row standardised across the sample of constituencies where Reform UK stood a candidate in 2024.</p>
+<h3>4.3.1 Robustness analysis</h3>
+<p>Alongside the main and additional analysis presented in the results section, we also run two discrete robustness tests. The first uses the same model specifications as described in this section and the results, but uses a separate dataset provided by the UKSCA. This dataset provides the same information, but limits its estimates to only locatable friendships. These are connections that can be assigned to a specific social setting (e.g., an educational institution, workplace, local area, faith, hobby, activist or volunteering group). Connections are only used in estimates in this dataset if both users can be assigned to the same setting. Overall, 22% of total friendships are able to be assigned in this way (Harris et al., 2025).</p>
+<p>Rerunning our analysis on this dataset provides a strong test of our results, allowing us to assess if observed associations hold when the friendship data is more strictly defined. The restriction of friendship connections to only those that are locatable to the same settings through which the expected non-English language ratio is derived results in the correlation between the friendship deficit and expected non-English language ratio becoming much stronger and positive (r = 0.787).</p>
+<p>Despite this, in the main specification (Model 2), the variance inflation factor of neither variable exceeds the threshold of 5, though it does in some of the additional models (Table A7). Further, the range of the connectedness variables increases also (Table A5). Coefficient estimates across all models presented in Table 1 relating to the main specification and additional models 4-12 are presented in Table A26. Across models, results reflect the substantive conclusions of the main and additional analysis in the results section.</p>
+<p>The second robustness test relates to the spatial autocorrelation of model residuals. As noted above, even after including regional random intercepts Moran&#x27;s I values for model residuals remain significant, biasing the standard errors of estimates. To assess if model results are impacted by this, we rerun the main and additional analysis using a spatial error model (SEM). This model is designed to address residual autocorrelation, accounting for omitted variables that are spatially correlated, preventing spatial clustering from distorting the significance values of coefficients. To ensure a like-for-like comparison with the main analysis, we include a fixed effect in the SEM design for statistical regions. For the main specification the model is given as:</p>
+<p>The term γ r[j] is a fixed effect for the region containing constituency j. The residual term u is modelled using a spatial autoregressive parameter, λ, and the spatial weights matrix W.</p>
+<p>Across models estimated using this specification, the Moran&#x27;s I value is found to be statistically insignificant (Table A9). While coefficients cannot be directly compared with the original specification due to different model types being employed, results substantively align with those in Table 1 (Table A8).</p>
+<p>Table A1: Summary statistics for model variables</p>
+<h3>5.2 Model results</h3>
+<p>Dependent Variable: Reform UK Vote Share</p>
+<p>Model 1 Model 2 Model 3 Model 2 -No Random Intercept Observed Non-English Language Ratio 0.880*** [0.856, 0.906] Expected Non-English Language Ratio 0.920*** 0.918*** 1.018 [0.893, 0.948] [0.890, 0.947] [0.980, 1.057] Friendship Deficit 1.292*** 1.291*** 1.326*** [1.231, 1.355] [1.182, 1.409] [1.234, 1.426] Proportion Aged 65 Plus 0.995 0.993* 0.994* 1.001 [0.989, 1.001] [0.988, 0.999] [0.988, 0.999] [0.993, 1.010] Proportion with Higher Education Qualifications 0.965*** 0.961*** 0.960*** 0.945*** [0.960, 0.971] [0.955, 0.967] [0.954, 0.966] [0.937, 0.952] Proportion in Routine and Manual Occupations 1.012*** 1.008* 1.007* 0.983*** [1.005, 1.019] [1.001, 1.015] [1.000, 1.014] [0.974, 0.992] Economic Inactivity Rate 1.001 1.002 1.002 0.997 [0.998, 1.004] [0.999, 1.005] [0.999, 1.005] [0.993, 1.002] Population Density (100 Residents per km2) 0.995*** 0.994*** 0.995*** 0.999 [0.993, 0.996] [0.993, 0.996] [0.993, 0.996] [0.997, 1.000] Welsh Language Control 1.008* 1.010** 1.011* 1.013*** [1.000, 1.015] [1.003, 1.017] [1.001, 1.021] [1.006, 1.020] N 609 609 609 609 AIC -2555.2 -2594.2 -2595.1 -2074.5 BIC -2511.0 -2545.7 -2537.8 -2030.4 Statistical Region Random Intercepts Variable Model 1 Model 2 Model 3 Model 2 -No Random Intercept Model 4 Model 5 Model 6 Model 7 Model 8 Model 9 Model 10 Model 11 Model 12 Observed Non-English Language Ratio 1.87 ------------Expected Non-English Language Ratio -1.54 1.60 1.58 1.45 1.61 1.90 1.95 2.27 2.55 -3.76 -Friendship Deficit -1.40 1.24 1.51 1.30 1.62 1.62 -1.62 2.41 1.82 2.98 2.43 Proportion Aged 65 Plus 2.13 2.13 1.97 2.38 2.13 2.50 2.43 2.46 2.71 2.54 2.54 2.62 2.56 Proportion with Higher Education Qualifications 4.27 4.50 4.46 4.86 4.43 5.17 4.51 4.50 6.30 4.68 4.68 4.72 4.72 Proportion in Routine and Manual Occupations 4.18 4.32 4.45 4.37 4.27 5.05 4.40 4.32 6.12 4.33 4.10 4.57 4.28 Economic Inactivity Rate 1.17 1.18 1.13 1.22 1.19 1.23 1.21 1.19 1.34 1.19 1.19 1.20 1.19 Population Density (100 Residents per km2) 1.82 1.81 1.75 2.49 1.80 2.11 1.88 1.80 3.02 1.98 1.95 2.04 2.00 Welsh Language Control 1.33 1.36 1.26 1.53 -1.58 1.04 1.36 3.86 1.79 1.20 1.97 1.21 Proportion of Non-UK Born Residents ---------5.44 3.30 6.00 3.78 Friendship Deficit -Alternative Specification -------2.71 -----Expected Non-English Language Ratio (Lagged) -----------2.65 -Friendship Deficit (Lagged) -----------2.17 1.92 Proportion of Non-UK Born Residents (Lagged) -----------3.55 2.28 Table A4: Variance inflation factor for all variables and models 5.4 Robustness analysis Variable N Min Max 1st Q 3rd Q Mean Median StDev Observed Non-English Language Ratio 609 0.5 12.2 0.9 2.1 1.8 1.3 1.3 Expected Non-English Language Ratio 609 0.8 11.1 1.5 3.4 2.8 2.3 1.8 Friendship Deficit 609 -1.1 4.8 0.6 1.3 1.1 0.9 0.8 Friendship Deficit -Alternative Specification 609 -11.0 71.4 33.1 45.7 38.8 39.5 10.9 Expected Non-English Language Ratio (Lagged) 609 0.0 7.4 1.8 3.1 2.7 2.3 1.5 Friendship Deficit (Lagged) 609 -0.2 3.3 0.7 1.2 1.1 0.9 0.6 Table A5: Robustness analysis -only locatable friendships -summary statistics -2520.7 -2395.7 -2193.8 -2299.0 -2501.5 -2526.0 -2569.0 -2568.0 -2557.7 -2560.5 Statistical Region Random Intercepts Yes Yes Yes Yes Yes</p>
+<p>No No Yes No Statistical Region Random Slopes No No Yes No Welsh Language Control Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A2: Results for Models 1-3 and Model 2 without random intercepts No Yes Yes Yes Yes Statistical Region Fixed Effects No No No No No Yes No No No No Welsh Language Control Yes No Yes Yes Yes Yes Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A6: Robustness analysis -only locatable friendships -model results</p>
+<h3>Model</h3>
+<p>Moran&#x27;s I p-value</p>
+<p>Model 1 0.310 &lt; 0.001 Model 2 0.301 &lt; 0.001 Model 3 0.295 &lt; 0.001 Model 2 -No Random Intercept 0.598 &lt; 0.001 Model 4 0.309 &lt; 0.001 Model 5 0.299 &lt; 0.001 Model 6 0.295 &lt; 0.001 Model 7 0.306 &lt; 0.001 Model 8 0.301 &lt; 0.001 Model 9 0.317 &lt; 0.001 Model 10 0.320 &lt; 0.001 Model 11 0.313 &lt; 0.001 Model 12 0.317 &lt; 0.001 Table A3: Moran&#x27;s I for all models Dependent Variable: Reform UK Vote Share Model 2 Model 4 Model 5 Model 6 Model 7 Model 8 Model 9 Model 10 Model 11 Model 12 Expected Non-English Language Ratio 0.869*** 0.864*** 0.871*** 0.871*** 0.947*** 0.868*** 0.953** 0.972 Variable Model 2 Model 4 Model 5 Model 6 Model 7 Model 8 Model 9 Model 10 Model 11 Model 12 Expected Non-English Language Ratio 4.75 4.84 6.52 7.10 1.64 6.95 8.17 -10.11 -Friendship Deficit 3.74 3.86 5.07 5.48 -5.28 4.59 1.28 4.82 1.76 Proportion Aged 65 Plus 2.08 2.07 2.43 2.33 2.17 2.64 2.54 2.54 2.62 2.55 Proportion with Higher Education Qualifications 4.59 4.52 5.22 4.63 4.53 6.33 4.60 4.58 4.74 4.67 Proportion in Routine and Manual Occupations 4.61 4.55 5.25 4.67 4.55 6.47 4.64 4.56 4.96 4.87 Economic Inactivity Rate 1.17 1.18 1.22 1.20 1.18 1.32 1.19 1.19 1.19 1.19 Population Density (100 Residents per km2) 1.81 1.81 2.11 1.86 1.83 3.00 1.91 1.88 1.93 1.91 Welsh Language Control 1.46 -1.74 1.05 1.35 4.31 1.92 1.04 2.07 1.04 Proportion of Non-UK Born Residents ------4.70 2.60 5.50 2.95 Friendship Deficit -Alternative Specification ----1.37 -----Expected Non-English Language Ratio (Lagged) --------5.86 -Friendship Deficit (Lagged) --------3.65 1.70 Proportion of Non-UK Born Residents (Lagged) --------3.30 2.02 Table A7: Robustness analysis -only locatable friendships -variance inflation factor for all variables and models Dependent Variable: Reform UK Vote Share Model 2 Model 4 Model 5 Model 6 Model 7 Model 9 Model 10 Model 11 Model 12 Expected Non-English Language Ratio 0.993** 0.992** 0.992** 0.991* 1.002 1.004 1.003 Model Moran&#x27;s I p-value Model 2 -0.003 0.515 Model 4 -0.003 0.519 Model 5 -0.003 0.514 Model 6 -0.005 0.537 Model 7 -0.003 0.518 Model 9 -0.003 0.521 Model 10 -0.002 0.510 Model 11 -0.004 0.541 Model 12 -0.004 0.539 Table A9: Robustness analysis -spatial error models -Moran&#x27;s I for all models</p>
+<h3>References</h3>
+<p>Allport, GW (1954). The Nature of Prejudice. Nachdr. Reading, Mass.: Addison-Wesley.</p>
+<p>Bailey, M et al. (2026). &quot;The Social Integration of International Migrants: Evidence from the Networks of Syrians in Germany&quot;. Journal of Political Economy 134.4, pp. 1159- 1209. https://doi.org/10.1086/739335.</p>
+<p>Barone, G et al. (2016). &quot;Mr. Rossi, Mr. Hu and politics. The role of immigration in shaping natives&#x27; voting behavior&quot;. Journal of Public Economics 136, pp. 1-13. https://doi.org/10.1016/j.jpubeco.2016.03.002.</p>
+<p>Baur, R, Green, EGT, and Helbling, M (2016). &quot;Immigration-related political culture and support for radical right parties&quot;. Journal of Ethnic and Migration Studies 42.11, pp. 1748-1773. https://doi.org/10.1080/1369183X.2015.1125778.</p>
+<p>Binder, J et al. (2009). &quot;Does contact reduce prejudice or does prejudice reduce contact? A longitudinal test of the contact hypothesis among majority and minority groups in three european countries.&quot; Journal of Personality and Social Psychology 96.4, pp. 843-856. https://doi.org/10.1037/a0013470.</p>
+<p>Carnell, E, Tomlinson, S, and Reis, S (2025). UK gridded population at 1 km resolution for 2021 based on Census 2021/2022 and Land Cover Map 2021. https://doi.org/10.5285/7BEEFDE9-C520-4DDF-897A-0167E8918595.</p>
+<p>Chetty, R et al. (2022). &quot;Social capital II: determinants of economic connectedness&quot;. Nature 608.7921, pp. 122-134. https://doi.org/10.1038/s41586-022-04997-3.</p>
+<p>Coenders, M and Scheepers, P (2008). &quot;Changes in Resistance to the Social Integration of Foreigners in Germany 1980-2000: Individual and Contextual Determinants&quot;. Jour- nal of Ethnic and Migration Studies 34.1, pp. 1-26. https : / / doi.org / 10.1080/13691830701708809.</p>
+<p>Croom, C et al. (2016). &quot;What&#x27;s Her Face(book)? How many of their Facebook &quot;friends&quot; can college students actually identify?&quot; Computers in Human Behavior 56, pp. 135-141. https://doi.org/10.1016/j.chb.2015.11.015.</p>
+<p>Curtice, J, Morton, G, and Swan, J (2026). BSA 43 -Who supports Reform? National Centre for Social Research.</p>
+<p>Davies, K et al. (2011). &quot;Cross-Group Friendships and Intergroup Attitudes: A Meta- Analytic Review&quot;. Personality and Social Psychology Review 15.4, pp. 332-351. https://doi.org/10.1177/1088868311411103.</p>
+<p>Dennison, J and Geddes, A (2019). &quot;A Rising Tide? The Salience of Immigration and the Rise of Anti-Immigration Political Parties in Western Europe&quot;. The Political Quarterly 90.1, pp. 107-116. https://doi.org/10.1111/1467-923X.12620.</p>
+<p>Dixon, J et al. (2020). &quot;Parallel lives: Intergroup contact, threat, and the segregation of everyday activity spaces.&quot; Journal of Personality and Social Psychology 118.3, pp. 457- 480. https://doi.org/10.1037/pspi0000191.</p>
+<p>Dražanová, L and Gonnot, J (2023). &quot;Attitudes toward immigration in Europe: Cross- regional differences&quot;. Open Research Europe 3, p. 66. https://doi.org/10.12688/openreseurope.15691.1.</p>
+<p>Drouhot, LG et al. (2023). &quot;Computational approaches to migration and integration re- search: promises and challenges&quot;. Journal of Ethnic and Migration Studies 49.2, pp. 389- 407. https://doi.org/10.1080/1369183X.2022.2100542.</p>
+<p>Erisen, C and Vasilopoulou, S (2022). &quot;The affective model of far-right vote in Europe: Anger, political trust, and immigration&quot;. Social Science Quarterly 103.3, pp. 635-648. https://doi.org/10.1111/ssqu.13153.</p>
+<p>Evans, J and Ivaldi, G (2021). &quot;Contextual Effects of Immigrant Presence on Populist Radi- cal Right Support: Testing the &quot;Halo Effect&quot; on Front National Voting in France&quot;. Com- parative Political Studies 54.5, pp. 823-854. https://doi.org/10.1177/0010414020957677.</p>
+<p>Ferrari, D (2021). &quot;Perceptions, Resentment, Economic Distress, and Support for Right- Wing Populist Parties in Europe&quot;. Politics and Governance 9.3, pp. 274-287. https://doi.org/10.17645/pag.v9i3.3961.</p>
+<p>Ford, R (2011). &quot;Acceptable and Unacceptable Immigrants: How Opposition to Immigra- tion in Britain is Affected by Migrants&#x27; Region of Origin&quot;. Journal of Ethnic and Migra- tion Studies 37.7, pp. 1017-1037. https://doi.org/10.1080/1369183X.2011.572423.</p>
+<p>Gessler, T, Tóth, G, and Wachs, J (2022). &quot;No Country for Asylum Seekers? How Short- Term Exposure to Refugees Influences Attitudes and Voting Behavior in Hungary&quot;. Political Behavior 44.4, pp. 1813-1841. https://doi.org/10.1007/s11109-021-09682-1.</p>
+<p>Hangartner, D et al. (2019). &quot;Does Exposure to the Refugee Crisis Make Natives More Hostile?&quot; American Political Science Review 113.2, pp. 442-455. https://doi.org/10.1017/S0003055418000813.</p>
+<p>Harris, T et al. (2025). Social Capital in the United Kingdom: Evidence from Six Billion Friendships. https://doi.org/10.31235/osf.io/kb7dy_v1.</p>
+<p>Harrison, N and Peacock, N (2010). &quot;Cultural distance, mindfulness and passive xeno- phobia: Using Integrated Threat Theory to explore home higher education students&#x27; perspectives on &#x27;internationalisation at home&#x27;&quot;. British Educational Research Journal 36.6, pp. 877-902. https://doi.org/10.1080/01411920903191047.</p>
+<p>Heath, A and Richards, L (2019). How do Europeans differ in their attitudes to immi- gration?: Findings from the European Social Survey 2002/03 -2016/17.222. https://doi.org/10.1787/0adf9e55-en.</p>
+<p>Heath, O et al. (2025). &quot;The 2024 General Election and the Rise of Reform ¡span style=&quot;font- variant:small-caps;&quot;¿UK¡/span¿&quot;. The Political Quarterly 96.1, pp. 91-101. https://doi.org/10.1111/1467-923X.13484.</p>
+<p>Hopkins, DJ (2010). &quot;Politicized Places: Explaining Where and When Immigrants Provoke Local Opposition&quot;. American Political Science Review 104.1, pp. 40-60. https://doi.org/10.1017/S0003055409990360. House of Commons Library (2024). General election 2024 results. https://commonslibrary. parliament.uk/research-briefings/cbp-10009/ (accessed Aug. 1, 2025).</p>
+<p>-(2025). Constituency and local area data. https://commonslibrary.parliament.uk/ data/local-data/ (accessed Aug. 1, 2025).</p>
+<p>Kierans, D, Salihoglu, A, and Sturge, G (2026). Where do migrants live in the UK? COM- PAS, University of Oxford.</p>
+<p>Laurence, J, Schmid, K, and Hewstone, M (2019). &quot;Ethnic diversity, ethnic threat, and social cohesion: (re)-evaluating the role of perceived out-group threat and prejudice in the relationship between community ethnic diversity and intra-community cohesion&quot;. Journal of Ethnic and Migration Studies 45.3, pp. 395-418. https://doi.org/10.1080/1369183X.2018.1490638.</p>
+<p>Mason, M and Rowe, F (2026). &quot;Tweeting migration: a decade of shifting sentiment across local areas of Great Britain&quot;. Journal of Ethnic and Migration Studies, pp. 1-36. https://doi.org/10.1080/1369183X.2026.2700232.</p>
+<p>Menshikova, A and Van Tubergen, F (2022). &quot;What Drives Anti-Immigrant Sentiments Online? A Novel Approach Using Twitter&quot;. European Sociological Review 38.5, pp. 694- 706. https://doi.org/10.1093/esr/jcac006.</p>
+<p>Pettigrew, TF and Tropp, LR (2006). &quot;A meta-analytic test of intergroup contact theory.&quot; Journal of Personality and Social Psychology 90.5, pp. 751-783. https://doi.org/10.1037/0022-3514.90.5.751.</p>
+<p>Pettrachin, A et al. (2023). &quot;Did exposure to asylum seeking migration affect the electoral outcome of the &#x27;Alternative für Deutschland&#x27; in Berlin? Evidence from the 2019 Eu- ropean elections&quot;. Journal of Ethnic and Migration Studies 49.2, pp. 576-600. https://doi.org/10.1080/1369183X.2022.2100543.</p>
+<p>Quillian, L (1995). &quot;Prejudice as a Response to Perceived Group Threat: Population Com- position and Anti-Immigrant and Racial Prejudice in Europe&quot;. American Sociological Review 60.4, p. 586. https://doi.org/10.2307/2096296.</p>
+<p>Schlueter, E and Scheepers, P (2010). &quot;The relationship between outgroup size and anti- outgroup attitudes: A theoretical synthesis and empirical test of group threat-and intergroup contact theory&quot;. Social Science Research 39.2, pp. 285-295. https://doi.org/10.1016/j.ssresearch.2009.07.006.</p>
+<p>Schneider, SL (2007). &quot;Anti-Immigrant Attitudes in Europe: Outgroup Size and Perceived Ethnic Threat&quot;. European Sociological Review 24.1, pp. 53-67. https://doi.org/10.1093/esr/jcm034.</p>
+<p>Semyonov, M and Glikman, A (2009). &quot;Ethnic Residential Segregation, Social Contacts, and Anti-Minority Attitudes in European Societies&quot;. European Sociological Review 25.6, pp. 693-708. https://doi.org/10.1093/esr/jcn075.</p>
+<p>Shehaj, A, Shin, AJ, and Inglehart, R (2021). &quot;Immigration and right-wing populism: An origin story&quot;. Party Politics 27.2, pp. 282-293. https : / / doi.org / 10.1177/1354068819849888.</p>
+<p>Smith, M (2024). General election 2024: what are the most important issues for voters? https://yougov.com/en-gb/articles/49594-general-election-2024-what-are- the-most-important-issues-for-voters.</p>
+<p>Sørensen, RJ (2016). &quot;After the immigration shock: The causal effect of immigration on electoral preferences&quot;. Electoral Studies 44, pp. 1-14. https://doi.org/10.1016/j.electstud.2016.06.009.</p>
+<p>Steinmayr, A (2021). &quot;Contact versus Exposure: Refugee Presence and Voting for the Far Right&quot;. The Review of Economics and Statistics 103.2, pp. 310-327. https://doi.org/10.1162/rest_a_00922.</p>
+<p>Tekin, O and Trofimovich, P (2024). &quot;Local residents&#x27; attitudes toward and contact with international students: a perspective from Montreal, Quebec&quot;. Frontiers in Psychology 15, p. 1484985. https://doi.org/10.3389/fpsyg.2024.1484985.</p>
+<p>Teney, C (2012). &quot;Space Matters. The Group Threat Hypothesis Revisited with Geograph- ically Weighted Regression. The Case of the NPD 2009 Electoral Success&quot;. Zeitschrift für Soziologie 41.3, pp. 207-226. https://doi.org/10.1515/zfsoz-2012-0304.</p>
+<p>Tjaden, J (2021). &quot;Measuring migration 2.0: a review of digital data sources&quot;. Comparative Migration Studies 9.1, p. 59. https://doi.org/10.1186/s40878-021-00273-x.</p>
+<p>Tolsma, J, Laméris, J, and Savelkoul, M (2021). &quot;Exposure to asylum seekers and changing support for the radical right: A natural experiment in the Netherlands&quot;. PLOS ONE 16.2. Ed. by Ha, SE, e0245644. https://doi.org/10.1371/journal.pone.0245644.</p>
+<p>Valentine, G (2008). &quot;Living with difference: reflections on geographies of encounter&quot;. Progress in Human Geography 32.3, pp. 323-337. https : / / doi.org / 10.1177/0309133308089372.</p>
+<p>Vasilopoulos, P, McAvay, H, and Brouard, S (2022). &quot;Residential Context and Voting for the Far Right: The Impact of Immigration and Unemployment on the 2017 French Presidential Election&quot;. Political Behavior 44.4, pp. 1703-1730. https://doi.org/10.1007/s11109-021-09676-z.</p>
+<p>Wagner, U et al. (2006). &quot;Prejudice And Minority Proportion: Contact Instead Of Threat Effects&quot;. Social Psychology Quarterly 69.4, pp. 380-390. https://doi.org/10.1177/019027250606900406.</p>
+<p>Werts, H, Scheepers, P, and Lubbers, M (2013). &quot;Euro-scepticism and radical right-wing voting in Europe, 2002-2008: Social cleavages, socio-political attitudes and contextual characteristics determining voting for the radical right&quot;. European Union Politics 14.2, pp. 183-205. https://doi.org/10.1177/1465116512469287.</p>
+<p>Whiteley, P (2026). &quot;The rise of the Reform party in Britain-Modeling Reform voting in the 2024 general election&quot;. Frontiers in Political Science 7, p. 1614636. https://doi.org/10.3389/fpos.2025.1614636.</p>
+<p>Yaylacı, S ¸and Bakiner, O (2025). &quot;Anti-Immigrant Attitudes: The Role of Casual Inter- group Contact in Perceived Group Threat&quot;. Journal of Immigrant &amp; Refugee Studies 23.2, pp. 238-253. https://doi.org/10.1080/15562948.2023.2193145.</p>
+<p>976, 0.986] [0.973, 0.980] [0.973, 0.984] [0.972, 0.979] Friendship Deficit -Alternative Specification 1.008*** [1.006, 1.010] Expected Non-English Language Ratio (Lagged)</p>
+<p>948, 1.130] [0.895, 1.010] Proportion of Non-UK Born Residents (Lagged)</p>
+<p>997, 0.998] [0.997, 0.998] [0.997, 0.998] [0.997, 0.998] Friendship Deficit -Alternative Specification 1.001*** [1.001, 1.001] Expected Non-English Language Ratio (Lagged) 0.998 [0.990, 1.008] Friendship Deficit (Lagged)</p>
+<p>996, 1.022] [0.997, 1.021] Proportion of Non-UK Born Residents (Lagged)</p>
+<p>000, 1.002] [1.000, 1.002] N 609 578 534 548 609 609 609 609 609 AIC -2538.4 -2404.3 -2217.4 -2305.9 -2512.5 -2577.0 -2576.8 -2576.5 -2579.6 BIC -2445.7 -2321.4 -2131.8 -2215.5 -2419.9 -2479.9 -2484.1 -2466.2 -2478.1 Statistical Region Fixed Effects Yes Yes Yes Yes Yes Yes Yes Yes Yes Welsh Language Control Yes No Yes Yes Yes Yes Yes Yes Yes . p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001 Table A8: Robustness analysis -spatial error models -model results</p>
+<p>Figure2: Correlations between key measures and other variables. a. Correlation plot between expected non-English language ratio and proportion of residents born outside the UK (split by Welsh and non-Welsh constituencies in Great Britain); b. Correlation plot between friendship deficit and proportion of residents born outside the UK (split by Welsh and non-Welsh constituencies in Great Britain); c. Correlation plot between expected non-English language ratio and proportion of residents able to read Welsh (Welsh constituencies only); d. Correlation plot between friendship deficit and proportion of residents able to read Welsh (Welsh constituencies only); e. Correlation plot between expected non-English language ratio and friendship deficit (all constituencies in Great Britain)</p>
+<p>Figure 3: Main analysis model results. Dots are estimates of odds ratios, whiskers are 95% confidence intervals</p>
+<p>Figure 4: Predicted Reform UK vote share at differing levels of friendship deficit with 95% confidence intervals -Model 3 results. All other variables are held constant at the value of the mean constituency.The figure shows only selected random intercepts and slopes; FigureA1shows the intercept and slope for all statistical regions.</p>
+<p>Figure 5: Interquartile contrasts of the friendship deficit variable in the main specification and additional models. All other variables are held constant at the value of the mean constituency, and random effects are averaged over. Model 7 uses the alternative friendship deficit specification (see Variables subsection)</p>
+<p>Figure 6: Distribution of Reform UK vote share (2024 UK General Election). a. Geographic distribution of Reform UK vote share by parliamentary constituency; b. Density plot of Reform UK vote share by parliamentary constituency</p>
+<p>( 2021 for England and Wales, 2022 for Scotland), unless otherwise stated. Previous work by Heath et al. (2025) has identified the influence of both age and social class on support for Reform UK in the 2024 election at the constituency level. Reflecting this work, we include the proportion of older residents (aged 65+) and those working in routine and manual occupations, as defined by the National Statistics Socio-Economic Classification system. Similarly, the economic inactivity rate was included in the models because it was highlighted as significant in prior analysis by (Whiteley, 2026), taken from ONS labour market data for the 12 months to June 2024. Research by Curtice et al. (2026) shows the possession of formal higher education qualifications to be an important individual-level determinant of Reform UK support, aligning with much of the wider European literature on radical right support.</p>
+<p>Table 1: Main and additional analysis model results</p>
+<p>Figure A1: Model 3 random intercepts and slopes by statistical region</p>
+<p>Specifically, MSOAs are provided for England and Wales, but for Scotland Intermediate Zones are provided.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
