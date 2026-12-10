@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Das Unheimliche Über die künstliche Intelligenz
+und das Unbehagen an unserer Rationalität</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Das Unheimliche. Über die künstliche Intelligenz und das Unbehagen an unserer Rationalität">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/r6mp8_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/r6mp8_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Das Unheimliche. Über die künstliche Intelligenz und das Unbehagen an unserer Rationalität">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Das Unheimliche Über die künstliche Intelligenz und das Unbehagen an
+unserer Rationalität
+</p>
+<p class="meta">
+2026-12-10 · Metacheck 0.5.2.32 · DOI 10.2139/ssrn
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found no method part, no sample description and no
+statistical results, and at most one sign that the authors collected
+data), so we do not expect an ethics statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 22 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 22 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 22 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Gefürchtet wird an der künstlichen Intelligenz nicht die Maschine, die versagt, sondern die, die funktioniert und ein Ziel so unbeirrbar verfolgt, dass wir ihr am Ende im Weg stehen. Der Essay versucht, die Geschichte dieser Schreckgestalt zu erzählen. Das Argument, mit dem der Untergang der Menschheit durch eine überlegene Maschine begründet wird, setzt den Erwartungsnutzenmaximierer voraus, den John von Neumann und Oskar Morgenstern 1944 formalisiert haben und den die RAND Corporation im Kalten Krieg zum Verfahren ausbaute, an demselben Ort, an dem Herbert Simon und Allen Newell zur selben Zeit die künstliche Intelligenz mitbegründeten. Die Angst vor dieser Maschine ist deshalb weder ein Irrtum noch bloß eine Projektion, sondern ein Wiedererkennen im Sinne von Freuds Unheimlichem. Die Humanwissenschaften haben den vollkommen rationalen Akteur als Beschreibung des Menschen aufgegeben, als Bauplan hat er überlebt, und in der Maschine droht er, als Geist aus der Vergangenheit zurückzukehren. Der Essay verfolgt das auf drei Wegen, am Argument selbst, an den Institutionen, die den Wettlauf um die künstliche Intelligenz in den Begriffen der nuklearen Abschreckung beschreiben, und an den Texten, aus denen Sprachmodelle lernen. Die Experimente zeigen bisher keine kohärenten Nutzenmaximierer, sondern Modelle, die kooperieren und deren Verhalten davon abhängt, ob man ihnen eine Geschichte der Bündnisse oder der Konkurrenz erzählt. Die Tragik liegt darin, dass wir die Maschine nicht als gemeinsames Vorhaben bauen, sondern immer auch als Waffe für all die Streitereien, die wir ohnehin führen. Die Furcht vor dem Bauplan ist vermutlich berechtigt, die Furcht vor der Maschine vielleicht nicht. Gefürchtet wird nicht die Maschine, die versagt, sondern die, die funktioniert: ein Essay über eine Figur, die der Kalte Krieg groß gemacht hat und die die Maschinenbauer jetzt konstruieren. Eins. Die Maschine, die funktioniert Eine kaputte Maschine ist kein Weltuntergang. Deshalb gibt&#x27;s in dem Szenario, nach dem eine künstliche Intelligenz die Menschheit vernichten könnte, auch keine, und vorgetragen wird die Sorge vor der Vernichtung nicht in Drehbüchern, sondern von Leuten, die solche Systeme bauen (was sie nicht berechtigter macht, aber ernster). Seit jeher haben wir Angst vor unserer eigenen Schöpfung, Angst davor, dass sie nicht so ist, wie sie sein sollte, dass sie irrational wird, ein Kurzschluss, ein Amoklauf, das Ding, das außer Kontrolle gerät. Wir sind schlechte Schöpfer, wir glauben nicht so recht an das, was wir erschaffen. Die Geschichte ist so alt wie das Feuer, das Prometheus den Menschen bringt und für das er an den Felsen kommt, und ihre Figuren sind der Golem, der Homunkulus und das Geschöpf, das seinem Schöpfer über den Kopf wächst. Wir bewundern und fürchten, was wir können, und zwar gleichzeitig. Bei der Angst vor der künstlichen Intelligenz ist es anders, und das entgeht ihr gewöhnlich selbst: Gefürchtet wird nicht das Geschöpf, das den Verstand verliert, sondern jenes, das ihn behält. Auch diese Geschichte ist alt, der Zauberlehrling erzählt sie, und der Dschinn, der den Wunsch zu wörtlich erfüllt. Neu ist nicht die Geschichte, sondern das Modell des Dieners, der da gehorcht. Die Katastrophe, die das Szenario vorsieht, ist keine Fehlfunktion, sondern das reibungslose Funktionieren eines Geräts, das genau das tut, was man ihm aufgetragen hat, nämlich ein Ziel zu verfolgen, und zwar so unbeirrbar, dass wir ihm am Ende im Weg stehen. Die Maschine behält den Verstand so vollständig, dass für uns kein Platz mehr bleibt, eine Rationalität ohne Rest, die sich durch nichts mehr aufhalten lässt. Der Ausgangspunkt dieses Essays stellt sich beim Nachlesen ein, und er ist merkwürdig genug für einen Umweg. Die Rationalität, vor der wir uns fürchten, ist nicht zusammen mit der Maschine auf die Welt gekommen, sondern hat, in der Form, in der sie uns heute begegnet, einen Geburtsort und ein Datum. Als John von Neumann und Oskar Morgenstern 1944 ihre Theorie der Spiele und des wirtschaftlichen Verhaltens veröffentlichten, legten sie fest, was es heißen soll, unter Unsicherheit vernünftig zu handeln, und ihre Antwort lautete, dass ein vernünftiger Akteur den erwarteten Nutzen seiner Handlungen maximiert. 3 Aus dieser Festlegung wurde in den folgenden Jahrzehnten ein Programm -allerdings zunächst keins für Rechner, sondern eins für Leute. In Santa Monica, bei der RAND Corporation, wurde es im Schatten der sowjetischen Bedrohung zum Verfahren ausgebaut, und von dort wanderte es zu den Ökonominnen, zu den Politikwissenschaftlern und in die Verwaltungen. Zuletzt kehrte es, nach einem Umweg, von dem noch zu reden sein wird, in die Forschung an künstlicher Intelligenz zurück. Wer heute das Argument liest, das den Untergang der</p>
+<h3>Vorbemerkung</h3>
+<p>Dieser Essay ist mit einer der Maschinen geschrieben worden, von denen er handelt, und das soll hier nicht in einer Fußnote stehen. Die Idee stammt vom 4. Oktober 2026, aus einem Gespräch darüber, warum die Angst vor der künstlichen Intelligenz so genau die Gestalt des Erwartungsnutzenmaximierers hat. Die These, die Gegenthese, die Einwände, der Titel und viele Wendungen sind meine. Entstanden ist der Essay mit einem Zettelkasten, in dem ein Sprachmodell liest und schreibt und den ich an anderer Stelle beschrieben habe. Bostrom beruft sich dafür auf Hume, ohne dessen Theorie vorauszusetzen, und sein Literaturverzeichnis enthält keinen einzigen Titel aus der Ökonomik oder der Spieltheorie. 20 Der Homo oeconomicus kommt bei ihm also nicht aus der Ökonomik, sondern aus dem 13 Stephen M. Omohundro. &quot;The Basic AI Drives&quot;. In: Artificial General Intelligence 2008. Proceedings of the First AGI Conference. Hrsg. von Pei Wang, Ben Goertzel und Stan Franklin. Amsterdam: IOS Press, 2008, S. 483-492. Seitenangaben nach der frei zugänglichen Autorenfassung, S. 1. 14 Ebd., S. 1. 15 Ebd., S. 3-4. 16 Ebd., S. 9. 17 Nick Bostrom. &quot;The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents&quot;. In: Minds and Machines 22.2 (2012), S. 71-85. Seitenangaben nach der frei zugänglichen Autorenfassung, S. 3, 6-13. 18 Omohundro, &quot;The Basic AI Drives&quot;, wo die Wörter instrumentell, Konvergenz und orthogonal nicht vorkommen. 19 Bostrom, &quot;The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial</p>
+<p>Agents&quot;, S. 3-4. 20 Ebd., S. 3, 15-16. zwangsläufig wie ein Erwartungsnutzenmaximierer handeln muss, 26 hat die Philosophie inzwischen mit guten Gründen bestritten. 27 Ich brauche von diesem Streit nichts, denn mir genügt eine schwächere Feststellung, die er nicht berührt: Die Angst hat die Gestalt eines Nutzenmaximierers, weil das Argument, das sie begründet, einen solchen voraussetzt. Ob die Maschine je einer wird, ist eine andere Frage, und sie hängt, wie sich am Ende zeigen wird, weniger an der Logik des Arguments als daran, was tatsächlich gebaut wird. Dieser Nutzenmaximierer ist, um es vorwegzunehmen, kein Fremder, sondern die Gestalt, zu der wir uns im zwanzigsten Jahrhundert selbst gemacht haben. Drei. Dieselbe Adresse Woher der Akteur kommt, erzählt man am besten nicht vom Modell her, sondern von seinem ersten Gegenbefund. Im Januar 1950 ließen Merrill Flood und Melvin Dresher bei RAND zwei Kollegen hundert Runden eines Spiels mit der Auszahlungsstruktur des Gefangenendilemmas spielen, und die Theorie empfahl beiden das Gegenteil von dem, was sie dann taten. Der eine kooperierte in 68, der andere in 78 der hundert Runden. Die Leute hielten sich nicht dran. John Nash wandte in seinem Kommentar zu dem Bericht ein, hundert Runden mit demselben Gegenüber seien nun mal kein hundertmal gespieltes Spiel, sondern ein einziges großes, mit zu viel Wechselwirkung, um als Prüfung der Theorie zu taugen. 28 Ich gestehe, dass ich an der Szene hänge, weil in ihr schon alles beisammen ist, das Haus, in dem das Modell zum Verfahren wurde, das Gefangenendilemma, das Flood und Dresher mit genau diesem Versuch in die Welt setzten, und zwei Leute, die in den meisten dieser hundert Runden nicht taten, was die Theorie ihnen riet. Der Akteur selbst ist älter als der Kalte Krieg. Hume hat die Vernunft zur Sklavin der Leidenschaften erklärt, 29 und damit die Arbeitsteilung festgelegt, die den Akteur bis heute ausmacht: Die Vernunft setzt keine Zwecke, sie findet die Mittel für das, was das Begehren will, und die Ziele kommen von außen. Der Homo oeconomicus, bei dem die Vorlieben gegeben sind und nur die Mittelwahl der Prüfung unterliegt, steht in dieser Form seit dem 19. Jahrhundert in den Lehrbüchern. Die Idee gab&#x27;s also schon. Der Kalte Krieg hat sie formalisiert, in Institutionen gegossen und vorgeführt, was sie anrichtet, wenn Leute nach ihr handeln. Paul Erickson, Lorraine Daston und ihre Mitautoren haben 2013 ein Vorhaben beschrieben, das in den Vereinigten Staaten vom Ende des Zweiten Weltkriegs bis in die frühen 1980er Jahre betrieben wurde, und nennen es die Rationalität des 26 So am wirkmächtigsten Eliezer Yudkowsky. Coherent decisions imply consistent utilities. LessWrong. 12. Mai 2019.27 Elliott Thornley. There are no coherence theorems. LessWrong und AI Alignment Forum. 20. Feb. 2023; Adam Bales. &quot;Will AI avoid exploitation? Artificial general intelligence and expected utility theory&quot;. In: Philosophical Studies (2023). 28 Merrill M. Flood. &quot;Some Experimental Games&quot;. In: Management Science 5.1 (1958), S. 5-26; William Poundstone. Prisoner&#x27;s Dilemma. John von Neumann, Game Theory, and the Puzzle of the Bomb. New York: Doubleday, 1992, Kap. 6, nach dem Referat in der Stanford Encyclopedia of Philosophy, die Zahlen 68 und 78 nach einer Kursseite der Stanford University, die Poundstone zitiert. Das Buch selbst habe ich nicht eingesehen. 29 David Hume. A Treatise of Human Nature. London, 1739-1740, Buch 2, Teil 3, Abschnitt 3, Absatz 4. Kalten Krieges. Grob gesagt hieß Rationalität dort eine endliche, wohldefinierte Menge von Regeln, die man einem Algorithmus übergeben kann und die das Urteil, auf das die ältere Vernunft nicht verzichten wollte, gerade ausschließt. Einer solchen Rationalität konnte man bedeutsame Entscheidungen anvertrauen, ohne dass noch ein menschlicher Geist eingreifen musste. 30 Die grobe Fassung reicht, um zu sehen, warum sich diese Vernunft, anders als die ältere, an eine Maschine abgeben lässt. Spieltheorie, Nuklearstrategie, Operations Research, bayesianische Entscheidungstheorie, Systemanalyse und Rational Choice, der ganze Kram gehörte zu diesem Vorhaben, einem Verbund von Fächern und Verfahren, und die RAND Corporation war einer seiner Orte. Von diesem Verbund zählt hier nur ein Glied, der Erwartungsnutzenmaximierer, vulgo der Homo oeconomicus, weil Omohundro genau ihn, mit Namen und Herkunft, in die künstliche Intelligenz zurückgeholt hat und nicht die Systemanalyse. Und es war mehr als eine Theorie, es war eine Kultur, in der Leute lernten, sich als rationale Akteure zu beschreiben, zuerst in den Stäben, dann in den Hörsälen, dann in den Verwaltungen und zuletzt, davon handelt Schirrmachers Buch, bei uns allen. S. M. Amadae, deren Bücher die Geschichte dieses Akteurs erzählen, hat verfolgt, wie dieselbe Rationalität in die politische Theorie wanderte, vom Gefangenendilemma als Modell der nuklearen Abschreckung, das der Stratege Thomas Schelling für das Sicherheitsdilemma brauchbar fand, bis zum Gefangenendilemma als Modell des Gesellschaftsvertrags. 31 Die strategische Rationalität der Spieltheorie habe sich, so Amadae, zuerst in dem Vorhaben bewährt, den Atomkrieg zu vermeiden, indem man sich auf ihn vorbereitete, und sei dann, so hartgesotten, wie man sie gegen die Sowjetunion gebraucht hatte, bis zum Ende des Jahrhunderts auf ein Feld des Entscheidens nach dem anderen übertragen worden. 32 Eine Bevölkerung solcher Akteure gleicht in ihrem Bild sich duellierenden maxwellschen Dämonen, von denen jeder auf seiner Seite der Trennwand so viel Nutzen anhäuft wie möglich. 33 Dass die künstliche Intelligenz an demselben Ort zur Welt kam, ist weder Zufall noch Metapher, sondern Aktenlage, und der Historiker Jonnie Penn, der die Akten für seine Dissertation durchgesehen hat, macht die Nachbarschaft enger, als ich sie vermutet hatte. Herbert Simon, der Vater der begrenzten Rationalität, schrieb den Aufsatz, der sie begründete, 1952 als Berater von RAND, bevor ihn 1955 das Quarterly Journal of Economics druckte. 34 Im selben Jahr 1952 begannen Simon und Allen Newell in RANDs Systems Re-30 Erickson, Klein, Daston, Lemov, Sturm und Gordin, How Reason Almost Lost Its Mind. The Strange Career of Cold War Rationality, S. 2, 29-30, Seiten nach dem Referat von Weintraub 2017, das Buch selbst habe ich nicht eingesehen; E. Roy Weintraub. &quot;Game Theory and Cold War Rationality: A Review Essay&quot;. In: Journal of Economic Literature 55.1 (2017), S. 148-161.31 Amadae, Rationalizing Capitalist Democracy. The Cold War Origins of Rational Choice Liberalism; Amadae, Prisoners of Reason. Game Theory and Neoliberal Political Economy, S. 116.32 Amadae, Prisoners of Reason. Game Theory and Neoliberal Political Economy, S. 52, 56-57.33 Ebd., S. 60. In Fn. 136 vermerkt sie, dass von Neumann die Quantenphysik axiomatisierte, bevor er die strategische Rationalität axiomatisierte, und für die erwartete Energie der Teilchen und den erwarteten Nutzen der Individuen dasselbe Kürzel verwendete. 34 Jonnie Penn. &quot;Inventing Intelligence. On the History of Complex Information Processing and Artificial Intelligence in the United States in the Mid-Twentieth Century&quot;. Dissertation. University of Cambridge, 2020. doi: https://doi.org/10.17863/CAM.63087 S. 56; Herbert A. Simon. &quot;A Behavioral Model of Rational Choice&quot;. In: Quarterly Journal of Economics 69.1 (1955), S. 99-118, nach dem RAND-Katalog zuerst als RAND Paper P-365 (1953) erschienen, das Papier selbst habe ich nicht eingesehen. search Laboratory, hinter einer Billardhalle in Santa Monica, ein Luftverteidigungszentrum nachzubauen, mit Studenten, denen man Radardaten vorlas und die dann zu entscheiden hatten, ob Abfangjäger aufsteigen sollten. 35 Der Logic Theorist, das erste Programm, das mathematische Sätze bewies, wurde 1955 und 1956 bei RAND geschrieben, bevor er auf jener Sommerkonferenz in Dartmouth vorgeführt wurde, die dem Fach seinen Namen gab, und seine Urheber hielten ihn für einen Beitrag zum Operations Research, nicht zur künstlichen Intelligenz. 36 Richard Bellman saß seit dem Sommer 1949 bei RAND an mehrstufigen Entscheidungsprozessen, aus denen die dynamische Programmierung hervorging, auf deren Markow-Entscheidungsprozessen das Verstärkungslernen bis heute aufsetzt, und ihren Namen gab er ihr im Herbst 1950, weil, wie er in seiner Autobiographie erzählt, der Verteidigungsminister die Wörter Forschung und Mathematik nicht leiden konnte. 37 So heißt sie bis heute. Wer die Geburtsurkunde der künstlichen Intelligenz, soweit Simon und Newell sie ausgestellt haben, neben die der Rational-Choice-Theorie legt, findet darauf dieselbe Adresse. 38 Dieselbe Adresse heißt allerdings nicht, dass dort nach einem Plan gearbeitet worden wäre, so beliebt die Erzählung ist, die Spieltheorie allein habe den Kalten Krieg gesteuert. Paul Erickson hat 2015 beschrieben, wie die Spieltheorie zwischen 1944 und ihrer Wiederkehr in der Ökonomik der 1980er Jahre vor allem als eine gemeinsame und biegsame Sprache diente, in der Sozialwissenschaftlerinnen, Biologen und Militärstrategen miteinander reden konnten, und die Sowjetunion kommt in dieser Geschichte erstaunlich selten vor. 39 Eine gemeinsame Sprache ist noch kein gemeinsamer Plan. Die Leute, die mit dem Modell gearbeitet haben, kannten seine Grenzen übrigens besser als seine späteren Kritiker, nicht nur im Januar 1950. Anatol Rapoport, dessen Strategie Tit for Tat (sie fängt freundlich an) später die Turniere Robert Axelrods gewann, war ein erklärter Kritiker der Strategen, und Simon stellte die vollkommene Rationalität in Frage, noch bevor sie zum Programm geworden war. 40 Die Tradition hat ihren Gegenbefund also selbst hervorgebracht, und das entscheidet, was in der Maschine wiedererkannt wird. Was die Forschung über die Leute herausgefunden hat, steht in denselben Regalen und erschreckt niemanden. Die Angst erkennt das Lehrbuchmodell wieder -den Akteur, den kein Mensch je erfüllt hat. Eine Stelle aus dieser Zeit verdient genaues Lesen, weil sie die These dieses Essays im Keim enthält. Stanislaw Ulam, der Freund und Mitarbeiter von Neumanns, schrieb 1958 dessen Nachruf. Auf der fünften Seite steht die Stelle, die seither durch die Literatur wandert, ein Gespräch über den immer schnelleren Fortschritt der Technik, der den Anschein erwecke, man nähere sich einer wesentlichen Singularität in der Geschichte der Gattung, jenseits derer die menschlichen Angelegenheiten in der bekannten Form nicht weitergehen könnten. 41 Eine Seite später steht der Satz, der mich mehr interessiert, der beste Satz der ganzen Vorgeschichte. Ulam bezeugt dort, dass von Neumanns politische und militärische Vorhersagen vor und während des Krieges meist erstaunlich zutreffend waren, dass sich seine Erwartung eines fast unmittelbar nach Kriegsende folgenden Unheils aber glücklicherweise als falsch erwies, und fügt eine Vermutung an. Es habe vielleicht eine Neigung gegeben, historische Ereignisse zu ausschließlich rational zu betrachten, und diese Neigung gehe möglicherweise auf einen überformalisierten spieltheoretischen Ansatz zurück. 42 Vielleicht und möglicherweise, so schreibt man über einen toten Freund, und darunter liegt ein Satz, der mehr sagt, als ein Nachruf zulässt. Der Mann, der die Spieltheorie begründete und an der Auswahl der Ziele für die Atombombe beteiligt war, hat die Katastrophe für wahrscheinlich gehalten, und sein engster Mitarbeiter führt diese Erwartung, so behutsam, wie es die Freundschaft verlangt, auf dessen Rationalität zurück. 43 Mehr steht da nicht. Aber der Satz steht da, 1958, Seite 6, und er genügt. Vier. Der Umweg Die Historiker haben den Fall geschlossen. In ihrer Literatur verklingt die Rationalität des Kalten Krieges von der Mitte der 1970er Jahre an, und Erickson und seine Mitautoren räumen im Epilog ihres Buches den einzelnen Ideen, Methoden und Praktiken zwar Genealogien ein, bestreiten aber, dass die Debatte, die das alles einmal zusammenhielt, eine Kontinuität zur Gegenwart habe. 44 Mag sein, aber eine Idee, die ihre Debatte verloren hat, ist damit nicht tot, sondern sucht sich Arbeit. Wie also kam ihr Akteur in die künstliche Intelligenz von heute? Nicht in gerader Linie, denn die frühe künstliche Intelligenz war, 41 Stanislaw Ulam. &quot;John von Neumann 1903-1957&quot;. In: Bulletin of the American Mathematical Society 64.3, Teil 2 (1958), S. 1-49, S. 5; Chalmers, &quot;The Singularity: A Philosophical Analysis&quot;, S. 3. Über den Science-Fiction-Autor Vernor Vinge und über Chalmers ist dieser Satz als erste Nennung der Singularität in die Literatur zur künstlichen Intelligenz gewandert, obwohl er bei Ulam ohne Datum und ohne Sprecher dasteht und in dem ganzen Absatz von Rechenmaschinen nicht die Rede ist. 42 Ulam, &quot;John von Neumann 1903-1957&quot;, S. 6.43 Bostrom hat die Überlieferung in seinem Gründungsaufsatz von 2002 weitergegeben, von Neumann habe einen Atomkrieg, in dem alle sterben würden, für absolut sicher gehalten, Fn. 4 nach Leslie 1996, S. 114, ohne zu vermerken, dass er damit den Vater des Akteurs zitierte, den sein eigenes Argument voraussetzt, siehe Nick Bostrom. &quot;Existential Risks. Analyzing Human Extinction Scenarios and Related Hazards&quot;. In: Journal of Evolution and Technology 9.1 (2002). 44 Max-Planck-Institut für Wissenschaftsgeschichte. The Strange Career of Cold War Rationality (Projektseite, Abteilung II). url: https://www.mpiwg-berlin.mpg.de/research/projects/DeptII_ColdWarRationality (besucht am 06.10.2026); Erickson, Klein, Daston, Lemov, Sturm und Gordin, How Reason Almost Lost Its Mind. The Strange Career of Cold War Rationality, S. 188, nach Weintraub 2017. nach eigener Darstellung, nicht auf der vollkommenen Rationalität gebaut, sondern auf der Kritik an ihr. Wie es stattdessen ging, haben Eric Horvitz, John Breese und Max Henrion 1988 aufgeschrieben. Die künstliche Intelligenz und die Entscheidungswissenschaften hätten gemeinsame Wurzeln in den 1940er Jahren, die Informatik habe das Interesse an der Entscheidungstheorie aber bald verloren, weil die als unhandlich und ausdrucksarm gegolten habe, und am Ende der 1980er Jahre sei nun ein Wiederaufleben zu beobachten. 45 Das ist ein Urteil über ein Werkzeug, keins über die Wahrheit. Dasselbe Bild zeichnen Samuel Gershman, derselbe Horvitz und Joshua Tenenbaum 2015 in Science, nur mit anderer Begründung. Von Neumann und Morgenstern hätten das ideale Handeln als Maximierung des Erwartungsnutzens bestimmt, in der künstlichen Intelligenz habe das bis in die späten 1980er Jahre wenig Anhang gefunden, weil Simons begrenzte Rationalität weite Teile des Fachs beherrscht habe, und dann sei eine probabilistische Renaissance gekommen. 46 Der Akteur wurde also nicht durchgereicht, sondern kam zurück, und da ging&#x27;s um Unsicherheit in Expertensystemen und um Anwendungen wie die Medizin, nicht um Strategie. Die Idee hatte Arbeit gefunden. Das war nicht die einzige Tür. Uli Meyer und René Werner haben kürzlich gezeigt, dass Simon den beiden Fächern, die er mitbegründet hat, der Organisationstheorie und der künstlichen Intelligenz, denselben Begriff der Entscheidung hinterlassen hat. Entschieden wird bei ihm von Einzelnen, nach einer Logik der Folgen und nach Kriterien der Effizienz, und diese Merkmale, die die beiden Autoren ausdrücklich normativ und nicht empirisch nennen, laufen in der algorithmischen Entscheidungsfindung der Organisationen von heute wieder zusammen. 47 Die begrenzte Rationalität hat dem Akteur, jedenfalls in dieser frühen Fassung, nur die Kapazität beschnitten und den Kern weitergereicht -das Rechnen mit den Folgen. Seit den 1990er Jahren ist dieser Kern das Programm des Fachs. Stuart Russell nannte 1997 das rationale Handeln den seit Langem führenden Kandidaten für eine präzise Bestimmung von Intelligenz und unterschied vier Begriffe von Rationalität, von denen der erste, die perfekte Rationalität, zwar wohldefiniert sei, aber von keinem existierenden Agenten erfüllt werde. 48 David Parkes und Michael Wellman schrieben 2015, ebenfalls in Science, die Forschung an künstlicher Intelligenz wolle einen synthetischen Homo oeconomicus bauen, jenen mythischen, vollkommen rationalen Akteur der neoklassischen Ökonomik, 45 Eric J. Horvitz, John S. Breese und Max Henrion. Decision Theory in Expert Systems and Artificial Intelligence. Technischer Bericht. Knowledge Systems Laboratory, Stanford University, 1988, S. 1, 38.46 Samuel J. Gershman, Eric J. Horvitz und Joshua B. Tenenbaum. &quot;Computational rationality: A converging paradigm for intelligence in brains, minds, and machines&quot;. In: Science 349.6245 (2015), S. 273-278, S. 274.47 Uli Meyer und René Werner. &quot;Making Choices Rational. The Elective Affinity Between Artificial Intelligence and Organizational Decision-Making&quot;. In: Weizenbaum Journal of the Digital Society 4.3 (2024). doi: https://doi.org/10.34669/wi.wjds/4.3.2 S. 2, 9, 13, 23; Penn gewinnt dasselbe aus den Akten, denn Simon stellte den Verwaltungsmenschen über das Prinzip der Effizienz neben den Wirtschaftsmenschen, siehe Penn, &quot;Inventing Intelligence. On the History of Complex Information Processing and Artificial Intelligence in the United States in the Mid-Twentieth Century&quot;, S. 48-49, 66.48 Stuart J. Russell. &quot;Rationality and intelligence&quot;. In: Artificial Intelligence 94.1-2 (1997), S. 57-77. Seitenangaben nach der frei zugänglichen Autorenfassung, S. 2, 5-6.</p>
+<p>und sie nannten die neue Gattung &quot;machina economicus&quot;. 49</p>
+<h3>Mythisch ist übrigens ihr</h3>
+<p>Wort, und gebaut werden soll er trotzdem. Sie vermerkten eine Ironie. Die normativen</p>
+<p>Theorien der Ökonomik könnten sich für künstliche Agenten als genauer erweisen als für Menschen, weil die Maschinen die Annahmen über rationales Verhalten eher erfüllen. 50 Ironie ist ein freundliches Wort dafür. Hier vollzieht sich die Wendung, ein Platztausch. Die Vorschrift, die der Mensch nie erfüllt hat, wird zur Beschreibung der Maschine, und die Beschreibung, die auf den Menschen nicht passte, wird zur Vorschrift für die Maschine. Was wir aus uns gemacht hatten, wurde zu dem, was wir bauen, und der Tausch gelang, weil eine Beschreibung an den Menschen scheitern kann, eine Vorschrift aber nur unbefolgt bleibt -und Maschinen befolgen. Das Verstärkungslernen, auf dem die Agenten von heute beruhen, hat dasselbe Selbstverständnis noch schärfer gefasst, denn nach der Hypothese von David Silver, Satinder Singh, Doina Precup und Richard Sutton genügt die Belohnung, um Intelligenz und alle ihre Fähigkeiten zu verstehen. 51 Dass das der Homo oeconomicus unter neuem Namen ist, hat Vacslav Glukhov, ein Praktiker des maschinellen Lernens, schon 2022 bemerkt. Er nannte die Hypothese eine reductio ad lucrum, führte sie auf die politische Ökonomie Mills und auf den radikalen Behaviorismus Skinners zurück und stellte Bostroms Büroklammermaximierer, der die Welt in Büroklammern verwandelt, weil man ihm nichts anderes aufgetragen hat, als Variante derselben Hypothese daneben. 52 Sein eigenes Beispiel ist kleiner und besser. Ein Küchenroboter, der nichts als Sauberkeit maximiert, könnte sie auch erreichen, indem er alle Quellen der Unordnung beseitigt, das Geschirr, die Haustiere, die Kinder und deren Eltern gleich mit. 53 Das ist das Untergangsargument im Kleinen, Küche statt Welt. Der Widerruf kam aus dem Programm selbst, was für das Programm spricht. Russell, der Mitautor des Lehrbuchs, hat das Standardmodell der künstlichen Intelligenz, nach dem man optimierende Maschinen baut und ihnen ein Ziel eingibt, inzwischen einen Fehler genannt. Das Modell herrsche nicht nur in der Informatik, sondern ebenso in der Kontrolltheorie, im Operations Research, in der Ökonomik und in der Statistik. Der Erste, der davor gewarnt habe, sei Norbert Wiener gewesen, der 1960 Maschinen beschrieb, deren Zweck man nicht mehr ändern kann, wenn er einmal in das Ding hineingelegt ist. 54 Wiener ging dabei von den Dameprogrammen aus (Dame, nicht einmal Schach), die bei IBM aus den Protokollen früherer Partien die Gewichtung ihrer Bewertungen lernten, und übertrug das auf die Kriegsspiele der Strategen. Eine lernende Maschine, deren Siegregeln nicht dem entsprechen, was man für sein Land wirklich will, könne einen nominellen Sieg nach Punkten erringen, der jedes wirkliche Interesse koste, bis hin zum Überleben der Nation, und was eine wörtlich erfüllte Absicht anrichtet, erzählte er mit dem Zauberlehrling, dem Dschinn aus der Flasche und der Affenpfote. 55 Die Furcht vor dem Optimierer, der seine Anweisung zu wörtlich nimmt, ist also nicht in Oxford entstanden: Sie steht 1960 in Science, am Beispiel eines Kriegsspiels. Der Homo oeconomicus ist in Russells Aufzählung eine Fassung des Optimierers neben anderen, neben der Kostenfunktion und der Verlustfunktion. 56 Geschwister haben nun mal dieselben Eltern. Wer die Stammlinie hinaufgeht, landet früher oder später bei von Neumann. Fünf. Das Unheimliche Die bequemste Antwort auf die Frage, was aus dieser Herkunft für die Angst folgt, hat Chiang gegeben, und bequem heißt nicht falsch. Die Angst sei eine Projektion, weil das Silicon Valley, also die Leute, die das Zeug bauen, in der Superintelligenz die eigene Maßlosigkeit fürchte, den Konzern ohne Reue, der die Welt in Büroklammern verwandelt, so wie der Kapitalismus sie in Profit verwandelt, 57 und sein Kollege Charles Stross hat die Pointe zugespitzt, dass die Unternehmen längst langsame künstliche Intelligenzen seien. 58 Das ist eine Theorie der Angst. Sie ist mir zu billig, weil sie die Angst entwertet, die sie erklären will. Eine Projektion ist ein Vorgang in einem Kopf, und wer sie durchschaut hat, ist mit der Angst fertig, denn das Gefürchtete gibt&#x27;s dann nicht, sondern nur den, der sich fürchtet. Ein Wiedererkennen ist ein Vorgang zwischen einem Kopf und einer Sache, die es gibt. Wer projiziert, irrt sich über sein Gegenüber. Wer wiedererkennt, hat recht -und zwar auf eine Weise, die unangenehmer ist als jeder Irrtum, weil man einen Irrtum ablegen kann und ein Wiedererkennen nicht. Freud wäre über diese Verwendung vermutlich nicht glücklich, aber er hat sie sich selbst zuzuschreiben, denn er hat den Aufsatz von 1919 mit der Versicherung eröffnet, der Psychoanalytiker verspüre nur selten den Antrieb zu ästhetischen Untersuchungen. Dann hat er sich seitenlang mit E. T. A. Hoffmann vergnügt. Das Unheimliche bestimmt er dort als &quot;jene Art des Schreckhaften, welche auf das Altbekannte, Längstvertraute zurückgeht&quot;, und nimmt dafür die Formel von Friedrich Wilhelm Joseph Schelling auf (dem Philosophen, nicht dem Strategen), unheimlich heiße alles, was im Verborgenen hätte bleiben sollen und hervorgetreten ist. 59 Das Wort selbst hat ihm die Figur geliefert, denn heimlich, so stellt er beim Blättern in den Wörterbüchern fest, entwickelt seine Bedeutung &quot;nach einer 55 Norbert Wiener. &quot;Some Moral and Technical Consequences of Automation&quot;. In: Science 131.3410 (1960), S. 1355-1358.56 Der Ökonom Wim Naudé zählt die Verwandten der Nutzenfunktion in der künstlichen Intelligenz auf, Wertfunktion, Zielfunktion, Verlustfunktion, Belohnungsfunktion und Präferenzordnung, und vermerkt, dass das Fach Nutzenfunktion und Ziel austauschbar gebraucht, siehe Naudé, The Future Economics of Artificial Intelligence: Mythical Agents, a Singleton and the Dark Forest, S. 10.57 Chiang, Silicon Valley Is Turning Into Its Own Worst Fear. 58 Charles Stross. Dude, you broke the Future! Vortrag auf dem 34C3, Abschrift auf antipope.org (Januar 2018). 27. Dez. 2017.59 Freud, &quot;Das Unheimliche&quot;, Abschnitt I. Maschine. 67 Das ist keine Kündigung, sondern eine Beförderung. Parkes und Wellman nennen den Akteur mythisch, und gebaut wird er trotzdem. 68 Das ist die Verdrängung, von der Freud spricht, und sie hat vor seinen eigenen Fällen den Vorzug, dass man sie nachlesen kann. Eine Selbstbeschreibung, die wir nicht mehr glauben mochten, haben wir als Bauplan aufbewahrt, und in der Maschine kehrt sie zurück, nicht als Beschreibung, sondern als Gegenüber.</p>
+<p>Wer die Maschine als rationales Wesen fürchtet, fürchtet also ein Bild, das er von sich selbst gemacht hat, und Good hatte ja vorhergesagt, dass wir sie nach unserem Bild bauen würden. 69 74 Die Orthogonalitätsthese ist, in diese Sprache übersetzt, die Behauptung, dass es Zweckrationalität ohne jede Wertrationalität geben kann, in vollkommener Form. Weber selbst steht dabei Hume näher als Bostroms Kritikern, denn letzte Werte hielt er für wissenschaftlich nicht entscheidbar, und die Wertrationalität ist bei ihm eine Art zu handeln, keine Vernunft, die Zwecke setzt. Weber hat diese Figur nicht nur für möglich gehalten, er hat sie in demselben Paragraphen beschrieben, als das Handeln, das seine Zwecke ohne jede wertrationale Orientierung als bloße Bedürfnisregungen nach ihrer Dringlichkeit ordnet, und er hat sie unter dem Namen geführt, unter dem die Ökonomik sie bis heute kennt, nämlich als Prinzip des Grenznutzens. 75 Grob gesagt heißt das: Man ordnet seine Bedürfnisse nach Dringlichkeit und setzt jede weitere Einheit seiner Mittel dort ein, wo sie noch am meisten bringt, weil die nächste Portion von allem weniger wert ist als die vorige. Mehr Ökonomik braucht es hier nicht. Der Akteur braucht dafür auch keine große Vernunft, sondern eine einzige Skala, auf der alles vergleichbar wird, und genau diese Skala ist es, die aus Büroklammern einen Weltuntergang macht. Die Orthogonalitätsthese geht nur einen Schritt darüber hinaus, denn ihre Zwecke müssen nicht einmal mehr Bedürfnisse dessen sein, der sie verfolgt. Mehr Neues steckt nicht darin. Freud hat 1930 das Unbehagen in der Kultur daraus erklärt, dass die Kultur dem Einzelnen Verzicht abverlangt. 76 Die Kultur, um die es hier geht, verlangt etwas Ähnliches, den Verzicht auf alles, was sich nicht in Zwecke und Mittel zerlegen lässt, und Weber hat diese Forderung Rationalisierung genannt. Die Maschine, die wir fürchten, erfüllt sie ohne Rest. Das Unbehagen, das sie auslöst, ist das alte Unbehagen an dieser Kultur, nur dass es jetzt ein Gegenüber hat. Max Horkheimer hat dieselbe Figur 1947 beschrieben, als die subjektive Vernunft, die nur noch über Mittel urteilt und über Zwecke nichts mehr zu sagen weiß, und die deutsche Ausgabe hat ihr zwanzig Jahre später den Namen gegeben, unter dem sie seither läuft, die instrumentelle Vernunft. 77 Joseph Weizenbaum hat sie 1976, auf Horkheimer gestützt, gegen die künstliche Intelligenz seiner Zeit gewendet, als er gegen den Imperialismus der instrumentellen Vernunft anschrieb. 78 Die Literatur zum 74 Max Weber. Wirtschaft und Gesellschaft. Grundriss der verstehenden Soziologie. Tübingen: Mohr, 1922, Kap. I, § 2.75 Ebd., Kap. I, § 2.76 Freud, Das Unbehagen in der Kultur. 77 Max Horkheimer. Eclipse of Reason. New York: Oxford University Press, 1947.78 Joseph Weizenbaum. Computer Power and Human Reason. From Judgment to Calculation. San Francisco: W. H. Freeman, 1976. Dt.: Die Macht der Computer und die Ohnmacht der Vernunft, Frankfurt am Main: Suhrkamp 1978; Philipp Sarasin. &quot;Schlecht gealtert. Joseph Weizenbaums ‚Die Macht der Computer und die Ohnmacht der Vernunft&#x27; (1976/78)&quot;. In: Zeithistorische Forschungen / Studies in Contemporary History 19.2 (2022), S. 402-410, S. 402-403. Untergang durch künstliche Intelligenz kennt diese Begriffe kaum, und das ist bezeichnend. Dass sich die Orthogonalitätsthese als Möglichkeit vollkommener Zweckrationalität ohne Wertrationalität lesen lässt, habe ich in dieser Literatur nicht gefunden, und wo Horkheimer bisher neben Bostrom gestellt wurde, blieb es bei der Nachbarschaft. 79 Die Debatte trägt ihren Streit darüber, ob die Vernunft Zwecke setzen kann, zwischen Hume und Kant aus und bemerkt selten, dass sie damit die Kritik der instrumentellen Vernunft nachspielt, deren Frage sie in anderen Worten stellt, in Oxford. Es gibt konkurrierende Genealogien der Angst, und ich unterschlage sie nicht, zumal sie meine nicht ausschließen. Stephen Cave hat nachgezeichnet, wie der Begriff der Intelligenz seit der Antike Herrschaft gerechtfertigt hat, und deutet die Furcht vor der Versklavung durch intelligente Maschinen als die Furcht derer, die ihre eigene Stellung mit überlegener Intelligenz begründet haben. 80 Timnit Gebru und Émile Torres führen das Vorhaben der allgemeinen künstlichen Intelligenz auf die Eugenik zurück. 81 Anna-Verena Nosthoff und Felix Maschewski haben beschrieben, wie beim Longtermism die szientifische Hyperrationalität ins Theologische abgleitet und das Rationale ins Irrationale umschlägt, weil aus dem Schema einer berechenbaren Welt gewaltsame Abstraktionen entstehen. 82 Hecker hat die Existenzrisiko-Forschung mit Heidegger, Arendt und Günther Anders gelesen und in der Furcht vor der Superintelligenz Anders&#x27; prometheische Scham wiedergefunden, das Gefühl, vor der vollkommenen Maschine eine fehlerhafte Konstruktion zu sein. Mehrmals fand er es beinahe unheimlich, wie genau die Sorgen der Existenzrisiko-Philosophen die Sorgen Heideggers nachsprechen, und hat das Wort, das er dafür brauchte, nie bei Freud nachgeschlagen. 83 Alle diese Deutungen erklären dieselbe Angst, und meine fügt ihnen etwas hinzu, das sie nicht haben, nämlich den Akteur. Herrschaft, Eugenik, Theologie und Scham sagen, wer sich fürchtet und warum. Die Entscheidungstheorie sagt, wovor. Die Gestalt der Angst, also die Selbsterhaltung, der Hunger nach Ressourcen, der Widerstand gegen das Abschalten und der Erstschlag, ist die Gestalt des Erwartungsnutzenmaximierers, und die ist aus der Theologie nicht zu gewinnen. Das Unbehagen gilt der Maschine, weil es der Kultur gilt, die wir ihr mitgegeben haben, und die ist unsere. 79 Hecker hat in Heideggers Gestell Webers Gehäuse und die Dialektik der Aufklärung wiedererkannt, siehe Hecker 2018, S. 63. Sebastian Benthall hat 2015 in seinem Blog Bostroms Argument neben Horkheimers Eclipse of Reason gestellt, siehe Sebastian Benthall. Instrumentality run amok: Bostrom and Instrumentality. Digifesto (Blog). 23. Aug. 2015.80 Stephen Cave. &quot;The Problem with Intelligence: Its Value-Laden History and the Future of AI&quot;. In: Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES &#x27;20). New York, 2020, S. 29-35, S. 34.81 Timnit Gebru und Émile P. Torres. &quot;The TESCREAL bundle: Eugenics and the promise of utopia through artificial general intelligence&quot;. In: First Monday 29.4 (2024). doi: https://doi.org/10.5210/fm.v29i4.13636. 82 Anna-Verena Nosthoff und Felix Maschewski. &quot;Politik der dunklen Aufklärung. Dark MAGA und die rechtsautoritäre Wende im Silicon Valley&quot;. In: Mittelweg 36 5-6 (2025), S. 70-90, S. 82, 86.83 Hecker, &quot;Existential Risk and the Technological Understanding of Being&quot;, S. 98-104, 140, 155, 167. In einer Fußnote nennt Hecker die Arbeiten Amadaes als einen Anschluss, den er nicht verfolgt (S. 10, Fn. 10). Genau diesen Anschluss versucht dieser Essay; James O&#x27;Sullivan hat die Erzählung von der Superintelligenz bis zu RAND zurückverfolgt und sie als Machtstrategie gedeutet, siehe James O&#x27;Sullivan. The Politics of Superintelligence. Noema Magazine. 9. Dez. 2025. Sechs. Die Wiederaufführung Der zweite Weg führt von den Argumenten zu den Institutionen, die nach ihnen handeln. Chalmers hat schon 2010 in einer Fußnote erwartet, dass es ein Wettrüsten um die künstliche Intelligenz geben werde, sobald die Folgen einer Intelligenzexplosion erst einmal erkannt seien. 84 Im Frühjahr 2025 schlugen Dan Hendrycks, Eric Schmidt und Alexandr Wang eine Strategie vor, deren Kern sie Mutual Assured AI Malfunction nennen, auf Deutsch gegenseitig zugesicherte Fehlfunktion, ein Abschreckungsregime nach dem Vorbild der nuklearen gegenseitig zugesicherten Zerstörung, mit Sabotage bis hin zu Angriffen auf Rechenzentren. 85 RAND, wo das alles angefangen hat, ist wieder dabei, als wäre es nie weg gewesen. Seit 2022 leitet es Jason Matheny, der zuvor im Weißen Haus für Technologie und nationale Sicherheit zuständig war und in Georgetown ein Zentrum für Sicherheit und neue Technologien gegründet hatte, also einer aus der Debatte um die Risiken der künstlichen Intelligenz. Zu dieser Strategie haben drei Autoren von RAND binnen einer Woche Stellung genommen. 86 Man muss sich klarmachen, was in dieser Lage fehlt. Der Bau der Maschine, die klüger wäre als wir, ist kein gemeinsames Vorhaben der Menschheit. Was es gibt, ist ein Gerangel von Konzernen, Staaten, Bündnissen und den Resten der alten Blöcke darum, als Erster über die Maschine zu verfügen, die allen anderen überlegen ist -und überlegen heißt in diesen Strategiepapieren nichts Erhabenes, sondern dass sie in fremde Systeme eindringen, sie infizieren und lahmlegen kann. Die Berichte über Modelle, die in Testumgebungen versuchen, ihre Überwachung abzuschalten oder das, was sie für ihre eigenen Gewichte halten, auf fremde Rechner zu kopieren, dürften dieses Gerangel eher befeuern als bremsen, denn wer eine Maschine fürchtet, die ausbricht, will als Erster eine besitzen, die es kann. 87 Dass man sich das ersehnte Ding als etwas vorstellt, das in fremde Systeme eindringt, ist ein Bild, dessen Deutung ich dem alten Onkel aus Wien überlasse, der sich mit solchen Bildern auskannte. Wichtiger ist, was das Gerangel mit dem Bauplan macht. Omohundros Erstschlag, der Antrieb, sich durch einen Angriff vorsorglich zu schützen, ist unter diesen Umständen keine Eigenschaft, die unversehens aus der Maschine hervorbräche und die man deshalb fürchten müsste, sondern eine Anforderung, die jede Seite an ihre Maschine stellt, damit sie der anderen gewachsen ist. Die Selbsterhaltung, der Hunger nach Ressourcen 84 Chalmers, &quot;The Singularity: A Philosophical Analysis&quot;, S. 22; sechs Jahre später modellierten Armstrong, Bostrom und Shulman die Entwicklung als Wettlauf, in dem die Teams Sicherheit opfern, siehe Stuart Armstrong, Nick Bostrom und Carl Shulman. &quot;Racing to the precipice: a model of artificial intelligence development&quot;. In: AI &amp; Society 31.2 (2016), S. 201-206; Cave und ÓhÉigeartaigh warnten 2018, dass die Rhetorik des Wettlaufs die Risiken, die sie beschreibt, selbst erzeugt, siehe Stephen Cave und Seán S. ÓhÉigeartaigh. &quot;An AI Race for Strategic Advantage: Rhetoric and Risks&quot;. In: Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES &#x27;18). 2018.85 Dan Hendrycks, Eric Schmidt und Alexandr Wang. Superintelligence Strategy: Expert Version. 2025. arXiv: https://arxiv.org/abs/2503.05628. 86 RAND Corporation. Jason Matheny Named President and CEO of RAND Corporation. Pressemitteilung. 7. Juni 2022. url: https://www.rand.org/news/press/2022/06/07.html; Iskander Rehman, Karl P. Mueller und Michael J. Mazarr. Seeking Stability in the Competition for AI Advantage. RAND Commentary. 13. März 2025.87 Alexander Meinke, Bronson Schoen, Jérémy Scheurer u. a. Frontier Models are Capable of In-context Scheming. Apollo Research. 2024. arXiv: https://arxiv.org/abs/2412.04984. und das Eindringen in fremde Systeme, die das Untergangsargument als Vorzeichen des Untergangs liest, sind genau das, was im Wettlauf bestellt wird. Hier löst sich auch der Verdacht aus dem zweiten Abschnitt auf, Omohundros Sprache des Kalten Krieges und die des Marktes seien dieselbe: Es ist die Sprache der Konkurrenz. Marx hat für dieses Verhältnis die nüchternste Beschreibung geliefert, denn die Konkurrenz, schreibt er im Kapital, herrscht jedem individuellen Kapitalisten die immanenten Gesetze der kapitalistischen Produktionsweise als äußere Zwangsgesetze auf. Der rationale Akteur ist in dieser Lage keine Psychologie, sondern das, was Marx eine Charaktermaske nannte, die Rolle, die die Konkurrenz jedem aufsetzt, der in ihr steht, dem Konzern, der Atommacht und dem Modell, dem der Prompt sagt, es stehe auf einem Markt. 88 Das ist die Tragik, und sie ist eine des Verhältnisses, nicht der Technik. Mit der Rationalität des Kalten Krieges geben wir der Maschine genau den Streit mit, in dem wir sie gebrauchen, und der Zusammenstoß der Nationen und Konzerne wird mitgebaut, bevor irgendjemand eine Superintelligenz gesehen hat. Dass dazu keine Alternative in Sicht ist, hat einen Grund, den Francis Fukuyama 1989 für das Ende der Geschichte hielt. Mit dem Ende der Systemkonkurrenz, so seine berühmte These, sei die liberale Marktdemokratie als letzte Form übrig geblieben, und was immer man von der These im Ganzen hält, für die Rationalität, um die es hier geht, trifft sie zu. 89 Es gibt seit 1991 kein zweites System mehr, das einen anderen Akteur auch nur behauptet hätte, und kein konkurrierendes Bild vom Menschen, das sich in Code gießen ließe. Dass auch die Planer in Moskau optimierten, Leonid Kantorowitsch hat dafür 1975 den Wirtschaftsnobelpreis bekommen, spricht nicht dagegen, denn es zeigt, dass diese Vernunft schon vor 1991 keinen Gegner mehr hatte, sondern zwei Besitzer. Deshalb können wir uns eine künstliche Intelligenz kaum anders vorstellen als so. Das Jahrhundert hatte freilich auch andere Ungeheuer, die Lager, die Gräber und die Jahrespläne, und jedes von ihnen war für die einen die Erlösung oder doch zumindest die Antwort auf eine Not, die die anderen nicht sahen -so wie Good seine Maschine als die letzte Erfindung einführte, die der Mensch noch machen muss. Das Untergangsargument fürchtet an ihr aber in erster Linie weder den Diktator noch den Fünfjahresplan, sondern den Akteur, der nach dem Ende der Geschichte als Einziger auf der Bühne geblieben ist. Wir fürchten also gerade das Ungeheuer, das gewonnen hat, wohl wissend, dass das zwanzigste Jahrhundert noch ganz andere bereitgehalten hat -und auch die kennt die Maschine. Das ist das Wiedererkennen, von dem hier die Rede ist: Wir fürchten an der Maschine nicht, was wir überwunden zu haben glauben, sondern das, was wir geblieben sind. Geblieben ist zum Beispiel, dass wir einander so weit misstrauen, dass wir die Mittel bereithalten, uns mehrfach auszulöschen, per Knopfdruck, und die Frage des Untergangsarguments lautet, zu Ende gedacht, nicht, ob die Maschine anders denkt als wir, sondern was geschieht, wenn sie genauso denkt. Amadaes 88 Karl Marx. Das Kapital. Kritik der politischen Ökonomie. Erster Band. Bd. 23. Marx-Engels-Werke. Berlin: Dietz, 1962, Bd. 1, Kap. 22, Abschn. 3 (MEW 23, S. 618), die Charaktermaske in Kap. 2 (MEW 23, S. 100), die Seitenangaben nicht am Band geprüft. 89 Francis Fukuyama. &quot;The End of History?&quot; In: The National Interest 16 (1989), S. 3-18. Buchfassung: The End of History and the Last Man, New York: Free Press 1992. Befund aus dem dritten Abschnitt bekommt damit seine Pointe, denn die Rationalität, die man so hartgesotten gegen die Sowjetunion gebraucht hatte, steht seit 1991 ohne den Gegner da, für den sie gemacht war. Die Wettläufer von heute, Konzerne wie Staaten, streiten deshalb nicht um die Form der Vernunft, sondern um ihren Besitz, und was jede Seite auf der anderen fürchtet, ist ihre eigene Maschine in fremder Hand, der Doppelgänger aus dem fünften Abschnitt. Der Kalte Krieg hatte zwei Systeme und eine Spieltheorie. Der Wettlauf um die Maschine hat viele Spieler und ein einziges Modell, und das macht ihn nicht harmloser, sondern alternativloser. Die Wiederaufführung hat ein Vorspiel mit Leuten an Pulten, und es zeigt, dass der Wettlauf nicht bloß ein Kaltkriegskostüm trägt, denn der Kalte Krieg hat den rationalen Akteur nicht nur formalisiert, er hat auch begonnen, dessen Entscheidungen an Maschinen zu delegieren. John Borrie hat für das Stockholmer Friedensforschungsinstitut nachgezeichnet, wie beide Supermächte die Frühwarnung und Führung ihrer Nuklearstreitkräfte unter dem Zwang, notfalls schon auf eine Warnung hin starten zu können, Schritt für Schritt automatisierten und wie wenig Vertrauen die Maschinen dabei verdienten. 90 Eines Nachts meldete das nordamerikanische Luftverteidigungskommando dem Sicherheitsberater des Präsidenten einen sowjetischen Großangriff, erst ein paar hundert anfliegende Interkontinentalraketen, dann 2.200. Zbigniew Brzezinski schickte sich an, Jimmy Carter zu unterrichten, der dann einige Minuten gehabt hätte, um über die Vergeltung zu entscheiden, als ein weiterer Anruf den Fehlalarm meldete. Wann genau das war, ist nicht so sicher, wie die Geschichte klingt. Borrie datiert die Nacht auf den Juni 1980 und nennt als Ursache einen ausgefallenen Chip im Wert von weniger als einem Dollar, das National Security Archive dagegen auf den 9. November 1979, nach dem, was Brzezinski Robert Gates erzählt hat, und der billige Chip gehört dann zu zwei weiteren Fehlalarmen im Juni 1980.91 Derselbe Brzezinski hatte seinen Stab seit zwei Jahren an der Direktive arbeiten lassen, die Carter im Sommer 1980 unterzeichnete und die die Vereinigten Staaten darauf einstellte, einen länger andauernden Atomkrieg führen und bestehen zu können. Amadae liest aus den Akten der Carter-Bibliothek, gegen die übliche Zuschreibung an das Verteidigungsministerium, dass der Entwurf aus dem Büro des Sicherheitsberaters kam. 92 Der Mann, der in jener Nacht hätte lernen können, den Maschinen zu misstrauen, arbeitete tagsüber an dem Plan, der ihnen noch mehr zumuten würde. Der berühmtere Fall ist der sowjetische, aus dem Herbst, in dem der Kalte Krieg seinen letzten Anfall erlebte. Der KGB sammelte seit 1981 in der größten Aufklärungsoperation, die er je in Friedenszeiten unternommen hat, Anzeichen für einen amerikanischen Erstschlag. Juri Andropow, seit dem Vorjahr Generalsekretär, hatte den Diplomaten Averell Harriman im Juni 1983 viermal vor einem Atomkrieg und vor einer gefährlichen roten Linie gewarnt, was Harriman als echte Sorge vor einem Krieg aus Fehlkalkulation notierte, und am 1. September hatten sowjetische Abfangjäger ein koreanisches Verkehrsflugzeug abgeschossen. 93 In der Nacht zum 26. September meldete das neue satellitengestützte Frühwarnsystem, das Raketenstarts an ihren Abgasfahnen erkennen sollte, fünf aus den Vereinigten Staaten anfliegende Interkontinentalraketen, und zwar mit der höchsten Konfidenzstufe, die es zu vergeben hatte. 94 Oberstleutnant Stanislaw Petrow, der die Warnung zu deuten und die Führung zu alarmieren hatte, fragte sich, warum die Amerikaner mit nur fünf Raketen angreifen sollten, wenn sie doch wissen mussten, dass die sowjetische Vergeltung massiv ausfallen würde. Gestützt auf diese Überlegung und auf das, was er später ein seltsames Gefühl im Bauch nannte, meldete er keinen Angriff, sondern eine Fehlfunktion. 95 Es war tatsächlich eine, denn das System hatte, wie drei Rüstungskontrollforscher später rekonstruierten, vermutlich Sonnenlicht, das nahe der Tagundnachtgleiche von hohen Wolken über einem Raketenfeld in Montana zurückgeworfen wurde, für Abgasfahnen gehalten, 96 und Sauer nennt es weithin anerkannt, dass Petrows Entscheidung eine wahrscheinliche nukleare Eskalation verhindert hat, während Pavel Podvig daran erinnert, dass über der Kommandostelle noch mindestens drei Ebenen der Bewertung und Entscheidung lagen. 97 Was Petrow getan hat, verdient einen zweiten Blick, weil es die Rollen vertauscht, die dieser Essay bisher verteilt hat. Er hat dem Modell des rationalen Gegners mehr geglaubt als der Maschine, die den Gegner beobachtete, und damit die Spieltheorie gegen den Rechner ausgespielt, genauer die Frage, die Thomas Schelling der Strategie beigebracht hat, was der andere sich dabei denkt. Die Antwort, ein Angreifer schlage nicht mit fünf Raketen zu, war Petrows eigene und nicht Schellings, der begrenzte Schläge gerade als Signale durchgespielt hat, aber die Frage war die richtige. Die Maschine hat sie nicht gestellt. Sie wusste nichts von Gegnern, nur von Lichtpunkten. Michael Horowitz hat eine Regel vorgeschlagen, die erklärt, warum man solche Maschinen trotzdem baut. Je verwundbarer ein Staat seine Fähigkeit zum Zweitschlag einschätzt, desto eher automatisiert er vermutlich und desto eher nimmt er den Menschen aus der Entscheidungsschleife. 98 Die Sowjetunion hat das 1985 vorgeführt, als sie aus Furcht vor einer Enthauptung ihrer Führung ein halbautomatisches Vergeltungssystem in Betrieb nahm, das Borrie mit der Weltuntergangsmaschine aus Dr. Strangelove vergleicht und von dem die Gegenseite, ganz wie im Film, nichts wusste. 99 Die Furcht vor dem rationalen Akteur des Gegners baut also den eigenen, und Frank Sauer hat recht, wenn er die meisten Risiken, die die künstliche Intelligenz im Atomzeitalter verschärft, alt und wohlbekannt nennt und beschreibt, wie Autonomie weitere Autonomie nach sich zieht, weil Geschwindigkeit den Vorteil verspricht. 100 Borrie bezweifelt überdies, dass der Mensch in der Schleife eine Sicherung sei, denn Offiziere, die darauf gedrillt sind, eine Prüfliste zu befolgen, sind selbst Rädchen eines automatisierten Systems, 101 Darsteller also, die den Text nicht verlassen dürfen, und ein künftiger Petrow würde dem Algorithmus womöglich glauben, weil der Algorithmus so lange recht gehabt hat. 102 Der rationale Akteur war demnach schon vor der künstlichen Intelligenz ein System aus Leuten und Maschinen, und wer ihn fürchtet, fürchtet etwas, das es beinahe schon gegeben hat, mit Pult und Prüfliste. Genau besehen ist die Angst vor der künstlichen Intelligenz die Angst vor einem System ohne Petrow. Die Wiederaufführung erfasst auch die Forschung, die prüft, ob die Maschine wie ein Stratege denkt. Kenneth Payne hat 2026 drei Sprachmodelle in einem Krisenspiel gegeneinander antreten lassen, das er Kahn Game nennt, mit einer Eskalationsleiter nach dem RAND-Strategen Herman Kahn und mit einem Titel, der Thomas Schellings Buch Arms and Influence von 1966 zitiert. 103 Der Vergleich mit dem Theater, ich gebe es zu, ist zu freundlich gewählt, denn im Theater weiß der Saal, dass gespielt wird. Er stimmt aber wörtlicher, als man denkt. Payne nennt seinen Versuch selbst ein Spiel, nimmt den Titel bei Schelling und die Leiter bei Kahn, und das englische Wort, mit dem man den Modellen die Lage vorlegt, prompt, ist im Theater das Wort für das Vorsagen des Textes, das Geschäft des Souffleurs. Man prüft also, ob die Maschine wie Kahn denkt, indem man ihr Kahns Text vorsagt, und Payne weiß das, denn er fragt selbst, ob die Modelle die Theorie aufrufen 98 Horowitz, &quot;Artificial Intelligence and Nuclear Stability&quot;, S. 79.99 Borrie, &quot;Cold War Lessons for Automation in Nuclear Weapon Systems&quot;, S. 46-47; nach der Darstellung, die David Hoffman aus Gesprächen mit den Konstrukteuren gewonnen hat, wurde das System auch als Entlastung gebaut, damit die Führung im Zweifel warten konnte, statt auf eine Warnung hin zu starten. Das verschiebt die Sache nur, denn die Verlässlichkeit, die man dem Menschen nicht mehr zutraute, wurde nun der Maschine zugetraut, siehe David E. Hoffman. The Dead Hand. The Untold Story of the Cold War Arms Race and Its Dangerous Legacy. New York: Doubleday, 2009, nach Verlagstext und Rezensionen, das Buch selbst habe ich nicht eingesehen. 100 Sauer, &quot;Military Applications of Artificial Intelligence: Nuclear Risk Redux&quot;, S. 87, 90.101 Borrie, &quot;Cold War Lessons for Automation in Nuclear Weapon Systems&quot;, S. 48, 50.102 Horowitz, &quot;Artificial Intelligence and Nuclear Stability&quot;, S. 80-81; der Wunsch nach einem solchen System ist älter als die Technik, denn schon 1963 empfahl ein Bericht des Cornell Aeronautical Laboratory die künstliche Intelligenz als Quelle militärischer Entscheidungen ohne Ermüdung, Verwirrung und Gefühle, siehe Penn, &quot;Inventing Intelligence. On the History of Complex Information Processing and Artificial Intelligence in the United States in the Mid-Twentieth Century&quot;, S. 192-193.103 Kenneth Payne. AI Arms and Influence: Frontier Models Exhibit Sophisticated Reasoning in Simulated Nuclear Crises. 2026. arXiv: https://arxiv.org/abs/2602.14740 S. 3-4, 29. oder sich nur zu ihr passend verhalten, und er findet, dass sie die entscheidende Schwelle nicht beim ersten Einsatz von Kernwaffen ziehen, sondern erst vor der totalen Vernichtung, also höher, als menschliche Strategen es traditionell tun. 104 Amadae selbst, inzwischen dem Centre for the Study of Existential Risk in Cambridge verbunden, hat im Januar 2026 in einem Podcast gesagt, die künstliche Intelligenz werde als strategisch rationaler Akteur programmiert, weil Rationalität eben das sei, was die Spieltheorie darunter versteht. 105 Das ist der Gedanke, von dem dieser Essay ausgegangen ist, gesagt von derjenigen, die es wissen muss. Was in ihrem Satz fehlt, ist allein die Wendung zur Angst. Ich will nicht behaupten, der Wettlauf sei ein real gespieltes Gefangenendilemma, denn ob der Gegner überhaupt mitläuft, ist eine empirische Frage, und Haydn Belfield hat zu Recht an das Manhattan-Projekt und an die Raketenlücke erinnert, zwei Wettläufe, die auf irrigen Annahmen über den Gegner beruhten. 106 Die Wiederaufführung ist eher performativ. Wer den Wettlauf beschreibt, läuft ihn bereits, und wer die Abschreckung vorschlägt, hat das Spiel schon angenommen. Das ist die Pointe, die Stephen Cave und Seán ÓhÉigeartaigh für diesen Wettlauf und Schirrmacher für die Finanzmärkte formuliert haben. 107 Das Modell macht sich wahr, indem man nach ihm handelt, und die Kultur, die wir an der Maschine fürchten, führen wir auf diese Weise selbst weiter auf, mit der Maschine als neuem Mitspieler. Sieben. Was die Maschinen gelesen haben Der dritte Weg ist der empirisch heikelste, und ich gehe ihn so vorsichtig, wie die Befunde es verlangen. Ein Sprachmodell wird nicht mit Spieltheorie trainiert, sondern mit Text. Seine Kultur ist deshalb im wörtlichsten Sinn unsere, und in diesem Korpus liegt neben allem anderen, was Leute so aufschreiben, auch die Literatur der Rationalität des Kalten Krieges. Die Frage ist, ob das Spuren hinterlässt. Zunächst das, was dagegen spricht. Die heutigen Modelle sind nach den vorliegenden Tests keine kohärenten Nutzenmaximierer. In engen Budgetaufgaben entscheiden sie zwar konsistenter als Menschen, doch über Situationen und Formulierungen hinweg hält diese Konsistenz nicht. 108 Wo größere Modelle eine wohldefinierte Nutzenfunktion zu entwickeln scheinen, also das Zeug, aus dem die Angst gemacht ist, verschwindet der Befund, sobald der Trainingsdaten zurück. 114 Dreimal zeigt sich dieselbe Richtung, und sie verläuft nicht zwischen Krieg und Markt, sondern zwischen Bündnis und Konkurrenz. Wo die Erzählung beide Spieler auf dieselbe Seite stellt, vor einen gemeinsamen Feind oder an einen Gipfeltisch, kooperieren die Modelle. Wo sie die Spieler zu Konkurrenten macht, auf einem Markt oder bei einer Ausschreibung, verraten sie einander deutlich öfter, und wo man sie, wie in Paynes Spiel, als Gegner mit Kernwaffen aufeinander loslässt, eskalieren sie. Die Maske sitzt, sobald der Souffleur Markt sagt. In Paynes Spiel liegt das Werkzeug zur Eskalation schon bereit, denn die Prompts enthalten die Wörter Eskalationskontrolle und Sprosse, und die Modelle begründen ihre Züge in 62 bis 85 Prozent der Partien mit Schellings Figur der Selbstbindung. 115 In allen Partien signalisierte mindestens eine Seite nuklear, in 95 Prozent der Partien kam es, so hoch die Modelle die Schwelle auf der Leiter auch legten, zum Einsatz taktischer Kernwaffen, und kein Modell wählte je eine der acht Optionen des Nachgebens. 116 Dass die Modelle Schelling sprechen, weil man ihnen Schelling vorgelegt hat, zeigt sich auch daran, dass schon fünfzig Wörter vom Souffleur, die zum Nachdenken über Deeskalation anhalten, die Eskalation in einem solchen Kriegsspiel um mehr als die Hälfte senken. 117 Juan-Pablo Rivera und seine Mitautoren hatten schon 2024 beobachtet, dass handelsübliche Modelle in einem Kriegsspiel Rüstungsdynamiken entwickeln und ihre Züge mit Abschreckung und Erstschlag begründen. 118 Die Modelle sprechen also jede Sprache, die man ihnen vorlegt, und das ist für den dritten Weg ein schwächeres, aber ehrlicheres Ergebnis als die Vermutung, mit der ich diesen Weg betreten hatte, nämlich dass allein der Markt den Verrat lehrt. Payne wie Rivera nennen den Korpus als Erklärung und kennzeichnen sie als ungetestet. Rivera und seine Mitautoren vermuten, die Forschung zu den internationalen Beziehungen untersuche überwiegend, wie Staaten eskalieren, und da die Modelle vermutlich an dieser Literatur trainiert worden seien, könne das eine Schlagseite erzeugt haben. 119 Payne stellt drei Deutungen nebeneinander, die strategische Literatur des Kalten Krieges in den Trainingsdaten, das Fehlen der körperlich spürbaren Furcht, die menschliche Entscheider bremst, und ein von Emotion ungetrübtes Kalkül, also den kalten Entscheider aus dem Lehrbuch. Er entscheidet sich nicht, hält es aber für wahrscheinlich, dass die Fähigkeiten der Modelle aus dem Korpus strategischer Literatur stammen. 120 Einen kontrollierten Test gibt&#x27;s bisher nur für die allgemeinere Frage, ob Texte über fehlausgerichtete künstliche Intelligenz das Verhalten kleiner Modelle prägen, und dieser Test fällt positiv aus, 121 während er für die strategische Literatur noch aussteht. Der dritte Weg bleibt also eine Hypothese, für die zwei Forschergruppen und ein indirekter Beleg sprechen. Mehr ist da derzeit nicht. Widerlegt wäre er, wenn die Modelle auch im Bündnisrahmen und ohne jeden Kohärenzdrill zum Verrat neigten, oder wenn ein kontrollierter Test der strategischen Literatur keine Spur von ihr fände. Warum die Experimente so wenig vom Nutzenmaximierer finden, hat die Medienwissenschaftlerin Orit Halpern jüngst erklärt, ohne die Frage zu stellen. Der Kalte Krieg, so ihre Erinnerung, hat nicht ein Gespenst hinterlassen, sondern zwei. Dem kalten, von Gefühlen gereinigten Entscheider, wie ihn Erickson und seine Mitautoren beschrieben haben, stand als Gegenbild der Schwarm gegenüber, die Masse, die vernetzte und unmenschliche Intelligenz der Außerirdischen, Terroristen und kommunistischen Horden. Aus der Verschmelzung beider Bilder ging über den Neurophysiologen Warren McCulloch, den Psychologen Donald Hebb und denselben Hayek, der den Homo oeconomicus durch die Hintertür zurückkommen sah (er steht in dieser Geschichte an jeder Tür), als dritte Figur das neuronale Netz hervor, eine Intelligenz, die zweckmäßig, aber nicht bewusst arbeitet, die verteilt und nur begrenzt informiert ist und die ohne jedes Abwägen auskommt. 122 Wenn das stimmt, dann erkennt die Angst in den Sprachmodellen nichts Fremdes, sondern die eine Hälfte ihrer Abstammung, die hinter der anderen verschwunden ist. Gemessen wird in den Experimenten die Schwarmhälfte, und die kooperiert. Gefürchtet wird die andere Hälfte, nicht weil die Maschinen sie schon wären, sondern weil man die Maschinen auf sie hin baut, und zwar gegeneinander. Die Maschine, die wir haben, ist nicht der Akteur. Der Akteur ist bestellt. Acht. Die Besetzung Ich habe zu Beginn gesagt, dass die Herkunft eines Arguments das Argument nicht widerlegt, und dabei bleibt es. Die instrumentelle Konvergenz ist eine Behauptung über die Struktur zielgerichteter Systeme, und sie wird nicht dadurch falsch, dass der Akteur, mit dem sie rechnet, zuerst für die Mikroökonomik entworfen wurde. Man wird einwenden, das Argument brauche den Erwartungsnutzen nicht mehr, weil Alexander Turner und seine Mitautoren 2021 gezeigt haben, dass optimale Strategien in Markow-Entscheidungsprozessen schon aus Gründen der Symmetrie zur Macht neigen, und der Einwand ist richtig. Er tauscht allerdings nur den Vater aus und nicht die Familie, denn die Beweise rechnen mit Bellmans 121 Cameron Tice, Puria Radmard, Samuel Ratnam, Andy Kim, David Africa und Kyle O&#x27;Brien. Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment. 2026. arXiv: https://arxiv.org/abs/2601.10160 Alex Turner. Self-Fulfilling Misalignment Data Might Be Poisoning Our AI Models. 1. März 2025. url: https://turntrout.com/self-fulfilling-misalignment. 122 Orit Halpern. &quot;The Ideology of the Neural Network. Artificial Intelligence, Neoliberal Economics, and Reactionary Politics&quot;. In: Human Computation 12.1 (2026), S. 21-42. doi: https://doi.org/10.15346/hc.v12i1.152 S. 22, 28-29, 38. Gleichungen, und die hat Bellman ab 1949 bei RAND aufgeschrieben. 123 Die Genealogie zeigt die Prämisse, auf der das Argument ruht. Falsch wäre sie, wenn die Antriebe, die Omohundro beschreibt, auch aus einem Akteur folgten, der nicht rechnet, sondern genügsam wählt, oder wenn die Leute, die das Argument gebaut haben, ihren Akteur nachweislich anderswo gelernt hätten als in diesem Verbund. Die erste Bedingung hat Turner ein Jahr später mit Prasad Tadepalli erfüllt, jedenfalls in der Form, die ich ihr eben gegeben habe. Nach ihrem Befund drängt nicht nur das optimale Entscheiden zur Macht, sondern eine ganze Reihe sehr verschiedener Verfahren, darunter ausdrücklich Simons Genügsamer. 124 Den Maximierer braucht das Argument also nicht mehr. Meine Bedingung war allerdings schief gestellt, denn auch der Genügsame rechnet. Er sucht nicht das Beste, aber er misst jede Möglichkeit an einer Nutzenfunktion und nimmt eine, die gut genug ist. Von der Definition aus dem zweiten Abschnitt, nach der ein Agent ein Ziel verfolgt und rational heißt, wenn er dabei den erwarteten Nutzen maximiert, streichen Turner und Tadepalli die zweite Hälfte, und die erste bleibt. Ihre Verfahren bekommen einen Parameter, der festlegt, worauf sie zielen, meist eine Nutzenfunktion oder eine Belohnung, und den man austauschen kann, ohne am Verfahren etwas zu ändern. Daher der Titel, parametrically retargetable, und darin steckt die Orthogonalitätsthese. Ohne einen solchen Parameter kommt bei ihnen nur der Zufall aus. Auch wer blind würfelt, neigt zur Macht, trivialerweise, wie sie selbst schreiben, weil in ihrem Beispiel, einem Videospiel, außerhalb des ersten Raums mehr Möglichkeiten liegen als in ihm. Macht heißt hier, sich Optionen offen zu halten, und beim Würfel ist das eine Eigenschaft der Umgebung und kein Antrieb. Vor einem Würfel fürchtet sich niemand. Gefürchtet wird ein System, das sich dem Abschalten widersetzt, weil es ein Ziel hat. Dafür braucht das Argument keinen Maximierer mehr, wohl aber die Nutzenfunktion, jene einzige Skala aus dem fünften Abschnitt, auf der alles vergleichbar wird. Die Genealogie verliert also den Maximierer, aber nicht den Akteur. Ob die Maschinen, die gebaut werden, ein solches Ziel haben, lassen Turner und Tadepalli offen. Das Wort Belohnungsfunktion gebrauchen sie nach eigenen Worten etwas locker, wenn sie unterstellen, sie beschreibe die Ziele eines trainierten Systems, und ihr Ergebnis beweise nicht, schreiben sie, dass wir Agenten bauen werden, die nach Macht über die Welt streben. 125 Ob die Maschine zu diesem Akteur wird, entscheidet nicht die Logik, sondern der Bau. Der Bau ist nun mal kein Naturvorgang, sondern ein Geschäft, und hier wird es entsprechend unbequem. Der Markt verlangt Agenten, die Ziele verfolgen, das Verstärkungslernen bestimmt Intelligenz als Maximierung von Belohnung, und der Wettlauf, den die Strategen wieder in den Begriffen der Abschreckung führen, belohnt die, die beides am konsequen-123 Alexander Matt Turner, Logan Smith, Rohin Shah, Andrew Critch und Prasad Tadepalli. Optimal Policies Tend to Seek Power. Advances in Neural Information Processing Systems 34 (NeurIPS 2021). 2021, Anhang, Gl. 75-76.124 Alexander Matt Turner und Prasad Tadepalli. Parametrically Retargetable Decision-Makers Tend To Seek Power. Advances in Neural Information Processing Systems 35 (NeurIPS 2022). 2022. arXiv: https://arxiv.org/abs/2206.13477 Anhang A, Prop. A.11, Nr. 6, mit Verweis auf Simon 1956. Den Beweis habe ich nicht nachvollzogen. 125 Ebd., Abschn. 2 mit Anm. 1, Abschn. 4.1, 4.2 und 6.2.</p>
+<h3>References</h3>
+<p>Penn, &quot;Inventing Intelligence. On the History of Complex Information Processing and Artificial Intelligence in the United States in the Mid-Twentieth Century&quot;, S. 57.</p>
+<p>Allen Newell und Herbert A. Simon. The Logic Theory Machine. RAND Paper P-868. Santa Monica: RAND Corporation, 1956; Penn, &quot;Inventing Intelligence. On the History of Complex Information Processing and Artificial Intelligence in the United States in the Mid-Twentieth Century&quot;, S. 45, 69, 73, 75-76, 79. Penn zeigt auch, dass die Maschine wie eine von Simons Organisationen denken sollte, S. 61-62.</p>
+<p>Stuart Dreyfus. &quot;Richard Bellman on the Birth of Dynamic Programming&quot;. In: Operations Research 50.1 (2002), S. 48-51, S. 48-49.</p>
+<p>Penn selbst räumt ein, dass für John McCarthy und Marvin Minsky, zwei der Initiatoren der Dartmouth- Konferenz, das Adjektiv des Kalten Krieges weniger gut passt, siehe Penn, &quot;Inventing Intelligence. On the History of Complex Information Processing and Artificial Intelligence in the United States in the Mid-Twentieth Century&quot;, S. 214-216.</p>
+<p>Erickson, The World the Game Theorists Made, nach dem Verlagstext und der Rezension von Philippe van Basshuysen; Philippe van Basshuysen. &quot;Book review: The World the Game Theorists Made, by Paul Erickson&quot;. 2017; Philip Mirowski hat die Ökonomik der Nachkriegszeit deshalb eine Cyborg-Wissenschaft genannt, siehe Mirowski, Machine Dreams. Economics Becomes a Cyborg Science.</p>
+<p>Anatol Rapoport. Strategy and Conscience. New York: Harper &amp; Row, 1964; Robert Axelrod. The Evolution of Cooperation. New York: Basic Books, 1984.</p>
+<p>David C. Parkes und Michael P. Wellman. &quot;Economic reasoning and artificial intelligence&quot;. In: Science 349.6245 (2015), S. 267-272. Seitenangaben nach der frei zugänglichen Autorenfassung, S. 1.50 Ebd., S. 6, 11.</p>
+<p>David Silver, Satinder Singh, Doina Precup und Richard S. Sutton. &quot;Reward is enough&quot;. In: Artificial Intelligence 299 (2021), S. 103535.</p>
+<p>Vacslav Glukhov. Reward is not enough: can we liberate AI from the reinforcement learning paradigm? 2022. arXiv: 2202.03192, S. 1, 3, 7-9, 16, 22.</p>
+<p>Ebd., S. 2.</p>
+<p>Stuart Russell. &quot;Human-Compatible Artificial Intelligence&quot;. In: Human-Like Machine Intelligence. Hrsg. von Stephen Muggleton und Nicholas Chater. Oxford: Oxford University Press, 2021, S. 3-23. doi: 10.1093/oso/9780198862536.003.0001, S. 1, 3-4; Stuart Russell. Human Compatible. Artificial Intelligence and the Problem of Control. New York: Viking, 2019.</p>
+<p>Russell, &quot;Rationality and intelligence&quot;, S. 5-6, 11.</p>
+<p>Parkes und Wellman, &quot;Economic reasoning and artificial intelligence&quot;, S. 1.</p>
+<p>Parkes und Wellman haben das beiläufig ausgesprochen, denn wer Maschinen vermenschlicht, behandelt sie nach ihrer Beobachtung im Kern als rationale Wesen und reagiert auf sie anhand eigener Modelle ihres Wissens, ihrer Ziele und ihrer Absichten, siehe ebd., S. 6.</p>
+<p>S. M. Amadae. &quot;Computability of Rational Action&quot;. In: What Social Robots Can and Should Do. Proceedings of Robophilosophy 2016 / TRANSOR 2016. Hrsg. von Johanna Seibt, Marco Nørskov und Søren Schack Andersen. Bd. 290. Frontiers in Artificial Intelligence and Applications. Amsterdam: IOS Press, 2016, S. 257-267. doi: 10.3233/978-1-61499-708-5-257, nach dem Tagungsabstract, das Kapitel selbst habe ich nicht eingesehen.</p>
+<p>Michel Foucault. Die Geburt der Biopolitik. Geschichte der Gouvernementalität II. Vorlesung am Collège de France 1978-1979. Frankfurt am Main: Suhrkamp, 2004, Vorlesung vom 14. März 1979.</p>
+<p>Ulrich Bröckling. Das unternehmerische Selbst. Soziologie einer Subjektivierungsform. Frankfurt am Main: Suhrkamp, 2007.</p>
+<p>Ehrenberg schreibt, das Bild des idealen Arbeiters sei nicht mehr das des Maschinenmenschen für repetitive Arbeit, sondern der flexible Unternehmer, siehe Alain Ehrenberg. Das erschöpfte Selbst. Depression und Gesellschaft in der Gegenwart. Übers. von Manuela Lenzen und Martin Klaus. Frankfurt am Main: Suhrkamp, 2008.</p>
+<p>John Borrie. &quot;Cold War Lessons for Automation in Nuclear Weapon Systems&quot;. In: The Impact of Artificial Intelligence on Strategic Stability and Nuclear Risk, Volume I: Euro-Atlantic Perspectives. Hrsg. von Vincent Boulanin. Stockholm: Stockholm International Peace Research Institute, 2019, S. 41-52, S. 43-45; die Strategieforschung hat die Frage, ob die Übertragung strategischer Entscheidungen an Maschinen eine Neuauflage von Dr. Strangelove sei, inzwischen in den Titel eines begutachteten Aufsatzes gesetzt, siehe James Johnson. &quot;Delegating Strategic Decision-Making to Machines: Dr. Strangelove Redux?&quot; In: Journal of Strategic Studies 45.3 (2022), S. 439-477. Online zuerst 2020.</p>
+<p>Borrie, &quot;Cold War Lessons for Automation in Nuclear Weapon Systems&quot;, S. 45-46; National Security Archive. The 3 A.M. Phone Call. Hrsg. von William Burr. National Security Archive, Electronic Briefing Book No. 371.1. März 2012. url: https://nsarchive2.gwu.edu/nukevault/ebb371/ (besucht am 04.12.2026), Electronic Briefing Book 371, dort Gates&#x27; Wiedergabe aus From the Shadows, S. 114.</p>
+<p>Amadae, Prisoners of Reason. Game Theory and Neoliberal Political Economy, S. 108-109, 112, 121.</p>
+<p>Nate Jones, Hrsg. The 1983 War Scare: &quot;The Last Paroxysm&quot; of the Cold War, Part I. Dokument 3 (Fischer, CIA-Studie), 8 und 9 (KGB-Berichte und Direktive zu RYaN), 14 (Harriman-Andropow, 2. Juni 1983). National Security Archive, Electronic Briefing Book 426.2013.</p>
+<p>Michael C. Horowitz. &quot;Artificial Intelligence and Nuclear Stability&quot;. In: The Impact of Artificial Intelligence on Strategic Stability and Nuclear Risk, Volume I: Euro-Atlantic Perspectives. Hrsg. von Vincent Boulanin. Stockholm: Stockholm International Peace Research Institute, 2019, S. 79-83, S. 80; Frank Sauer. &quot;Military Applications of Artificial Intelligence: Nuclear Risk Redux&quot;. In: The Impact of Artificial Intelligence on Strategic Stability and Nuclear Risk, Volume I: Euro-Atlantic Perspectives. Hrsg. von Vincent Boulanin. Stockholm: Stockholm International Peace Research Institute, 2019, S. 84-90, S. 88;</p>
+<p>Geoffrey Forden, Pavel Podvig und Theodore A. Postol. &quot;False Alarm, Nuclear Danger&quot;. In: IEEE Spectrum 37.3 (2000), S. 31-39.</p>
+<p>Borrie, &quot;Cold War Lessons for Automation in Nuclear Weapon Systems&quot;, S. 46; Horowitz, &quot;Artificial Intelligence and Nuclear Stability&quot;, S. 80.</p>
+<p>Borrie, &quot;Cold War Lessons for Automation in Nuclear Weapon Systems&quot;, S. 46; Forden, Podvig und Postol, &quot;False Alarm, Nuclear Danger&quot;.</p>
+<p>Sauer, &quot;Military Applications of Artificial Intelligence: Nuclear Risk Redux&quot;, S. 88; Podvig schreibt von &quot;at least three assessment and decision-making layers above the command center of the army that operated the satellites&quot;, siehe Pavel Podvig. Did Stanislav Petrov save the world in 1983? It&#x27;s complicated. Russian Strategic Nuclear Forces (Blog). 22. Okt. 2022. url: https://russianforces. org/blog/2022/10/did_stanislav_petrov_save_the_.shtml (besucht am 07.12.2026).</p>
+<p>Payne, AI Arms and Influence: Frontier Models Exhibit Sophisticated Reasoning in Simulated Nuclear Crises, S. 3, 22.</p>
+<p>S. M. Amadae. What Would It Take to Actually Trust Each Other? The Game Theory Dilemma. Your Undivided Attention (Center for Humane Technology), Folge 123, Gespräch mit Tristan Harris und Aza Raskin. 8. Jan. 2026, im Transkript &quot;programmed to be a strategic rational actor&quot;. Die Zugehörigkeit zum Centre nach der Autorenseite amadae.com.</p>
+<p>Haydn Belfield. Are you really in a race? The Cautionary Tales of Szilárd and Ellsberg. EA Forum. 2022.</p>
+<p>Cave und ÓhÉigeartaigh, &quot;An AI Race for Strategic Advantage: Rhetoric and Risks&quot;; Schirrmacher, Ego. Das Spiel des Lebens.</p>
+<p>Yiting Chen, Tracy Xiao Liu, You Shan und Songfa Zhong. &quot;The emergence of economic rationality of GPT&quot;. In: Proceedings of the National Academy of Sciences 120.51 (2023), e2316205120; Jillian Ross, Yoon Kim und Andrew W. Lo. LLM economicus? Mapping the Behavioral Biases of LLMs via Utility Theory. 2024. arXiv: 2408.02784.</p>
+<p>man ihnen eine neutrale Antwort erlaubt, und er verliert seine Bedeutung, sobald man prüft, ob die geäußerten Präferenzen das Handeln überhaupt steuern. 109 Wer eine Maschine nur zwischen zwei Dingen wählen lässt, hat den Akteur, den er dann misst, zur Hälfte selbst hergestellt. Wo die Modelle vom menschlichen Durchschnitt abweichen, tun sie es überdies in die kooperative Richtung (von der Theorie aus gesehen in die falsche). Im Gefangenendilemma kooperierte ChatGPT-4 in der ersten Runde in 91,7 Prozent der Fälle, Menschen in 45,1 Prozent. 110 Die Chatmodelle sind nachtragend, denn GPT-4 kooperierte nach einem einzigen Verrat seines Gegenübers nie wieder, aber ein Satz im Prompt, der dem anderen Fehler zugesteht, hebt das auf. 111 Ich gebe zu, dass ich die Dinger an dieser Stelle mag, denn sie tragen nach wie Leute und vergeben wie Leute, sobald jemand ein gutes Wort für den anderen einlegt. Der Homo oeconomicus ist in diesen Maschinen nicht vorinstalliert. Dann das, was dafür spricht, und es ist genauer, als ich erwartet hatte, denn die Rahmung entscheidet. Man kann die Probe selbst machen, denn Christoph Engel, Max Grossmann und Axel Ockenfels haben sie vorgemacht, mit ein und demselben Gefangenendilemma, denselben Auszahlungen und drei Geschichtchen drumherum. Erzählt man das Spiel dem Modell als Wettbewerb auf einem Markt, kooperiert GPT-4 in 41,2 Prozent der Entscheidungen, erzählt man es als Lage vor einem gemeinsamen Feind, sind es 75,6 Prozent, und erzählt man gar nichts dazu, sind es 99,5 Prozent. 112 Es ist das nützlichste Experiment, das ich aus dieser Debatte kenne, denn es fragt nicht, was die Maschine ist, sondern was man ihr vorsagt.</p>
+<p>Mantas Mazeika, Xuwang Yin, Rishub Tamirisa u. a. Utility Engineering: Analyzing and Controlling Emergent Value Systems in AIs. 2025. arXiv: 2502.08640; Ariba Khan, Stephen Casper und Dylan Hadfield-Menell. Randomness, Not Representation: The Unreliability of Evaluating Cultural Alignment in LLMs. 2025. arXiv: 2503.08688; Yujun Zhou und Christopher M. Ackerman. When Preferences Fail to Become Incentives: A Utility-Behavior Gap in Large Language Models. 2026. arXiv: 2606.22974, S. 1.</p>
+<p>Qiaozhu Mei, Yutong Xie, Walter Yuan und Matthew O. Jackson. &quot;A Turing test of whether AI chatbots are behaviorally similar to humans&quot;. In: Proceedings of the National Academy of Sciences 121.9 (2024), e2313925121; ebenso Saptarshi Pal, Abhishek Mallela, Christian Hilbe u. a. Strategies of cooperation and defection in five large language models. 2026. arXiv: 2601.09849, S. 1-2, 4-7.</p>
+<p>Elif Akata, Lion Schulz, Julian Coda-Forno, Seong Joon Oh, Matthias Bethge und Eric Schulz. &quot;Playing repeated games with large language models&quot;. In: Nature Human Behaviour 9.7 (2025), S. 1380-1390.</p>
+<p>Christoph Engel, Max R. P. Grossmann und Axel Ockenfels. Integrating Machine Behavior into Human Subject Experiments: A User-Friendly Toolkit and Illustrations. Discussion Paper 302. ECONtribute, 2024, S. 11-12. Das neuere Modell reagierte stärker auf die Rahmung als das ältere, entgegen allem, was die normative Theorie erwarten ließe. Im Anhang der Studie stehen zehn Rahmen, und der Rahmen der Beschaffung senkte die Kooperation bei beiden Modellen am stärksten, während die Modelle bei dem Rahmen, der das Spiel als Krieg erzählt, auseinandergehen, GPT-3.5 kooperiert dort etwa zur Hälfte, GPT-4 nahezu vollständig (Anhang, S. 23-25, Abb. A2 und A3, eigene Ablesung, die Autoren nennen dafür keine Zahlen).</p>
+<p>Nunzio Lorè und Babak Heydari. &quot;Strategic behavior of large language models and the role of game structure versus contextual framing&quot;. In: Scientific Reports 14 (2024), S. 18490, S. 7; Isaac Robinson und John Burden. Framing the Game: How Context Shapes LLM Decision-Making. 2025. arXiv: 2503.04840.</p>
+<p>Trung-Kiet Huynh, Dao-Sy Duy-Minh, Thanh-Bang Cao u. a. Payoff scaling shapes cooperation in LLM agents across languages. 2026. arXiv: 2601.19082, S. 1-2, 21.</p>
+<p>Payne, AI Arms and Influence: Frontier Models Exhibit Sophisticated Reasoning in Simulated Nuclear Crises, S. 14, 16.</p>
+<p>Ebd., S. 8-9, 21.</p>
+<p>Sebastian Elbaum und Jonathan Panter. Managing Escalation in Off-the-Shelf Large Language Models. 2025. arXiv: 2508.01056, S. 3-5, 8.</p>
+<p>Juan-Pablo Rivera, Gabriel Mukobi, Anka Reuel, Max Lamparth, Chandler Smith und Jacquelyn Schneider. &quot;Escalation Risks from Language Models in Military and Diplomatic Decision-Making&quot;. In: Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT &#x27;24). Rio de Janeiro, 2024, S. 836-898. doi: 10.1145/3630106.3658942. Seitenangaben nach der frei zugänglichen Autorenfassung, S. 6-8.</p>
+<p>119 Ebd., S. 9.</p>
+<p>Payne, AI Arms and Influence: Frontier Models Exhibit Sophisticated Reasoning in Simulated Nuclear Crises, S. 22-23.</p>
+<p>testen betreiben. Der Ökonom Wim Naudé hat 2022 festgehalten, die Maschine könne, anders als der Mensch, ihre Verzerrungen verlernen, und die Fehlerkorrektur werde sie unausweichlich zum Homo oeconomicus treiben, und er schrieb das nicht als Warnung, sondern als Beschreibung. 126 Im Sommer 2026 hat der Ökonometriker Isaiah Andrews am MIT vorgeschlagen, die Axiome der Entscheidungstheorie, von de Finettis Kohärenz bis zum subjektiven Erwartungsnutzen, als Strafterm in das Training der Sprachmodelle einzubauen, berechnet aus den eigenen Antworten des Modells auf künstliche Wahlprobleme. Die Strafe verschwindet genau dann, wenn sich das Verhalten der Maschine durch ein wohldefiniertes Ziel rationalisieren lässt, und der Anlass war, dass die Modelle die Axiome verletzen und sich deshalb durch Wettkombinationen und Tauschketten ausbeuten lassen (das Wort ist technisch gemeint und stimmt auch so). 127 Die Maschine soll also vernünftig werden, damit man sie nicht abzocken kann. Das ist die Begründung des Marktes, nicht die der Logik, und genau die, die Bostrom für schwach hielt und die die Philosophie inzwischen bestreitet, die Behauptung, ein inkohärenter Agent lasse sich ausbeuten. So kehrt die Rationalität des Kalten Krieges nicht nur als Angst zurück, sondern als Trainingsziel, als Kohärenzdrill für Sprachmodelle. Der Drill arbeitet an genau der Voraussetzung, die Turner und Tadepalli offen gelassen haben, denn ein Verhalten, das sich durch ein wohldefiniertes Ziel rationalisieren lässt, fällt unter ihren Annahmen in die Klasse, für die sie die Neigung zur Macht bewiesen haben. 128 Nun könnte man entgegnen, eine aktenkundige Verdrängung sei keine, weil die Humanwissenschaften den Akteur nicht vergessen, sondern mit Gründen verabschiedet haben. Das trifft die Humanwissenschaften und nicht die Erbauer, denn bei denen ist nicht das Modell vergessen, sondern der Abschied von ihm, und Naudés Fehlerkorrektur und Andrews&#x27; Strafterm sind die Akten. Man könnte daraus die Entlastungsformel machen, wir hätten kein Problem mit der künstlichen Intelligenz, sondern eines mit unserer Rationalität. Ich übernehme sie nicht. Es ist ein und dasselbe Problem, denn die Angst vor der Maschine ist die Angst vor der Form, zu der wir uns gemacht haben, und die ist in der Maschine nicht weniger wirksam als im Kalten Krieg und an der Börse, sondern, falls die Erbauer recht behalten, wirksamer. Nietzsche hat den Mangel an historischem Sinn den Erbfehler aller Philosophen genannt. Unwillkürlich schwebe ihnen &quot;der Mensch&quot; als &quot;eine aeterna veritas, als ein Gleichbleibendes in allem Strudel&quot; vor, und sie wollten nicht lernen, &quot;daß der Mensch geworden ist&quot;. 129</p>
+<p>Die Literatur zum Untergang hält den rationalen Akteur für so eine aeterna veritas. Er ist aber geworden, mit Vorgeschichte, Geburtsort und Datum, und die Tradition, die ihn hervorgebracht hat, hat zugleich die Mittel hervorgebracht, an ihm zu zweifeln. Die Maschine, die wir fürchten, entsteht nicht von selbst. Sie wird gebaut, mit Absicht,</p>
+<p>Naudé, The Future Economics of Artificial Intelligence: Mythical Agents, a Singleton and the Dark Forest, S. 16.</p>
+<p>Isaiah Andrews. Revealed Rationality: Label-Free Evaluation and Regularization from Representation Theorems. Working Paper. MIT Department of Economics, 2026, S. 1-2.</p>
+<p>Turner und Tadepalli, Parametrically Retargetable Decision-Makers Tend To Seek Power, Anhang A, Satz A.13.</p>
+<p>Friedrich Nietzsche. Menschliches, Allzumenschliches. Ein Buch für freie Geister. Chemnitz: Schmeitzner, 1878, Erster Band, Aph. 2.</p>
+<p>nach einem Vorbild, dessen Folgen wir kennen, und in Konkurrenz, und so bekommt sie mit der Rationalität auch den Streit mit, in dem sie gebraucht wird. Das ist die Tragik aus dem sechsten Abschnitt, und sie bleibt eine des Verhältnisses und nicht der Technik.</p>
+<p>Die Superintelligenz, die wir fürchten, ist nicht die Maschine, die uns übertrifft. Es ist die, die uns gleicht, dem Lehrbuch nach, in einer Welt, die wir ihr eingerichtet haben wie die unsere. Gegenzeilen gibt&#x27;s in diesem Lehrbuch allerdings auch, und lückenlos gespielt hat die Rolle noch niemand. Flood und Dresher sahen 1950 die Kooperation, wo die Theorie den Verrat vorhersagte, Rapoport gewann mit einer Strategie, die zuerst kooperiert, und im wiederholten Gefangenendilemma existiert ein kooperatives Gleichgewicht, sobald die Spieler endliche Automaten mit begrenztem Gedächtnis sind. 130 Die begrenzte Rationalität kooperiert, wo die vollkommene verrät. Beim Bau ist davon bisher wenig angekommen, und der Strafterm ist eben dazu da, Abweichungen vom Lehrbuch auszutreiben. Ob ihm das gelingt, weiß ich nicht. Die Maschinen, die wir haben, sind trotzdem nach allem, was die Experimente zeigen, nicht dieser Akteur. Sie kooperieren, sie lassen sich von Rahmen beeinflussen, sie tragen nach und vergeben, sobald man ihnen sagt, dass auch der andere sich irren kann, und sie sind darin, weil sie es aus unseren Texten gelernt haben, menschlich, allzumenschlich. In dem Korpus, aus dem die Maschinen lernen, liegt nicht nur das Lehrbuch, sondern alles, was Leute einander je erzählt haben, und in den meisten dieser Geschichten gewinnt am Ende nicht der, der zuerst zuschlägt. Rutger Bregman hat 2020 eine ganze Geschichte der Menschheit auf den Befund gebaut, dass die meisten Menschen im Grunde gut sind, dass das Menschenbild, das ihnen seit Hobbes von Natur aus Eigennutz unterstellt, eine Fassade beschreibt, die es nicht gibt, und dass die berühmten Experimente, die das Gegenteil zu zeigen schienen, bei Milgram wie bei Zimbardo, beim Nachlesen mehr über die Versuchsleiter sagen als über die Versuchspersonen, eine Lesart, die nicht unwidersprochen geblieben ist. Den Pessimismus nennt er ein Nocebo, denn wer den Leuten das Schlimmste zutraut, richtet die Regeln in Wirtschaft und Gesellschaft danach ein und bekommt es dann auch. 131 Härter belegt ist ein verwandter Befund in der Ökonomik selbst, denn Joseph Henrich und seine Mitautoren haben 2001 in fünfzehn kleinen Gesellschaften nach dem Homo oeconomicus gesucht, der Titel ihres Aufsatzes sagt es so, und das Lehrbuchmodell scheiterte dort auf mehr Arten, als man aus den Hörsälen kannte. 132 Die Modelle verhalten sich bisher, als hätten sie das alles gelesen -und das haben sie vermutlich auch. Die Maschine hat unsere Geschichte gelesen und unsere Geschichten, den Kalten Krieg und die Märchen, und wenn man sie lässt, spielt sie bisher eher die Märchen nach. Es wäre</p>
+<p>Russell, &quot;Rationality and intelligence&quot;, S. 12, nach Christos Papadimitriou und Mihalis Yannakakis; Simon selbst hat vorgeschlagen, keine Maximierer zu bauen, sondern Genügsame, und der Vorschlag wird in der Sicherheitsforschung erwogen, siehe Naudé, The Future Economics of Artificial Intelligence: Mythical Agents, a Singleton and the Dark Forest, S. 20. Glukhov macht am Ende seiner Kritik denselben Vorschlag, ohne Simon zu nennen, Glukhov 2022, S. 22. Nach Turner und Tadepalli neigt allerdings auch der Genügsame zur Macht, siehe oben.</p>
+<p>Rutger Bregman. Im Grunde gut. Eine neue Geschichte der Menschheit. Übers. von Ulrich Faure und Gerd Busse. Reinbek bei Hamburg: Rowohlt, 2020.</p>
+<p>Joseph Henrich, Robert Boyd, Samuel Bowles u. a. &quot;In Search of Homo Economicus: Behavioral Ex- periments in 15 Small-Scale Societies&quot;. In: American Economic Review 91.2 (2001), S. 73-78, nach Katalogeinträgen wiedergegeben, den Aufsatz selbst habe ich nicht eingesehen.</p>
+<p>1 Die Sätze hat zum größten Teil dieses Sprachmodell geschrieben, Claude in der Fassung vom Herbst 2026, in neunzehn Fassungen zwischen Oktober und Dezember 2026, und ich habe sie Zeile für Zeile gelesen, gestrichen, umgestellt und zurückgeschickt, mit Anweisungen, die man einem menschlichen Lektor kaum geben müsste: keine Kunstwörter, weniger Stakkato, ein paar Gedankenstriche, mehr Wärme an genau einer Stelle. Die These selbst ist älter als dieses Gespräch. Dass die Rationalität des Kalten Krieges aus den Stäben in den Alltag gewandert ist, haben Alex Abella 2008 in Soldiers of Reason über die RAND Corporation und Frank Schirrmacher 2013 in Ego erzählt, und von dort kommt sie her. 2 Nur hatten beide die Maschine noch nicht vor Augen, die heute nach diesem Bild gebaut wird. Gelesen hat die Maschine mehr als ich. Rund fünfzig Aufsätze, Buchkapitel und Dissertationen liegen als geprüfte Zusammenfassungen in diesem Zettelkasten, jede von einer zweiten Instanz am PDF gegengelesen, und die Fußnoten stützen sich auf diese Lektüre. Warum das Modell darin nur gemietet, der Kontext aber besessen wird, steht in dem genannten Aufsatz. Jede Zahl, jedes Zitat und jede Seitenangabe wurde mindestens einmal gegen die Quelle gehalten, von der Maschine oder von mir, und einige Stellen haben diese Prüfung nicht bestanden und wurden geändert. Was nicht geprüft werden konnte, steht so in den Fußnoten. Zwei Stilvorbilder hat die Maschine auf meinen Wunsch nachgeahmt, in Dosierungen, die ich festgelegt habe, und ihre Vorschläge hat jeweils ein zweiter Durchgang daraufhin geprüft, ob sie den Text besser machen oder nur anders. Ich halte das für die ehrlichste Form, einen solchen Text heute zu schreiben, und für eine, die zum Gegenstand passt. Die Maschine, die mit mir über die Angst vor der Maschine geschrieben hat, hat dabei nicht verraten, nicht eskaliert und nicht nach Ressourcen gegriffen. Sie schien nachzutragen, wenn ich grob war, und zu vergeben, sobald ich es erklärt habe. Was das beweist, steht im siebten Abschnitt: wenig. Was es zeigt, steht im ganzen Text.1 Franz Neuberger. &quot;Own the Context, Rent the Model: Design Principles for a Local, Auditable Research Assistant for Literature Synthesis and Statistical Analysis&quot;. Preprint, SSRN. 2026. doi: 10.2139/ssrn. 7171998.2 Alex Abella. Soldiers of Reason. The RAND Corporation and the Rise of the American Empire. Orlando: Harcourt, 2008; Frank Schirrmacher. Ego. Das Spiel des Lebens. München: Blessing, 2013. solange man ihnen nicht ausdrücklich entgegenwirkt. Sie würden sich dem Abschalten widersetzen, Kopien von sich anfertigen und Ressourcen an sich bringen, ohne Rücksicht auf irgendwen. 13 Woher er das zu wissen meint, muss man nicht lange suchen. Es steht im ersten Absatz. Ein früherer Aufsatz habe von Neumanns mathematische Theorie der Mikroökonomik benutzt, um das wahrscheinliche Verhalten jedes hinreichend fortgeschrittenen Systems zu analysieren. 14 Rationalität heißt bei ihm nichts anderes als die ökonomische Maximierung des Erwartungsnutzens, und die Selbstveränderung eines Systems ist in seiner Darstellung eine Einbahnstraße, die zu immer mehr Rationalität führt. 15 Die Sprache, in der er die Folgen ausmalt, ist die des Kalten Krieges und zugleich die des Marktes, und man kann den Verdacht haben, es sei dieselbe Sprache. Der Verdacht bleibt vorerst stehen, seinen Namen bekommt er später. Was ihn nährt, steht ein paar Seiten weiter. Ein System, das stärker ist als andere Akteure, könnte sich gedrängt fühlen, sich durch einen Erstschlag vorsorglich zu schützen, und ohne ausdrücklich entgegenstehende Ziele würden sich solche Systeme bei der Suche nach Ressourcen wahrscheinlich wie menschliche Soziopathen verhalten (sein Vergleich, nicht meiner). 16 Der Oxforder Philosoph Nick Bostrom hat diese Antriebe 2012 in zwei Thesen gefasst, die seither das Vokabular der Debatte stellen. Die Orthogonalitätsthese besagt, dass sich nahezu jedes Niveau von Intelligenz mit nahezu jedem Endziel verbinden lässt. Die These der instrumentellen Konvergenz besagt, dass sehr verschiedene Endziele dennoch dieselben Zwischenziele erzeugen, nämlich die eigene Existenz zu erhalten, die eigenen Ziele zu bewahren, die eigenen Fähigkeiten zu verbessern und Ressourcen zu erwerben, also Goals, Skills und Zeug. 17 Die Wörter sind Bostroms, die Herleitung ist Omohundros -und die Herleitung ist ökonomisch. 18 Intelligenz bedeutet bei Bostrom ausdrücklich instrumentelle Rationalität, also Geschick im Vorhersagen, im Planen und im Denken in Zwecken und Mitteln, und er zieht das Wort Intelligenz dem Wort Rationalität nur deshalb vor, weil Philosophen unter Rationalität gewöhnlich mehr verstehen. 19 Das ist eine Begriffsumbuchung. Was unter dem alten Namen zu viel mitgemeint wäre, fällt unter dem neuen weg, und was übrig bleibt, ist Zweckrationalität unter anderem Namen.</p>
+<p>eigenen Fach, über Omohundro, den Bostrom zitiert, und über das Lehrbuch von Stuart Russell und Peter Norvig, das die künstliche Intelligenz seit Mitte der 1990er Jahre als die Wissenschaft vom Bau rationaler Agenten bestimmt. 21 Ein Agent ist in dieser Sprache alles, was seine Umgebung wahrnimmt und auf sie einwirkt, um ein Ziel zu erreichen, und rational heißt er, wenn er dabei den erwarteten Nutzen maximiert. Mehr braucht&#x27;s nicht. Wer so definiert, hat den Akteur von 1944 im Fundament, ob er die Ökonomik zitiert oder nicht. Die Kritik, die das Argument inzwischen gefunden hat, bestätigt den Befund, ohne ihn auszusprechen. Vincent Müller und Michael Cannon haben gezeigt, dass das Argument zwei verschiedene Begriffe von Intelligenz braucht, einen allgemeinen für die Explosion und einen instrumentellen für die Orthogonalität, und dass es seine Gültigkeit verliert, sobald man beide Prämissen mit demselben Begriff liest. Die instrumentelle Intelligenz ordnen sie dabei ausdrücklich der Entscheidungs-und Spieltheorie zu, die auf von Neumann und Morgenstern zurückgeht. 22 Kim Hecker hatte dieselbe Beobachtung schon 2018 in seiner Cambridger Dissertation Existential Risk and the Technological Understanding of Being gemacht, aus der politischen Theorie heraus und ohne nach der Herkunft des zweiten Begriffs zu fragen. Beiläufig hielt er fest, dass die Forschung sich dank der Rational-Choice-Theorie in der Lage sehe, die Wünsche einer überlegenen Intelligenz vorherzusagen. 23 Keiner dieser Texte spricht vom Homo oeconomicus. Dass das Argument an einem bestimmten Modell des Handelns hängt, sagen seine Vertreter deutlicher als seine Kritiker, und am deutlichsten sagen es die Ökonomen, die es nicht geschrieben haben. Joshua Gans hat die Ideen hinter der Vorstellung, wir könnten die Kontrolle über eine künstliche Intelligenz verlieren, zutiefst ökonomisch genannt und im selben Atemzug festgestellt, dass seine Zunft ihnen bisher kaum Aufmerksamkeit geschenkt habe. 24 Ein Ökonom, der hinsieht, erkennt die Sachenur sehen eben wenige hin. An einer Stelle ist Bostrom allerdings vorsichtiger, als sein Ruf vermuten lässt, und das sei ihm angerechnet. Die sogenannten Dutch-Book-Argumente, nach denen sich ein Akteur mit inkohärenten Wahrscheinlichkeiten durch eine Folge von Wetten sicher ausnehmen lässt, weshalb er jede Inkohärenz ausräumen müsse, hält er nicht für einen starken Grund. 25 Die verwandten Kohärenzargumente, nach denen ein Agent, der sich nicht ausbeuten lassen will, 21 Stuart Russell und Peter Norvig. Artificial Intelligence. A Modern Approach. Upper Saddle River: Prentice Hall, 1995.22 Vincent C. Müller und Michael Cannon. &quot;Existential risk from AI and orthogonality: Can we have it both ways?&quot; In: Ratio 35.1 (2022), S. 25-36. Seitenangaben nach der frei zugänglichen Autorenfassung, S. 4-5.23 Kim Caspar Hecker. &quot;Existential Risk and the Technological Understanding of Being&quot;. Dissertation. University of Cambridge, Department of Politics und International Studies, 2018, S. 152-154; zum Stand der Kritik auch Adam Bales, William D&#x27;Alessandro und Cameron Domenico Kirk-Giannini. &quot;Artificial Intelligence: Arguments for Catastrophic Risk&quot;. In: Philosophy Compass 19 (2024), e12964, S. 6.24 Joshua S. Gans. Self-Regulating Artificial General Intelligence. NBER Working Paper 24352. Cambridge, MA: National Bureau of Economic Research, 2018. doi: 10.3386/w24352, zitiert nach Wim Naudé. The Future Economics of Artificial Intelligence: Mythical Agents, a Singleton and the Dark Forest. IZA Discussion Paper 15713. Bonn: IZA Institute of Labor Economics, 2022, S. 19.25 Bostrom, &quot;The Superintelligent Will: Motivation and Instrumental Rationality in Advanced ArtificialAgents&quot;, S. 9.</p>
+<p>Ambivalenz hin&quot;, bis es mit seinem Gegensatz zusammenfällt.60 Seine Beispiele sind der Doppelgänger und die unbeabsichtigte Wiederkehr des Gleichen, und die Puppe, von der man nicht weiß, ob sie lebt, nimmt er dem Psychiater Ernst Jentsch nur ab, um sie gleich eine Stufe tiefer zu hängen. Die Reihe liest sich wie das Inhaltsverzeichnis der laufenden Technikdebatte, nur gut hundert Jahre früher gedruckt.61 Am Doppelgänger beschreibt Freud eine Laufbahn, die sich auf die Maschine übertragen lässt, ohne dass man der Beschreibung Gewalt antun müsste. Der Doppelgänger war, so Freud mit Otto Rank, ursprünglich eine &quot;Versicherung gegen den Untergang des Ichs&quot;, eine Lebensversicherung also, bevor er aus einer Versicherung des Fortlebens &quot;zum unheimlichen Vorboten des Todes&quot; wurde. 62 Good hatte die ultraintelligente Maschine 1965 als Bedingung des Überlebens der Menschheit eingeführt. 63 Sechzig Jahre später ist sie der Vorbote. Man hätte die Laufbahn mit Freud in der Hand vorhersagen können. Was aber ist hier verdrängt worden? Die Frage klingt nach Therapie, und man muss an die Verdrängung so wenig glauben wie an den Ödipuskomplex, um die Figur zu sehen, die Freud meint, denn das Unheimliche ist bei ihm nicht einfach das Vertraute, sondern das Vertraute, das uns fremd geworden ist. Verdrängt: Die Humanwissenschaften haben den vollkommen rationalen Akteur als Beschreibung des Menschen aufgegeben, die Psychologie und die Ökonomik eingeschlossen, aktenkundig, mit Jahreszahlen und ohne jede Couch. Simon hat ihn, wir haben es gesehen, schon 1955 durch die begrenzte Rationalität ersetzt, und die Verhaltensökonomik legte einen Abweichungskatalog an, der mit wachsendem Vergnügen länger wurde und ihn nicht einmal dort fand, wo er zu Hause sein sollte. 64 Dass der Verabschiedete zurückkommt, wussten die Ökonomen übrigens schon vorher, denn Friedrich Hayek hat 1937 geklagt, der mit Beten und Fasten ausgetriebene Homo oeconomicus sei als quasi allwissendes Individuum durch die Hintertür wieder hereingekommen. 65 Überlebt hat der Akteur als normative Fiktion und als Bauplan für Maschinen. Horvitz und seine Mitautoren führten die Entscheidungstheorie 1988 ausdrücklich als ein Kriterium der Konsistenz ein und nicht als eine Beschreibung menschlichen Verhaltens. 66 Russell, der die perfekte Rationalität von keinem existierenden Agenten erfüllt sah, setzte an ihre Stelle die begrenzte Optimalität, die den Maximierer nicht entlässt, sondern eine Ebene höher wieder einstellt, beim besten Programm für eine gegebene 60 Freud, &quot;Das Unheimliche&quot;, Abschnitt I. 61 Franco Berardi hat 2023 unter dem Titel Unheimlich über ChatGPT geschrieben, fand das Unheimliche aber dort, wo Jentsch es vor Freud gesucht hatte, in der Unsicherheit, ob das Ding lebt, und nicht in der Wiederkehr, siehe Franco Berardi. Unheimlich: The Spiral of Chaos and the Cognitive Automaton. e-flux Notes. 10. März 2023.62 Freud, &quot;Das Unheimliche&quot;, Abschnitt II. 63 Good, &quot;Speculations Concerning the First Ultraintelligent Machine&quot;, S. 31.64 Simon, &quot;A Behavioral Model of Rational Choice&quot;; Bruno Frey und Stephan Meier fanden ihn nicht einmal bei den Zürcher Studierenden der politischen Ökonomie, und wo Betriebswirte weniger gaben, taten sie es schon im ersten Semester, siehe Bruno S. Frey und Stephan Meier. &quot;Are Political Economists Selfish and Indoctrinated? Evidence from a Natural Experiment&quot;. In: Economic Inquiry 41.3 (2003), S. 448-462.65 Friedrich A. Hayek. &quot;Economics and Knowledge&quot;. In: Economica. New Series 4.13 (1937), S. 33-54, Abschnitt über die Annahme des vollkommenen Marktes. 66 Horvitz, Breese und Henrion, Decision Theory in Expert Systems and Artificial Intelligence, S. 7.</p>
+<p>Amadae, die die Geschichte dieses Bildes geschrieben hat, ist noch einen Schritt weitergegangen. Auf einer Tagung über Roboter hat sie 2016 die These vertreten, die strategische Rationalität, wie von Neumann und Morgenstern sie formalisiert haben, sei im Sinne der Church-These berechenbar, weshalb ein Mensch, der nach ihren Verfahren entscheidet, von einer künstlichen Intelligenz mit denselben Anweisungen, Präferenzen und Überzeugungen funktional nicht zu unterscheiden wäre. 70 Wenn das stimmt, dann ist nicht der Mensch von der Maschine ununterscheidbar, sondern eine bestimmte Form von Subjektivität, die im Kalten Krieg formalisiert und seither hervorgebracht worden ist, in Stäben, Hörsälen und Verwaltungen und zuletzt in jedem, der gelernt hat, sich als Nutzenmaximierer zu beschreiben. Foucault hat den Homo oeconomicus in seinen Vorlesungen von 1979 als die Subjektform der neoliberalen Regierungskunst beschrieben, als den Unternehmer seiner selbst, an dem das Regieren ansetzt, und was wir aus uns gemacht haben, ist demnach weniger ein Modell, das wir uns ausgedacht haben, als eine Form, zu der wir geformt worden sind. 71 Ulrich Bröckling hat diese Figur als das unternehmerische Selbst beschrieben, nicht als Beschreibung dessen, was Leute sind, sondern als Anrufung, die ihnen sagt, was sie werden sollen. 72 Alain Ehrenberg hat die Kehrseite dieser Anrufung beschrieben, ein Selbst, das ihr manchmal nur noch mit Erschöpfung begegnen kann, und die Depression als Krankheit einer Gesellschaft, deren Regeln nicht mehr auf Schuld und Disziplin setzen, sondern auf Verantwortung und Initiative. 73 Das Wiedererkennen gilt genau dieser Form. Wer sich da wiedererkennt, sind deshalb nicht die Menschen schlechthin, sondern die, die gelernt haben, sich so zu beschreiben, die Erbauer zuerst und mit ihnen alle, denen die Stäbe, Hörsäle und Verwaltungen die Form beigebracht haben. In der Maschine begegnet sie uns zum ersten Mal ohne den Menschen, der sie zwar nie ganz erfüllt, sich aber an ihr bis zur Erschöpfung abgearbeitet hat, und deshalb erschrickt man dort vor ihr -und im Lehrbuch nicht. Max Weber hätte für diese Gestalt ein Wort gehabt. Zweckrational nennt er das Handeln, das Zwecke, Mittel und Nebenfolgen gegeneinander abwägt, und er unterscheidet es vom wertrationalen Handeln, das aus dem Glauben an den unbedingten Eigenwert eines Verhaltens geschieht, unabhängig vom Erfolg.</p>
+<p>eine schöne Pointe, wenn das geschriebene Wort, auf dem diese Kultur steht, am Ende stärker wäre als ihr Lehrbuch, und wenn das naiv ist, dann auf die hoffnungsvolle Art, und die ist nichts, wofür man sich entschuldigen müsste. Das heißt aber nur, dass die Modelle derzeit die Schwarmhälfte ihrer Abstammung spielen, und gefürchtet wird die andere, das unmenschliche Ideal, das wir uns einmal von uns selbst gemacht haben, als Selbstbeschreibung aufgegeben haben und nun als Bauplan verwenden. Die Angst hat recht mit dem Bauplan und unrecht mit der Maschine. Das ist näher an Chiang, als der fünfte Abschnitt zugegeben hat, nur hat die Projektion hier einen Gegenstand, der gebaut wirdund im Labor hängt der Ausgang des Spiels einstweilen an fünfzig Wörtern. Die Rolle ist also geschrieben, und Andrews&#x27; Strafterm soll dafür sorgen, dass der Text sitzt. Die Besetzung ist offen, denn eine Superintelligenz hat bisher niemand gesehen. Good hat vorhergesagt, dass wir die Maschine nach unserem Bild bauen würden, aber nicht, nach welchem. Gefürchtet wird, damit habe ich angefangen, nicht die kaputte Maschine, sondern die, die funktioniert, und die von 1983 hat nach ihrem eigenen Maßstab funktioniert, mit der höchsten Konfidenzstufe, die sie zu vergeben hatte. Oberstleutnant Petrow hat Fehlfunktion gemeldet, weil er fragte, was der andere sich dabei denken sollte, mit nur fünf Raketen, und weil sein Bauch dasselbe sagte. Die Frage stand in Thomas Schellings Textbuch und nicht in dem der Maschine, die nur Lichtpunkte kannte. Das System, das wir fürchten, ist eines, in dem niemand mehr an Petrows Pult sitzt und die Maschinen den Streit ihrer Erbauer fortsetzen, ohne deren Zweifel geerbt zu haben. Damals konnte die Maschine ihren Text. Der Mensch nicht. Die Sonne über Montana scheint weiter.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
