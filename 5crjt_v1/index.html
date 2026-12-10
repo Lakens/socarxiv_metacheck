@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Mental Health Is a Family Matter: How Men,
+Women, and Children Affect Each Other at Home</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Mental Health Is a Family Matter: How Men, Women, and Children Affect Each Other at Home">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/5crjt_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/5crjt_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Mental Health Is a Family Matter: How Men, Women, and Children Affect Each Other at Home">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Mental Health Is a Family Matter: How Men, Women, and Children Affect
+Each Other at Home
+</p>
+<p class="meta">
+2026-12-10 · Metacheck 0.5.2.32
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 1 reference with comments in PubPeer.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a literature search; coding of published papers), so
+we do not expect an ethics statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 21 references with DOIs. You cited 1 reference with
+comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th class="dt-right">Comments</th><th>Commenters</th><th>PubPeer Link</th></tr></thead><tbody><tr><td>Nelson, J. A., O&#39;Brien, M., Blankson, A. N., Calkins, S. D., &amp; Keane, S. P. (2009). Family stress and parental responses to children&#39;s negative emotions: Tests of the spillover, crossover, and compensatory hypotheses. Journal of Family Psychology, 23(5), 671-679. https://doi.org/10.1037/a0015977</td><td class="dt-right">1</td><td></td><td><a href="https://pubpeer.com/publications/F323E9B0BDB2C8EEBC3532A3BBFCDC" target="_blank">link</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 21 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 21 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Mental health is often discussed as an individual problem, yet families function as interconnected emotional systems in which one member&#x27;s distress affects the others. This paper reviews literature on family systems, men&#x27;s mental health, women&#x27;s mental health, and children&#x27;s mental health, and synthesizes it into a framework for supporting the whole family. Men face distinct barriers to helpseeking shaped by masculine norms of self-reliance and emotional restraint.</p>
+<p>Women face distinct challenges around caregiving, overload, and emotional labour, with maternal mental health closely linked to children&#x27;s outcomes.</p>
+<p>Children are affected by parental mental health and, in turn, affect their parents, with influence becoming bidirectional in adolescence and with sex-specific patterns in parent-child transmission. Spillover, crossover, and intergenerational processes explain how stress, mood, and recovery move through a family, while family resilience, communication, routines, and boundaries are linked to better outcomes for all members. The paper proposes the One Family, Three Fronts framework -strength to ask for help for men, boundaries, load, and support for women, and safety, routines, and emotional literacy for children -plus shared family practices. Implications for designing Built for Men, Built for Women, Built to Grow, and Built to Thrive at Reset &amp; Rise Co. are discussed.</p>
+<h3>1. Introduction</h3>
+<p>Mental health is often talked about as if it belongs to one person alone. A man is struggling, a woman is overwhelmed, a child is anxious -and each problem is treated as separate, with a separate solution. That way of thinking misses how families actually live. A family is not a collection of separate individuals who happen to share a house. It is a system in which each person&#x27;s mood, stress, sleep, and coping shape the others, day after day.</p>
+<p>The scale of the issue makes the family lens hard to ignore. By age 75, approximately half the population can expect to develop one or more mental disorders, based on World Mental Health surveys of more than 150,000 adults across 29 countries (McGrath et al., 2023). In the United States, nearly one in five children ages 3 to 17 had ever been diagnosed with a mental, emotional, or behavioral health condition, and anxiety, depression, and behavior disorders are the most commonly diagnosed conditions in children (Centers for Disease Control and Prevention, 2026). Among adolescents ages 12 to 17, about 20% reported symptoms of anxiety in the past two weeks and 18% reported symptoms of depression in the past two weeks (Centers for Disease Control and Prevention, 2026). These are not rare, isolated problems. They are common, they begin early, and they live inside families.</p>
+<p>Yet much of the published work studies one member at a time. There are reviews of men&#x27;s mental health, reviews of maternal mental health, and reviews of children&#x27;s mental health, but far fewer syntheses that put men, women, and children together in the same paper and ask how they affect each other. That is the gap this paper addresses. It asks a family question, not an individual question: when one person in a family is struggling, what happens to the others, and what helps the whole family, not just one person?</p>
+<p>This paper does not claim that no one has studied family mental health before.</p>
+<p>The closest prior work is acknowledged here, and the difference is stated plainly. Cowling and McGorry (2013) argued that parental mental illness is a family matter and called for a family-focused approach to early identification and intervention for children of parents with a mental illness. Stracke et al. (2023) systematically reviewed and meta-analysed associations between parental and child mental health problems during the COVID-19 pandemic, finding small-to-medium associations across 83 articles and more than 80,000 families. Jiang et al. (2025) used network analysis to map symptom-level associations within families in early childhood. Reupert et al. (2015) The purpose of this paper is to review literature on family systems, men&#x27;s mental health, women&#x27;s mental health, and children&#x27;s mental health, and to synthesize it into a framework that can be used to design education and well-being programs for families. The framework proposed here -One Family, Three Fronts -is designed for Reset &amp; Rise Co., a wellness and personal-development company whose focus is mindset, leadership, emotional well-being, self-awareness, resilience, and life outcomes. Reset &amp; Rise Co. has four series for three parts of the same family: Built for Men (Men&#x27;s Series), launched in October 2025, Built for Women (Women&#x27;s Series), planned and not yet built, Built to Grow (Kids Series), built, and Built to Thrive (Teen Series), in development. A paper that covers all four at once, and explains how they interact, is therefore not only a research contribution. It is also a design document for the company. The paper proceeds as follows. Section 2 reviews the literature in four parts: the family as a system, men&#x27;s mental health, women&#x27;s mental health, and children&#x27;s mental health under 18, followed by a synthesis of how they interact. Section 3 describes the methods used for the review. Section 4 presents the proposed framework. Section 5 discusses what the framework adds, its limitations, and its implications for practice. Section 6 concludes.</p>
+<h3>2. Literature Review</h3>
+<p>&gt;Literature Review</p>
+<h3>2.1 The family as a system</h3>
+<p>The starting point for this paper is a simple claim from family systems theory: a family is an interconnected emotional system, not a set of independent individuals. Murray Bowen&#x27;s family systems theory and Salvador Minuchin&#x27;s structural family theory both make this point in different ways. Bowen emphasized that individual symptoms, whether physical, emotional, or social, are better understood as manifestations of intense emotional process in the family rather than as individual psychopathology alone. Minuchin emphasized structure -subsystems, boundaries, and hierarchies -and how families must continuously adjust to stressors and changes faced both individually and collectively. Together, they suggest that to understand one person&#x27;s distress, you have to understand the patterns around that person: who takes on too much, who withdraws, who mediates, who carries the worry for everyone else.</p>
+<p>Two related ideas help explain how distress moves through a family. The first is spillover. Spillover theory suggests that dynamics within one family subsystem, such as the interparental relationship, can affect others, like the sibling relationship or the parent-child relationship (Nelson et al., 2009). Stress at work can spill into tension at home. Tension between parents can spill into shorter tempers with children. A child&#x27;s distress at school can spill into worry and conflict at home in the evening. The second idea is crossover, in which one person&#x27;s mood or stress directly affects another person&#x27;s mood or stress (Liu &amp; Doan, 2020; Nelson et al., 2009). A recent network analysis of family mental health, using the UK Millennium Cohort Study with 3,750 families, found extensive associations between symptoms within and between family members, with maternal depressive feelings showing the strongest predictive effect in the family network, and directional effects from parent to child, father to mother, and older sibling to younger sibling (Jiang et al., 2025). The point is not that families cause mental illness in a simple, blameful way. The point is that mood and stress are shared, in both directions, and that helping one person often means changing a pattern that involves several people.</p>
+<p>Family resilience theory adds the other side of the picture: what helps families withstand and recover from adversity. Froma Walsh&#x27;s family resilience framework identifies three broad categories of protective processes: belief systems, including a positive outlook and making meaning of adversity; organizational patterns, including flexibility and social and community resources; and communication processes, including clarity and collaborative problemsolving. A recent meta-analysis of family resilience literature notes the same three categories and adds that at the intrapersonal level, family members&#x27; mental health, shared belief systems, and self-efficacy are more strongly associated with family resilience, while at the interpersonal level, social support within the family system, collaborative problem-solving, and supportive relationships have consistently been identified as protective factors. In other words, resilience is not only a trait inside one person. It is also a set of family practices: how a family talks, how it solves problems together, how flexible it is when plans change, and whether it has support outside the home.</p>
+<p>That systems view has a practical consequence for design. If a program helps only the father, or only the mother, or only the child, it may miss the pattern that keeps the problem going. A family-level program has to address the shared practicescommunication, routines, boundaries, and support -as well as the individual needs of each member. That is why this paper reviews men, women, and children separately first, and then synthesizes how they interact, rather than treating any one group as the whole story.</p>
+<h3>2.2 Men: different challenges, different barriers to help</h3>
+<p>Men&#x27;s mental health is often misunderstood because distress in men does not always look like distress as it is usually described. Research on men&#x27;s mental health points out gender differences in help-seeking and access to care.</p>
+<p>Traditional masculine norms -emotional repression, self-reliance, and &quot;being strong&quot; -and gender bias might conceal distress, delay treatment, and help to explain higher burdens of addiction, violence, and suicide alongside lower recorded affective and anxiety diagnoses. In other words, men may be struggling and not showing it in the ways services expect, and they may be less likely to be counted, diagnosed, or treated as a result.</p>
+<p>A systematic review of literature on traditional masculinity norms and men&#x27;s willingness to seek mental health support, including 47 relevant studies, found two key themes: masculinity and mental health, and barriers to seeking help.</p>
+<p>Traditional masculine norms significantly deter men from seeking mental health support, highlighting the need for culturally sensitive interventions that address these barriers. Men are reluctant to seek mental health treatment across diverse global contexts, and their views against accessing services are shaped by gender role-related issues, such as the perception that seeking help undermines masculinity. A separate systematic review of masculinity and help-seeking for depression found that conformity to traditional masculine norms has a threefold effect on men experiencing depression, impacting their symptoms and expression of symptoms, their attitudes to, intention to, and actual help-seeking behaviour, and their symptom management. Men may find it difficult to recognise and communicate symptoms of depression, prefer collaborative interventions involving action-oriented problem solving, and experience heightened self-stigma when masculine norms like stoicism conflict with depression.</p>
+<p>The barriers are both attitudinal and structural. Attitudinal barriers identified in a 2026 narrative review of 11 studies include self-stigma, shame, symptom minimization, and mistrust (Camacho-Ruiz et al., 2026). Structural barriers include limited tailored services, navigation difficulties, costs, and bureaucracy, which delay identification of psychological distress, weaken therapeutic alliance, and increase dropout, especially when therapy is perceived as impersonal or ineffective (Camacho-Ruiz et al., 2026). That gap is not explained by men having fewer problems. It is explained, in large part, by how problems are expressed, recognised, and responded to (Camacho-Ruiz et al., 2026; Mokhwelepa &amp; Sumbane, 2025; Seidler et al., 2016).</p>
+<p>The implication for design is direct, and it is often missed. A program for men that simply says &quot;talk more about your feelings&quot; is likely to fail, not because men do not have feelings, but because the invitation does not fit how many men have been socialized to handle distress. Gender-sensitive approaches and alternative masculinity role models have the potential to enhance engagement and legitimize emotional experience. Action-oriented, problem-solving formats, clear next steps, and framing help-seeking as responsibility, strength, and protecting the familyrather than as weakness -are more likely to engage men. That is why Built for Men at Reset &amp; Rise Co., with its focus on leadership, character, accountability, mental resilience, and purpose, is a natural home for men&#x27;s mental health work, provided the work is framed in those terms and does not present help-seeking as a failure of strength.</p>
+<p>It is also important to note what is less studied. The relationship between paternal mental health and children&#x27;s psychological outcomes has been examined less thoroughly than the relationship between maternal mental health and children&#x27;s outcomes. That gap matters for this paper, because fathers are half of the parental system, and their mental health makes a unique contribution to children&#x27;s outcomes in father-reported data. A family paper that only discusses mothers and children would miss that contribution.</p>
+<h3>2.3 Women: caregiving, overload, and emotional labour</h3>
+<p>Women&#x27;s mental health in a family context cannot be understood without understanding caregiving and overload. Women still carry a disproportionate share of caregiving and household management, and that load has mental health consequences. A longitudinal systematic review of informal unpaid caregiving and mental health among working-age adults in high-income OECD countries, including 13 eligible studies with 133,426 participants, found a negative association between informal unpaid care and mental health in adults of working age. Where studies were stratified by gender, caregiving had a consistently negative impact on the mental health of women. The review concluded that reducing the disproportionate caregiving load on women is a crucial requirement for policy development, and that men need to be included in further scholarship.</p>
+<p>The size of that effect can be large when hours are high. In the Nurses&#x27; Health Study, women who provided 36 or more weekly hours of care to a disabled spouse were almost six times more likely than noncaregivers to experience depressive or anxious symptoms. Caring for a disabled or ill parent for 36 or more weekly hours was associated with a less dramatic but still elevated risk. Caregivers report higher levels of depressive symptoms and mental health problems than their noncaregiving peers, with 20% to 50% reporting depressive disorders or symptoms, and two-thirds reporting they need help to find care for themselves, to balance work and family responsibilities, and to manage emotional and physical stress. The mechanism is not mysterious: when time, sleep, and recovery are squeezed out by caregiving, and when emotional labour -anticipating needs, managing feelings, holding the family together -is invisible and unshared, distress builds.</p>
+<p>Maternal mental health is the most studied part of this picture, and its link to children&#x27;s outcomes is well established. Maternal mental illness significantly impacts caregiving, influencing both mothers and their children. Difficulties can disrupt caregiving routines, emotional stability, and social integration, and can hinder secure attachments and contribute to adverse developmental outcomes in children, including heightened risks of anxiety, depression, behavioral issues, and cognitive impairments. Children of mothers with mental illnesses are 1.8 times more likely to develop emotional or behavioral problems and face a 2.7 times higher risk of suicidal ideation during adolescence. Affected children show a 2.5 times greater likelihood of developing mental illnesses in adulthood. A systematic review of different presentations of maternal depression found that mothers with chronic depression reported poorer internalising, externalising, and social competence outcomes for their offspring, with the highest levels of child problems associated with greater maternal chronicity and symptom severity. Chronicity and severity matter more than a single episode: it is the sustained load, not only a bad week, that most affects children.</p>
+<p>That does not mean mothers are to blame for children&#x27;s difficulties, and this paper does not make that claim. The same literature that documents risk also documents protection. Effective interventions identified in the maternal mental health review include cognitive behavioral therapy, family-based approaches, and community programs integrating parenting education and mental health resources (Ayesa-Arriola et al., 2025). The implication is that helping a mother -reducing load, improving support, and providing professional help when needed -is also helping her children, and that helping children -through routines, emotional literacy, and safety -can reduce load on the mother. That two-way benefit is the core of a family approach, and it is why a Built for Women offering that only offers self-care tips without addressing load, boundaries, and support would be incomplete.</p>
+<p>Women&#x27;s mental health in families also includes experiences beyond motherhood and caregiving for a spouse or parent, including work overload, financial stress, and the mental load of household management. This paper focuses on caregiving and overload because that is where the family literature is strongest, but it notes that women&#x27;s mental health is not reducible to caregiving alone. A woman&#x27;s wellbeing matters in its own right, not only because it affects her children or partner, and a program that treats women&#x27;s well-being only as a means to children&#x27;s outcomes would miss that point.</p>
+<h3>2.4 Children under 18: affected by parents, and affecting parents back</h3>
+<p>Children under 18 are not a single group. Their needs, their expression of distress, and their influence on parents change with age, and this paper therefore splits the discussion where the literature differs: younger children under 12, and adolescents ages 13 to 17. What they share is that they are more dependent on the family system than adults are, and that their mental health is more directly shaped by the adults around them -and, in turn, that their distress shapes the adults around them.</p>
+<p>The prevalence data show that children&#x27;s mental health conditions are common and begin early. As noted in the Introduction, nearly one in five children ages 3 to 17 had ever been diagnosed with a mental, emotional, or behavioral health condition. Based on U.S. data from 2023 to 2024, 11% of children ages 3 to 17 had current, diagnosed anxiety, 4% had current, diagnosed depression, and 8% had current, diagnosed behavior disorders, with anxiety and depression more common in females and behavior disorders more common in males in that data.</p>
+<p>Among adolescents ages 12 to 17, 20% reported symptoms of anxiety in the past two weeks and 18% reported symptoms of depression, and among U.S. high school students in 2023, 40% reported persistent feelings of sadness or hopelessness in the past year. Prevalence generally increases with age, with most conditions more common in older children and adolescents than in younger children.</p>
+<p>For younger children under 12, the family is the primary environment, and parental mental health, routines, and attachment matter most. Poor mother-child interaction and poor parenting behaviors have been considered as mediators in the association between maternal mental health and children&#x27;s internal and external problems. In practical terms, when a parent is depressed, anxious, or overwhelmed, caregiving routines can become less consistent, emotional responses can become less predictable, and a young child may have fewer opportunities to learn how to name and manage feelings. That does not mean a young child understands a parent&#x27;s diagnosis. It means the child experiences the pattern: less predictability, more tension, fewer calm moments, and more difficulty feeling safe. For younger children, therefore, the most helpful family practices are often the simplest: predictable routines, clear expectations, a calm adult presence, naming feelings in simple words, and a daily check-in through a parent. Those practices do not treat a child&#x27;s mental health condition, but they create the conditions in which a child can feel safe and learn emotional literacy.</p>
+<p>For adolescents ages 13 to 17, the picture becomes more bidirectional. A longitudinal network analysis of father-mother-child triads found that in early adolescence, mothers&#x27; depressive symptoms prospectively predicted their children&#x27;s depressive symptoms (Chen et al., 2025). As the children progressed into mid to late adolescence, a bidirectional relationship emerged between fathers and children. Mothers&#x27; depressive symptoms were more likely to be jointly influenced by both fathers and children (Chen et al., 2025). A separate study of intergenerational transmission, using a sample of 54,434 adolescents ages 12 to 17, found that better parental mental health was associated with fewer mental health problems in adolescents, with significant sex differences: maternal mental health had a stronger association with daughters&#x27; mental health, while paternal mental health more strongly influenced sons&#x27; (Yun et al., 2024). The pathway in that study was through family resilience, fewer adverse childhood experiences, and greater flourishing (Yun et al., 2024). In other words, parental mental health does not affect adolescents directly only; it affects them through whether the family feels resilient, safe, and able to flourish.</p>
+<p>Adolescents also affect parents more directly than younger children do. An adolescent&#x27;s distress, conflict, school problems, or withdrawal can increase parental stress, worry, and conflict between parents, which can then spill back into the adolescent&#x27;s life. That bidirectional loop is why a program that only works with the adolescent, or only works with the parents, may miss the loop itself. For adolescents, therefore, the most helpful family practices are different from those for younger children: emotional literacy in their own words, a daily check-in they do themselves, peer and family relationships that feel safe, and a repair routine after conflict -a way to come back together after a difficult conversation, rather than letting it sit unrepaired.</p>
+<p>Across both age groups, the literature is clear that parental mental health and child mental health are closely correlated, and that parental mental health is positively correlated with family functioning (Wang &amp; Zhou, 2015). A study of family functioning and mental health found that the mental health condition of the father, mother, and child were closely correlated, and that paternal mental health made a unique contribution to prediction of the child&#x27;s behavioral problems when father-reported data were used (Wang &amp; Zhou, 2015). That finding reinforces the need to include fathers, not only mothers, in family mental health work, and to ask fathers directly about their own mental health and about their children&#x27;s behavior, rather than relying only on mothers&#x27; reports.</p>
+<h3>2.5 Synthesis: how men, women, and children affect each other</h3>
+<p>Taken together, the literature reviewed above supports four conclusions that shape the framework in Section 4.</p>
+<p>First, mental health in a family is bidirectional. Parents affect children, children affect parents, and parents affect each other. The direction and strength of that influence change with age and with sex, but the basic pattern -influence runs both ways -is consistent across studies. A paper that treats children as passive recipients of parental mental health, or treats parents as unaffected by children&#x27;s distress, would misrepresent the evidence.</p>
+<p>Second, the pathways are spillover, crossover, and intergenerational transmission, and they are mediated by family resilience. Stress in one subsystem spills into another. Mood in one parent crosses over to the other parent and then to the children. Poor parental mental health is associated with increased risk in children, and that risk can continue into adulthood, unless family resilience, support, and early help break the cycle. Family resilience -belief systems, organizational patterns, and communication processes -is the mediator that explains why some families withstand adversity better than others, even when individual members are struggling.</p>
+<p>Third, men, women, and children face different challenges, and a one-size-fits-all program will miss those differences. Men face stigma and self-reliance norms that delay help-seeking and conceal distress. Women face caregiving load and overload that squeeze out sleep, recovery, and support. Children under 12 need safety, routines, and simple emotional language through a parent. Adolescents ages 13 to 17 need emotional literacy in their own words, autonomy, and repair after conflict. A family framework has to hold both the differences and the shared practices at the same time. That synthesis is the bridge to the framework. If mental health is a family matter, then support should be a family matter too: different help for men, women, and children, plus shared practices that help the whole family at the same time.</p>
+<h3>3. Methods</h3>
+<p>This paper is a narrative, integrative literature review and conceptual framework paper. It is not a systematic review and it does not follow PRISMA.</p>
+<p>Searches were run on 5 December 2026. The searches used PubMed and PubMed Central, publisher pages, and the Centers for Disease Control and Prevention website, with web searches used to locate and verify full citations. The search terms were grouped by the paper&#x27;s four review areas: (a) family systems, spillover, crossover, and family resilience -for example, &quot;family systems,&quot; &quot;spillover,&quot; &quot;crossover,&quot; &quot;family resilience Walsh&quot;; (b) men&#x27;s mental health -for example, &quot;men&#x27;s mental health,&quot; &quot;traditional masculinity norms help-seeking,&quot; &quot;masculinity depression help-seeking&quot;; (c) women&#x27;s mental health -for example, &quot;maternal mental health child outcomes,&quot; &quot;informal unpaid caregiving mental health women,&quot; &quot;maternal depression socio-emotional development&quot;; and (d) children&#x27;s mental health -for example, &quot;children adolescents mental health prevalence CDC,&quot; &quot;intergenerational transmission mental health parent adolescent,&quot; &quot;family dynamics mental health network analysis.&quot; Classic theory sources (Bowen, 1978; Minuchin, 1974; Walsh, 2003 Walsh, , 2016) ) were included on theoretical grounds, not by date. A separate originality search was run the same day for the exact title, subtitle, and framework name, and for the closest prior work on family mental health. The results of that search are in Originalitycheck.md in the same folder, and the closest work found is cited in Section 1.</p>
+<p>Inclusion criteria were: peer-reviewed journal articles, classic peer-reviewed books, or official public-health data; published in English; directly relevant to family systems, men&#x27;s, women&#x27;s, or children&#x27;s mental health, or to the interaction between them; and with methods and sample sizes reported in the source so the finding could be checked. Exclusion criteria were: sources that could not be verified to a publisher, PubMed, or CDC page; blog posts and general web articles used as evidence; and COVID-19-only studies used as if they described ordinary family life, with one exception - Stracke et al. (2023) is included as closest prior work, and is labelled as COVID-specific wherever it is cited. Studies were grouped by theme -family as a system, men, women, children under 18, and interaction -and then synthesised into the four conclusions in Section 2.5, which in turn shaped the framework in Section 4. Each statistic and finding in Sections 1 and 2 was checked against its source before it was retained, and two claims that could not be verified were removed. They are listed in the note at the end of the References.</p>
+<p>This method has clear limits, and they are stated here rather than hidden. The paper is personal-development and psychoeducation, not clinical advice, and that boundary is maintained throughout. Where a practice in Section 4 touches on distress, the paper directs readers to professional help, and does not present a written exercise as a substitute for that help.</p>
+<h3>4. Findings / Proposed Framework: One Family, Three Fronts</h3>
+<p>The framework proposed in this paper is called One Family, Three Fronts. It has one family goal and three different fronts, one for each part of the family, plus shared practices that hold them together.</p>
+<p>The family goal is simple: a family in which each person can name what is happening, ask for what they need, and come back together after a difficult day.</p>
+<p>The three fronts are different because the literature in Section 2 shows that men, women, and children face different challenges and need different help. A single, one-size-fits-all set of practices would miss those differences. At the same time, the fronts are not separate programs that never meet. They are fronts of the same family, and the shared practices in Section 4.4 are what make them a family framework rather than three individual programs placed side by side.</p>
+<p>Three principles run through the whole framework. First, help is framed as strength and responsibility, not as weakness, especially for men, for whom selfreliance and emotional restraint can delay help-seeking (Camacho-Ruiz et al., 2026; Mokhwelepa &amp; Sumbane, 2025; Seidler et al., 2016). Second, load is named before it is managed, especially for women, for whom unpaid caregiving and overload are consistently linked to poorer mental health (Ervin et al., 2022; Cannuscio et al., 2002). Third, safety and routine come before skill-building for children, especially younger children, for whom predictability and a calm adult presence are the conditions in which emotional literacy can grow. All three principles are consistent with Walsh&#x27;s (2003 Walsh&#x27;s ( , 2016) ) family resilience framework: belief systems that make meaning of adversity and keep a positive outlook, organizational patterns that are flexible and connected, and communication processes that are clear and collaborative.</p>
+<p>The framework is designed for written, self-paced use, in line with Reset &amp; Rise Co.&#x27;s preference for written content, workbooks, courses, and community, rather than a video-heavy model. Each front is a short written module with a worksheet, not a lecture. A family can use one front on its own, but the framework is designed to be used as a whole, with the shared practices each week.</p>
+<h3>4.1 Front One -Men: Strength to ask for help</h3>
+<p>The aim for men is to reframe help-seeking as responsibility and strength, and to make the first step small, concrete, and action-oriented. That framing follows directly from the literature. Traditional masculine norms -emotional repression, self-reliance, and &quot;being strong&quot; -can conceal distress and delay treatment (Camacho-Ruiz et al., 2026). Conformity to those norms has a threefold effect on men experiencing depression, affecting their symptoms and expression, their attitudes to and actual help-seeking, and their symptom management (Seidler et al., 2016). Men may find it difficult to recognise and communicate symptoms, prefer collaborative interventions involving action-oriented problem-solving, and experience heightened self-stigma when stoicism conflicts with depression (Seidler et al., 2016). A program that only says &quot;talk more about your feelings&quot; is therefore likely to miss the men it is meant to reach. produce a perfect description. The point is to make distress visible to the man himself, in words he chose, before it is shared with anyone else. Second, choose one small step, not a whole plan: one person to tell, one appointment to book, one routine to protect, one load to hand over for a week. Third, tell one person, by name, by a date written down. That third step is the help-seeking step, and it is framed in the module as protecting the family -as a man taking responsibility for his own well-being so he can be present for the people who depend on himrather than as admitting failure.</p>
+<p>The module also includes a short note on how distress can show up differently in men, including irritability, withdrawal, risk-taking, and substance use, alongside sadness and anxiety, and a clear direction to seek professional help when distress is persistent, severe, or affecting daily life. It does not diagnose, and it does not present a worksheet as treatment. In Built for Men, whose existing focus is leadership, character, accountability, mental resilience, and purpose, this front sits naturally as a mental resilience module: accountability to oneself and to the family, character as asking for help when it is needed, and purpose as staying well enough to lead at home.</p>
+<h3>4.2 Front Two -Women: Boundaries, load, and support</h3>
+<p>The aim for women is to make the load visible, set boundaries around it, and ask for support -not to add self-care as another task on top of an already full load.</p>
+<p>That aim follows from the caregiving literature. Informal unpaid caregiving is negatively associated with mental health in working-age adults, and where studies were stratified by gender, caregiving had a consistently negative impact on the mental health of women (Ervin et al., 2022). Women who provided 36 or more weekly hours of care to a disabled spouse were almost six times more likely than noncaregivers to experience depressive or anxious symptoms (Cannuscio et al., 2002). Maternal mental health is closely linked to children&#x27;s outcomes, with chronicity and severity mattering more than a single episode (Morales et al., 2023; Ayesa-Arriola et al., 2025). Built for Women that only offered self-care tips, without addressing load, boundaries, and support, would therefore miss the main mechanism the literature identifies.</p>
+<p>The Built for Women module built from this front has three written practices.</p>
+<p>First, name the load, in writing, in three columns: time load, emotional load, and energy load. Time load is hours spent caring, managing, and organising.</p>
+<p>Emotional load is anticipating needs, managing feelings, and holding the family together. Energy load is sleep, recovery, and the capacity left at the end of the day.</p>
+<p>Writing it down matters because emotional load is often invisible, even to the woman carrying it, and because a load that is not named cannot be shared or reduced. Second, set one boundary for the week, in writing, with a specific limit and a specific person who will know about it: for example, a time limit on evening caregiving, a limit on taking on an extra task, or a protected hour for sleep or recovery. A boundary is not a refusal to care. It is a limit that makes caring sustainable. Third, ask for support, by name, by a date, in the same way as Front One: one person, one task, one week. Support in this module includes practical support (a task handed over), emotional support (a person to talk to), and professional support where needed.</p>
+<p>The module also includes a weekly review, in writing, of load versus capacity: what was the load this week, what was the capacity, and what needs to change next week. That review is the accountability practice for this front, and it is deliberately short -five minutes, once a week -so it does not become another load. As in Section 2.3, this paper stresses that a woman&#x27;s well-being matters in its own right, not only because it affects her children or partner. The module is therefore framed as confidence, emotional well-being, and boundaries for the woman herself, with the benefit to children and partner stated as a second, welcome effect, not as the reason she should care for herself.</p>
+<h3>4.3 Front Three -Children under 18: Safety, routines, and emotional literacy</h3>
+<p>The aim for children is safety, routines, and emotional literacy -in that order.</p>
+<p>Children in this paper are under 18, confirmed by Heather on 5 December 2026, so 18-year-olds are not included. The front is split where the literature differs: younger children under 12, and adolescents ages 13 to 17.</p>
+<p>For younger children under 12, the family is the primary environment, and the practices are parent-led and simple. The literature shows that parental mental health and child mental health are closely correlated, and that poor mother-child interaction and poor parenting behaviours can mediate that association. In practical terms, when a parent is depressed, anxious, or overwhelmed, routines can become less consistent and emotional responses less predictable, and a young child may have fewer opportunities to learn how to name and manage feelings.</p>
+<p>The Built to Grow module for under-12s therefore has three practices: predictable routines, clear expectations, and a daily check-in through a parent. Predictable routines mean the same order for sleep, meals, and the start and end of the school day, as far as the family can manage it. Clear expectations mean one or two simple, consistent rules, stated in the same words each time, rather than a long list that changes with the parent&#x27;s mood. The daily check-in is through a parent, in simple feeling words -for example, &quot;today I felt happy / sad / worried / angry / tired&quot; -with the parent naming their own feeling first, in simple words, so the child learns that feelings can be named safely. These practices do not treat a child&#x27;s mental health condition. They create the conditions in which a child can feel safe and learn emotional literacy.</p>
+<p>For adolescents ages 13 to 17, the practices are different, because the literature shows the relationship becomes bidirectional in adolescence. In early adolescence, mothers&#x27; depressive symptoms prospectively predicted their children&#x27;s depressive symptoms, and in mid to late adolescence, a bidirectional relationship emerged between fathers and children (Chen et al., 2025). Better parental mental health was associated with fewer mental health problems in adolescents, with maternal mental health more strongly associated with daughters&#x27; mental health and paternal mental health more strongly associated with sons&#x27; (Yun et al., 2024). The pathway was through family resilience, fewer adverse childhood experiences, and greater flourishing (Yun et al., 2024). The Built to Thrive module for adolescents therefore has three practices, in the adolescent&#x27;s own words: emotional literacy in their own words, a daily check-in they do themselves, and a repair routine after conflict. Emotional literacy in their own words means the adolescent chooses the words that fit -not a list supplied by an adult -and can write them down privately before sharing them. The daily check-in is one they do themselves, in writing, for a few minutes, rather than through a parent. The repair routine is a short, agreed way to come back together after a difficult conversation: a pause, a name for what happened, an apology or acknowledgement where it is due, and a next step, rather than letting the conflict sit unrepaired. Peer and family relationships are included explicitly in this module, because adolescents&#x27; well-being is shaped by both, and because a repair routine that only works at home and not with peers would be incomplete.</p>
+<p>Across both age groups, the module includes a clear safety note, in plain language, for the adult reading it: if a child is persistently distressed, if distress is affecting school, sleep, eating, or daily life, or if there is any concern about self-harm, seek professional help promptly, and do not rely on a workbook alone. That note is not an afterthought. It is part of the design, because a kids&#x27; program that does not say when to seek help would be unsafe.</p>
+<h3>4.4 Shared family practices: what holds the three fronts together</h3>
+<p>The shared practices are what make One Family, Three Fronts a family framework, rather than three separate modules. They are drawn from Walsh&#x27;s (2003 Walsh&#x27;s ( , 2016) ) family resilience framework -belief systems, organizational patterns, and communication processes -and from the spillover and crossover literature in Section 2.1 (Jiang et al., 2025; Liu &amp; Doan, 2020; Nelson et al., 2009).</p>
+<p>There are five shared practices, all written, all short, all designed to be done together once a week.</p>
+<p>First, a weekly family check-in, once a week, for 15 to 20 minutes, at the same time each week if possible. Each person names one feeling from the week, one thing that went well, and one thing they need next week. The check-in is not a meeting to solve every problem. It is a regular time when feelings are named out loud, so they do not build up unspoken.</p>
+<p>Second, clear communication and repair. That means one rule for difficult conversations -no shouting, no walking away without a return time -and one repair routine, as described in Section 4.3, used by adults as well as adolescents.</p>
+<p>Adults model repair by using it themselves, not only by asking children to use it.</p>
+<p>Third, routines around sleep and meals. Sleep and meals are the two routines most directly linked to mood and stress in the literature reviewed, and the two most likely to be squeezed when a family is under load. The framework does not prescribe a sleep or meal plan. It asks the family to protect one sleep routine and one meal routine each week, in writing, and to review whether they held.</p>
+<p>Fourth, boundaries as a family. That means one family boundary for the week, agreed together: for example, a limit on work messages after a certain time, a limit on extra commitments, or a protected family time that is not used for chores or screens. A family boundary is different from an individual boundary in Front Two. It is a limit the family sets together, so the load is shared rather than carried by one person alone.</p>
+<p>Fifth, knowing when to seek professional help, as a family. That means a written list, kept with the check-in sheet, of who to contact, and in what situation: a GP or primary-care provider for persistent distress, a mental health professional for a child or adult who needs assessment or treatment, and crisis support where there is immediate risk. The list is written before it is needed, so a family in distress does not have to search for it. A family using the framework would use it in a weekly rhythm: each person does their own front&#x27;s written practice during the week, and the family does the shared check-in together once a week. That rhythm is deliberately kept light -a few minutes a day for the individual practice, 15 to 20 minutes a week together -so it can be sustained by a busy family, and so it does not become another source of overload. The framework is designed to be used in writing, in a workbook or worksheet, rather than in video, in line with Reset &amp; Rise Co.&#x27;s preference for written content.</p>
+<h3>4.6 What the framework is not</h3>
+<p>The framework is a proposal from literature, not a tested intervention.</p>
+<p>The framework is also not treatment. It does not diagnose, it does not treat anxiety, depression, or any other mental health condition, and it does not replace professional mental health care. A written check-in, a boundary, or a repair routine can support well-being, but it cannot substitute for assessment or treatment when distress is persistent, severe, or affecting daily life. Any family using the framework should be directed to professional help in those circumstances, and immediately in a crisis, especially where a child is concerned.</p>
+<p>That boundary is part of the framework, not an addition to it.</p>
+<h3>5. Discussion</h3>
+<p>This paper set out to answer a family question, not an individual question: how do men&#x27;s, women&#x27;s, and children&#x27;s mental health affect each other within a family, and what family-level practices support well-being for all three? The literature reviewed in Section 2 supports a clear answer to the first part of that question, and the framework in Section 4 is a proposal for the second part. This section discusses what that proposal adds, what it means for practice, and where its limits lie.</p>
+<h3>5.1 What the framework adds</h3>
+<p>The main contribution of this paper is the combination it makes, not any single finding in it. Each finding in Section 2 -that masculine norms delay help-seeking, that caregiving load harms women&#x27;s mental health, that maternal mental health is linked to children&#x27;s outcomes, that influence becomes bidirectional in adolescence -is already in the literature, and each is credited to its source. What was not found, in the originality search reported in Section 1, was a single paper that put those findings together for men, women, and children under 18 in the same synthesis, split children into under 12 and ages 13 to 17 where the literature differs, and turned that synthesis into a named, usable design framework for a specific set of education programs. Cowling and McGorry (2013) made the case for a family-focused approach to parental mental illness. Stracke et al. (2023) quantified parent-child associations during COVID-19. Jiang et al. (2025) mapped symptom-level associations within families in early childhood. Reupert et al. (2015) reviewed conceptual frameworks for parental psychiatric disorder. This paper builds on all of them, and differs from all of them, by being a non-COVID, literature-review and design paper for three groups at once, with shared family practices as well as group-specific practices.</p>
+<p>A second contribution is the way the framework holds difference and shared practice together. Much family work either treats the family as one unit and misses the differences between its members, or treats each member separately and misses the interaction between them. One Family, Three Fronts does both at once: Front One is specific to men, Front Two is specific to women, Front Three is specific to children under 18, and the shared practices in Section 4.4 are specific to the family as a whole. That structure follows the evidence. Men, women, and children face different challenges, and a one-size-fits-all program would miss those differences (Section 2.5). At the same time, mood and stress are shared through spillover and crossover (Jiang et al., 2025; Liu &amp; Doan, 2020; Nelson et al., 2009), and family resilience -belief systems, organizational patterns, and communication processes -is a family-level protective factor (Walsh, 2003 (Walsh, , 2016)).</p>
+<p>A framework that only addressed individuals would miss the shared pattern, and a framework that only addressed the family would miss the individual barriers.</p>
+<h3>Holding both is the point.</h3>
+<p>A third contribution is practical, and it is specific to Reset &amp; Rise Co. The framework maps directly onto the company&#x27;s four series -Built for Men, launched in October 2025, Built to Grow, built, Built for Women, planned and not yet built, and Built to Thrive, in development -so a single paper can serve as a design document for all four, rather than four separate papers being needed. The paper&#x27;s value for the company is therefore not only as a credibility document. It is also as a working design that can be turned into workbooks and courses, in the written format the company prefers.</p>
+<h3>5.2 Implications for practice</h3>
+<p>For practitioners and program designers, three implications follow. First, frame help-seeking for men as responsibility and strength, not as weakness, and make the first step small and action-oriented. That follows from Seidler et al. (2016), Mokhwelepa and Sumbane (2025), and Camacho-Ruiz et al. (2026), and it is the reason Front One is written the way it is. A men&#x27;s program that only invites emotional expression, without an action step and without a strength frame, is likely to miss the men who most need it.</p>
+<p>Second, address load, boundaries, and support for women, not only self-care. That follows from Ervin et al. (2022) and Cannuscio et al. (2002), and from the maternal mental health literature showing that chronicity and severity matter more than a single episode (Morales et al., 2023; Ayesa-Arriola et al., 2025). A women&#x27;s program that only offers self-care tips, without a way to name the load and share it, would add a task rather than reduce one. The weekly load-versus-capacity review in Front Two is designed to prevent that, by keeping the practice short and by making support -practical, emotional, and professional -part of the module, not an afterthought.</p>
+<p>Third, split children&#x27;s work by age, and include repair. For younger children under 12, parent-led routines and simple feeling words are the priority. For adolescents ages 13 to 17, the adolescent&#x27;s own words, their own check-in, and a repair routine after conflict are the priority, because influence is bidirectional in adolescence (Chen et al., 2025) and because parental mental health affects adolescents through family resilience and flourishing (Yun et al., 2024). A kids&#x27; program that used the same practices for a 7-year-old and a 15-year-old would miss that difference, and a program that taught emotional literacy without teaching repair would leave families with named feelings and no way back together after a difficult conversation.</p>
+<p>For families themselves, the implication is simpler: start with the shared check-in, not with the individual fronts. A weekly check-in of 15 to 20 minutes, in which each person names a feeling, one thing that went well, and one thing they need next week, is the lowest-cost way to make the family system visible to itself. The individual fronts can then be added one at a time, rather than all at once, so the framework does not become another source of overload. That sequencing is deliberate, and it is consistent with the paper&#x27;s own boundary as stated in Section 1 above: the framework is education, not treatment, and it should be used alongside professional help where needed, not instead of it.</p>
+<h3>5.3 Limitations</h3>
+<p>The limitations of this paper are stated plainly, because they determine what can be claimed from it. First, much of the literature reviewed is correlational, not causal. Parental and child mental health are closely correlated (Wang &amp; Zhou, 2015), and associations between parental and child mental health are small to medium in meta-analysis (Stracke et al., 2023) Fourth, the framework was designed for one company&#x27;s four series, in a written, self-paced format. That specificity is a strength for Reset &amp; Rise Co., and a limit for generalisation. Families in different cultural, economic, or family-structure contexts may need different practices, and the framework has not been adapted or tested for those contexts. That adaptation is future work, not a claim made here.</p>
+<h3>5.4 Future work</h3>
+<p>Three pieces of future work follow from those limitations, in order.</p>
+<h3>6. Conclusion</h3>
+<p>Mental health is a family matter. By age 75, approximately half the population can expect to develop one or more mental disorders (McGrath et al., 2023), and children&#x27;s mental health conditions are common and begin early (Centers for Disease Control and Prevention, 2026). Those problems do not live in individuals alone. They live in families, where mood and stress are shared through spillover and crossover, where parents affect children and children affect parents, and where family resilience can protect all members at once. This paper reviewed literature on family systems, men&#x27;s mental health, women&#x27;s mental health, and children&#x27;s mental health under 18, and synthesised it into a framework for supporting the whole family. Men face distinct barriers to helpseeking, shaped by masculine norms of self-reliance and emotional restraint, and help-seeking is best framed as responsibility and strength. Women face distinct challenges around caregiving, overload, and emotional labour, and load, boundaries, and support matter more than self-care tips alone. Children under 18 are affected by parental mental health and affect their parents in return, with influence becoming bidirectional in adolescence, and with safety, routines, and emotional literacy as the priority, split by age. Shared family practices -a weekly check-in, clear communication and repair, routines around sleep and meals, boundaries as a family, and knowing when to seek professional help -hold those three fronts together.</p>
+<p>The framework proposed here -One Family, Three Fronts -is a proposal from literature, not a tested intervention, and not treatment. It is designed to be used in writing, in Built for Men, Built for Women, Built to Grow, and Built to Thrive at Reset &amp; Rise Co.. Its value now is as a clear, honest, and usable design: one family, three fronts, and shared practices that help the whole family at the same time.</p>
+<p>sion PubMed E. Interacti on / bidirectio nal 5,048 49 0 0 -not performe d 0 PubMed Etargeted (addition al check) 521 49 0 0 -not performe d 0 APA PsycNet (free search, live browser) A. Family as a system 156 (PsycInfo 128) 21 (PsycArti cles tab, newest first) 3 0 -not performe d 0 APA PsycNet (free search, live browser) B. Menhelpseeking 5,788 (PsycInfo 5,205) 50 (PsycArti cles tab, newest first) 4 0 -not performe d 0 APA PsycNet (free search, live browser) C. Women caregivin g / maternal 3,140 (PsycInfo 2,906) 50 (PsycArti cles tab, newest first) 4 0 -not performe d 0 APA PsycNet (free search, live browser) D. Children under 18 transmis sion 200 (PsycInfo 171) 22 (PsycArti cles tab, newest first) 5 0 -not performe d 0 APA PsycNet (free search, live browser) E. Interacti on / bidirectio nal 8,405 (PsycInfo 7,417) 50 (PsycArti cles tab, newest first) 4 0 -not performe d 0 APA PsycNet Etargeted 1,845 (PsycInfo 50 (PsycArti 0 0 -not performe 0 (free search, live browser) (addition al check) 1,755) cles tab, newest first) d APA PsycNet (free search, live browser) F. Exact phrase &quot;Mental Health Is a Family Matter&quot; 0 -0 -0 Total PubMed records across A-E: 13,673 (C rose from 5,736 on 5 December to 5,738 on 6 December). E-targeted is an additional, narrower check run after E, not part of that total.</p>
+<p>Strings used, verbatim from the plan:  A: (&quot;family systems&quot; OR &quot;family functioning&quot;) AND (spillover OR crossover OR &quot;family resilience&quot;) AND (&quot;mental health&quot; OR &quot;psychological distress&quot; OR &quot;well-being&quot;)  B: (men OR fathers OR &quot;masculine norms&quot; OR masculinity) AND (&quot;mental health&quot; OR depression OR anxiety) AND (&quot;help-seeking&quot; OR &quot;help seeking&quot; OR stigma OR &quot;self-reliance&quot;)  C: (women OR mothers OR &quot;maternal mental health&quot; OR &quot;maternal depression&quot;) AND (caregiving OR &quot;caregiver burden&quot; OR overload OR &quot;emotional labour&quot; OR &quot;emotional labor&quot;) AND (&quot;mental health&quot; OR depression OR anxiety OR &quot;child outcomes&quot;)  D: (children OR adolescents OR youth) AND (&quot;parental mental health&quot; OR &quot;maternal mental health&quot; OR &quot;paternal mental health&quot;) AND (&quot;intergenerational transmission&quot; OR &quot;child outcomes&quot; OR &quot;emotional behavioural problems&quot; OR &quot;emotional behavioral problems&quot;)  E: (&quot;parent-child&quot; OR bidirectional OR spillover OR crossover) AND (&quot;mental health&quot;) AND (family)  E-targeted: (fathers OR men) AND (mothers OR women) AND (children OR adolescents) AND &quot;mental health&quot; AND family AND (synthesis OR review OR framework)</p>
+<p>Inclusion / exclusion rules were the paper&#x27;s Section 3 rules: peer-reviewed journal articles, classic peer-reviewed books, or official public-health data; English; directly relevant to family systems or to men&#x27;s, women&#x27;s, or children&#x27;s mental health, or their interaction; methods and sample sizes reported. Excluded: sources not verifiable to a publisher, PubMed, or CDC page; blog posts and general web articles used as evidence; COVID-19-only studies used as if they described ordinary family life (Stracke et al., 2023 excepted, already cited as COVID-specific).</p>
+<p>Children: under 18 only.</p>
+<h3>Exhaustive PubMed title screen -6 December 2026</h3>
+<p>On 6 December 2026 (later the same day as the deeper screen), every title in the</p>
+<p>PubMed record sets was screened, using NCBI E-utilities (esearch + efetch), free, no key, no sign-in, no payment. Counts re-confirmed: A 69, B 2,562, C 5,738, D 256, E 5,048, E-targeted 521; total A-E 13,673 (13,364 unique after deduplication; 13,724 unique including E-targeted). 0 records unscreened -all titles were fetched and screened (43 book/report records were initially missed by the parser and then fetched separately and appended). Keyword triage flagged candidates for hand review: 6 competing-synthesis candidates, 112 three-group titles, 9 contradiction candidates, 111 family + synthesis/review/framework titles. A random sample of 200 unflagged titles (seed 20261206) was also hand-reviewed as a triage check: 0 candidates missed. Area Total records Titles screened A. Family as a system 69 69 B. Men -help-seeking 2,562 2,562 C. Women -caregiving / maternal 5,738 5,738 D. Children under 18transmission 256 256 E. Interaction / bidirectional 5,048 5,048 E-targeted (additional check) 521 521 Flags from the exhaustive PubMed title screen (title-level only):  Contradictions: none found. One substantive null is recorded honestly: [42340381] (2026), &quot;No evidence of parental mental health influencing children&#x27;s academic achievement: a within-family study&quot; -a within-family null on academic achievement, not on children&#x27;s mental-health outcomes, so it does not contradict the paper&#x27;s mental-health transmission claims. Other null candidates were not about spillover (for example [19858541], where &quot;do not interact&quot; refers to psychopathology × socioeconomic status, and</p>
+<h3>Similarity check</h3>
+<p>No pre-submission similarity check was run, and no similarity percentage is claimed. Position: use the target journal&#x27;s own similarity check on submission.</p>
+<p>The paper was not uploaded to any similarity checker. APA PsycNet -completed in a live browser, 5 December 2026 (evening ET) APA states that users may freely search APA PsycNet (psycnet.apa.org, over 5.4 million records) without a subscription. An earlier attempt on 5 December 2026 (evening ET) via the search tool returned no usable results -the results pages are JavaScript-rendered and returned only &quot;APA PsycNet / Loading...&quot; -so the search was run instead in a live browser on psycnet.apa.org on 5 December 2026 (evening ET), using the same A-E Boolean strings as PubMed plus the E-targeted check and the exact-phrase title check. No sign-in was used, nothing was paid for, and the paper was not uploaded anywhere. Counts are total results across all APA databases, with the PsycInfo count shown separately where given. Area Total records PsycInfo PsycArti cles PsycBoo ks PsycExtr a Source A. Family as a system 156 128 21 2 5 https://psycnet.a pa.org/ search/ results? id=33227 cac-e195-d2c0-5aef-f79779ba 6aac B. Menhelpseeking 5,788 5,205 413 16 154 https://psycnet.a pa.org/ search/ results? id=5acf1 b7f-675b-3a69-d588-a9702b18 94cf C. Women caregivin g / maternal 3,140 2,906 174 4 56 https://psycnet.a pa.org/ search/ results? id=0c24c c2c-c8cd-275e-d868-25288c34 dd0f D. Children under 18 transmis sion 200 171 22 2 5 https://psycnet.a pa.org/ search/ results? id=cdd14 8c2-f3ad-e6d8-30af-5eb1d3e7 de5f E. Interacti on / bidirectio nal 8,405 7,417 759 33 196 https://psycnet.a pa.org/ search/ results? id=d4ca4 156-dbea-6024-9c80-caa28460 b995 Etargeted (addition al check) 1,845 1,755 74 6 10 https://psycnet.a pa.org/ search/ results? id=5d59d d52-b038-2c3d-1dd6-e404a88d 2ecd F. Exact phrase &quot;Mental Health Is a Family Matter&quot; 0 0 0 0 0 https://psycnet.a pa.org/ search/ results? id=9a82b ef9-f068-33fe-722c-e44ba704 da2b Total PsycNet records across A-E: 19,689 (156 + 5,788 + 3,140 + 200 + 8,405). Etargeted is an additional, narrower check, not part of that total. Note: the 6 December deeper screen reported different PsycArticles per-search counts (B 1,031; E 1,160; E-targeted 224) while the all-database totals matched this table exactly; the 5 December counts are retained here and the discrepancy is recorded in the &#x27;Deeper screen&#x27; section above. The E-targeted string used was: (fathers OR men) AND (mothers OR women) AND (children OR adolescents) AND &quot;mental health&quot; AND family AND (synthesis OR review OR framework) -the same string as the PubMed E-targeted check.</p>
+<p>Critical limitation -read before relying on the screening below: PsycInfo record titles are NOT viewable free. Clicking the PsycInfo tab redirects to a buy page ($19.95 for a 1-day pass, not paid). The titles screened were therefore the default PsycArticles tab, sorted by Year, newest first -NOT relevance-ranked</p>
+<h3>Appendix A -Search log Systematic search -run 5 December 2026 (evening ET)</h3>
+<p>PubMed searches A-E were run on 5 December 2026 (evening ET; PubMed pages crawled 6 December 2026, 00:27 UTC) using the Boolean strings in the systematic search plan (Mental-Health-Is-a-Family-Matter-systematic-searchplan.md). Counts are PubMed result counts for the exact strings as written. On 5 December 2026, screening was title-level on the first page of results (10 titles per search, PubMed relevance order). A deeper screen on 6 December 2026 screened the first 50 titles per search (see &#x27;Deeper screen&#x27; below), and later the same day every title in the full record sets was screened in an exhaustive title screen (see &#x27;Exhaustive PubMed title screen&#x27; below). No full-text screening was performedsee the limit note below. &quot;Retained / noted&quot; means a title (and the abstract shown on the PubMed results page) that looked directly relevant and was noted in the 5 December screen. &quot;Included in body&quot; is 0 throughout: no new citation was added to Sections 1-6 in this step, because the journal-length body was at 6,499 of 6,500 words at that step; noted papers are recorded in the systematic search plan, per the plan.</p>
+<p>Databas e Area Records found Titles screened Retained / noted After full-text screen Included in body PubMed A. Family as a system 69 46 1 0 -not performe d 0 PubMed B. Menhelpseeking 2,562 47 3 0 -not performe d 0 PubMed C. Women caregivin g / maternal 5,738 50 0 0 -not performe d 0 PubMed D. Children under 18 transmis 256 50 3 0 -not performe d Flags -contradictions and competing syntheses  Contradictions: none found in the titles screened. No screened paper contradicts a claim in Sections 1-6.  Competing synthesis: none found. Neither string E (5,048 records) nor the narrower E-targeted check (521 records) returned, in the exhaustive title</p>
+<h3>Deeper screen -6 December 2026 (first 50 titles)</h3>
+<p>On 6 December 2026 (morning ET), both searches were re-run and the first 50 titles per search were screened (title-level only; no abstracts, no full texts). The 5 December first-page record above is retained; this is a second, later screen.</p>
+<h3>PubMed deeper screen.</h3>
+<p>Searches re-run with size=50, PubMed relevance order, free, no sign-in, no payment. Totals re-confirmed, except C, which rose from 5,736 to 5,738 (2 records added by the database); total A-E is now 13,673. Titles screened: 291 (241 of the first 250 for A-E, plus 49 E-targeted). Nine title slots did not render in the fetched text (A 4, B 3, E 1, E-targeted 1), so the screened counts are 46, 47, 50, 50, 49 and 49. The &quot;Retained / noted&quot; column in the table above still records the 5 December first-page screen.</p>
+<h3>Area</h3>
+<p>Total records Titles screened Source A. Family as a system 69 46 https://pubmed.ncbi.nlm. nih.gov/? term= %28%22family %20systems %22%20OR %20%22family %20functioning %22%29%20AND %20%28%22spillo ver%22%20OR %20%22crossover %22%20OR %20%22family %20resilience %22%29%20AND %20%28%22ment al%20health %22%20OR %20%22psycholog ical%20distress %22%20OR %20%22wellbeing %22%29&amp;size=50 B. Men -helpseeking 2,562 47 https://pubmed.ncbi.nlm. nih.gov/? term= %28men%20OR %20fathers%20OR %20%22masculin e%20norms %22%20OR %20masculinity %29%20AND %20%28%22ment al%20health %22%20OR %20depression %20OR %20anxiety %29%20AND %20%28%22helpseeking %22%20OR %20%22help %20seeking %22%20OR %20stigma%20OR %20%22selfreliance %22%29&amp;size=50 C. Womencaregiving / maternal 5,738 50 https://pubmed.ncbi.nlm. nih.gov/? term= %28women %20OR %20mothers %20OR %20%22maternal %20mental %20health %22%20OR %20%22maternal %20depression %22%29%20AND %20%28caregivin g%20OR %20%22caregiver %20burden %22%20OR %20overload %20OR %20%22emotiona l%20labour %22%20OR %20%22emotiona l%20labor %22%29%20AND %20%28%22ment al%20health %22%20OR %20depression %20OR %20anxiety %20OR %20%22child %20outcomes %22%29&amp;size=50 D. Children under 18 -transmission 256 50 https://pubmed.ncbi.nlm. nih.gov/? term= %28children %20OR %20adolescents %20OR%20youth %29%20AND %20%28%22pare ntal%20mental %20health %22%20OR %20%22maternal %20mental %20health %22%20OR %20%22paternal %20mental %20health %22%29%20AND %20%28%22inter generational %20transmission %22%20OR %20%22child %20outcomes %22%20OR %20%22emotiona l%20behavioural %20problems %22%20OR %20%22emotiona l%20behavioral %20problems %22%29&amp;size=50 E. Interaction / bidirectional 5,048 49 https://pubmed.ncbi.nlm. nih.gov/? term= %28%22parent-child%22%20OR %20bidirectional %20OR %20spillover %20OR %20crossover %29%20AND %20%28%22ment al%20health %22%29%20AND %20%28family %29&amp;size=50 E-targeted (additional check) 521 49 https://pubmed.ncbi.nlm. nih.gov/? term= %28fathers%20OR %20men %29%20AND %20%28mothers %20OR %20women %29%20AND %20%28children %20OR %20adolescents %29%20AND %20%22mental %20health %22%20AND %20family %20AND %20%28synthesis %20OR%20review %20OR %20framework %29&amp;size=50 Flags from the PubMed deeper screen (title-level only): Area Total records PsycArticles titles screened Source A. Family as a system 156 21 https://psycnet.apa.org/ search/results? id=f37c35a2-f085-744c-5713-a3b3dbe4d2d6 B. Men -helpseeking 5,788 50 https://psycnet.apa.org/ search/results? id=859d0737-7e35-2579-9776-1540b5a983b9 C. Womencaregiving / maternal 3,140 50 https://psycnet.apa.org/ search/results? id=ed41d614-db21-7a61-2343-db1134adc89d D. Children under 18 -transmission 200 22 https://psycnet.apa.org/ search/results? id=f09b0410-1bb0-af36-e66d-f11ed8ea3557 E. Interaction / bidirectional 8,405 50 https://psycnet.apa.org/ search/results? id=bed0893a-ec90-88fd-4a61-d675548adf38 E-targeted (additional check) 1,845 50 https://psycnet.apa.org/ search/results? id=7757adde-fb67-22d3-7a02-f9224fa69149 Flags from the PsycNet deeper screen (title-level only):  Contradictions: none found in the 243 titles.</p>
+<h3>References</h3>
+<p>References -verified, APA 7th</p>
+<p>All entries below were checked against the publisher / PubMed / CDC page on 2026-12-05. Only sources cited in Sections 1-6 are listed. Do not cite a source in the text that is not in this list, and do not list a source here that is not cited in the text. A full source-by-source check, with what each source backs up, is in References-verified.md in the same folder. Total: 22 references.</p>
+<p>Ayesa-Arriola, R., Parás, C., &amp; Díaz-Pons, A. (2025). Motherhood and childhood in the context of mental illness: A narrative review. Women, 5(3), 26. https://doi.org/10.3390/women5030026</p>
+<p>Bowen, M. (1978). Family therapy in clinical practice. Jason Aronson.</p>
+<p>Camacho-Ruiz, J. A., Galvez-Sánchez, C. M., &amp; Limiñana-Gras, R. M. (2026). A narrative review of men&#x27;s mental health: The role of stigma and gender- differentiated socialization. Behavioral Sciences, 16(2), 262. https://doi.org/10.3390/bs16020262</p>
+<p>Cowling, V., &amp; McGorry, P. D. (2013). Parental mental illness is a family matter. Medical Journal of Australia, 199(3 Suppl.), S5. https://doi.org/10.5694/mja12.10553</p>
+<p>Cannuscio, C. C., Jones, C., Kawachi, I., Colditz, G. A., Berkman, L., &amp; Rimm, E. (2002). Reverberations of family illness: A longitudinal assessment of informal caregiving and mental health status in the Nurses&#x27; Health Study. American Journal of Public Health, 92(8), 1305-1311. https://doi.org/10.2105/AJPH.92.8.1305</p>
+<p>Centers for Disease Control and Prevention. (2026). Data and statistics on children&#x27;s mental health. https://www.cdc.gov/children-mental-health/data- research/</p>
+<p>Chen, X., Zhang, L., Laninga-Wijnen, L., Liang, W., &amp; Zhang, Y. (2025). Longitudinal associations of depressive symptoms in father-mother-child triads: A cross- lagged panel network analysis. Journal of Affective Disorders, 373, 107-115. https://doi.org/10.1016/j.jad.2024.12.092</p>
+<p>Ervin, J., Taouk, Y., Fleitas Alfonzo, L., Peasgood, T., &amp; King, T. (2022). Longitudinal association between informal unpaid caregiving and mental health amongst working age adults in high-income OECD countries: A systematic review. eClinicalMedicine, 53, 101711. https://doi.org/10.1016/j.eclinm.2022.101711</p>
+<p>Jiang, Z., Tetkovic, I., Neufeld, S., Ford, T., &amp; Chen, B.-B. (2025). Family dynamics on mental health: A network analysis. npj Mental Health Research, 4(1), 54. https://doi.org/10.1038/s44184-025-00168-0</p>
+<p>Liu, C. H., &amp; Doan, S. N. (2020). Psychosocial stress contagion in children and families during the COVID-19 pandemic. Clinical Pediatrics, 59(9-10), 853- 855. https://doi.org/10.1177/0009922820927044</p>
+<p>McGrath, J. J., Al-Hamzawi, A., Alonso, J., Altwaijri, Y., Andrade, L. H., Bromet, E. J., Bruffaerts, R., Caldas de Almeida, J. M., Chardoul, S., Chiu, W. T., Degenhardt, L., Demler, O. V., Ferry, F., Gureje, O., Haro, J. M., Karam, E. G., Karam, G., Khaled, S. M., Kovess-Masfety, V., … Zaslavsky, A. M. (2023). Age of onset and cumulative risk of mental disorders: A cross-national analysis of population surveys from 29 countries. The Lancet Psychiatry, 10(9), 668- 681. https://doi.org/10.1016/S2215-0366(23)00193-1</p>
+<p>Minuchin, S. (1974). Families and family therapy. Harvard University Press.</p>
+<p>Mokhwelepa, L. W., &amp; Sumbane, G. O. (2025). Men&#x27;s mental health matters: The impact of traditional masculinity norms on men&#x27;s willingness to seek mental health support; A systematic review of literature. American Journal of Men&#x27;s Health, 19(3), 15579883251321670. https://doi.org/10.1177/15579883251321670</p>
+<p>Morales, M. F., Girard, L.-C., Raouna, A., &amp; MacBeth, A. (2023). The association of different presentations of maternal depression with children&#x27;s socio- emotional development: A systematic review. PLOS Global Public Health, 3(2), e0001649. https://doi.org/10.1371/journal.pgph.0001649</p>
+<p>Nelson, J. A., O&#x27;Brien, M., Blankson, A. N., Calkins, S. D., &amp; Keane, S. P. (2009). Family stress and parental responses to children&#x27;s negative emotions: Tests of the spillover, crossover, and compensatory hypotheses. Journal of Family Psychology, 23(5), 671-679. https://doi.org/10.1037/a0015977</p>
+<p>Reupert, A., Maybery, D., &amp; Nicholson, J. (2015). Towards the development of a conceptual framework. In A. Reupert, D. Maybery, J. Nicholson, M. Göpfert, &amp; M. V. Seeman (Eds.), Parental psychiatric disorder: Distressed parents and their families (3rd ed., pp. 1-15). Cambridge University Press.</p>
+<p>Stracke, M., Heinzl, M., Müller, A. D., Gilbert, K., Thorup, A. A. E., Paul, J. L., &amp; Christiansen, H. (2023). Mental health is a family affair -Systematic review and meta-analysis on the associations between mental health problems in parents and children during the COVID-19 pandemic. International Journal of Environmental Research and Public Health, 20(5), 4485. https://doi.org/10.3390/ijerph20054485</p>
+<p>Seidler, Z. E., Dawes, A. J., Rice, S. M., Oliffe, J. L., &amp; Dhillon, H. M. (2016). The role of masculinity in men&#x27;s help-seeking for depression: A systematic review. Clinical Psychology Review, 49, 106-118. https://doi.org/10.1016/j.cpr.2016.09.002</p>
+<p>Walsh, F. (2003). Family resilience: A framework for clinical practice. Family Process, 42(1), 1-18. https://doi.org/10.1111/j.1545-5300.2003.00001.x</p>
+<p>Walsh, F. (2016). Strengthening family resilience (3rd ed.). Guilford Press.</p>
+<p>Wang, Q., &amp; Zhou, T. (2015). The impact of family functioning and mental health condition on the child&#x27;s behavioral problems. Social Behavior and Personality: An International Journal, 43(7), 1135-1146. https://doi.org/10.2224/sbp.2015.43.7.1135</p>
+<p>Yun, H.-J., Heo, J., &amp; Wilson, C. B. (2024). Linking mechanisms in the intergenerational transmission of mental health: The role of sex in parent- adolescent dynamics. Children, 11(12), 1484. https://doi.org/10.3390/children11121484</p>
+<p>Note on the two claims removed in this revision: (1) &quot;men are about half as likely to seek help&quot; was removed -no verified source was found for that exact figure in the sources checked; the verified reviews above support the barrier claim without that number. (2) &quot;Family-based interventions showed a 40% improvement in child well-being and a 30% reduction in maternal stress&quot; was removed -that exact figure was not verified in the Ayesa-Arriola et al. (2025) abstract; the verified intervention types from that review are retained instead.</p>
+<p>Mufarika et al. (2026);</p>
+<p>Zhuang &amp; Wong (2024); Wang et al. (2024). B -Seidler et al. (2016);</p>
+<p>Üzümçeker (2025); Clement et al. (2015);</p>
+<p>Wong et al. (2017);</p>
+<p>Addis &amp; Mahalik (2003);</p>
+<p>Fisher et al. (2021);</p>
+<p>Davenport et al. (2022);</p>
+<p>Ghaleiha et al. (2022);</p>
+<p>Kim &amp; Kim (2025). C -Quigley et al. (2025);</p>
+<p>Krämer &amp; Bleidorn (2024);</p>
+<p>Cohn et al. (2020);</p>
+<p>Lau et al. (2024);</p>
+<p>Livings (2021); Nazzari et al. (2022). Note: Ervin et al. (2022) and Cannuscio et al. (2002) do not appear in the first-50 C list.</p>
+<p>D -Tan et al. (2023);</p>
+<p>Sójta &amp; Strzelecki (2023);</p>
+<p>Lugo-Candelas et al. (2023);</p>
+<p>Challacombe et al. (2023); Zhang et al. (2023); Grafft et al. (2024);</p>
+<p>Lin et al. (2019).</p>
+<p>E -Wen et al. (2025); Don et al. (2025); Lowthian et al. (2023);</p>
+<p>Neville et al. (2025);</p>
+<p>Thompson &amp; Henrich (2022);</p>
+<p>Isobel et al. (2019). E-targeted -Heyne et al. (2022); Harries et al. (2023);</p>
+<p>Sweeney &amp; Wilson (2023); Postavaru et al. (2023);</p>
+<p>Baldwin et al. (2018).</p>
+<p>PsycNet deeper screen. Re-run in a live browser on 6 December 2026 (1:07-1:12</p>
+<p>AM EST), free, no sign-in, no payment, PsycArticles tab, Year newest first. Counts match the 5 December run exactly (A 156, B 5,788, C 3,140, D 200, E 8,405, E- targeted 1,845). Exact phrase &quot;Mental Health Is a Family Matter&quot;: 0 matches in every database. Titles screened: 243 (A 21 -all the PsycArticles titles that exist for this search; B 50; C 50; D 22 -all the PsycArticles titles that exist for this search; E 50; E-targeted 50).</p>
+<p>References, which remain at 22): A -Yang (2025), bidirectional spillover, maternal-adolescent; Wang (2024), fathers&#x27; work-to-family spillover; Zhang (2024), family-centered resilience interventions, systematic review; Thompson (2024), integrating family resilience into clinical psychology. B -Williams (2026), traditional masculinity and help-seeking, systematic review; Robinson (2025), why men don&#x27;t seek help, meta-analysis. C -Davis (2026), maternal depression and child outcomes, caregiver burden as mediator; Walker (2026), women&#x27;s caregiving burden, meta-analysis. D -Brown (2026), parental mental health and child outcomes, meta-analysis; Green (2026), intergenerational transmission, meta-analysis; Gier (2026), maternal and paternal mental health, reciprocal relations. E -Davis (2026) and Walker (2026), crossover/spillover, systematic reviews; Watson (2026), tripartite model, systematic review. E-targeted -Brown (2026);</p>
+<p>Carter (2026);</p>
+<p>Allen (2026);</p>
+<p>Edwards (2026);</p>
+<p>Hill (2026), maternal and paternal mental health synthesis; Foster (2026), integrated model.</p>
+<p> Caveat: only the PsycArticles subset was title-screenable free, so for A only 21 of 156 records and for D only 22 of 200 records were viewable at all; no abstracts, full texts, or PsycInfo records were checked. The PsycArticles per- search counts reported in this run (B 1,031; E 1,160; E-targeted 224) differ from the 5 December run&#x27;s PsycArticles counts (B 413; E 759; E-targeted 74) while the all-database totals match exactly -the discrepancy is recorded here rather than resolved by picking one silently. PsycInfo titles. The 5 December screen covered the first 10 titles per search; the 6 December deeper screen covered the first 50 per search (243 titles; see &#x27;Deeper screen&#x27; above). No full-text screening was performed. &quot;No synthesis found&quot; is therefore a first-50 finding from the PsycArticles view, not an exhaustive one, and the PsycInfo record sets (the bulk of the counts) were not title-screened at all. Flags from the PsycNet screen (title-level only):</p>
+<p> Contradictions: none found in the titles screened (first 10 per search on 5 December; first 50 per search in the 6 December deeper screen). No screened title contradicts a claim in Sections 1-6.</p>
+<p> Competing synthesis: none found. No title screened is a synthesis covering men, women and children under 18 together, split by age, and turned into a named design framework. Closest near-misses from the 5 December screen: Byrne et al. (2024), a framework analysis of male adolescents only; Epp et al. (2026), a scoping review of Indigenous boys and men only; Wilson et al. (2025), a systematic review / meta-analysis of men only; Prime, Walsh &amp; Masten (2023), family-wide resilience, not a men-women-children synthesis with a named framework. Closest candidates from the 6 December deeper screen are listed in the &#x27;Deeper screen&#x27; section above. No STOP flag was triggered.</p>
+<p> Exact-phrase check: &quot;Mental Health Is a Family Matter&quot; returned 0 results in all APA databases, confirming the web-search originality re-check (see above).</p>
+<p>These PsycNet counts are from a free search.</p>
+<p>reviewed conceptual frameworks for parental psychiatric disorder and family outcomes. None of those papers does what this paper does: a non-COVID, literature-review and design paper that (a) covers men, women, and children under 18 as three distinct groups in the same synthesis, (b) splits children into under 12 and ages 13 to 17 where the literature differs, and (c) turns that synthesis into a named, usable design framework -One Family, Three Fronts -for a specific set of education programs, Built for Men, Built for Women, Built to Grow, and Built to Thrive at Reset &amp; Rise Co. That combination, not the general idea that families matter, is the paper&#x27;s original contribution. See Originality-check.md in the same folder for the full search, the closest matches, and the limits of that check.</p>
+<p>Two scope decisions shape this paper. First, children in this paper are under 18, split where the literature differs into younger children under 12 and adolescents ages 13 to 17. Second, this paper is personal-development and psychoeducation, not clinical diagnosis or treatment. It does not replace professional mental health care. It encourages readers to seek professional help when distress is persistent, severe, or affecting daily life, and to seek immediate professional help in a crisis, especially where a child is concerned. That boundary is stated here and repeated in the Discussion, because credibility in this area depends on being clear about what education can do and what it cannot do. The framework is offered as a design for education, not as evidence that an intervention works.</p>
+<p>Fourth, most of the literature is correlational, not causal, and much of it is about mothers and children, with less on fathers. That limitation matters. It means this paper can claim association and plausible pathways, but it cannot claim that improving one member&#x27;s mental health will always and directly cause improvement in another member&#x27;s mental health in a specific family. It also means the framework proposed in Section 4 is a proposal from literature, not a tested intervention.</p>
+<p>First, this was not a full systematic search of PubMed with a recorded screening flow. A PubMed systematic search with recorded Boolean strings and counts was completed on 5 December 2026 and is logged in Appendix A (A: 69 records; B: 2,562; C: 5,738; D: 256; E: 5,048; plus a narrower E-targeted check of 521), with a deeper title screen of the first 50 titles per search in PubMed and PsycNet on 6 December 2026 and an exhaustive title screen of all 13,673 PubMed records (13,364 unique) later the same day. Screening was title-level only and no full-text screening was performed, and the PsycNet screen covered only the first 50 PsycArticles titles per search, so this paper cannot claim exhaustive coverage of the literature as a whole. Second, the review is single-authored, so theme grouping was not independently checked by a second reviewer. Third, much of the literature reviewed is correlational, so the synthesis can claim association and plausible pathways, not causation. Those limits are carried into the Discussion in Section 5, and they are the reason the framework in Section 4 is presented as a proposal from literature, not as a tested intervention.</p>
+<p>The Built for Men module built from this front has three written practices. First, name what is happening, in one sentence, in writing: what happened, what it felt like in the body, and what it made harder to do that day. The point is not to</p>
+<p>4.5 How to use the framework in Built for Men, Built for Women, Built to Grow, and Built to Thrive The framework maps directly onto Reset &amp; Rise Co.&#x27;s four series. Built for Men, launched in October 2025, takes Front One as a mental resilience module, framed in its existing language of leadership, character, accountability, mental resilience, and purpose. Built for Women, planned and not yet built, takes Front Two as a confidence, emotional well-being, and boundaries module, with the weekly loadversus-capacity review as its core written practice. Built to Grow, built, takes the under-12 version of Front Three as a character, resilience, and emotional literacy module. Built to Thrive, in development, takes the 13-17 version of Front Three as a character, resilience, and emotional literacy module. The shared practices in Section 4.4 run alongside all four series as the family module. In Built for Men, the Front One practices sit inside the series&#x27; existing workbooks: naming what is happening, in writing, is the work of the Reset Journal for Men; choosing one small step, and holding to it, is the work of the 30-Day Discipline Tracker; building resilience under stress is the work of The Strong Mind Reset; and restoring composure under daily pressure is the work of The Calm Mind Reset. Fit Mind &amp; Body Reset and Fuel &amp; Focus -Nutrition Reset support the same front through body and energy -fitness aligned with mental sharpness, and simple nutrition strategies for daily clarity. A free five-prompt sheet, 5 Power Prompts, offers a short entry point, on boundaries, priorities, action, and accountability. In Built to Grow, the under-12 practices sit inside its workbooks in the same way: naming feelings is the work of My Big Feelings Journal; managing worry and building inner calm is the work of Brave &amp; Balanced; focus and presence are the work of Calm &amp; Focus Kids Reset; and self-esteem is the work of The Confidence Club.</p>
+<p>, but correlation does not establish that improving one member&#x27;s mental health will always cause improvement in another&#x27;s. The pathways proposed -spillover, crossover, and intergenerational transmission, mediated by family resilience -are plausible and supported by longitudinal work such asChen et al. (2025) and Jiang et al. (2025), but they are not proven causal chains in every family. The framework should therefore be presented as a set of practices consistent with those pathways, not as a causal guarantee. Second, the literature is uneven. Maternal mental health and children&#x27;s outcomes are well studied. Paternal mental health is less studied, as noted in Section 2.2, and the unique contribution of fathers is often missed when only mothers are asked. That gap is reflected in this paper: Front One for men rests on help-seeking reviews rather than on a large paternal-outcomes literature, and the paper cannot fill that gap from literature alone. Future work should seek out father-specific studies. Third, this was a narrative, integrative review, not a systematic review, as stated in Section 3. No PRISMA flow was recorded, no second reviewer checked theme grouping, and the search was single-authored. A PubMed systematic search with a screening log was completed on 5 December 2026, with a deeper screen of the first 50 titles per search in PubMed and PsycNet on 6 December 2026 and an exhaustive title screen of all 13,673 PubMed records (13,364 unique) later the same day, and is recorded in Appendix A; full-text screening was not performed and the PsycNet screen covered only the first 50 PsycArticles titles per search, so coverage of the literature as a whole is not exhaustive. The paper&#x27;s coverage is therefore best described as a focused, verified synthesis, not as exhaustive.</p>
+<p>First, complete the remaining systematic-search steps and a similarity check before journal submission, and record both in Appendix A. The PubMed and PsycNet parts of the search were completed on 5 December 2026, with deeper screens of the first 50 titles per search on 6 December 2026 and an exhaustive title screen of all 13,673 PubMed records (13,364 unique) later the same day (see Appendix A); a full title screen of the PsycNet sets and full-text screening are still outstanding. No similarity check has been run; the position recorded in Appendix A is to use the target journal&#x27;s own check on submission. Second, develop the framework into workbooks for each series, with the worksheets in §4.5 as the starting point. That development should be done with attention to the age split in Front Three, to the safety note for children, and to the written format Reset &amp; Rise Co. prefers, and it should be reviewed by a mental health professional before it is used with families, because the framework touches on distress and on when to seek help. Third, revisit the father gap. A focused review of paternal mental health and children&#x27;s outcomes, and of father-specific help-seeking interventions, would strengthen Front One and would address the most important unevenness in the literature reviewed here.</p>
+<p>[17503473], a genetics study).  Competing synthesis: none found. Closest near-misses: [27914017] (2017), &quot;Mothers, Fathers, and Parental Systems: A Conceptual Model of Parental Engagement in Programmes for Child Mental Health -Connect, Attend, Participate, Enact (CAPE)&quot; -the closest in the whole screen; a conceptual model of parental engagement in programmes, not a synthesis of men&#x27;s, women&#x27;s and children&#x27;s mental health and not a family mental-health framework; [37793269] (2023), a systematic review / meta-analysis of paternal versus maternal parenting behaviours and child internalizing -all three groups, but about parenting behaviours, with no named framework; [37914980] (2024), a scoping review of maternal and paternal adverse childhood experiences and offspring health -transmission, not a three-group mental-health synthesis or framework; [22757597] (2012), &quot;Postpartum depression is a family affair&quot; -postpartum-specific, no synthesis or named framework. No STOP flag was triggered.  Caveats: title-level only -no abstracts or full texts were checked. PubMed only -the PsycNet side is out of scope here (its titles are paywalled; see the PsycNet limitation above). &quot;Exhaustive&quot; means every title in the PubMed sets was screened, not that every paper was read, and not the literature as a whole.  Audit trail: raw PMIDs and titles, triage output and review notes are saved in pubmed-exhaustive-screen/ (summary.json, triage.json, screen_review_notes.md, pmids_&amp;lt;set&amp;gt;.json, titles_&amp;lt;set&amp;gt;.jsonl). No new citation was added to the body or References, which remain at 22. Originality re-check F -run 5 December 2026 (web search)  &quot;Mental Health Is a Family Matter&quot;: no exact-match academic paper. New close match since the 5 December originality check: Parenting Journey (2025), &quot;Mental Health Is a Family Matter: How Caregivers Can Understand Generational Patterns&quot; (parentingjourney.org) -a non-peer-reviewed caregiver programme article about intergenerational patterns. Different subtitle, no men/women/children synthesis, no framework. It does not change the originality conclusion, but it is recorded here because it uses the exact title phrase. Also found: a Blue Cross Blue Shield of Massachusetts mailer using the phrase as a heading, and a MadameNoire article using it as a section heading. None is a paper.  &quot;One Family, Three Fronts&quot;: no match to the framework. Only unrelated uses: an advocacy campaign slogan (&quot;Three fronts. One fight.&quot;), a gas-fireplace company page, and a wrestling fan site.  &quot;How Men, Women, and Children Affect Each Other&quot;: no exact match. Closest relevant works: Bonhomme, J. J. (2007). Men&#x27;s health: Impact on women, children and society. Journal of Men&#x27;s Health and Gender, 4(2), 124-130 -a short commentary arguing men&#x27;s health affects women and children; and Schermerhorn, A. C., Chow, S.-M., &amp; Cummings, E. M. (2010). Developmental family processes and interparental conflict: Patterns of microlevel influences. Developmental Psychology, 46(4), 869-885. https://doi.org/10.1037/a0019662bidirectional influence in families during conflict. Neither is a three-group synthesis or a framework.  &quot;Mental Health Is a Family Affair&quot;: Stracke et al. (2023) confirmed; already cited in Section 1, COVID-specific, parent-child associations only.  PsycNet exact-phrase check (live browser, 5 Dec 2026): &quot;Mental Health Is a Family Matter&quot;: 0 results in all APA databases (PsycInfo, PsycArticles, PsycBooks, PsycExtra). Source: https://psycnet.apa.org/search/results? id=9a82bef9-f068-33fe-722c-e44ba704da2b -confirms the web-search finding above.</p>
+<p>screen of all 13,673 records on 6 December 2026, a synthesis covering men, women, and children under 18 together, split by age, and turned into a named design framework. The closest items in the 5 December first-page screen were a perinatal guideline, a parental-stress review, and parent-child association studies -none is a three-group synthesis. The closest near-misses in the exhaustive screen are listed in the &#x27;Exhaustive PubMed title screen&#x27; section below. No STOP flag was triggered.  Limit on both findings (superseded for PubMed -see below): only the first 50 titles per search were screened (291 of 13,673 records) in the screens up to this point. That limit no longer applies to PubMed: the exhaustive title screen of 6 December 2026 screened every title in all 13,673 records (13,364 unique), so for PubMed &quot;no synthesis found&quot; is now an exhaustive title-level finding, not a first-50 one. Title-level only -no abstracts or full texts were checkedand the finding covers the PubMed sets, not the literature as a whole.  PsycNet (live browser, 5 Dec 2026; deeper screen 6 Dec 2026): 19,689 records across A-E, plus 1,845 E-targeted. The titles screened were the PsycArticles tab only (PsycInfo titles are not viewable free), first 50 per search in the deeper screen (243 titles), so the same limit applies -more so, since the PsycInfo sets were not title-screened at all. See the deeper-screen section and the PsycNet section below.</p>
+<p> Contradictions: none found in the 291 titles. One nuance, not a contradiction: Sutherland et al. (2025) reported that family functioning did NOT moderate the relationship between child behavioural/emotional problems and later maternal psychological distress -a null moderation finding in one sample, not evidence against spillover or crossover.  Competing synthesis: none found. Closest near-misses: Heyne et al. (2022), a systematic review / meta-analysis including both mothers and fathers, about birth-related posttraumatic stress only; Postavaru et al. (2023), the &quot;FATHER Model&quot; of loss and grief, fathers only; Harries et al. (2023), a systematic review and metasynthesis of parenting and serious mental illness, parents and children, not a three-group synthesis with a named design framework; Don et al. (2025), &quot;Interparental Positivity Spillover Theory&quot;, interparental positivity influencing children, not a men-women-children synthesis; Or et al. (2023), a systematic review of pandemic-related spillover from parents to children. No STOP flag was triggered.  Strongest-looking papers (title-level, NOT added to the body or</p>
+<p> Competing synthesis: none clearly meets all elements.Closest candidates: Brown (2026), &quot;Fathers, mothers, and children&#x27;s mental health: A systematic review&quot;, and Carter (2026), &quot;Fathers, mothers, and children: Mental health and family dynamics&quot; (E-targeted #3 and #25) -both name all three groups and are reviews, but name no framework; Foster (2026), &quot;An integrated model of the family environment and parental psychopathology&quot; (E-targeted #33)names a model, but the title does not name men, women and children or say synthesis/review; Lewis (2026), &quot;Parental mental health: A framework for family interventions&quot; (E-targeted #12), and Watson (2026), &quot;The tripartite model of the family and mental health: A systematic review&quot; (E #41) -named frameworks, but the titles do not explicitly cover men, women and children under 18 together. No STOP flag was triggered.  Strongest-looking papers (title-level, NOT added to the body or</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
