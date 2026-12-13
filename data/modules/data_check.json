@@ -22,6 +22,7 @@
   "46pqn_v1",
   "49upy_v1",
   "4ax5h_v2",
+  "4g85e_v2",
   "4h32f_v1",
   "4jq9u_v1",
   "4ky92_v1",
@@ -254,6 +255,461 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "4g85e_v2",
+   "title": "Rebranding the Transnational Illiberal Right: NatCon and the Making of a ‘Conservative International’",
+   "url": "https://osf.io/preprints/socarxiv/4g85e_v2/",
+   "published": "2026-12-13T09:55:44.808264",
+   "report_page": true,
+   "light": "red",
+   "summary": "-  We classified 53 files: 6 data, 47 documentation.\n-  We found 6 tabular data files and extracted 145 columns from 6 of them.\n-  We grouped the files into 1 study group (ex1). We ran automated data-quality checks on 145 columns; 70 columns have at least one potential issue (67 columns whose name contains file-illegal characters or is excessively long; 2 columns of free text that may contain personal detail; 1 column whose name suggests personal information). 2 of 6 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "Appendix 6 BERTopic modelling results.xlsx [Segment-topics (windowed)]",
+     "column": "text",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 484 characters, 100% distinct, 79% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "Appendix 2 Video metadata.xlsx [video metadata]",
+     "column": "YouTube address",
+     "label": "Personal info (column name)",
+     "detail": "Column name suggests personal information (matched: address). Review before sharing."
+    },
+    {
+     "file": "Appendix 2 Video metadata.xlsx [video duration statistics]",
+     "column": "Duration, hh:mm:ss",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Amichai Chikli  The War in Israel  NatCon Brussels 2 [STGavK4BuNI]\r\nGr=107",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 74 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Anna Wellisz  Home is the Hill to Die On  NatCon Brussels 2 [lPDXCKiw14E]\r\nGr=6",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 79 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Cardinal Müller Interview with James Orr  Faith and the Future of Europe  NatCon Brussels 2 [80XkLeAJR0Y]\r\nGr=79",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 112 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "David Engels  Why Should We Prefer Our Own Culture to Others  NatCon Brussels 2 [RUarJktAtgA]\r\nGr=24",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 100 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Enikő Győri  Why Ideology Should Not Drive EU Policy  NatCon Brussels 2 [Z6TkwXQatpQ]\r\nGr=39",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 92 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Florence Bergeaud-Blackler  Is Europe Aware of the Endogenous Islamist Threat  NatCon Brussels 2 [Wi9mlFhRJV0]\r\nGr=77",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 117 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Fr. Ben Kiely  The Attitude of Mattathias  NatCon Brussels 2 [U29XYsfJ8sA]\r\nGr=76",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 81 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Francesco Giubilei  Young, Conservative, and Free  NatCon Brussels 2 [FTMrkd4es2c]\r\nGr=23",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 89 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Frank Furedi  Welcome to the Culture War  NatCon Brussels 2 [j0Pak8qjkMQ]\r\nGr=32",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 80 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Gladden Pappin  Europes Choice Dialogue or Decay  NatCon Brussels 2 [5Y5q7N0JGt4]\r\nGr=33",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 88 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Gloria von Thurn und Taxis  Threats to Faith and Family  NatCon Brussels 2 [Z8fyq2ar9CQ]\r\nGr=25",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 95 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Hans-Georg Maaßen  Migration as an Ideological Project  NatCon Brussels 2 [FNt6Uw8VPW8]\r\nGr=66",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 94 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Helen O'Sullivan  Food and Energy Security  NatCon Brussels 2 [9LIUho_XgLg]\r\nGr=49",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 82 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Hélène de Lauzun  Being Ruled by People who Dont Know What a Family Is  NatCon Brussels 2 [nag_A53ML64]\r\nGr=43",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 110 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Jacek Saryusz-Wolski  Member States Veto Power  NatCon Brussels 2 [RV7L4Brylg0]\r\nGr=63",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 86 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "James Orr  NatCons The True Europhiles  NatCon Brussels 2 [_2aWRzdQOL8]\r\nGr=84",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 78 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Kinga Gal  The Inevitable Failure of European Federalism  NatCon Brussels 2 [K1vvokserw4]\r\nGr=67",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 96 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Ladislav Ilčić  Democracy and Christian Values vs. Centralization of the EU  NatCon Brussels 2 [ik4-vgTw-5Y]\r\nGr=44",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 115 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Mateusz Morawiecki  Making Europe Home, Factory, and Fortress Again  NatCon Brussels 2 [ZQ3k59HjxIw]\r\nGr=67",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 107 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Melanie Phillips  How Conservatisms Chickens Came Home to Roost in Gaza  NatCon Brussels 2 [EmCVoGc2IeY]\r\nGr=119",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 112 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Mick Hume  Why Farmers are in the Front Line of the Battle for Europes Future  NatCon Brussels 2 [Wr1PqsRFh5g]\r\nGr=65",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 117 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Miriam Cates  Save the Children  NatCon Brussels 2 [f3aGsg60X2U]\r\nGr=28",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 71 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Monika Gabriela Bartoszewicz  By Elite Demand  Without Popular Consent  NatCon Brussels 2 [ecrmWdD63uw]\r\nGr=34",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 110 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "NatCon Brussels 2 - 2024 REGISTRATION OPEN [B7JpPaJqSnc]\r\nGr=4",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Nicola Procaccini  Conservatism and Change  NatCon Brussels 2 [kEJo5EhwPPM]\r\nGr=40",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 82 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Nigel Farage  Return of the Nation State  NatCon Brussels 2 [d4-gTdraU8Y]\r\nGr=98",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 80 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "NS Lyons  Conservatisms Future Must be Counter-Revolutionary  NatCon Brussels 2 [HyY092tKBYU]\r\nGr=28",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 100 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Ossanda Liber  Reclaiming National Sovereignty  NatCon Brussels 2 [UQXNoiaQIHY]\r\nGr=41",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 86 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Paul Coleman  Top-Down Political Attack on Faith and Family  NatCon Brussels 2 [EQlsJKFatU0]\r\nGr=19",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 99 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Pierre Valentin  Can Conservatism Escape the Temptation of Negation  NatCon Brussels 2 [jX6GHETPhVI]\r\nGr=36",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 107 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Ralph Schöllhammer  The Cultural Dimension of the War on Energy  NatCon Brussels 2 [aZF0PQfmwkA]\r\nGr=36",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 103 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Rob Roos  Erosion of National Democratic Process by Supra-National Technocracy  NatCon Brussels 2 [W11mAYukw9k]\r\nGr=32",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 118 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Rod Dreher  Chaplains of Decline The Church and Post-Christian Europe  NatCon Brussels 2 [iGELVky50G0]\r\nGr=105",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 110 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Ryszard Legutko  What is Wrong With Ever Closer Union  NatCon Brussels 2 [PpB5Ep-l_3E]\r\nGr=62",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 93 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Stephen Bartulica  Yes to National Sovereignty, No to Big Government  NatCon Brussels 2 [Sd-a1Ezyo3c]\r\nGr=41",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 108 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Suella Braverman  The Case for Leaving Strasbourg  NatCon Brussels 2 [c9bcvO26Z0c]\r\nGr=176",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 90 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Sylvie Perez  Challenging Wokeism An International Matter  NatCon Brussels 2 [fyqhwAsZKXw]\r\nGr=89",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 97 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Teresa Nogueira Pinto  Why Conservatism is the Antidote Against Despotism  NatCon Brussels 2 [5iUYnOecdSg]\r\nGr=33",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 113 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Tom Vandendriessche  Perils of an Ever Closer Union We Must Take Back Control  NatCon Brussels 2 [Hr8Cs8PqWPI]\r\nGr=52",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 117 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Uzay Bulut  The Future of Europe Depends on the Future of Conservatism  NatCon Brussels 2 [6HSs4kQfNi0]\r\nGr=45",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 110 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Victor Orbán Interview with Yoram Hazony  We Need Change In Brussels  NatCon Brussels 2 [OrIw-MiWM6U]\r\nGr=197",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 109 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Yoram Hazony  A Drastic Change in How Democracies Function  NatCon Brussels 2 [jHJaHO_TLWA]\r\nGr=34",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 98 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Zsófia Tóth-Bíró  A Multiculturalism that Functions the Hungarian Way  NatCon Brussels 2 [Pyl2xxA3aa8]\r\nGr=41",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 109 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name lik…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Eric Zemmour en Why we Need to Challenge the EU’s Migration Pact\r\nGr=60",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 71 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Matthew Goodwin  Brexit Isnt Over  Its Only Just Beginning  NatCon Brussels 2 [xNdwuVnU62Q]\r\nGr=84",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 98 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": "Hermann Tertsch  The European Uniparty Versus the People  NatCon Brussels 2 [tgOTufHHRLE]\r\nGr=90",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); a length of 96 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like…"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "...1",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 90 characters, 100% distinct, 11% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "anti-Semit*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "authoritarian*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "bigot*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "communitarian*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "conservati*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "national conservati*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "extrem*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "fascis*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "islamophob*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "nationalis*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "nazi*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "patriot*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "populis*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "racis*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "radical*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "right(-wing)\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "far(-)right\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "hard(-)right\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "sovereignis*\r\n",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"); 2 control characters (tab/newline); leading/trailing whitespace. Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed …"
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": "transphob*",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"*\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Appendix 7 NER results.xlsx",
+     "column": null,
+     "label": "Info",
+     "detail": "2 fully empty rows inside the data range."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": null,
+     "label": "CodeDocumentTable",
+     "detail": "109 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": null,
+     "label": "CodeDocumentTable",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "Appendix 8 Labels.xlsx",
+     "column": null,
+     "label": "Info",
+     "detail": "1 fully empty row inside the data range."
+    }
+   ]
+  },
   {
    "id": "brwmz_v2",
    "title": "When Housing Becomes Political: Objective Conditions, Subjective Perceptions, and Populist Radical-Right Voting",
