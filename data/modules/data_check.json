@@ -165,6 +165,7 @@
   "kd2wm_v1",
   "kj8br_v1",
   "kpvyq_v1",
+  "ksqde_v4",
   "kvmx6_v4",
   "m2ay6_v1",
   "m32gh_v1",
@@ -261,6 +262,47 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "ksqde_v4",
+   "title": "Device Effects and Response Quality in Online Surveys: Evidence from Czech GGS Paradata",
+   "url": "https://osf.io/preprints/socarxiv/ksqde_v4/",
+   "published": "2026-12-14T11:57:42.683771",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 42 files: 17 data, 14 code, 8 documentation, 3 materials.\n-  We found 14 tabular data files and extracted 97 columns from 13 of them.\n-  We grouped the files into 1 study group (ex1), plus 1 collection-level file (README/ro-crate metadata).\n-  1 file read as a table but is not a usable rectangular dataset (Table_1.csv: 100% of columns are free text, not variables). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: Table_1.csv. We ran automated data-quality checks on 97 columns; 5 columns have at least one potential issue (4 columns whose name contains file-illegal characters or is excessively long; 1 column with numeric values stored as text).",
+   "findings": [
+    {
+     "file": "Table_2.csv",
+     "column": "PC/laptop (N = 2,127)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Table_2.csv",
+     "column": "N (PC / smartphone)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Table_4.csv",
+     "column": "p-value",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"<.001\""
+    },
+    {
+     "file": "Table_A1.csv",
+     "column": "Stage / meaning",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Table_A2.csv",
+     "column": "PC/laptop (%)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    }
+   ]
+  },
   {
    "id": "pab3x_v6",
    "title": "Logical Remainder Sensitivity in fsQCA Intermediate Solutions: A Set-Theoretic Approach to Cover Multiplicity",
