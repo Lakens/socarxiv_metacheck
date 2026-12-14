@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Rethinking Spatial Disparities: Relative
+Performance and Structural Distinctiveness in Italian Provinces</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Rethinking Spatial Disparities: Relative Performance and Structural Distinctiveness in Italian Provinces">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/pu5gc_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/pu5gc_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Rethinking Spatial Disparities: Relative Performance and Structural Distinctiveness in Italian Provinces">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Rethinking Spatial Disparities: Relative Performance and Structural
+Distinctiveness in Italian Provinces
+</p>
+<p class="meta">
+2026-12-14 · Metacheck 0.6.0.6
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: simulations), so we do not expect an ethics
+statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 72 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 72 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 72 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Assessments of territorial disparities usually compare development levels across areas, paying less attention to how relative advantages are distributed within a spatial system and what they rest on. This paper introduces the P -S framework, describing each territorial unit through two components derived from a spatially weighted Benefit-of-the-Doubt model. Relative Performance (P ) measures how well a unit performs compared with its neighbours on the dimensions where it excels; Structural Distinctiveness (S) captures how far its profile of advantages departs from surrounding units. Both components are combined into a λ-centrality index, where λ makes explicit the compensation admitted between them, while within-regional balance is evaluated via the Gini mean difference across all λ. Applying the framework to 107 Italian provinces across 36 Istat BES indicators (2021), we find that P and S are nearly uncorrelated, and the North-South divide emerges in advantage profiles rather than relative performance.</p>
+<h3>1 Introduction</h3>
+<p>Balanced local development is a long-standing objective of regional policy, and the concern about spatial disparities has recently gained momentum. Indeed, regional divergence in Europe is persistent, and different groups of regions follow structurally different trajectories (Bathelt et al., 2024; Iammarino et al., 2019). Moreover, recent evidence links regions stuck in a development trap, unable to retain their economic dynamism, to political discontent (Diemer et al., 2022; Rodríguez-Pose et al., 2024), and the so-called &quot;places that don&#x27;t matter&quot; have become a political as well as an economic issue (Rodríguez-Pose, 2018; Dijkstra et al., 2020). Within this discourse, the case for place-sensitive policies builds on the claim that unused potential in lagging areas can yield both local and aggregate gains (Barca et al., 2012). We argue that this case should go beyond the consideration of structural characteristics of places in allocating public funds for social cohesion (Chmieliński et al., 2025). Especially in times of tightened financial pressure over public expenditure, such policies require knowing not only how far a place stands from others (or from a given reference point), but also where its advantages and disadvantages lie relative to the places around it. Building upon the strand of literature on smart specialisation (McCann and Ortega-Argilés, 2015; Gianelle et al., 2020; Papamichail et al., 2023), the analysis of uneven development would therefore benefit from a renewed approach assessing performance in its spatial context, and from asking what the advantages of each place rest on, rather than considering levels in isolation.</p>
+<p>Nonetheless, the idea of balance is rarely measured as such; that is, in terms of relative performance in space. In most empirical work, balanced development is assessed through the dispersion of a single variable, typically income per capita, across territorial units, and a more balanced system is one with lower dispersion. In this respect, even multidimensional approaches fall short. They usually compare regions on a more comprehensive set of aspects such as health, education, work, the environment, and institutions (e.g., for the Italian BES framework, D&#x27; Adamo et al., 2024), and in this way this strand of literature has broadened the set of variables considered. However, while some contributions address imbalance explicitly (Graziano and Rizzi, 2024; Ye et al., 2024), their main object of analysis remains the distribution of levels. In our opinion, this leaves two crucial research questions under-explored. First, whether a territory that outperforms its surroundings does so on the same dimensions as its neighbours or on dimensions of its own. Second, whether the comparison could be made methodologically spatially explicit, in the sense that a spatial unit&#x27;s position is assessed relative to the units that surround it, within the measure itself, and not only relative to a national average or similar global measures.</p>
+<p>Put differently, two units with the same level of well-being may rest on different advantages, and two regions with the same dispersion of levels may differ in whether advantages are shared or concentrated. Likewise, the same level of performance can reflect very different spatial structures depending on location: for example, a province that leads a weak neighbourhood and one that merely keeps pace with a strong one may score alike against the national mean, and yet they occupy opposite positions in their own spatial context. Aspatial measures of dispersion cannot tell them apart, because they are unaffected by where units are located and by who their neighbours are.</p>
+<p>To address both research questions, we propose a novel methodological framework. Generally speaking, we define a region as balanced to the extent that relative advantages are distributed across its spatial units (e.g., provinces) rather than concentrated in a few of them. To this end, each spatial unit is described by two components obtained from a spatially weighted Benefit-of-the-Doubt (BoD) model: namely, relative performance (P ) and structural distinctiveness (S). The former measures how well a unit performs compared with its neighbours on the dimensions where it does best, while the latter measures how far its profile of advantages-uniquely identified via the centroid of the set of optimal BoD weights-departs from those of the surrounding units. In this way, we go beyond a dichotomy between centres that outperform their neighbours and peripheries that lag behind. Read jointly, the two components locate each unit in the P -S plane, so that we can distinguish (i) units that outperform their neighbours at the same time as showing a peculiar development pattern, (ii) units that lead on dimensions their neighbours share, (iii) units whose profile is distinctive without a performance advantage, and (iv) units that share the profile of their neighbours but fall short of them, a configuration consistent with, though not proof of, the shadow of a stronger neighbouring pole. The framework thus disentangles the profile of structural advantages of each unit from its relative performance, and measures how distinctive that profile is with respect to the other units, without however attaching a normative direction to distinctiveness.</p>
+<p>It is worth noting that our framework, to some extent, generalises the classical notion of a central place dating back to Christaller (1933). Indeed, while the classical central place framework relies on a hierarchical ordering in which higher-order centres serve surrounding lower-order areas across a nested market structure, evaluating local performance (P ) alongside structural distinctiveness (S) extends this intuition to a multidimensional and potentially polycentric setting, one in which different spatial units can serve as local reference points on dimensions where their neighbours are relatively weak, providing a spatial representation in which each territory can assert its edge along strengths of its own.</p>
+<p>Then, the components P and S are combined into a single measure of centrality (λcentrality), whose metric makes explicit the compensation admitted between them, and, furthermore, the balance of centrality within regions is measured through the Gini mean difference over the whole range of λ. Therefore, the framework is not merely an index of development levels. Since comparisons are local, it describes the balance of relative advantages within a territorial system. As a noteworthy consequence, a uniformly lagging region can equally appear balanced.</p>
+<p>In this respect, this novel scheme echoes the discourse around polycentricity (Davoudi, 2003; Derudder et al., 2022; Li et al., 2024; Rauhut, 2017; Wang, 2021), especially with respect to the measurement side (Bartosiewicz and Marcińczak, 2020; McPhearson et al., 2016; Parr, 2008; Veneri and Burgalassi, 2012), contributing to and expanding it to a substantial extent. Indeed, rather than treating polycentricity merely as the presence of multiple comparable urban nodes, our framework aims to capture the spatial structural essence of places, measuring the extent to which territories perform along complementary development dimensions.</p>
+<p>More specifically, it aims to contribute to the currently under-explored issue of how local economies compare in terms of their broader development profiles, including whether a territory that outperforms its surroundings does so on the same dimensions as its neighbours, or on dimensions of its own. We argue that this distinction matters, particularly in contexts where local economies differ substantially in terms of institutional settings and socio-economic performance. In this respect, it specifically adds to the extant literature that has recognised that the presence of multiple centres does not by itself guarantee the benefits associated with polycentricity, which depend on the degree of integration among them and on the roles that each centre plays within the system (Meijers et al., 2018; Meijers, 2007).</p>
+<p>Having said that, the proposed framework significantly differs from existing approaches in its object of measurement. While the aforementioned morphological and functional approaches describe how population, employment, or flows are distributed across urban nodes somehow ignoring the resulting levels of well-being, the framework proposed here describes how the dimensions of well-being (e.g., health, education, work, the environment, institutions, and the quality of services) are distributed across territorial units. Put differently, the paper addresses polycentricity specifically through the lens of wellbeing, asking whether the advantages that make a territory &quot;a good place to live&quot; are concentrated in a few units or shared among several.</p>
+<p>Unavoidably, capturing how relative advantages and their structure are distributed across the units of a territorial system requires a methodology that is simultaneously multidimensional, spatially explicit, and sensitive to the relative positioning of each unit within its local context. The P -S framework proposed here is designed to address this issue. Specifically, our approach builds on the Benefit-of-the-Doubt (BoD) model derived from Data Envelopment Analysis (DEA) (Cooper et al., 2011), allowing each territorial unit to endogenously determine the weights assigned to multiple indicators (Cherchye et al., 2007; Greco et al., 2019). To prevent arbitrary vertex selection when multiple optimal solutions exist, we identify each unit&#x27;s profile through the centroid of its optimal weight polytope, preserving the optimal BoD score without imposing exogenous weight restrictions.</p>
+<p>In addition to the weighting structure, as spatial relationships play a crucial role in the analysis of polycentric systems, we explicitly model spatial interactions through a distance-based exponential kernel (Brunsdon et al., 2002), constructed using the geographical distances between territorial centroids. This spatial matrix allows us to weight inter-territorial relationships in a continuous and theoretically grounded manner, capturing the decay of interaction with distance without imposing arbitrary thresholds (Fujita et al., 1999).</p>
+<p>We apply the methodological framework to 107 Italian NUTS-3 provinces, using 36 indicators from the Istat BES framework (2021). In fact, in the Italian context characterised by a marked dualism, the proposed framework provides new insights into the nature of regional development patterns and spatial disparities. Empirical results show that the two components are almost uncorrelated. Quite interestingly, the North-South divide emerges in the profiles of advantages rather than in relative performance. Ten of the fifteen regions examined are more balanced than the country under any weighting; Campania is less balanced under any weighting; and in Calabria, Friuli-Venezia Giulia, Lazio, and Sardegna the assessment depends on the weight given to distinctiveness. Relative performance shows substantial spatial patterns, whereas distinctiveness is largely a property of each province&#x27;s own profile. It is worth stressing that although applied here to the Italian case, the framework is defined for a generic set of territorial units and can be transferred to other spatial scales and national contexts, subject to the recalibration of its spatial parameters (Section 3.3).</p>
+<p>The paper is structured as follows. Section 2 reviews the literature on balanced development, spatial disparities, and the measurement of polycentricity. Section 3 formalises the P -S framework, the λ-centrality, and the measure of within-regional balance. Section 4 describes the data and the optimal weights. Section 5 presents and discusses the results, together with a sensitivity analysis on the distance-decay parameter. Section 6 concludes.</p>
+<h3>2 Balanced development, spatial disparities, and polycentricity: a brief retrospect</h3>
+<p>How development is distributed across space has a long history in regional economics; nonetheless, the extant literature still disagrees on the underlying mechanism generating uneven conditions. To cite a few, cumulative causation may reinforce core-periphery divides (Myrdal, 1957); polarisation may be partly offset over time by trickling-down effects (Hirschman, 1958); or spatial inequality may first rise and then decline with development (Williamson, 1965). Moreover, growth per se does not appear everywhere at once, but clusters in specific growth poles (Perroux, 1955), a mechanism whose agglomeration logic was later formalised within the more comprehensive framework of the New Economic Geography (NEG) (Krugman, 1991).</p>
+<p>Since the seminal work of Barro and Sala-i Martin (1992), the empirical literature has tested these views mainly in a unidimensional framework through convergence in income per capita. In this respect, recent evidence points to weak and uneven convergence; in short, regional trajectories in Europe differ structurally (Iammarino et al., 2019), regions can be trapped in stagnation at different income levels (Diemer et al., 2022), convergence clubs rather than a single path emerge (Quah, 1996), and the resulting discontent has measurable political consequences (Dijkstra et al., 2020; Rodríguez-Pose et al., 2024).</p>
+<p>That said, the extant literature has pointed out how spatial inequality is multifaceted in its very nature, as it varies with how it is defined, the scale at which it is measured and the groups considered (Bathelt et al., 2024).</p>
+<p>Two features of this literature are particularly relevant to the case at hand. The first is the policy turn towards place-based approaches (Barca et al., 2012; Rodríguez-Pose, 2018), which presuppose knowledge of what each place &#x27;is good at&#x27;, and not only of how far it stands from the average. The second is that &#x27;balanced&#x27; development is often invoked as an objective without a clear operational meaning. It is variously read as convergence of levels, as reduced dispersion, or as an even distribution of opportunities across places.</p>
+<p>As aforementioned, the standard operationalisation is the dispersion of a single indicator across territorial units, such as σ-convergence, the Gini index, the Theil index or the coefficient of variation, possibly decomposed between and within groups of regions. These measures are transparent and comparable, but they essentially describe the inequality of the levels of one variable. In their classical form they are also aspatial, in the sense that permuting the location of units leaves them unchanged. Although spatial extensions exist, such as spatial autocorrelation applied to regional income (Rey and Montouri, 1999) and the spatial decomposition of the Gini index (Rey and Smith, 2013), to the best of our knowledge, they still start from the dispersion of one variable and use space to qualify it.</p>
+<p>A second strand moves beyond income towards multidimensional well-being (e.g., D&#x27; Adamo et al., 2024), and therefore faces well-known issues of weighting, aggregation and robustness (Greco et al., 2019). To the best of our knowledge, only a smaller set of contributions addresses balance in a multidimensional and spatial setting directly. For example, Graziano and Rizzi (2024) propose a measure of imbalance in territorial development and study its spatial pattern across European regions. Ye et al. (2024) build a twelve-dimensional index of coordinated and balanced development for the Yangtze River Delta, combining entropy weighting, spatial autocorrelation, and the Gini coefficient. Di Nuzzo et al. (2025) propose a three-way multidimensional Gini index for EU regions, which accounts for repeated observations over time and for a multilevel structure (the EU, its countries and NUTS 2 regions), and computes weights for the contribution of each year, territorial unit and dimension to overall inequality; they report a marked centre-periphery pattern.</p>
+<p>Across these contributions, &#x27;balance&#x27; concerns the evenness of levels, across dimensions, places or time. Furthermore, space enters through the analysis of the measure, or through the nested territorial hierarchy used to apportion inequality, rather than through the relative position and profile of each unit in the construction of the inequality measure.</p>
+<p>This tension between polarised concentration and spatial balance connects directly to how territorial structures themselves are conceptualised. Indeed, as already noted, early regional development theory emphasised that growth manifests in specific growth poles (Perroux, 1955) driven by propulsive industries&#x27; agglomeration and spillover effects. Although originally formulated in abstract economic space, translating the Perroux (1955) framework into geographical space highlighted how dominant nodes structure surrounding territories, laying the conceptual groundwork for examining the transition from hierarchical, monocentric core-periphery systems toward multi-nodal, polycentric spatial configurations. Alongside this line of thought, polycentricity entered European spatial planning explicitly as a means to achieve balanced territorial development (Commission of the European Communities, 1999), though sharing much of the same lack of operational clarity (Davoudi, 2003).</p>
+<p>Building upon this structural perspective, a related branch of literature addresses similar issues from a different angle; namely whether a territorial system is organised around a single dominant centre or, rather, around several interconnected centres, i.e. polycentricity. More in detail, within the morphological tradition, polycentricity is broadly defined as a configuration in which multiple centres of comparable importance coexist; this structure of space is conceptually put in contrast to monocentric structures dominated by a single primary node (Kloosterman and Musterd, 2001). Consistently, on the measurement side, morphological measures focus on the spatial distribution of the population or the size of urban areas, through rank-size rules, primacy indices or entropy measures (Batty, 2001; Meijers, 2008; Meijers and Burger, 2010; Derudder et al., 2021; Lv et al., 2021); hence, they implicitly assume that the spatial organisation of urban systems is adequately described by demographic structures. Nonetheless, empirical applications to the Randstad in the Netherlands or the Rhine-Ruhr area in Germany have shown that similar demographic distributions can conceal profoundly different spatial structures and interaction patterns (Burger and Meijers, 2012; Hall and Pain, 2006).</p>
+<p>Side by side with morphological approaches, &#x27;functional&#x27; approaches have been developed in the extant literature. The latter are mainly based on interactions between urban centres, often using commuting flows or network-based indicators (Bartosiewicz and Marcińczak, 2020; Brezzi and Veneri, 2015; De Goei et al., 2010; Green, 2007). We argue that this approach carries a specific implication that is often underappreciated: polycentricity requires not merely the presence of several centres, but a sufficiently balanced distribution of their relative importance, whether measured in terms of population, employment or, as in the present paper, multidimensional relative performance and the distinctiveness of the profiles on which it rests.</p>
+<p>Overall, although these approaches provide interesting insights into the spatial structures of territories, it is acknowledged that they share a common limitation: they often fail to capture how territories differ in their development profiles, that is, in the dimensions on which their relative advantages rest.</p>
+<p>Therefore, the analysis of the related strands of literature above reveals a clear need for a more comprehensive and flexible framework capable of integrating the multiple dimensions of territorial systems. Indeed, both local development and polycentricity are, by their very nature, multidimensional phenomena that emerge from the interaction between local characteristics, spatial relations, and differences in development profiles across territories. We deem that capturing this complexity unavoidably involves moving beyond single-indicator approaches and adopting methodologies that allow for the joint consideration of various socio-economic, environmental, and structural factors.</p>
+<p>Hence, the proposed joint consideration of each spatial unit&#x27;s relative performance and its structural distinctiveness aims to add to the understanding of how both the relative advantages and the structural profiles on which they rest are distributed across territorial units. The next section will describe the proposed methodology.</p>
+<h3>3 Methodology</h3>
+<h3>3.1 The P-S framework</h3>
+<p>Benefit-of-the-Doubt (BoD) weighting (Cherchye et al., 2007) is commonly used in DEA (Cooper et al., 2011) and composite indices to allow units to maximise their performance by choosing optimal weights for the constituent indicators. However, traditional BoD applications typically do not integrate spatial interactions in a locally adaptive manner. To address this limitation, we first define the standard BoD framework for constructing the multidimensional performance component of the analysis, which is subsequently extended to incorporate spatial interdependencies among territorial units.</p>
+<p>Let U be a set of n units evaluated through a set I of indicators g i : U → R, i = 1, . . . , m, which, without loss of generality, are assumed to be increasing with respect to the overall evaluation. That is, for each unit x ∈ U and each i = 1, . . . , m, larger values of g i (x) correspond to better overall evaluations. The evaluation of unit x is based on the Benefit-of-the-Doubt (BoD) approach, which assigns the score BOD(x) by solving the following optimization problem: subject to</p>
+<p>The score BOD(x) represents the evaluation of unit x obtained under the most favorable set of weights w x i , i = 1, . . . , m. These weights can therefore be interpreted as reflecting the dimensions in which unit x excels. The composite indicator adopted to measure the performance component P (x) captures the multidimensional characteristics of each territorial unit by comparing BOD(x) with the average evaluation of the other units when assessed using the same weights w x i . More specifically, the quantity: represents the evaluation of unit y according to the excellence profile of unit x.</p>
+<p>Furthermore, the evaluations of the other units are weighted by the factor e -βd(x,y) , with β &gt; 0, where d(x, y) denotes the geographical distance between units x and y. Hence, the influence of a unit decreases as its distance from x increases. Consequently, the spatially weighted average evaluation of the other territorial units, assessed according to the excellence profile of unit x through the weights w x i , is given by:</p>
+<p>Accordingly, the performance component P (x) measures the extent to which the BoD evaluation of unit x deviates from the spatially weighted average evaluation of the other territorial units when assessed through the same excellence profile. Formally:</p>
+<p>Observe that the exponential decay function assigns progressively lower weights to units located at greater distances from x, thereby accounting for the gradual weakening of territorial interactions over space. Consequently, P (x) evaluates the performance of each territory not in isolation, but relative to the surrounding territorial system, in the spirit of local indicators of spatial association (Anselin, 1995) and of geographically weighted statistics (Brunsdon et al., 2002). The subtraction of the two terms allows the indicator to capture the relative position of each territorial unit within its surrounding spatial environment. Higher values of P (x) indicate territories whose multidimensional performance exceeds the spatially weighted average of neighbouring units, whereas lower values reflect weaker performance relative to the surrounding territorial system.</p>
+<p>To evaluate the centrality of a territory, we consider a second component, S(x) (Structural Distinctiveness), which measures how far the profile of comparative advantages of unit x departs from the profiles of the other units in the spatial system. The profile of a unit is represented by its vector of optimal BoD weights, and the dissimilarity D(x, y) between units x and y is measured as the Euclidean distance between the vectors w x i and</p>
+<p>The structural distinctiveness S(x) is obtained as a weighted average of these dissimilarities, using the same factor e -βd(x,y) adopted for the performance component P (x):</p>
+<p>Higher values of S(x) indicate that the profile of advantages characterising unit x differs markedly from those of the other units, and especially of the closest ones. Lower values indicate that unit x excels on much the same dimensions as the territories around it. S(x) is a descriptive measure and carries no normative direction: a distinctive profile may reflect a specific role of the unit within the territorial system, but it may also arise when a unit lacks the advantages shared by its neighbours, and the optimisation shifts its weights onto whatever residual advantage it retains. Which of the two readings applies depends on the joint position of the unit in terms of P (x) and S(x), as discussed below and in Section 3.4. Since the optimal weights express the dimensions on which each unit excels, S(x) compares what units are good at, not how good they are. The level of performance enters P (x) only. A neighbouring unit that performs strongly on the same dimensions as x does not increase S(x), whereas a neighbouring unit of any performance level that excels on different dimensions does. This separation is what allows the two components to describe different aspects of the position of a unit within the territorial system.</p>
+<p>Observe that in both components P (x) and S(x), spatial interactions are incorporated through an exponential distance-decay function, e -βd(x,y) , which assigns progressively lower weights to territorial units as the distance from x increases. This specification ensures that geographically closer provinces exert a stronger influence on both the performance comparison and the assessment of distinctiveness than more distant units (see Section 3.3). The two components P (x) and S(x) provide complementary information on the role of a territorial unit within the spatial system. The performance component P (x) measures the extent to which a territory outperforms its surrounding units when evaluated according to its own excellence profile. Higher values of P (x) therefore identify territories whose multidimensional performance exceeds the spatially weighted average performance of neighbouring units.</p>
+<p>The structural distinctiveness component S(x) captures how specific the multidimensional profile of a territory is with respect to its spatial environment. Taken separately, neither component can fully characterise the position of a territory within the spatial system. A territory may outperform its neighbours while excelling on the same dimensions as them, or it may display a highly distinctive profile without achieving superior performance. Their joint distribution across the P-S space therefore constitutes the primary analytical output of the framework.</p>
+<p>This joint reading is grounded in the notion of centrality introduced in Section 1. A unit that both outperforms its neighbours and displays a distinctive profile is central in the full sense: it offers its surroundings advantages that they do not have. A unit that outperforms its neighbours on the same dimensions as them is a leading node within a structurally homogeneous system. A unit with a distinctive profile but without a performance advantage is specific rather than central. The two components are conceptually distinct and, as shown in Section 5, almost uncorrelated across Italian provinces. Section 3.4 shows how they can be combined into a single centrality measure while keeping explicit the compensation that any such combination implies.</p>
+<p>It is worth noting that the framework is defined for a generic set of territorial units U and a generic distance function d(x, y), and is therefore not tied to the NUTS-3 level or to the Italian case. In principle, it can be applied at any territorial scale -from municipalities to NUTS-2 regions or metropolitan areas -and to any national or supranational context for which comparable indicators are available.</p>
+<h3>3.2 Benefit of the Doubt and the centroid of the optimal weight set</h3>
+<p>A well-known limitation of the traditional Benefit-of-the-Doubt (BoD) approach is the possibility of obtaining extreme or highly concentrated weights (Cherchye et al., 2007; Allen et al., 1997). In such cases, the overall evaluation of a territorial unit may depend excessively on a limited subset of indicators, potentially reducing comparability across units and making the resulting composite indicator sensitive to the choice of optimal weights. This issue is particularly relevant when the BoD optimisation problem admits multiple optimal solutions, as different weight vectors may yield the same optimal score while assigning different relative importance to the underlying indicators. Rather than imposing an additional entropy constraint, we address this issue by identifying a representative vector within the set of optimal BoD weights. For each territorial unit x, we first solve the original BoD optimisation problem, defined by constraints (2)-(3), and obtain its optimal value, denoted by BoD(x). We then define the corresponding set of optimal weight vectors as:</p>
+<p>This set consists of all feasible weight vectors attaining the optimal BoD score for territorial unit x. Since the objective function and the constraints are linear, W * (x) is a convex polyhedral set, provided that the original BoD formulation is linear. It may contain a single point or a continuum of optimal solutions. We select the centroid of this optimal set as the representative weight vector. Formally, if µ denotes the uniform volume measure on the affine hull of W * (x), the centroid is defined as:</p>
+<p>The centroid belongs to the optimal set and therefore preserves the optimal BoD score. Moreover, it provides a central representation of the admissible optimal weights, rather than selecting an arbitrary extreme point returned by the optimisation algorithm. When the optimal set consists of a single point, the centroid coincides with the unique optimal solution.</p>
+<p>The centroid of the optimal weight set can, in principle, be computed using deterministic geometric methods. One possibility is to decompose the polytope into simplices, compute the volume and first moments of each simplex, and obtain the centroid as the ratio between the aggregate first moment and the total volume. More generally, algorithms for integrating polynomial functions over polyhedra provide a framework for computing the moments required to determine the centroid (Bernardini, 1991; Sheynin and Tuzikov, 2001). Exact polytope-volume algorithms based on vertex representations and signed decompositions offer an additional computational perspective (Lawrence, 1991).</p>
+<p>However, these approaches may become computationally demanding as the dimension and combinatorial complexity of the polytope increase. In our application, the optimal weight set is defined by 36 indicator weights. Its geometric representation may involve a large number of vertices or faces, making explicit polyhedral decomposition potentially impractical. We therefore approximate the centroid through Monte Carlo sampling based on the hit-and-run algorithm (Smith, 1984; Tervonen et al., 2013). This approach avoids the need to construct an explicit decomposition of the entire optimal set and can accommodate linear equality constraints through an appropriate change of basis (van Valkenhoef et al., 2014).</p>
+<p>Specifically, we generate samples from W * (x), explicitly accounting for the equality constraint that fixes the optimal BoD value, and estimate the centroid by averaging the sampled weight vectors: where K denotes the number of retained draws.</p>
+<p>Following van Valkenhoef et al. (2014), we handle the equality constraints explicitly, sampling within the affine hull of W * (x) from an interior starting point. We retain K = 10,000 draws per province, one every d 3 iterations, with d the dimension of the optimal face (Tervonen et al., 2013), using the R package hitandrun. This computational strategy is related to the broader use of Monte Carlo methods to explore weight spaces in DEA. For instance, (Zhao et al., 2026) propose a weight-space clustering approach in which Monte Carlo sampling is used to characterise the admissible weighting profiles of decision-making units and to construct a similarity measure for clustering purposes. Their objective, however, is to explore the variability of feasible weights across units, rather than to obtain a single representative vector from each unit&#x27;s optimal weight set. In our application, sampling serves a different purpose: it provides a numerical approximation of the centroid criterion, originally introduced in the DEA literature by (An et al., 2026), and transfers it to the BoD framework.</p>
+<p>The estimated centroid is then used as the representative weight vector for each territorial unit. Since it belongs to the optimal weight set, it preserves the unit&#x27;s optimal BoD score while avoiding the arbitrary selection of a particular optimal solution. This is particularly relevant for the subsequent analysis: using the centroid ensures that the measures based on the weights, including the assessment of the distinctiveness of each territorial profile, are not driven by an arbitrary choice among multiple optimal weight vectors.</p>
+<h3>3.3 Distance decay parameter</h3>
+<p>The specification of the spatial decay parameter β plays a crucial role in the construction of the spatial interaction structure, as it determines how rapidly the influence of neighbouring territorial units decreases with geographic distance (LeSage and Pace, 2009). Frequently, in empirical applications, this parameter is selected exogenously, which can introduce a significant degree of arbitrariness into the analysis. To address this issue, we propose calibrating the parameter β through a distance-weighted criterion based on the relative importance of spatial units.</p>
+<p>The core idea rests on the assumption that spatial relevance is dampened exponentially as distance increases (Fotheringham et al., 2002). Let w(d) be the relevance (or weight) of a spatial unit located at distance d, defined by the exponential decay function:</p>
+<p>To determine an appropriate value for β, we can anchor the decay function to two arbitrary reference distances, d 1 and d 2 , such that d 2 &gt; d 1 . Suppose we establish that the spatial relevance at the further distance d 2 should be γ times smaller than the relevance at the closer distance d 1 . This relative importance can be expressed as the ratio between the two weights:</p>
+<p>Substituting Equation ( 12) into Equation ( 13) yields:</p>
+<p>By taking the natural logarithm of both sides, we can isolate and explicitly solve for the distance decay parameter β:</p>
+<p>This formulation allows us to translate an intuitive evaluation of relative spatial importance (γ) into a precise technical parameter (β). For example, consider a reference unit A and two surrounding units, B and C, located at distances of d1 = 10 km and d2 = 100 km, respectively. Based on theoretical or empirical considerations, one might deem the data from the closer unit B to be twice as relevant as the data from the farther unit C.</p>
+<p>In this scenario, we set γ = 2. Following Equation ( 15), the parameter β is calibrated as follows:</p>
+<p>In the empirical application, we adopt γ = 3 as the baseline specification, keeping d1 = 10 km and d2 = 100 km, which yields β = ln 3/90 ≈ 0.0122: a unit located at 10 km weighs three times as much as one located at 100 km. The sensitivity of the results to this choice is examined in Section 5.3. More generally, this specification allows spatial interactions to be incorporated in a flexible and locally sensitive manner, ensuring that the influence exerted by neighbouring territorial units decreases progressively with distance rather than abruptly dropping to zero beyond a certain threshold. By shifting the calibration burden from the abstract parameter β to the interpretable parameter γ, the framework does not remove the subjective component of the specification. Still, it makes it explicit and open to discussion.</p>
+<p>This approach is highly consistent with the broader spatial econometrics and regional science literature (Anselin, 1988; Cliff and Ord, 1981), where addressing the arbitrariness of exogenous distance-band thresholds remains a central methodological challenge. The proposed parameterisation therefore provides a more transparent, theoretically justifiable, and replicable calibration of spatial decay while preserving the heterogeneous nature of territorial relationships.</p>
+<h3>3.4 The λ-centrality and within-regional balance</h3>
+<p>We consider a set of units U and a set of clusters C = {C 1 , . . . , C t } forming a partition of U , that is, C r ̸ = ∅ for all C r ∈ C, C r ∩ C r ′ = ∅ for all C r , C r ′ ∈ C with r ̸ = r ′ , and U = Cr∈C C r . In our application, units are provinces and clusters are regions.</p>
+<p>The performance P (x) and the structural distinctiveness S(x) provide the basic elements for the analysis of the centrality of each unit x ∈ U and of the balance of centrality within each cluster C r ∈ C. Following the notion introduced in Section 1, the centrality of a unit combines its relative performance and the distinctiveness of its profile of advantages; how much distinctiveness contributes is governed by the parameter λ introduced below. To express P (x) and S(x) on the same scale, we standardise them: where assuming σ P &gt; 0 and σ S &gt; 0, since the degenerate cases are practically unrealistic.</p>
+<p>We combine the two standardised components into the λ-centrality of unit x:</p>
+<p>The parameter λ makes explicit the degree of compensation admitted between performance and distinctiveness. For λ = 0, centrality coincides with relative performance and distinctiveness plays no role; for λ = 1, it coincides with distinctiveness. For any λ ∈ (0, 1), the λ-centrality is unchanged when a decrease ∆ in P st (x) is offset by an increase 1-λ λ ∆ in S st (x), so that 1-λ λ is the rate at which distinctiveness can substitute for performance. Like every linear aggregation, ϕ λ (x) is therefore fully compensatory at every interior value of λ: what changes with λ is the rate of substitution, not the presence of substitution (Munda and Nardo, 2009; OECD and JRC, 2008; Greco et al., 2019). This property matters for interpretation. A unit with weak relative performance and a highly distinctive profile may obtain a high λ-centrality for intermediate or high values of λ. However, in the sense of Section 1, it is specific rather than central.</p>
+<p>Rather than fixing a single value of λ, we consider the whole spectrum λ ∈ [0, 1], so that the centrality of each unit is described by the segment {ϕ λ (x)} λ∈[0,1] connecting P st (x) and S st (x). We summarise it through its mean µ(x), the mean centrality of x, and its standard deviation σ(x) with respect to λ: and</p>
+<p>The closed form of σ(x) follows from the linearity of ϕ λ (x) in λ:</p>
+<p>The standard deviation σ(x) measures the discordance between the two components and therefore indicates how far the λ-centrality of x depends on the degree of compensation admitted. When σ(x) is low, performance and distinctiveness point in the same direction, ϕ λ (x) is stable across λ, and µ(x) can be read as a level of centrality. When σ(x) is high, the two components diverge, and µ(x) conveys the balance between them rather than a level of centrality; in this case the position of the unit in the P-S plane is the relevant information. Four profiles can be distinguished: • distinctive centres, with high P and high S, which outperform their neighbours and display a profile of their own; they are central in the full sense and their λ-centrality is high for every λ; • integrated nodes, with high P and low S, which outperform their neighbours on the same dimensions as them and act as leading units within a structurally homogeneous system; • distinctive by exclusion, with low P and high S, whose distinctive profile is not accompanied by a performance advantage and is specific rather than central; • integrated units in a weaker position, with low P and low S, which share the profile of their neighbours but fall short of them; a configuration consistent with, though not proof of, the shadow of a stronger neighbouring pole.</p>
+<p>Figure 1 summarises the four profiles in the P-S plane. A cluster is balanced when λ-centrality is distributed evenly across its units. For each cluster C r , we measure the dispersion of ϕ λ (x) within the cluster through the Gini mean difference (Ceriani and Verme, 2012; Gini, 1912; Yitzhaki, 2003). Since the standardisation of P (x) and S(x) implies that ϕ λ (x) can take negative values, and its sign merely reflects the position of a unit with respect to the national mean, we adopt a measure that is invariant to translations and does not require normalisation by the level of ϕ λ (x) (De Battisti et al., 2019; Raffinetti et al., 2015): defined for |C r | ≥ 2.</p>
+<p>Since the overall dispersion of ϕ λ (x) across U depends on λ, we express the within-cluster dispersion relative to the national one: ) LH HH LL HL Low structural distinctiveness High relative performance High structural distinctiveness High relative performance Low structural distinctiveness Low relative performance High structural distinctiveness Low relative performance Low High Low High S: Structural Distinctiveness P: Relative Performance so that R(λ, C r ) &lt; 1 indicates that the units in C r are more homogeneous in λ-centrality than the units of the whole territorial system, and R(λ, C r ) &gt; 1 that they are more unequal.</p>
+<p>Since ∆ is invariant to translations and proportional to the scale, R is invariant to any linear transformation of ϕ λ applied to all units, and therefore does not depend on the level or unit in which ϕ λ is expressed. It does depend, however, on the relative scale of P and S within ϕ λ , which is fixed here by standardising both components to unit variance (Equations 17-18). As for µ(x) and σ(x), we summarise R(λ, C r ) over the whole spectrum of λ through its mean and standard deviation: and</p>
+<p>R(C r ) measures the overall balance of centrality within the cluster, while σ R (C r ) indicates how far this balance depends on the degree of compensation admitted between performance and distinctiveness. When σ R (C r ) is high, R(0, C r ) and R(1, C r ), which refer to performance and distinctiveness separately, should be read alongside R(C r ). Since closed forms are not available, we approximate both quantities by dividing [0, 1] into n intervals of equal length and applying the midpoint rule: ) with n = 100 in our application.</p>
+<h3>4 Data</h3>
+<p>We apply the framework to the 107 Italian provinces defined by the Eurostat NUTS-3 classification in force in 2021, including those of Sicilia and Sardegna. Working at this level makes it possible to describe the position of each province within its spatial neighbourhood and, by grouping provinces by region, to assess the balance of centrality within each NUTS-2 region.</p>
+<p>The data are drawn from the Benessere equo e sostenibile dei territori (BesT) database released by the Italian National Institute of Statistics (Istat, 2021), which extends the national framework of equitable and sustainable well-being (BES) to the provincial level. We use 36 indicators referring to 2021, grouped into ten domains: health, education and training, work and work-life balance, economic welfare, social relations, politics and institutions, landscape and cultural heritage, environment, innovation, research and creativity, and quality of services (see Table A1 in the Appendix for details).</p>
+<p>The distributional properties of the indicators reflect well-documented structural heterogeneities in the Italian territorial system. Labour market outcomes exhibit the widest cross-provincial variation: the employment rate (ages 20-64) ranges from 40.8 to 75.8 percentage points (SD = 10.4), and the youth non-participation rate spans from 12.4 to 70.3 (SD = 15.4), capturing the deep North-South divide that characterises the Italian labour market. By contrast, Health indicators display substantially lower cross-provincial variance -life expectancy at birth ranges between 80.3 and 84.0 years (SD = 0.82)consistent with the equalising role of the Italian National Health Service.</p>
+<p>Of the 36 indicators, 13 are reverse-coded before normalisation, as higher raw values correspond to worse outcomes (e.g., avoidable mortality, NEET rate, non-performing loan rate). After recoding, all indicators are oriented so that higher normalised values uniformly indicate better territorial performance, ensuring consistency in the subsequent Benefit-of-the-Doubt optimisation. Indicators are normalised to the unit interval through min-max rescaling, (z -min z)/(max z -min z), applied to (max z -z) for reverse-coded indicators, where z denotes the raw value.</p>
+<p>As a preliminary step, conducted at the indicator construction stage, we tested for spatial autocorrelation in the raw composite indicators using Moran&#x27;s I and Local Indicators of Spatial Association (LISA) (Anselin, 1988). The results confirm the presence of significant and systematic spatial clustering across all dimensions considered: neighbouring provinces consistently record similar values of the underlying indicators. This evidence supports the choice of defining P as a measure of performance relative to the spatial neighbourhood: the comparison with nearby provinces captures a real structure in the data rather than an artefact of the specification. The sensitivity analysis of Section 5.3 points in the same direction, since removing distance decay changes the ranking of provinces by P substantially. Furthermore, the observed pattern of spatial dependence decaying with distance is consistent with the adoption of an exponential kernel for the spatial weights.</p>
+<p>The adopted set of indicators ensures a broad and multidimensional assessment of territorial performance while maintaining statistical consistency across units of analysis. To preserve comparability among all NUTS-3 regions, only indicators with complete coverage for each territorial unit were included in the dataset. Consequently, the empirical analysis is restricted to the year 2021 and to the subset of indicators satisfying these completeness and harmonisation requirements.</p>
+<p>The Italian case is a particularly informative setting for the framework. The literature identifies polycentric configurations in Northern regions such as Veneto and Emilia-Romagna (Camagni and Salone, 1993; Veneri and Burgalassi, 2012), regions dominated by a primate city such as Lazio, and marked territorial disparities between and within macro-areas. Morphological measures are also available at the regional level (Veneri and Burgalassi, 2012). This makes it possible to show where the balance of centrality coincides with established evidence and where it departs from it.</p>
+<h3>4.1 Optimal weights and profiles of advantages</h3>
+<p>The multidimensional nature of the framework is particularly relevant in the Italian context, where territorial development reflects the interaction between labour-market conditions, human capital, environmental quality, health outcomes, institutional capacity and the provision of public services. By incorporating 36 indicators across ten thematic dimensions of the BES database, the analysis moves beyond conventional measures based exclusively on population, employment or aggregate economic output.</p>
+<p>The optimal BoD weights provide a first picture of the profiles of advantages on which the framework is built. Environment, Health, and Education and Training receive average weights of 0.317, 0.297 and 0.280, respectively, and together account for approximately 89.4% of the total average weight. By contrast, Social Relations and Innovation and Research receive substantially lower average weights, equal to 0.021 and 0.038. Environmental conditions, health outcomes and educational attainment are therefore the dimensions through which provinces most frequently identify their comparative advantages. This is consistent with the broader recognition that territorial competitiveness depends on human capital, local environmental assets and the quality of the conditions supporting economic and social development (Fujita et al., 1999; Greco et al., 2019).</p>
+<p>The concentration of weights on a few dimensions also clarifies what structural distinctiveness measures in practice. Since most of the weight falls on three dimensions, two provinces differ in their profiles mainly in how they combine environmental, health, and educational advantages, and in whether some weight falls on dimensions that most provinces leave aside. A province with weak labour-market outcomes, for instance, tends to place its weight on whatever residual advantage it retains, which may differ from province to province: this is the mechanism behind distinctiveness by exclusion (Section 3.4).</p>
+<p>The weights should not be interpreted as normative measures of social importance or as evidence that environmental quality, health and education causally determine territorial performance. Under the BoD approach, they reflect the endogenous optimisation of each province&#x27;s composite score and therefore capture the comparative advantages permitted by the observed data (Cherchye et al., 2007; Cooper et al., 2011). Low average weights may indicate limited discriminatory power, restricted variation, or the absence of a comparative advantage under the optimisation procedure; they do not imply that the corresponding dimensions are intrinsically less important for territorial welfare.</p>
+<p>This distinction is relevant for the interpretation of territorial inequality. A region may achieve a balanced distribution of relative performance while remaining weak in particular dimensions of well-being. Conversely, a territory may display a distinctive profile of advantages without outperforming its neighbouring provinces. The P-S framework makes these possibilities analytically distinguishable, extending the debate on balanced territorial development beyond the distribution of urban size and economic activity (Meijers and Burger, 2010; Veneri and Burgalassi, 2012) 5 Results and discussion</p>
+<h3>5.1 P-S framework: national and regional evidence</h3>
+<p>Figure 2 places the 107 Italian NUTS-3 provinces in the P-S plane. Values are standardised so each component has a national average of zero, and the dashed lines separate the four profiles defined in Section 3.4. All four profiles are well represented: 21 provinces are distinctive centres, 24 integrated nodes, 30 are distinctive by exclusion, and 32 are integrated units in a weaker position. The correlation between the two components is 0.05. Knowing how well a province performs relative to its neighbours says almost nothing about how distinctive its profile of advantages is, and the two components therefore carry separate information.</p>
+<p>The plane has a clear geographical structure, but it lies along the horizontal axis 1 Structural distinctiveness is below the national average in 38 of the 47 provinces of the North and above it in 31 of the 38 provinces of the South, with average S st of -0.69, 0.11 and 0.80 in the North, Centre and South, respectively. Northern provinces tend to excel on similar dimensions, and 25 of them are integrated units in a weaker position. In the South, distinctive centres (15) and provinces that are distinctive by exclusion (16) together account for most units. Reading this as greater specialisation of southern provinces would be misleading. In the BoD, each unit places weight on the indicators where it does best; where labour-market outcomes are weak, weight shifts towards whatever residual advantage remains, and that advantage varies from one province to the next. Relative performance shows no comparable divide, with average P st of -0.16 in the North, 0.15 in the Centre, and 0.11 in the South. This should not be read as an absence of the North-South gap in well-being, which composite indicators of provincial BES data clearly document (Montorsi and Gigliarano, 2024). Because P compares each province with its own neighbourhood, the gap between macro-areas is largely netted out, and what remains is the position of a province within its local context. The North-South divide therefore enters the framework through the profiles of advantages rather than through relative performance.</p>
+<p>The distinctive centres include Roma (P st = 2.68, S st = 0.53) and Napoli (2.07, 1.41), which outperform their neighbours on dimensions of their own. Isernia records by far the highest relative performance (P st = 4.95), almost five standard deviations above the mean. This value reflects how the BoD treats a unit that excels on a few dimensions within a weak neighbourhood, and it should be regarded as an outlier: it largely determines the imbalance observed for Molise in Section 5.2. Cagliari, Milano, Trieste and Bologna are integrated nodes. They outperform their neighbours, but on dimensions that their neighbours share. Below the national average of relative performance, Udine, Pordenone and Vicenza share the profile of their neighbours, whereas Latina, Sassari, Salerno and Ragusa have distinctive profiles without a performance advantage.</p>
+<p>The quadrants classify provinces, not regions. Whether a region is polycentric depends on how centrality is distributed among its provinces, which Section 5.2 measures through the within-regional balance of λ-centrality. That measure, however, captures how unequal the provinces of a region are, not where they lie in the plane: two regions can be equally balanced while one is made of provinces with a shared profile and the other of provinces with distinctive ones. The P-S plane shows what the balance of a region rests on. Figures 3 and 4 illustrate this for two regions that the literature treats as typical of polycentric and monocentric organisation in Italy, and that lie near the two ends of the distribution of within-regional balance. Veneto is often cited as one of the clearest cases of polycentric development in Italy (Camagni and Salone, 1993; Veneri and Burgalassi, 2012). Its provinces are indeed balanced, whatever the weight given to the two components (Section 5.2). Figure 3 shows what kind of balance this is. All seven provinces have below-average distinctiveness, from -1.77 in Treviso to -0.05 in Rovigo, so that no province offers a profile of its own. Relative performance varies within a narrow range, from -1.05 in Vicenza to 0.31 in Verona. Verona is the only province above the national average and is an integrated node, while the other six are integrated units in a weaker position. Centrality in Veneto is shared, but it is shared among provinces that resemble one another and none of which clearly leads. This qualifies the usual description of the region as a network of strong mediumsized centres. On the dimensions of well-being captured by the BES indicators, what the provinces of Veneto have in common is, above all, a common profile. Lazio looks very different (see Figure 4. Roma is a distinctive centre, with the second highest relative performance in the country (P st = 2.68) and a profile more distinctive than the national average (S st = 0.53). Latina, which borders Roma, has the lowest relative performance of all Italian provinces (P st = -2.61) and a similar degree of distinctiveness (S st = 0.71), which places it among the provinces that are distinctive by exclusion. Frosinone and Rieti lie slightly above the national average of relative performance, and Viterbo slightly below it. The contrast in Lazio is therefore between Roma and Latina rather than between the capital and the rest of the region, and it concerns relative performance. In distinctiveness, the five provinces lie close to one another. The dominance of Roma is consistent with its role as the main administrative, institutional and service centre of the country. Section 5.2 discusses the position of Latina together with similar cases in Campania and Sardegna.</p>
+<p>Read together, the two cases show what the second component adds. The literature describes Veneto as balanced and Lazio as dominated by Roma, and the framework agrees. It adds that the balance of Veneto rests on a shared profile rather than on several distinctive centres, and that the dominance of Roma rests on a performance advantage that its neighbours, Latina above all, do not share, while its degree of distinctiveness is comparable to that of the other provinces in the region. Both results support the view that polycentricity cannot be inferred from the number or size of centres alone (Burger and Meijers, 2012; Meijers, 2008; Parr, 2004; Rauhut, 2017).</p>
+<p>These configurations describe how provinces perform relative to their neighbours and on which dimensions their advantages rest. They do not describe the relations between provinces. A distinctive profile is a precondition for complementarity, not evidence of it: whether provinces with different profiles exchange workers, goods, or knowledge can only be established with data on flows (Derudder et al., 2022; Green, 2007; Hall and Pain, 2006). In the same way, the shared profile of the provinces of Veneto does not, by itself, show how closely they are integrated.</p>
+<h3>5.2 Within-regional balance across the weighting spectrum</h3>
+<p>Table A2 in the Appendix reports the λ-centrality of each province for eleven values of λ, together with its mean µ(x) and standard deviation σ(x). Since ϕ λ (x) moves linearly from P st (x) to S st (x), the position of a province changes with λ only to the extent that its two components diverge, which is what σ(x) measures. The largest changes concern provinces that are distinctive by exclusion, for which the compensatory nature of the λcentrality matters most. Sassari ranks 105th out of 107 provinces by relative performance, but 28th by λ-centrality at λ = 0.5, and fourteen provinces with below-average relative performance have positive λ-centrality at the same value of λ. The question now moves to the regional level: how evenly is centrality, ϕ λ (x), distributed among the provinces of the same region, and how far does the answer depend on the weight λ given to the two components? We address it through the Gini mean difference ∆(λ, C r ) and its ratio to the national value, R(λ, C r ), defined in Equations ( 25)-( 26). A value of R below one means that the provinces of a region are more alike than Italian provinces are on average; a value above one means the opposite. Two caveats frame the reading of the results. The first concerns the nature of P (x). As shown in Section 5.1, comparing each province with its own surroundings largely absorbs level differences between macro-areas. R therefore measures the balance of relative advantages within a region rather than its level of development, and a uniformly lagging region can appear balanced. The second concerns sample size. For Molise, Basilicata, Umbria and Trentino-Alto Adige the index rests on a single pair of provinces and reduces to |ϕ λ (x) -ϕ λ (y)|, while for Valle d&#x27;Aosta it is not defined. These cases are reported in a footnote and left out of the discussion. 2 We do not select a value of λ, which depends on how much compensation between relative performance and distinctiveness the user of the framework is willing to accept. We report instead for which regions the assessment holds whatever the value of λ, and for which it depends on it. Table 1 and Figure A1 classify regions by comparing R(λ, C r ) with the national benchmark R = 1 over the whole range of λ. Ten regions remain below one for every value of λ; Campania remains above one for every value, and in four regions, Calabria, Friuli-Venezia Giulia, Lazio and Sardegna, R crosses one, so that the assessment depends on the weight given to the two components. Within each class, regions are ordered by R(C r ), a summary that gives equal weight to every value of λ.</p>
+<p>In the first class, the maximum of R over λ ranges from 0.51 in Liguria to 0.96 in Puglia, and within-regional dispersion is lower than the national one whatever the weighting. The sources of this balance, however, differ. Veneto and Emilia-Romagna show limited 2 Values of R at λ = 0 and λ = 1: Molise 5.04 and 1.09; Umbria 1.41 and 0.14; Basilicata 0.45 and 0.37; Trentino-Alto Adige 0.15 and 0.07. Under the criterion used for the other regions, Basilicata and Trentino-Alto Adige stay below one for every value of λ, Umbria crosses one and Molise stays above it. The Molise figure is driven almost entirely by the province of Isernia (P st = 4.95, the highest value in the country). dispersion in both P and S, and S st is negative in nearly all their provinces: as discussed for Veneto in Section 5.1, their balance rests on profiles shared by neighbouring provinces rather than on a network of distinctive centres. In Liguria and Piemonte, the regional capitals do not lead in relative performance (P st equals -0.31 for Genova and -0.59 for Torino), and low dispersion reflects the absence of a dominant pole. In Abruzzo, a single province, Teramo, accounts for much of the dispersion: once it is excluded, R(0, C r ) falls from 0.53 to 0.25. In Lombardia, dispersion is tied to two provinces, Milano (P st = 1.59) and Sondrio (1.27), and excluding Milano reduces R(0, C r ) from 0.73 to 0.50. This does not contradict the role of Milano in the regional urban system. It follows from the relative definition of P : the provinces around Milano also perform well, so the gap between the city and its own neighbourhood is narrower than its size would suggest.</p>
+<p>Puglia and Sicilia belong to the same class for a different reason. Their dispersion of relative performance is close to the national one (R(0, C r ) of 0.96 and 0.95), and they appear clearly balanced only as more weight is given to distinctiveness, with R(1, C r ) of 0.35 and 0.52. All their provinces display above-average distinctiveness (S st averages 1.38 in Sicilia), so the low value of R(1, C r ) indicates that their provinces are distinctive to a similar degree, not that they share the same profile. In Sicilia, the provinces that lead in relative performance are Enna (1.31) and Agrigento (1.13), while Palermo (0.22) and Catania (-0.54) lie close to or below the national average: the Palermo-Catania bipolarity often invoked for the island does not appear in the performance component.</p>
+<p>In the second class, relative performance is concentrated in all four regions. In Calabria, Friuli-Venezia Giulia and Lazio the degree of distinctiveness is also similar across provinces, so that the regions appear balanced as soon as enough weight is given to it; in Sardegna it is not, and the region only approaches the national benchmark at high values of λ. The value of λ at which R falls below one indicates how much weight must be given to distinctiveness for the region to appear balanced: about 0.33 in Calabria, 0.40 in Friuli-Venezia Giulia, 0.62 in Lazio and 0.80 in Sardegna. Behind this common structure lie different configurations. In Friuli-Venezia Giulia, Trieste leads in relative performance (1.01) while Udine and Pordenone lag (-1.07 and -0.94), and all four provinces have well below-average distinctiveness (S st between -1.90 and -1.20), a shared profile similar to that of Veneto. In Calabria, by contrast, all provinces have above-average distinctiveness (S st between 0.81 and 1.43), and the lead in relative performance belongs not to the regional capital but to Vibo Valentia (1.68), with Reggio Calabria last (-0.66). Lazio is the region most sensitive to λ (σ R = 0.70): highly unequal in relative performance (R(0, C r ) = 2.21), it becomes one of the most balanced regions when only distinctiveness is considered (R(1, C r ) = 0.33). Sardegna appears balanced only for high values of λ, and even then remains close to the national benchmark, because Sassari, with the second-highest distinctiveness in the country (S st = 2.37), stands apart from the other four provinces, all below the national average.</p>
+<p>Campania is the only region in the third class. R lies between 1.23 and 1.70 for every value of λ, because the region is unequal on both components: in relative performance, Napoli (2.07) stands against Salerno (-1.56); in distinctiveness, Caserta (2.73) stands against Benevento (-0.13).</p>
+<p>Lazio, Sardegna and Campania also share a pattern in relative performance: the regional capital ranks first and an adjacent province ranks last. Roma (2.68) stands against Latina (-2.61), Cagliari (2.37) against Sud Sardegna (-1.96), and Napoli (2.07) against Salerno (-1.56). For Lazio, this matches the reading of provincial BES indicators by Istat (2018), which places Roma close to northern provinces and the rest of the region nearer to southern levels. The pattern recalls the notion of agglomeration shadow, whereby the main centre of an urban system draws functions away from nearby places (Burger et al., 2015; Meijers and Burger, 2017). We advance this interpretation with caution, since it partly stems from how the indicator is built: a province next to a strong pole faces a higher AV P y̸ =x , and its P (x) is mechanically reduced. Caserta, which borders Napoli and still records a positive P st (0.94), shows that the effect is not automatic.</p>
+<p>Table 1: Within-regional balance of λ-centrality: Gini mean difference relative to the national value (regions with at least four provinces).</p>
+<p>R(λ, C r ) Region n 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 R(C r ) σ R (C r ) Liguria 4 0.50 0.51 0.51 0.50 0.51 0.50 0.47 0.45 0.44 0.43 0.44 0.48 0.03 Abruzzo 4 0.53 0.50 0.46 0.44 0.42 0.44 0.45 0.50 0.54 0.56 0.59 0.49 0.05 Emilia-Romagna 9 0.57 0.55 0.52 0.49 0.45 0.43 0.46 0.48 0.51 0.53 0.56 0.50 0.04 Piemonte 8 0.59 0.54 0.47 0.44 0.43 0.43 0.47 0.52 0.57 0.62 0.65 0.51 0.07 Veneto 7 0.48 0.47 0.47 0.49 0.50 0.52 0.53 0.55 0.56 0.56 0.55 0.51 0.03 Puglia 6 0.96 0.94 0.90 0.83 0.75 0.64 0.54 0.45 0.40 0.35 0.35 0.65 0.22 Lombardia 12 0.73 0.72 0.72 0.72 0.71 0.67 0.61 0.58 0.56 0.56 0.56 0.65 0.07 Sicilia 9 0.95 0.93 0.89 0.82 0.72 0.61 0.52 0.48 0.47 0.49 0.52 0.67 0.18 Marche 5 0.70 0.72 0.73 0.73 0.70 0.67 0.68 0.66 0.63 0.60 0.58 0.68 0.04 Toscana 10 0.71 0.70 0.68 0.65 0.62 0.64 0.71 0.78 0.83 0.87 0.89 0.73 0.09 Calabria 5 1.14 1.12 1.09 1.03 0.94 0.83 0.68 0.54 0.42 0.34 0.29 0.77 0.30 Friuli-Venezia Giulia 4 1.13 1.14 1.13 1.08 1.00 0.88 0.73 0.58 0.48 0.39 0.32 0.81 0.29 Lazio 5 2.21 2.18 2.10 1.95 1.72 1.41 1.07 0.73 0.44 0.34 0.33 1.32 0.70 Sardegna 5 1.99 1.92 1.79 1.59 1.42 1.26 1.08 1.05 1.00 0.94 0.98 1.35 0.36 Campania 5 1.51 1.60 1.66 1.70 1.68 1.62 1.53 1.41 1.29 1.26 1.23 1.51 0.16</p>
+<p>Notes: λ = 0 refers to P st only and λ = 1 to S st only. R(C r ) and σ R (C r ) are computed with the midpoint rule over n = 100 intervals of λ (Equation 29); R(C r ) gives equal weight to every value of λ.</p>
+<p>Values below one indicate within-regional dispersion lower than the national one. Regions are ordered by R(C r ): R(λ, C r ) stays below one for every value of λ from Liguria to Toscana, crosses one from Calabria to Sardegna, and stays above one for Campania.</p>
+<p>A comparison with morphological measures helps clarify what the index captures. For the fifteen regions also covered by Veneri and Burgalassi (2012), the rank correlation between R and their rank-size exponents is 0.02 for R(0, C r ) and 0.17 for R(C r ). The extreme cases are reversed. Campania, the most polycentric region according to the size distribution of its centres, is here the least balanced, while Liguria, the least polycentric in that ranking, is here the most balanced. Burger and Meijers (2012) showed that morphological and functional polycentricity do not coincide. Our results suggest that the performative dimension is distinct from both: a set of similarly sized centres may concentrate relative advantages in a single pole, as in the Napoli conurbation, whereas a system demographically dominated by its capital may distribute them evenly, as in Liguria.</p>
+<p>Pooling provinces by macro-area adds a further element. The Gini mean difference of P , relative to the national value, is 0.70 in the North, 1.08 in the Centre and 1.31 in the South: southern provinces differ from one another in relative advantage almost twice as much as northern ones. This is in line with evidence of marked disparities not only between macro-areas but also within them (Istat, 2018; Viesti, 2003), and with the view of Iammarino et al. (Iammarino et al., 2019) that European regions follow structurally different development trajectories. The difference between macro-areas in the structural component has been discussed in Section 5.1.</p>
+<p>Finally, the rank correlation between R(0, C r ) and R(1, C r ) across the fifteen regions is -0.11. At the regional level, balance in performance and balance in distinctiveness are largely independent, which supports reading the two components jointly instead of collapsing them into a single value. The analysis refers to one year, 2021, and cannot establish whether the configurations observed are stable over time; that question requires a panel of provincial indicators.</p>
+<h3>5.3 Sensitivity to the distance-decay parameter</h3>
+<p>Since the decay parameter determines the spatial context against which each unit is evaluated, we examined how far the results depend on its value. P (x) and S(x) were recomputed for γ ∈ {2, 5, 10, 20, 50}, which corresponds to values of β between approximately 0.0077 and 0.0435, while BoD scores and optimal weights do not depend on γ and remain unchanged. We also considered γ = 1 as a benchmark rather than as a further point in the sequence: with γ = 1 we have β = 0, every unit receives the same weight regardless of distance, and each province is compared with the average of all the others rather than with its neighbourhood. For each specification, we computed Spearman&#x27;s rank correlation between the resulting ranking and the baseline one (γ = 3).</p>
+<p>When distance decay is present, rankings are highly stable. For S the correlation is at least 0.96 over the whole range. For P it remains at or above 0.91 up to γ = 20 and declines gradually to 0.87 at γ = 50, as expected for a measure defined relative to the spatial neighbourhood. The benchmark tells a different story for the two components. Removing distance decay altogether reduces the correlation for P to 0.57, whereas the correlation for S remains 0.94.</p>
+<p>For P , introducing distance changes the ranking substantially, while the precise intensity of decay matters little: relative performance is a genuinely local phenomenon, which is consistent with the spatial clustering of the underlying indicators documented in Section 4. For S, the picture is more nuanced. The P-S planes reported in the Appendix (Figure A2) show that distance decay lowers the level of S: provinces are on average more similar to their neighbours than to distant provinces, so that advantage profiles do display spatial clustering. This clustering, however, is fairly uniform across provinces, and the ordering of provinces by distinctiveness is largely preserved. S thus mainly captures a property of each unit&#x27;s own profile of advantages: a province whose profile is unusual tends to remain unusual whatever the scale of comparison, also because the specialised nature of BoD weights makes individual profiles idiosyncratic. Distance decay shapes the level of distinctiveness, while leaving the ranking of provinces largely unchanged.</p>
+<p>The same figure shows that the benchmark panel (γ = 1) differs visibly from the others. Without distance decay, both components are higher on average, since each province is compared with the whole country, including many distant provinces that score poorly under its own weights and whose profiles differ from its own. The range of distinctiveness is also narrower, because its lower end rises: even provinces with the least distinctive profiles appear distinctive when compared with the national set as a whole. Across the specifications with distance decay, the relative position of provinces is preserved, while the size of the differences changes: as γ increases, the mean of P decreases slightly and its distribution becomes marginally wider, because the comparison is increasingly restricted to the closest, and most similar, territories. The choice of γ therefore affects the magnitude of the estimated relative advantages, while the ordering of provinces is largely preserved.</p>
+<p>We limit these conclusions to the provincial components; the regional measures discussed in Section 5.2 are computed under the baseline specification.</p>
+<h3>6 Conclusion</h3>
+<p>This paper proposes the P-S framework for measuring territorial centrality on the conditions of well-being and assessing how evenly it is distributed within regions. Two components describe centrality. Relative performance (P ) considers how well a territorial unit performs compared with its spatial neighbourhood, on the dimensions where it does best. Structural distinctiveness (S) focuses on how far this profile of advantages departs from those of the surrounding units. The two components are combined into a λ-centrality.</p>
+<p>We deem the framework contributes to the literature in three main ways. First, it adds to the measurement of territorial disparities a reading based on the distribution of wellbeing within regions rather than on levels alone, and on what relative performance rests: through S, it gives empirical content to the question of whether neighbouring places are clones or complements of one another (Meijers, 2007), measuring the condition on which complementarity depends while leaving to data on flows the question of whether that condition is exploited. Second, to some extent, it reverses the role that weights usually play in Benefit-of-the-Doubt composite indicators: the optimal weights become an object of analysis, since they reveal what each unit is good at, and the centroid of the optimal set, obtained by Hit-and-Run sampling, makes this information independent of the solution returned by the solver. Third, the λ-centrality makes explicit the degree of compensation between the two components, which composite indicators usually leave implicit in the choice of an aggregation rule (Munda and Nardo, 2009), and the analysis over the whole range of λ shows where that choice changes the assessment.</p>
+<p>The application to the 107 Italian provinces in 2021 shows that the two components capture different aspects of territorial organisation. Their correlation is close to zero, and provinces are spread across all four combinations of high and low performance and distinctiveness. The two components also relate to space differently: relative performance is a genuinely local quantity, whose ranking changes substantially once distance is taken into account, whereas the ranking by distinctiveness is largely a property of each unit&#x27;s own profile. Overall, the well-known Italian North-South divide does not emerge in relative performance, but, rather, in the profiles of advantages: northern provinces tend to excel on similar dimensions, whereas southern provinces display distinctive profiles.</p>
+<p>Our findings have relevant policy implications. First, whether a region appears balanced or concentrated may depend on how relative performance and distinctiveness are weighted. Since this choice is normative, an assessment that reports a single aggregate value conceals it, while reporting the whole range of λ shows for which regions the assessment holds under any weighting. Second, balance does not imply strength. Since P is a relative measure, a region whose provinces lag uniformly behind the rest of the country can appear balanced, therefore, the P-S plane is needed to see whether balance rests on several strong centres, on a shared profile or on the absence of a leading province. Third, a distinctive profile is not in itself an asset. In many southern provinces, distinctiveness signals that weight falls on residual advantages; hence, policies aimed at complementarity between territories should not take distinctive profiles as evidence that complementary roles already exist.</p>
+<p>Education and Training Children using municipal early childhood services 15.61 0.70 39.30 8.46 School participation rate, children aged 4-5 93.65 85.70 101.80 2.74 Population with at least a diploma (ages 25-64) 61.74 42.70 75.70 7.52 Graduates and tertiary qualifications (ages 25-39) 26.72 10.50 44.30 6.19 Transition to university 52.35 19.70 62.40 5.91 Young people not in employment, education or training (NEET) † 22.10 9.50 46.30 7.57 Participation in continuous training 9.60 4.60 19.60 2.72 Work and Work-Life Balance Employment rate (ages 20-64) 63.15 40.80 75.80 10.43 Non-participation in the labour force rate † 19.24 7.90 43.70 10.26 Rate of fatal and permanent disability work accidents † 12.86 4.80 25.10 3.87 Youth employment rate (ages 15-29) 32.13 13.60 49.00 8.23 Youth non-participation in the labour force rate (ages 15-29) † 34.15 12.40 70.30 15.36 Economic Welfare Average annual per capita pension income (€) 19 161.98 14 999.60 23 971.30 1981.63 Pensioners with low pension income † 9.57 5.40 17.70 3.14 Rate of non-performing bank loans to households † 0.60 0.10 1.20 0.23 Social Relations Non-profit organisations (per 10,000 inhabitants) 66.39 32.00 119.50 16.05 Politics and Institutions Female municipal administrators (%) 33.10 22.40 43.20 4.09 Municipal administrators under 40 years old (%) 27.70 18.00 38.10 4.34 Municipalities: collection capacity (%) 75.63 55.20 87.50 5.35 Landscape and Cultural Heritage Density and relevance of museum heritage 1.90 0.03 37.73 5.12 Spread of agritourism farms (per 10,000 inhabitants) 8.77 1.30 44.00 7.50 Environment Indicator Mean Min Max SD Availability of urban green areas (m 2 per inhabitant) 53.13 3.40 1013.50 112.28 Soil sealing from artificial cover (%) † 8.63 2.15 40.59 5.98 Municipal waste produced (kg per inhabitant) † 501.25 335.00 759.00 83.32 Separate collection of municipal waste (%) 65.56 33.30 88.60 11.01 Electricity from renewable sources (%) 54.52 4.30 486.90 73.32 Innovation, Research and Creativity Employees in cultural businesses (%) 1.20 0.70 3.10 0.38 Quality of Services Irregularities in the electricity service † 2.13 0.30 6.40 1.36 Seat-km offered by local public transport (per inhabitant) 2350.51 158.00 16 827.00 2203.16 Separate waste collection service (%) 64.45 1.70 100.00 29.20 Hospital beds for high-assistance specialities (per 100,000 inhabitants) 3.17 0.10 7.10 1.31 Hospital emigration to another region (%) † 9.76 2.60 31.10 6.29 Table A2: λ-centrality of the Italian NUTS-3 provinces, 2021. λ = 0 gives P st (x) and λ = 1 gives S st (x); µ(x) and σ(x) are the mean and standard deviation of ϕ λ (x) over λ ∈ [0, 1] (Equations 22-23). ϕ λ (x) Province λ = 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 µ(x) σ(x) Piemonte Alessandria -0.58 -0.49 -0.40 -0.31 -0.22 -0.12 -0.03 0.06 0.15 0.25 0.34 -0.12 0.27 Asti -0.76 -0.70 -0.64 -0.58 -0.52 -0.47 -0.41 -0.35 -0.29 -0.23 -0.17 -0.47 0.17 Biella -0.42 -0.40 -0.38 -0.36 -0.34 -0.32 -0.30 -0.28 -0.26 -0.24 -0.22 -0.32 0.06 Cuneo 0.40 0.35 0.31 0.26 0.22 0.17 0.13 0.08 0.04 -0.01 -0.05 0.17 0.13 Novara -0.33 -0.40 -0.47 -0.54 -0.61 -0.68 -0.75 -0.83 -0.90 -0.97 -1.04 -0.68 0.21 Torino -0.59 -0.57 -0.55 -0.54 -0.52 -0.50 -0.48 -0.47 -0.45 -0.43 -0.41 -0.50 0.05 Verbano-Cusio-Ossola 0.51 0.38 0.25 0.12 -0.01 -0.14 -0.27 -0.41 -0.54 -0.67 -0.80 -0.14 0.38 Vercelli -1.03 -0.83 -0.63 -0.43 -0.23 -0.03 0.17 0.38 0.58 0.78 0.98 -0.03 0.58 Valle d&#x27;Aosta Aosta 1.06 0.89 0.71 0.54 0.37 0.19 0.02 -0.16 -0.33 -0.51 -0.68 0.19 0.50 Liguria Genova -0.31 -0.21 -0.11 0.00 0.10 0.20 0.30 0.41 0.51 0.61 0.71 0.20 0.30 Imperia -0.03 0.08 0.19 0.30 0.40 0.51 0.62 0.73 0.83 0.94 1.05 0.51 0.31 La Spezia -0.02 -0.01 0.00 0.00 0.01 0.02 0.03 0.03 0.04 0.05 0.05 0.02 0.02 Savona 0.74 0.73 0.72 0.71 0.70 0.69 0.68 0.67 0.66 0.65 0.64 0.69 0.03 Lombardia Bergamo -0.34 -0.44 -0.55 -0.65 -0.76 -0.86 -0.97 -1.07 -1.18 -1.28 -1.39 -0.86 0.30 Brescia -0.54 -0.61 -0.69 -0.77 -0.85 -0.92 -1.00 -1.08 -1.16 -1.23 -1.31 -0.92 0.22 Como -0.81 -0.86 -0.90 -0.94 -0.99 -1.03 -1.07 -1.12 -1.16 -1.20 -1.25 -1.03 0.13 Cremona -0.71 -0.74 -0.77 -0.80 -0.82 -0.85 -0.88 -0.91 -0.94 -0.96 -0.99 -0.85 0.08 Lecco -0.83 -0.87 -0.92 -0.96 -1.01 -1.05 -1.10 -1.14 -1.18 -1.23 -1.27 -1.05 0.13 Lodi -0.72 -0.68 -0.64 -0.60 -0.57 -0.53 -0.49 -0.45 -0.41 -0.37 -0.33 -0.53 0.11 Mantova -0.34 -0.39 -0.44 -0.48 -0.53 -0.57 -0.62 -0.66 -0.71 -0.76 -0.80 -0.57 0.13 Milano 1.59 1.32 1.04 0.77 0.50 0.23 -0.04 -0.31 -0.59 -0.86 -1.13 0.23 0.78 Monza e della Brianza -0.30 -0.41 -0.53 -0.64 -0.75 -0.87 -0.98 -1.10 -1.21 -1.33 -1.44 -0.87 0.33 Province 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 µ(x) σ(x) Pavia -0.56 -0.48 -0.40 -0.32 -0.24 -0.16 -0.08 0.00 0.08 0.16 0.24 -0.16 0.23 Sondrio 1.27 1.05 0.83 0.61 0.39 0.17 -0.05 -0.27 -0.49 -0.71 -0.93 0.17 0.64 Varese -0.63 -0.56 -0.48 -0.40 -0.32 -0.24 -0.16 -0.08 -0.01 0.07 0.15 -0.24 0.23 Trentino-Alto Adige Bolzano 0.58 0.34 0.11 -0.13 -0.36 -0.60 -0.83 -1.07 -1.30 -1.54 -1.77 -0.60 0.68 Trento 0.73 0.49 0.25 0.00 -0.24 -0.48 -0.72 -0.96 -1.21 -1.45 -1.69 -0.48 0.70 Veneto Belluno -0.46 -0.56 -0.66 -0.76 -0.85 -0.95 -1.05 -1.15 -1.25 -1.34 -1.44 -0.95 0.28 Padova -0.41 -0.47 -0.53 -0.59 -0.65 -0.71 -0.77 -0.83 -0.89 -0.95 -1.01 -0.71 0.17 Rovigo -0.76 -0.69 -0.62 -0.55 -0.48 -0.41 -0.34 -0.26 -0.19 -0.12 -0.05 -0.41 0.21 Treviso -0.55 -0.67 -0.79 -0.91 -1.04 -1.16 -1.28 -1.40 -1.53 -1.65 -1.77 -1.16 0.35 Venezia -0.23 -0.30 -0.37 -0.44 -0.50 -0.57 -0.64 -0.70 -0.77 -0.84 -0.91 -0.57 0.19 Verona 0.31 0.15 -0.01 -0.17 -0.33 -0.49 -0.65 -0.81 -0.97 -1.13 -1.29 -0.49 0.46 Vicenza -1.05 -1.09 -1.13 -1.17 -1.21 -1.25 -1.29 -1.33 -1.37 -1.41 -1.45 -1.25 0.11 Friuli-Venezia Giulia Gorizia -0.03 -0.15 -0.27 -0.38 -0.50 -0.62 -0.73 -0.85 -0.97 -1.08 -1.20 -0.62 0.34 Pordenone -0.94 -1.04 -1.14 -1.23 -1.33 -1.42 -1.52 -1.62 -1.71 -1.81 -1.90 -1.42 0.28 Trieste 1.01 0.75 0.49 0.22 -0.04 -0.30 -0.57 -0.83 -1.09 -1.36 -1.62 -0.30 0.76 Udine -1.07 -1.13 -1.20 -1.26 -1.32 -1.39 -1.45 -1.51 -1.58 -1.64 -1.71 -1.39 0.18 Emilia-Romagna Bologna 0.78 0.58 0.38 0.17 -0.03 -0.23 -0.43 -0.64 -0.84 -1.04 -1.24 -0.23 0.58 Ferrara -0.51 -0.57 -0.62 -0.67 -0.72 -0.77 -0.83 -0.88 -0.93 -0.98 -1.03 -0.77 0.15 Forlì-Cesena -0.53 -0.55 -0.57 -0.59 -0.61 -0.63 -0.65 -0.67 -0.69 -0.71 -0.73 -0.63 0.06 Modena -0.56 -0.47 -0.38 -0.30 -0.21 -0.12 -0.03 0.05 0.14 0.23 0.31 -0.12 0.25 Parma 0.35 0.21 0.08 -0.06 -0.20 -0.33 -0.47 -0.61 -0.75 -0.88 -1.02 -0.33 0.40 Piacenza 0.53 0.48 0.42 0.37 0.32 0.26 0.21 0.16 0.10 0.05 0.00 0.26 0.15 Ravenna 0.16 0.08 0.01 -0.07 -0.14 -0.21 -0.29 -0.36 -0.44 -0.51 -0.59 -0.21 0.22 Reggio Emilia -0.04 -0.07 -0.09 -0.11 -0.13 -0.15 -0.17 -0.19 -0.21 -0.23 -0.25 -0.15 0.06 Rimini -0.37 -0.35 -0.33 -0.31 -0.29 -0.27 -0.25 -0.23 -0.21 -0.19 -0.17 -0.27 0.06 Toscana Arezzo -0.38 -0.31 -0.24 -0.17 -0.10 -0.03 0.04 0.11 0.18 0.25 0.32 -0.03 0.20 Firenze 0.94 0.74 0.53 0.33 0.13 -0.08 -0.28 -0.48 -0.68 -0.89 -1.09 -0.08 0.59 Grosseto 1.11 0.98 0.84 0.70 0.56 0.42 0.29 0.15 0.01 -0.13 -0.27 0.42 0.40 Livorno 1.22 1.20 1.18 1.16 1.14 1.12 1.10 1.08 1.06 1.04 1.02 1.12 0.06 Lucca -0.26 -0.21 -0.15 -0.10 -0.04 0.01 0.07 0.12 0.18 0.23 0.29 0.01 0.16 Massa-Carrara 0.75 0.81 0.87 0.94 1.00 1.06 1.12 1.18 1.25 1.31 1.37 1.06 0.18 Pisa 0.69 0.56 0.43 0.30 0.17 0.04 -0.10 -0.23 -0.36 -0.49 -0.62 0.04 0.38 Pistoia -0.57 -0.40 -0.24 -0.07 0.09 0.26 0.42 0.59 0.75 0.92 1.08 0.26 0.48 Prato 0.35 0.25 0.14 0.03 -0.08 -0.19 -0.30 -0.41 -0.51 -0.62 -0.73 -0.19 0.31 Siena 0.59 0.47 0.35 0.24 0.12 0.00 -0.11 -0.23 -0.34 -0.46 -0.58 0.00 0.34 Umbria Perugia -0.71 -0.65 -0.59 -0.54 -0.48 -0.43 -0.37 -0.31 -0.26 -0.20 -0.14 -0.43 0.16 Terni 0.78 0.67 0.56 0.45 0.34 0.24 0.13 0.02 -0.09 -0.20 -0.31 0.24 0.31 Marche Ancona -0.78 -0.74 -0.70 -0.65 -0.61 -0.56 -0.52 -0.48 -0.43 -0.39 -0.35 -0.56 0.13 Ascoli Piceno 0.64 0.66 0.68 0.70 0.72 0.73 0.75 0.77 0.79 0.81 0.82 0.73 0.05 Fermo -0.42 -0.37 -0.33 -0.29 -0.25 -0.21 -0.17 -0.13 -0.09 -0.05 -0.01 -0.21 0.12 Macerata -0.81 -0.68 -0.56 -0.44 -0.32 -0.19 -0.07 0.05 0.17 0.29 0.42 -0.19 0.35 Pesaro e Urbino -0.02 -0.07 -0.11 -0.16 -0.20 -0.25 -0.29 -0.34 -0.38 -0.43 -0.47 -0.25 0.13 Lazio Frosinone 0.47 0.42 0.37 0.31 0.26 0.21 0.15 0.10 0.05 -0.01 -0.06 0.21 0.15 Latina -2.61 -2.28 -1.95 -1.62 -1.28 -0.95 -0.62 -0.29 0.04 0.38 0.71 -0.95 0.96 Rieti 0.20 0.21 0.21 0.21 0.22 0.22 0.22 0.22 0.23 0.23 0.23 0.22 0.01 Roma 2.68 2.46 2.25 2.03 1.82 1.60 1.39 1.18 0.96 0.75 0.53 1.60 0.62 Province 0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 µ(x) σ(x) Viterbo -0.59 -0.51 -0.44 -0.36 -0.29 -0.21 -0.13 -0.06 0.02 0.09 0.17 -0.21 0.22 Abruzzo Chieti 0.26 0.24 0.22 0.20 0.18 0.16 0.14 0.12 0.10 0.08 0.06 0.16 0.06 L&#x27;Aquila -0.14 -0.15 -0.17 -0.19 -0.21 -0.22 -0.24 -0.26 -0.28 -0.29 -0.31 -0.22 0.05 Pescara 0.09 0.16 0.22 0.29 0.35 0.42 0.48 0.54 0.61 0.67 0.74 0.42 0.19 Teramo -0.78 -0.62 -0.46 -0.30 -0.14 0.02 0.18 0.34 0.50 0.66 0.82 0.02 0.46 Molise Campobasso -0.36 -0.32 -0.28 -0.25 -0.21 -0.17 -0.13 -0.10 -0.06 -0.02 0.01 -0.17 0.11 Isernia 4.95 4.58 4.22 3.85 3.48 3.11 2.74 2.37 2.00 1.63 1.26 3.11 1.07 Campania Avellino 0.24 0.23 0.21 0.19 0.18 0.16 0.15 0.13 0.11 0.10 0.08 0.16 0.05 Benevento 0.72 0.63 0.55 0.46 0.38 0.29 0.21 0.12 0.04 -0.05 -0.13 0.29 0.24 Caserta 0.94 1.12 1.30 1.48 1.66 1.84 2.01 2.19 2.37 2.55 2.73 1.84 0.52 Napoli 2.07 2.01 1.94 1.87 1.81 1.74 1.68 1.61 1.54 1.48 1.41 1.74 0.19 Salerno -1.56 -1.36 -1.16 -0.95 -0.75 -0.55 -0.35 -0.14 0.06 0.26 0.47 -0.55 0.59 Puglia Bari 0.31 0.33 0.35 0.38 0.40 0.42 0.44 0.46 0.48 0.50 0.52 0.42 0.06 Barletta-Andria-Trani -0.45 -0.38 -0.30 -0.22 -0.15 -0.07 0.01 0.08 0.16 0.23 0.31 -0.07 0.22 Brindisi -1.00 -0.84 -0.67 -0.51 -0.35 -0.18 -0.02 0.14 0.31 0.47 0.63 -0.18 0.47 Foggia 0.92 0.93 0.94 0.96 0.97 0.98 0.99 1.00 1.01 1.02 1.03 0.98 0.03 Lecce -0.92 -0.77 -0.62 -0.46 -0.31 -0.16 -0.01 0.15 0.30 0.45 0.60 -0.16 0.44 Taranto -1.24 -0.99 -0.75 -0.50 -0.26 -0.01 0.23 0.48 0.72 0.97 1.21 -0.01 0.71 Basilicata Matera 0.50 0.45 0.41 0.37 0.32 0.28 0.24 0.19 0.15 0.11 0.06 0.28 0.12 Potenza 0.97 0.84 0.71 0.57 0.44 0.31 0.17 0.04 -0.10 -0.23 -0.36 0.31 0.39 Calabria Catanzaro -0.45 -0.33 -0.20 -0.08 0.05 0.18 0.30 0.43 0.55 0.68 0.81 0.18 0.36 Cosenza -0.35 -0.23 -0.10 0.02 0.15 0.27 0.40 0.52 0.65 0.77 0.90 0.27 0.36 Crotone 0.87 0.87 0.87 0.88 0.88 0.88 0.88 0.89 0.89 0.89 0.89 0.88 0.01 Reggio di Calabria -0.66 -0.45 -0.24 -0.03 0.18 0.39 0.60 0.81 1.01 1.22 1.43 0.39 0.60 Vibo Valentia 1.68 1.64 1.60 1.57 1.53 1.49 1.45 1.42 1.38 1.34 1.30 1.49 0.11 Sicilia Agrigento 1.13 1.16 1.18 1.21 1.23 1.26 1.28 1.31 1.33 1.36 1.38 1.26 0.07 Caltanissetta -0.70 -0.57 -0.43 -0.29 -0.15 -0.01 0.13 0.26 0.40 0.54 0.68 -0.01 0.40 Catania -0.54 -0.30 -0.06 0.18 0.41 0.65 0.89 1.13 1.37 1.61 1.85 0.65 0.69 Enna 1.31 1.22 1.13 1.05 0.96 0.87 0.78 0.70 0.61 0.52 0.43 0.87 0.25 Messina -0.11 0.09 0.28 0.48 0.67 0.87 1.06 1.26 1.45 1.65 1.84 0.87 0.56 Palermo 0.22 0.33 0.43 0.54 0.64 0.75 0.85 0.96 1.06 1.17 1.27 0.75 0.30 Ragusa -1.20 -0.95 -0.70 -0.45 -0.20 0.05 0.30 0.55 0.80 1.05 1.30 0.05 0.72 Siracusa -0.72 -0.47 -0.21 0.05 0.31 0.56 0.82 1.08 1.34 1.59 1.85 0.56 0.74 Trapani 0.11 0.27 0.44 0.60 0.77 0.94 1.10 1.27 1.43 1.60 1.76 0.94 0.48 Sardegna Cagliari 2.37 2.09 1.82 1.55 1.27 1.00 0.72 0.45 0.18 -0.10 -0.37 1.00 0.79 Nuoro 0.03 0.01 0.00 -0.02 -0.03 -0.05 -0.06 -0.08 -0.09 -0.11 -0.12 -0.05 0.04 Oristano -0.68 -0.64 -0.60 -0.55 -0.51 -0.47 -0.43 -0.39 -0.34 -0.30 -0.26 -0.47 0.12 Sassari -1.82 -1.40 -0.98 -0.56 -0.14 0.28 0.70 1.12 1.54 1.96 2.37 0.28 1.21 Sud Sardegna -1.96 -1.79 -1.62 -1.44 -1.27 -1.10 -0.92 -0.75 -0.58 -0.40 -0.23 -1.10 0.50 Lazio (1.32) Sardegna (1.35) Campania (1.51) Toscana (0.73) Calabria (0.77) Friuli-Venezia Giulia (0.81) Lombardia (0.65) Sicilia (0.67) Marche (0.68) Piemonte (0.51) Veneto (0.51) Puglia (0.65) Liguria (0.48) Abruzzo (0.49) Emilia-Romagna (0.50) 0 0.25 0.5 0.75 1 0 0.25 0.5 0.75 1 0 0.25 0.5 0.75 1 0.5 1.0 1.5 2.0 0.5 1.0 1.5 2.0 0.5 1.0 1.5 2.0 0.5 1.0 1.5 2.0 0.5 1.0 1.5 2.0 λ R(λ, C r )</p>
+<p>Figure A1: Within-region dispersion of λ-centrality as a function of λ, for NUTS-2 regions. R(λ, C r ) is the Gini mean difference of λ-centrality across the provinces of region r, relative to the corresponding national value; λ = 0 assigns all weight to P and λ = 1 all weight to S. The dashed line (R = 1) marks the national level of dispersion; the solid blue line, also reported in parentheses, is the average of R over the λ grid. Regions are ordered by this average. Regions with fewer than three provinces are not shown.</p>
+<h3>7 Acknowledgments</h3>
+<p>TO BE DEFINED</p>
+<h3>Appendix</h3>
+<p>Table A1: Indicators included in the composite framework: descriptive statistics (107 Italian NUTS-3 provinces, 2021). Statistics are computed on raw (non-normalised) values. † Reverse-coded indicator: a higher raw value indicates a worse outcome; its direction was inverted before normalisation.</p>
+<p>Indicator Mean Min Max SD Health Life expectancy at birth 82.50 80.30 84.00 0.82 Avoidable mortality (ages 0-74) † 19.00 14.60 27.10 2.50 Mortality from cancer (ages 20-64) † 7.80 5.90 10.50 0.89 Mortality from dementia and nervous system diseases (ages 65+) † 33.23 21.20 50.30 5.29 γ = 10 γ = 20 γ = 50 γ = 1 γ = 3 γ = 5 0.2 0.4 0.6 0.8 0.2 0.4 0.6 0.8 0.2 0.4 0.6 0.8 0.0 0.1 0.2 0.3 0.4 0.0 0.1 0.2 0.3 0.4 S: Structural Distinctiveness P: Relative Performance</p>
+<h3>References</h3>
+<p>Allen, R., Athanassopoulos, A., Dyson, R. G., and Thanassoulis, E. (1997). Weights restrictions and value judgements in data envelopment analysis: evolution, development and future directions. Annals of Operations Research, 73:13-34.</p>
+<p>An, Q., Zhao, J., Chen, Y., and Chen, H. (2026). Centroid cross-efficiency approach for clustering. European Journal of Operational Research, 331:200-213.</p>
+<p>Anselin, L. (1988). Spatial econometrics: methods and models. Kluwer Academic Pub- lishers, Dordrecht.</p>
+<p>Anselin, L. (1995). Local indicators of spatial association-LISA. Geographical Analysis, 27(2):93-115.</p>
+<p>Barca, F., McCann, P., and Rodríguez-Pose, A. (2012). The case for regional development intervention: place-based versus place-neutral approaches. Journal of Regional Science, 52(1):134-152.</p>
+<p>Barro, R. J. and Sala-i Martin, X. (1992). Convergence. Journal of Political Economy, 100(2):223-251.</p>
+<p>Bartosiewicz, B. and Marcińczak, S. (2020). Investigating polycentric urban regions: Different measures -different results. Cities, 105:102855.</p>
+<p>Bathelt, H., Buchholz, M., and Storper, M. (2024). The nature, causes, and consequences of inter-regional inequality. Journal of Economic Geography, 24(3):353-374.</p>
+<p>Batty, M. (2001). Polynucleated urban landscapes. Urban Studies, 38(4):635-655.</p>
+<p>Bernardini, F. (1991). Integration of polynomials over n-dimensional polyhedra. Computer-Aided Design, 23(11):51-58.</p>
+<p>Brezzi, M. and Veneri, P. (2015). Assessing polycentric urban systems in the OECD: Coun- try, regional and metropolitan perspectives. European Planning Studies, 23(6):1128- 1145.</p>
+<p>Brunsdon, C., Fotheringham, A. S., and Charlton, M. (2002). Geographically weighted summary statistics-a framework for localised exploratory data analysis. Computers, Environment and Urban Systems, 26(6):501-524.</p>
+<p>Burger, M. and Meijers, E. (2012). Form follows function? linking morphological and functional polycentricity. Urban Studies, 49(5):1127-1149.</p>
+<p>Burger, M. J., Meijers, E. J., Hoogerbrugge, M. M., and Masip Tresserra, J. (2015). Borrowed size, agglomeration shadows and cultural amenities in North-West Europe. European Planning Studies, 23(6):1090-1109.</p>
+<p>Camagni, R. P. and Salone, C. (1993). Network urban structures in northern Italy: elements for a theoretical framework. Urban Studies, 30(6):1053-1064.</p>
+<p>Ceriani, L. and Verme, P. (2012). The origins of the Gini index: extracts from Variabilità e Mutabilità (1912) by Corrado Gini. The Journal of Economic Inequality, 10(3):421- 443.</p>
+<p>Cherchye, L., Moesen, W., Rogge, N., and Van Puyenbroeck, T. (2007). An introduction to &#x27;benefit of the doubt&#x27; composite indicators. Social Indicators Research, 82(1):111- 145.</p>
+<p>Chmieliński, P., Collins, A., Cox, A., and Torrisi, G. (2025). Overlapping payoffs and policy synergies: The case of CAP and EU cohesiveness. Global Challenges &amp; Regional Science, 2:100012.</p>
+<p>Christaller, W. (1933). Die zentralen Orte in Süddeutschland. Gustav Fischer, Jena.</p>
+<p>Cliff, A. D. and Ord, J. K. (1981). Spatial processes: models &amp; applications. Pion, London. Commission of the European Communities (1999). European Spatial Development Per- spective: Towards Balanced and Sustainable Development of the Territory of the Euro- pean Union. Office for Official Publications of the European Communities, Luxembourg. Agreed at the Informal Council of Ministers responsible for Spatial Planning, Potsdam, May 1999.</p>
+<p>Cooper, W. W., Seiford, L. M., and Zhu, J. (2011). Handbook on data envelopment analysis. International Series in Operations Research &amp; Management Science. Springer, New York, 2nd edition.</p>
+<p>D&#x27;Adamo, I., Di Carlo, C., Gastaldi, M., and Uricchio, A. F. (2024). Equitable and sus- tainable well-being indicators: a study of Italian regional disparities towards sustainable development. Sustainable Development, 32(5):5538-5549.</p>
+<p>Davoudi, S. (2003). European briefing: Polycentricity in European spatial planning: from an analytical tool to a normative agenda. European Planning Studies, 11(8):979-999.</p>
+<p>De Battisti, F., Porro, F., and Vernizzi, A. (2019). The Gini coefficient and the case of negative values. Electronic Journal of Applied Statistical Analysis, 12(1):85-107.</p>
+<p>De Goei, B., Burger, M. J., Van Oort, F. G., and Kitson, M. (2010). Functional poly- centrism and urban network development in the Greater South East, United Kingdom: Evidence from commuting patterns, 1981-2001. Regional Studies, 44(9):1149-1170.</p>
+<p>Derudder, B., Liu, X., Wang, M., Zhang, W., Wu, K., and Caset, F. (2021). Measuring polycentric urban development: The importance of accurately determining the &#x27;balance&#x27; between &#x27;centers&#x27;. Cities, 111:103009.</p>
+<p>Derudder, B., Meijers, E., Harrison, J., Hoyler, M., and Liu, X. (2022). Polycentric urban regions: conceptualization, identification and implications. Regional Studies, 56(1):1-6.</p>
+<p>Di Nuzzo, C., Tomaselli, V., and Torrisi, G. (2025). Assessing multilevel spatial inequality in EU regions: a multidimensional approach. Spatial Economic Analysis, pages 1-22.</p>
+<p>Diemer, A., Iammarino, S., Rodríguez-Pose, A., and Storper, M. (2022). The regional development trap in Europe. Economic Geography, 98(5):487-509.</p>
+<p>Dijkstra, L., Poelman, H., and Rodríguez-Pose, A. (2020). The geography of EU discon- tent. Regional Studies, 54(6):737-753.</p>
+<p>Fotheringham, A. S., Brunsdon, C., and Charlton, M. (2002). Geographically Weighted Regression: The Analysis of Spatially Varying Relationships. John Wiley &amp; Sons, Chich- ester.</p>
+<p>Fujita, M., Krugman, P., and Venables, A. J. (1999). The spatial economy: Cities, regions, and international trade. The MIT Press, Cambridge, MA.</p>
+<p>Gianelle, C., Guzzo, F., and Mieszkowski, K. (2020). Smart specialisation: what gets lost in translation from concept to practice? Regional Studies, 54(10):1377-1388.</p>
+<p>Gini, C. (1912). Variabilità e mutabilità. Contributo allo studio delle distribuzioni e delle relazioni statistiche. Tipografia di Paolo Cuppini, Bologna.</p>
+<p>Graziano, P. and Rizzi, P. (2024). Wellbeing and imbalance in sustainable development of European regions. Quaderno 161, Dipartimento di Scienze Economiche e Sociali, Università Cattolica del Sacro Cuore, Piacenza.</p>
+<p>Greco, S., Ishizaka, A., Tasiou, M., and Torrisi, G. (2019). On the methodological frame- work of composite indices: A review of the issues of weighting, aggregation, and ro- bustness. Social Indicators Research, 141(1):61-94.</p>
+<p>Green, N. (2007). Functional polycentricity: A formal definition in terms of social network analysis. Urban Studies, 44(11):2077-2103.</p>
+<p>Hall, P. and Pain, K. (2006). The Polycentric Metropolis: Learning From Mega-City Regions in Europe. Earthscan, London.</p>
+<p>Hirschman, A. O. (1958). The Strategy of Economic Development. Yale University Press, New Haven, CT.</p>
+<p>Iammarino, S., Rodríguez-Pose, A., and Storper, M. (2019). Regional inequality in Europe: evidence, theory and policy implications. Journal of Economic Geography, 19(2):273-298.</p>
+<p>Istat (2018). Misure del benessere equo e sostenibile dei territori. nota per la stampa. Istituto Nazionale di Statistica. 14 June 2018.</p>
+<p>Istat (2021). Il benessere equo e sostenibile dei territori. indicatori per territorio, edizione xxxx. Istituto Nazionale di Statistica.</p>
+<p>Kloosterman, R. C. and Musterd, S. (2001). The polycentric urban region: Towards a research agenda. Urban Studies, 38(4):623-633.</p>
+<p>Krugman, P. (1991). Increasing returns and economic geography. Journal of Political Economy, 99(3):483-499.</p>
+<p>Lawrence, J. (1991). Polytope volume computation. Mathematics of computation, 57(195):259-271.</p>
+<p>LeSage, J. and Pace, R. K. (2009). Introduction to spatial econometrics. Chapman and Hall/CRC, Boca Raton.</p>
+<p>Li, W., Schmidt, S., and Siedentop, S. (2024). Can polycentric urban development simul- taneously achieve both economic growth and regional equity? a multi-scale analysis of German regions. Environment and Planning A: Economy and Space, 56(2):525-545.</p>
+<p>Lv, Y., Zhou, L., Yao, G., and Zheng, X. (2021). Detecting the true urban polycentric pattern of Chinese cities in morphological dimensions: A multiscale analysis based on geospatial big data. Cities, 116:103298.</p>
+<p>McCann, P. and Ortega-Argilés, R. (2015). Smart specialization, regional growth and applications to European Union cohesion policy. Regional Studies, 49(8):1291-1302.</p>
+<p>McPhearson, T., Haase, D., Kabisch, N., and Gren, Å. (2016). Advancing understanding of the complex nature of urban systems. Ecological Indicators, 70:566-573.</p>
+<p>Meijers, E. (2007). Clones or complements? the division of labour between the main cities of the randstad, the flemish diamond and the rheinruhr area. Regional Studies, 41(7):889-900.</p>
+<p>Meijers, E. (2008). Measuring polycentricity and its promises. European Planning Studies, 16(9):1313-1323.</p>
+<p>Meijers, E. and Burger, M. J. (2010). Spatial structure and productivity in US metropoli- tan areas. Environment and Planning A, 42(6):1383-1402.</p>
+<p>Meijers, E., Hoogerbrugge, M., and Cardoso, R. (2018). Beyond polycentricity: Does stronger integration between cities in polycentric urban regions improve performance? Tijdschrift voor economische en sociale geografie, 109(1):1-21.</p>
+<p>Meijers, E. J. and Burger, M. J. (2017). Stretching the concept of &#x27;borrowed size&#x27;. Urban Studies, 54(1):269-291.</p>
+<p>Montorsi, C. and Gigliarano, C. (2024). Spatial comprehensive well-being composite indicators based on Bayesian latent factor model: evidence from Italian provinces. Social Indicators Research, 175(2):347-383.</p>
+<p>Munda, G. and Nardo, M. (2009). Noncompensatory/nonlinear composite indicators for ranking countries: a defensible setting. Applied Economics, 41(12):1513-1523.</p>
+<p>Myrdal, G. (1957). Economic Theory and Under-Developed Regions. Gerald Duckworth, London.</p>
+<p>OECD and JRC (2008). Handbook on Constructing Composite Indicators: Methodology and User Guide. OECD Publishing, Paris.</p>
+<p>Papamichail, G., Rosiello, A., and Wield, D. (2023). Addressing public policy implemen- tation challenges in lagging regions through the analytical lens of smart specialisation. Journal of the Knowledge Economy, 14:356-381.</p>
+<p>Parr, J. (2004). The polycentric urban region: A closer inspection. Regional Studies, 38(3):231-240.</p>
+<p>Parr, J. B. (2008). Cities and regions: problems and potentials. Environment and Planning A, 40(12):3009-3026.</p>
+<p>Perroux, F. (1955). Note sur la notion de pôle de croissance. Économie Appliquée, 8(1- 2):307-320.</p>
+<p>Quah, D. T. (1996). Regional convergence clusters across Europe. European Economic Review, 40(3-5):951-958.</p>
+<p>Raffinetti, E., Siletti, E., and Vernizzi, A. (2015). On the Gini coefficient normalization when attributes with negative values are considered. Statistical Methods &amp; Applications, 24(3):507-521.</p>
+<p>Rauhut, D. (2017). Polycentricity -one concept or many? European Planning Studies, 25(2):332-348.</p>
+<p>Rey, S. J. and Montouri, B. D. (1999). US regional income convergence: a spatial econo- metric perspective. Regional Studies, 33(2):143-156.</p>
+<p>Rey, S. J. and Smith, R. J. (2013). A spatial decomposition of the Gini coefficient. Letters in Spatial and Resource Sciences, 6(2):55-70.</p>
+<p>Rodríguez-Pose, A. (2018). The revenge of the places that don&#x27;t matter (and what to do about it). Cambridge Journal of Regions, Economy and Society, 11(1):189-209.</p>
+<p>Rodríguez-Pose, A., Dijkstra, L., and Poelman, H. (2024). The geography of EU discon- tent and the regional development trap. Economic Geography, 100(3):213-245.</p>
+<p>Sheynin, S. A. and Tuzikov, A. V. (2001). Explicit formulae for polyhedra moments. Pattern Recognition Letters, 22(10):1103-1109.</p>
+<p>Smith, R. L. (1984). Efficient Monte Carlo procedures for generating points uniformly distributed over bounded regions. Operations Research, 32(6):1296-1308.</p>
+<p>Tervonen, T., van Valkenhoef, G., Baştürk, N., and Postmus, D. (2013). Hit-and-run en- ables efficient weight generation for simulation-based multiple criteria decision analysis. European Journal of Operational Research, 224(3):552-559.</p>
+<p>van Valkenhoef, G., Tervonen, T., and Postmus, D. (2014). Notes on &#x27;Hit-And-Run en- ables efficient weight generation for simulation-based multiple criteria decision analysis&#x27;. European Journal of Operational Research, 239(3):865-867.</p>
+<p>Veneri, P. and Burgalassi, D. (2012). Questioning polycentric development and its effects. issues of definition and measurement for the Italian NUTS-2 regions. European Planning Studies, 20(6):1017-1037.</p>
+<p>Viesti, G. (2003). Abolire il Mezzogiorno. Laterza, Roma-Bari.</p>
+<p>Wang, M. (2021). Polycentric urban development and urban amenities: Evidence from Chinese cities. Environment and Planning B: Urban Analytics and City Science, 48(3):400-416.</p>
+<p>Williamson, J. G. (1965). Regional inequality and the process of national development: a description of the patterns. Economic Development and Cultural Change, 13(4, Part 2):1-84.</p>
+<p>Ye, L., Wang, G., and Meng, Y. (2024). Multidimensional measurement and regulation of regional coordinated and balanced development levels: using the Yangtze River Delta region in China as an example. Sustainability, 16(2):927.</p>
+<p>Yitzhaki, S. (2003). Gini&#x27;s mean difference: a superior measure of variability for non- normal distributions. Metron, 61(2):285-316.</p>
+<p>Zhao, J., An, Q., Emrouznejad, A., and Mu, R. (2026). Weight space clustering method: Integrating data envelopment analysis with Monte Carlo simulation. Computers &amp; Operations Research, 191:107465.</p>
+<p>Figure1: The P-S framework: profiles of territorial units by relative performance and structural distinctiveness.</p>
+<p>Figure 2: P-S plane of the 107 Italian NUTS-3 provinces, 2021 (standardised values). Dashed lines: national averages.</p>
+<p>Figure3: P-S configuration of the provinces of Veneto, 2021 (standardised values). Blue lines: regional averages; grey dashed lines: national averages.</p>
+<p>Figure4: P-S configuration of the provinces of Lazio, 2021 (standardised values). Blue lines: regional averages; grey dashed lines: national averages.</p>
+<p>Figure A2: Gamma sensitivity analysis: P-S planes for different values of the decay parameter γ (γ = 3 is the baseline specification; γ = 1 corresponds to the absence of distance decay). Each point is a NUTS-3 province. Values are not standardised. Dashed lines indicate the mean of P and S within each panel.</p>
+<p>North: Piemonte, Valle d&#x27;Aosta, Lombardia, Trentino-Alto Adige, Veneto, Friuli-Venezia Giulia, Liguria, Emilia-Romagna (47 provinces); Centre: Toscana, Umbria, Marche, Lazio (22); South: Abruzzo, Molise, Campania, Puglia, Basilicata, Calabria, Sicilia, Sardegna (38).</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
