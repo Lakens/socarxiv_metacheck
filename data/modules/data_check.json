@@ -188,6 +188,7 @@
   "nzm4d_v2",
   "p7285_v1",
   "pab3x_v5",
+  "pab3x_v6",
   "phbaf_v1",
   "pq5uf_v1",
   "pr6x9_v1",
@@ -256,6 +257,251 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "pab3x_v6",
+   "title": "Logical Remainder Sensitivity in fsQCA Intermediate Solutions: A Set-Theoretic Approach to Cover Multiplicity",
+   "url": "https://osf.io/preprints/socarxiv/pab3x_v6/",
+   "published": "2026-12-14T09:15:57.411471",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 82 files: 35 data, 30 code, 12 documentation, 1 materials, 1 output, 3 unknown.\n-  We found 31 tabular data files and extracted 519 columns from 31 of them.\n-  We grouped the files into 1 study group (ex1), plus 5 collection-level files (README/ro-crate metadata). We ran automated data-quality checks on 519 columns; 37 columns have at least one potential issue (12 columns with inconsistent category casing; 10 columns whose name contains file-illegal characters or is excessively long; 8 columns with no observed values (entirely empty); 7 columns with numeric values stored as text). 2 of 2 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "results.csv",
+     "column": "key",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 5 values cannot be parsed: \"case1\", \"Burnout\", \"Africa\", \"Krook\", \"case2\""
+    },
+    {
+     "file": "results.csv",
+     "column": "enum",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"TO\""
+    },
+    {
+     "file": "results.csv",
+     "column": "enum_total",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"TO\""
+    },
+    {
+     "file": "results.csv",
+     "column": "vector",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"TO\""
+    },
+    {
+     "file": "results.csv",
+     "column": "vector_total",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"TO\""
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Truth_Table]",
+     "column": "config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: abcdefg/abcdefG/abcdeFg/abcdeFG/abcdEfg/abcdEfG/abcdEFg/abcdEFG/abcDefg/abcDefG/abcDeFg/abcDeFG/abcDEfg/abcDEfG/abcDEFg/abcDEFG/abCdefg/abCdefG/abCdeFg/abCdeFG/abCdEfg/abCdEfG/abCdEFg/abCdEFG/abCDefg/abCDefG/abCDeFg/abCDeFG/abCDEfg/abCDEfG/abCDEFg/abCDEFG/aBcdefg/…"
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Complex_PI_Chart]",
+     "column": "prime_implicant",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: AbcDeFG/AbCdefg"
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Parsimonious_PI_Chart]",
+     "column": "prime_implicant",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: bFG/BFg"
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|B_j|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|P∪E_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|E_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|G^A_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|G^B_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Unique_Intermediates]",
+     "column": "GAij_sizes",
+     "label": "Numeric as text",
+     "detail": "Column is 83% numeric but 1 value cannot be parsed: \"0, 2\""
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Unique_Intermediates]",
+     "column": "GBij_sizes",
+     "label": "Numeric as text",
+     "detail": "Column is 83% numeric but 1 value cannot be parsed: \"2, 4\""
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Direction_Check]",
+     "column": "positive_config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: AbcDeFG/AbCdefg/ABCdeFg/ABCdeFG"
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Direction_Check]",
+     "column": "reachable_negative_rows",
+     "label": "Empty column",
+     "detail": "Column is empty: all 4 values are missing."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Remainder_Status]",
+     "column": "remainder_config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: abcdeFg/abcdeFG/abcdEfg/abcdEfG/abcdEFg/abcdEFG/abcDefg/abcDefG/abcDeFg/abcDeFG/abcDEfg/abcDEfG/abcDEFg/abcDEFG/abCdefG/abCdeFG/abCdEfg/abCdEfG/abCdEFg/abCdEFG/abCDefg/abCDefG/abCDeFg/abCDeFG/abCDEfg/abCDEfG/abCDEFg/abCDEFG/aBcdeFg/aBcdeFG/aBcdEfg/aBcdEfG/aBcdEFg/…"
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Stability_Summary]",
+     "column": "remainder_config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: abcdeFg/abcdeFG/abcdEfg/abcdEfG/abcdEFg/abcdEFG/abcDefg/abcDefG/abcDeFg/abcDeFG/abcDEfg/abcDEfG/abcDEFg/abcDEFG/abCdefG/abCdeFG/abCdEfg/abCdEfG/abCdEFg/abCdEFG/abCDefg/abCDefG/abCDeFg/abCDeFG/abCDEfg/abCDEfG/abCDEFg/abCDEFG/aBcdeFg/aBcdeFG/aBcdEfg/aBcdEfG/aBcdEFg/…"
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx [Minterm_Stability]",
+     "column": "config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: abcdefg/abcdefG/abcdeFg/abcdeFG/abcdEfg/abcdEfG/abcdEFg/abcdEFG/abcDefg/abcDefG/abcDeFg/abcDeFG/abcDEfg/abcDEfG/abcDEFg/abcDEFG/abCdefg/abCdefG/abCdeFg/abCdeFG/abCdEfg/abCdEfG/abCdEFg/abCdEFG/abCDefg/abCDefG/abCDeFg/abCDeFG/abCDEfg/abCDEfG/abCDEFg/abCDEFG/aBcdefg/…"
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Truth_Table]",
+     "column": "config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: devurblitindstb/devurblitindSTB/devurblitINDstb/devurblitINDSTB/devurbLITindstb/devurbLITindSTB/devurbLITINDstb/devurbLITINDSTB/devURBlitindstb/devURBlitindSTB/devURBlitINDstb/devURBlitINDSTB/devURBLITindstb/devURBLITindSTB/devURBLITINDstb/devURBLITINDSTB/DEVurbli…"
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Complex_PI_Chart]",
+     "column": "prime_implicant",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: DEVurbLITindSTB/DEVURBLITINDSTB"
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|B_j|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|P∪E_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|E_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|G^A_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "|G^B_ij|",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "G^A_ij",
+     "label": "Empty column",
+     "detail": "Column is empty: all 1 value is missing."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Intermediate_All]",
+     "column": "G^B_ij",
+     "label": "Empty column",
+     "detail": "Column is empty: all 1 value is missing."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Remainder_Status]",
+     "column": "remainder_config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: devurblitINDstb/devurblitINDSTB/devurbLITINDstb/devurbLITINDSTB/devURBlitindstb/devURBlitindSTB/devURBlitINDstb/devURBlitINDSTB/devURBLITindstb/devURBLITindSTB/devURBLITINDstb/devURBLITINDSTB/DEVurblitindstb/DEVurblitindSTB/DEVurblitINDstb/DEVurblitINDSTB/DEVurbLI…"
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Stability_Summary]",
+     "column": "remainder_config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: devurblitINDstb/devurblitINDSTB/devurbLITINDstb/devurbLITINDSTB/devURBlitindstb/devURBlitindSTB/devURBlitINDstb/devURBlitINDSTB/devURBLITindstb/devURBLITindSTB/devURBLITINDstb/devURBLITINDSTB/DEVurblitindstb/DEVurblitindSTB/DEVurblitINDstb/DEVurblitINDSTB/DEVurbLI…"
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx [Minterm_Stability]",
+     "column": "config",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: devurblitindstb/devurblitindSTB/devurblitINDstb/devurblitINDSTB/devurbLITindstb/devurbLITindSTB/devurbLITINDstb/devurbLITINDSTB/devURBlitindstb/devURBlitindSTB/devURBlitINDstb/devURBlitINDSTB/devURBLITindstb/devURBLITindSTB/devURBLITINDstb/devURBLITINDSTB/DEVurbli…"
+    },
+    {
+     "file": "replication/output/case2.csv",
+     "column": "SE",
+     "label": "Empty column",
+     "detail": "Column is empty: all 23 values are missing."
+    },
+    {
+     "file": "replication/output/case2.csv",
+     "column": "S3",
+     "label": "Empty column",
+     "detail": "Column is empty: all 23 values are missing."
+    },
+    {
+     "file": "replication/output/published/case2.csv",
+     "column": "SE",
+     "label": "Empty column",
+     "detail": "Column is empty: all 23 values are missing."
+    },
+    {
+     "file": "replication/output/published/case2.csv",
+     "column": "S3",
+     "label": "Empty column",
+     "detail": "Column is empty: all 23 values are missing."
+    },
+    {
+     "file": "school_tiebreak.csv",
+     "column": "restricted_mean",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "case1_fsqca_logical_remainder_audit_report.xlsx",
+     "column": null,
+     "label": "Direction_Check",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "case2_fsqca_logical_remainder_audit_report.xlsx",
+     "column": null,
+     "label": "Intermediate_All",
+     "detail": "2 columns are empty or have a blank header."
+    }
+   ]
+  },
   {
    "id": "4g85e_v2",
    "title": "Rebranding the Transnational Illiberal Right: NatCon and the Making of a ‘Conservative International’",
