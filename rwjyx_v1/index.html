@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: (no title found in the file)</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: The social costs of disclosure following gender-based violence: A critical interpretive synthesis">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/rwjyx_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/rwjyx_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: The social costs of disclosure following gender-based violence: A critical interpretive synthesis">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+(no title found in the file)
+</p>
+<p class="meta">
+2026-12-15 · Metacheck 0.6.0.6
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>17</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(17)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a literature search; coding of published papers; a
+statement that there are no data), so we do not expect an ethics
+statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Not applicable; this study synthesizes previously published research
+and did not involve human participants.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 156 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 156 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 156 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a
+score without its items, or a file with five or more rating columns that
+are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Disclosure is the gateway to support following gender-based violence. However, many survivors delay, limit or avoid it. This critical interpretive synthesis of 104 studies develops the Social gender-based violence; disclosure; help-seeking; strategic silence; institutional betrayal; critical interpretive synthesis 1. Introduction</p>
+<p>Disclosure is widely promoted as a pathway to safety, justice, recovery, and support following gender-based violence (GBV; Ullman, 2010; Hayes &amp; Franklin, 2017). Survivors are encouraged to &quot;break the silence,&quot; and speaking is presented as the point at which protection and recognition become possible. This framing directs attention to survivors&#x27; willingness to disclose and away from the conditions under which disclosure becomes costly.</p>
+<h3>1. Introduction</h3>
+<p>&gt;Introduction</p>
+<h3>1.1. The disclosure paradox</h3>
+<p>Disclosure is widely promoted as a pathway to safety, justice, recovery, and support following gender-based violence (GBV; Ullman, 2010; Hayes &amp; Franklin, 2017). Survivors are encouraged to &quot;break the silence,&quot; and speaking is presented as the point at which protection and recognition become possible. This framing directs attention to survivors&#x27; willingness to disclose and away from the conditions under which disclosure becomes costly. Disclosure is the gateway to support following gender-based violence. However, many survivors delay, limit or avoid it. This critical interpretive synthesis of 104 studies develops the Social Costs of Disclosure Framework. The analysis shows that survivors weigh up their anticipated losses and anticipated benefits, depending on a particular recipient. This strategic appraisal yields six configurations, ranging from strategic silence to compulsory disclosure, which coexist depending on the relationships involved and evolve as responses to previous disclosures inform a reappraisal. Reducing the social costs of speaking, rather than increasing disclosure, should guide services and policy.</p>
+<h3>1.3. Aim of the synthesis</h3>
+<p>This synthesis addressed that gap by asking how the anticipated and experienced consequences of disclosure translate into disclosure decisions that vary across recipients, contexts, and time. A critical interpretive synthesis (CIS) was appropriate because the relevant literature is conceptually diverse and spans multiple disciplines. Earlier empirical work described strategic and swallowed silence among internally displaced women (Ngangue et al., 2026); the present synthesis asks a broader question across forms of GBV, populations, and settings, and derives its constructs from the included studies rather than from that earlier model. The aim was therefore not to develop another taxonomy of disclosure determinants, but to generate a theoretical account of the process linking socially produced consequences to situated and revisable disclosure decisions.</p>
+<h3>2. Methods</h3>
+<p>&gt;Methods</p>
+<h3>2.1. Methodological approach</h3>
+<p>A CIS was conducted following Dixon-Woods et al. (2006). Unlike conventional systematic reviews, CIS generates theory through iterative, interpretive engagement with conceptually diverse literature; its aim here was not to estimate the relative importance of determinants but to explain disclosure decision-making. Qualitative, quantitative, and mixed-methods studies were eligible, together with theoretical, conceptual, and review papers that made a substantive conceptual contribution.</p>
+<h3>2.2. Eligibility criteria and search strategy</h3>
+<p>Eligible studies addressed any form of GBV affecting women and girls, including intimate partner violence, sexual violence, conflict-related sexual violence, sexual exploitation, and forced marriage, and made a substantive contribution to understanding disclosure, nondisclosure, silence, help-seeking, or reporting. Peer-reviewed articles and doctoral dissertations were eligible; master&#x27;s theses, book chapters, and studies focusing exclusively on male survivors or on abuse outside the GBV framework (e.g., elder or financial abuse) were excluded.</p>
+<p>Six databases (PubMed/MEDLINE, Scopus, Web of Science Core Collection, PsycINFO, CINAHL, and Sociological Abstracts) were searched between 8 and 11 June 2026, supplemented by Google Scholar and grey-literature searches. Strategies combined controlled vocabulary and free-text terms for GBV and for disclosure and related processes (e.g., non-disclosure, silence, help-seeking, reporting, concealment, stigma, institutional trust); terms for humanitarian settings, displacement, migration, and marginalization were used in the supplementary searches. Full strategies are provided in Supplementary File S1.</p>
+<h3>2.3. Study selection</h3>
+<p>Of 4,119 records identified through database searching, 3,474 were excluded at title and abstract screening. Of 645 reports sought, nine could not be retrieved; of the 636 assessed in full text, 541 were excluded and 95 formed the primary corpus (Supplementary Figure S1). Screening used a tiered classification distinguishing primary theoretical signal (Tier 1), secondary conceptual depth (Tier 2), and supporting evidence (Tier 3).</p>
+<p>Consistent with CIS, theoretical sampling continued throughout the review. Nine further studies were added to test emerging concepts in underrepresented groups (Indigenous, LGBTQ+, commercially sexually exploited, South Asian, and Black women in diaspora contexts), giving a final corpus of 104 unique studies. Their characteristics are summarized in Supplementary Table S1 and the full bibliography in Supplementary File S2.</p>
+<h3>2.4. Data extraction and interpretive synthesis</h3>
+<p>Extraction focused on conceptual content: definitions of disclosure, non-disclosure, and silence; factors shaping these processes; anticipated and experienced consequences of disclosure; and the theoretical frameworks and disciplines informing each study (Supplementary File S3). Analysis proceeded through initial coding, constant comparison, conceptual clustering, interrogation of tensions, and cross-disciplinary synthesis. Discrepant findings and alternative explanations were actively examined, and concepts were retained only when they were consistently supported across the corpus and contributed to a coherent explanation. The frameworks that informed the synthesis are summarized in Supplementary Table S2.</p>
+<p>To make the path from evidence to constructs transparent, each link in the resulting framework was then mapped back to the included studies that documented the corresponding empirical pattern (Table 2; study-by-study mapping in Supplementary Table S4).</p>
+<h3>2.5. Reflexivity and quality appraisal</h3>
+<p>Reflexivity was maintained throughout the synthesis. Interpretations were developed iteratively, with particular attention to alternative explanations and evidence that challenged emerging concepts. Prior qualitative research on disclosure following GBV informed the questions motivating the review but did not determine the interpretive framework, which was developed through constant engagement with the included studies. The resulting framework is presented as a theoretically grounded interpretation of the available evidence rather than as a definitive account.</p>
+<h3>3. Results</h3>
+<p>The synthesis generated four interrelated constructs, each grounded in recurring empirical patterns across the included studies: social costs of disclosure, organized in five domains; strategic appraisal; six disclosure configurations; and reappraisal through feedback from the consequences of disclosure. Table 2 traces the empirical basis of each construct and relationship, with study-level mapping provided in Supplementary Table S4.</p>
+<h3>3.1. Social costs of disclosure</h3>
+<p>Barrier-based accounts identify conditions that impede access to support, such as limited services, lack of information, distance, cost, language, and procedural complexity, but they do not always specify how survivors interpret the consequences attached to disclosure. A barrier identifies an impediment to action; a social cost identifies an anticipated or experienced loss that may result from acting. The distinction is analytical rather than absolute: economic dependence may restrict a survivor&#x27;s capacity to leave, but it may also underpin her expectation that disclosure will cost her housing, income, childcare, or family support. Mistrust of the police may reflect previous institutional failure, but also a concrete forecast of disbelief, retraumatization, immigration consequences, or unwanted child-protection intervention.</p>
+<p>We therefore define social costs of disclosure as the anticipated or experienced losses, harms, sanctions, or disruptions that a survivor associates with revealing GBV to a particular recipient within a particular social and institutional context. The concept extends rather than replaces barrier-based explanations, and it helps explain why improving service availability or awareness may not increase disclosure when the anticipated consequences of speaking remain substantial.</p>
+<h3>3.2. The five domains of social costs of disclosure</h3>
+<p>Social costs arose across five interrelated domains (Table 1). The domains operate simultaneously, and their salience varies with the survivor&#x27;s circumstances, the intended recipient, and the context; Supplementary Table S3 reports the strength of the supporting evidence for each.</p>
+<h3>Domain 1: intrapersonal costs</h3>
+<p>Intrapersonal costs concern threats to the survivor&#x27;s identity, emotional wellbeing, and sense of control: shame, guilt, self-blame, loss of narrative control, and fear of becoming &quot;a victim.&quot;</p>
+<p>Studies situated this distress within social evaluations of victimization (Bhuptani &amp; Messman, 2023; Strickland et al., 2023). In an experiment, perceived invalidation predicted shame, and participants who altered their re-disclosure reported more shame (Catton et al., 2023).</p>
+<p>Intrapersonal costs therefore arise not only from the trauma itself but from the anticipated social meanings attached to disclosure.</p>
+<h3>Domain 2: interpersonal costs</h3>
+<p>Interpersonal costs concern relationships on which emotional and material survival depend.</p>
+<p>Friends&#x27; rape myth acceptance and divided loyalties to the accused reduced support and increased blame (Rich et al., 2021), whereas positive reactions were associated with empathy and closeness to the survivor (Edwards &amp; Dardis, 2020). Survivors shared and withheld information selectively with informal supporters (Ullman, 2024), and family and cultural pressures sustained self-silencing among Hispanic women (Baeza et al., 2024). Anticipated rejection, blame, retaliation, or abandonment turns valued relationships into potential sources of loss.</p>
+<h3>Domain 3: institutional costs</h3>
+<p>Institutional costs arise when seeking protection exposes survivors to further harm: disbelief, secondary victimization, repeated recounting, loss of custody, forced prosecution, or deportation.</p>
+<p>Institutional betrayal was documented in campus help-seeking (Sall &amp; Littleton, 2022), in perceptions of campus climate that shaped willingness to report (Ellsworth, 2023), and in schools in Burkina Faso where masculine institutional regimes silenced responses to GBV (DeCrosta &amp; Spear, 2024). Institutional betrayal also predicted posttraumatic stress independently of individual factors (Adams-Clark &amp; Freyd, 2026), indicating that anticipated institutional harm is grounded in documented experience rather than generalized mistrust. For migrant survivors, immigration-related constraints made formal disclosure especially costly (Sripada, 2021; Sultana et al., 2023).</p>
+<h3>Domain 4: community costs</h3>
+<p>Community costs concern standing and belonging within a wider social group: stigma, gossip, loss of honour, reduced marriage prospects, and religious condemnation. Faith communities coproduced silence through denial and pressure to maintain a respectable image (Knickmeyer et al., 2010), marital rape disclosures in India and Bangladesh met norms constructing marriage as permanent consent (Pandey &amp; Chaudhuri, 2026), and young Africans&#x27; narratives reproduced rape myths while also offering supportive alternatives (Singleton et al., 2018). Disclosure may thus reposition survivors as socially transgressive, extending the anticipated loss from individual relationships to community membership.</p>
+<h3>Domain 5: structural and societal costs</h3>
+<p>Structural costs arise from economic, legal, and ideological arrangements that determine what survivors stand to lose materially. Poverty, insecure housing, immigration status, economic dependence, racism, and gender inequality made disclosure a threat to income, housing, legal residence, and access to essential resources (Sripada, 2021; Sultana et al., 2023; Waller et al., 2023; Buckley et al., 2026). When disclosure threatens material security, silence becomes a strategy for preserving it rather than simply avoiding judgement; structural costs thus operate upstream, defining the conditions within which disclosure is more or less feasible.</p>
+<h3>3.3. Strategic appraisal: agency under social constraint</h3>
+<p>The five domains do not determine behaviour directly. We conceptualize the process linking them to disclosure decisions as strategic appraisal: a dynamic assessment through which anticipated social costs are weighed against anticipated benefits, such as safety, validation, support, accountability, and recovery, in relation to a particular recipient and context.</p>
+<p>Strategic appraisal is a situated form of navigation under unequal power, rather than an unconstrained calculation of costs and benefits. Patriarchal norms, economic dependency, institutional practices, legal precarity, and other structural inequalities shape both the consequences survivors anticipate and the options available to them. Agency is thus exercised within constraint.</p>
+<p>The appraisal is recipient-specific and evolves as circumstances, resources, and social environments change. The question for a survivor is therefore not simply whether disclosure is costly, but what she might gain or lose by telling this person, in these circumstances, at this time.</p>
+<p>Although strategic appraisal is survivor-centred, the anticipated costs being evaluated are produced by the likely responses of disclosure recipients. Evidence shows that recipients who provide negative social reactions tend to report lower empathy and more negative perceptions of survivors (Mauer et al., 2022), while educational interventions that reduce explicit rape myth acceptance do not necessarily improve responses toward non-stereotypical survivors (Thompson et al., 2026). These findings suggest that survivors&#x27; anticipatory appraisals are grounded in documented social realities rather than unfounded fears. Different patterns of strategic appraisal consequently give rise to different disclosure configurations.</p>
+<h3>3.4. Disclosure configurations</h3>
+<p>Survivors did not face a binary choice between disclosure and non-disclosure. The synthesis identified six configurations: five survivor-initiated responses to anticipated costs and benefits, and compelled disclosure, a boundary condition in which disclosure results from structural or institutional constraint rather than voluntary appraisal. A survivor may disclose fully to a therapist while remaining silent at work, disclose to one family member while concealing from others, or disclose, withdraw after a negative response, and later re-disclose.</p>
+<h3>Configuration 1: strategic silence</h3>
+<p>Strategic silence is intentional non-disclosure when the anticipated costs of speaking outweigh its benefits. It is often maintained with full awareness that services exist and involves active information management rather than passive avoidance. Hispanic women described aguantando (&quot;bearing&quot;), remaining silent to preserve family stability and avoid institutional intervention (Baeza et al., 2024); girls in sub-Saharan Africa used non-disclosure as self-preservation (Kakuru, 2023); and survivors explained non-reporting as a reasoned response to constrained environments (Fohring, 2026). Strategic silence is dynamic: it may shift toward disclosure when violence escalates, the perpetrator leaves, financial independence grows, or trust in institutions increases.</p>
+<p>Silence may itself carry costs. Survivors who never disclosed described long-term shame and isolation (Brown et al., 2026), women enduring in silence described a progressive loss of self (Baeza et al., 2024), and silence was simultaneously protective and harmful (Silva-Martínez, 2016). This burden, elsewhere termed swallowed silence (Ngangue et al., 2026), is treated here as a possible consequence of strategic silence rather than a separate configuration.</p>
+<h3>Configuration 2: selective disclosure</h3>
+<p>Selective disclosure is deliberate disclosure to chosen recipients while maintaining silence with others. Survivors evaluated potential recipients by trustworthiness, expected reactions, and ability to help: disclosure varied with the identity of the recipient (Fileborn, 2019), LGBQ survivors disclosed overwhelmingly to friends but rarely to police, from whom they expected blame (Koon-Magnin &amp; Schulze, 2019), and anonymity allowed Chinese women to choose audiences that minimized family and community costs (Hu &amp; Gu, 2026). Selective disclosure shows that appraisal is recipient-specific, producing simultaneous disclosure and non-disclosure within one survivor&#x27;s network.</p>
+<h3>Configuration 3: partial disclosure</h3>
+<p>Partial disclosure is the intentional communication of some aspects of the violence while withholding others, such as its history, severity, or particular events. Survivors withheld details to pre-empt blame and used strategic language with informal supporters (Ullman, 2024); disclosures in educational settings were brief and bounded, with &quot;silent remainders&quot; (Moore, 2023); and children managed what they told and to whom (Callaghan et al., 2017). Partial disclosure can limit anticipated costs while testing a recipient&#x27;s response, and it need not progress toward full disclosure. The evidence for this configuration was, however, limited to four qualitative studies (Table 2).</p>
+<h3>Configuration 4: full disclosure</h3>
+<p>Full disclosure is the communication of a detailed account of the violence, its context, and its impact. It is not the default or preferred endpoint. Within the framework, it is interpreted as occurring when the anticipated benefits of fuller disclosure are considered sufficient relative to the remaining costs. Fuller disclosure occurred where survivors were listened to, validated, and given choice (Caswell et al., 2024), or protected by anonymity (Hu &amp; Gu, 2026), and extensive disclosure to one recipient did not imply disclosure elsewhere (Ullman, 2024).</p>
+<h3>Configuration 5: disclosure withdrawal</h3>
+<p>Disclosure withdrawal is the discontinuation or reversal of disclosure after harmful responses. In the included studies it was documented mainly as cessation or reduction of further disclosure and help-seeking following disbelief, blame, or institutional inaction (Campbell, 2005; Catton et al., 2023; Kelly, 2021); retraction of a disclosure already made was described conceptually but not directly examined. Withdrawal is not inevitable, since survivors often continued to seek help after problematic contacts (Dworkin &amp; Allen, 2018). Where it occurs, it reflects reassessment considering experienced rather than anticipated costs, not evidence that the original disclosure was false.</p>
+<h3>Configuration 6: compelled disclosure</h3>
+<p>Compelled disclosure occurs when concealment becomes materially, institutionally, or legally untenable. Survivors disclosed at work because continued concealment threatened their employment (Lorenz &amp; O&#x27;Callaghan, 2022); mandated procedures (Sall &amp; Littleton, 2022), coerced or prompted disclosure (Ullman, 2024), and courtroom cross-examination (Volta, 2024) likewise removed control over what was revealed. Survivors may still manage what they say, but because the initial decision is removed, compelled disclosure marks the boundary of the framework: the space for appraisal ranges from relatively autonomous choice through constrained appraisal to structurally coerced revelation.</p>
+<h3>The dynamic nature of disclosure configurations</h3>
+<p>These configurations are neither sequential stages nor fixed survivor characteristics. At any moment a survivor may remain silent with family, disclose selectively to a friend, disclose partially to a health professional, and withdraw from an institutional disclosure. The relevant unit of interpretation is therefore not the survivor classified as having disclosed or not, but the survivor-recipient-context relationship at a given time.</p>
+<h3>3.5. Outcomes of disclosure</h3>
+<p>Disclosure produced harmful and beneficial outcomes (Supplementary Table S5). Harmful outcomes included victim-blaming, secondary victimization in formal processes, social exclusion, economic insecurity, and psychological harm: negative reactions were associated with PTSD and depression (Nikulina et al., 2019), and stigmatizing reactions with shame and distress (Nolin et al., 2023). Beneficial outcomes, including safety, validation, access to services, and empowerment, depended on how recipients responded (Strauss Swanson &amp; Szymanski, 2020; Caswell et al., 2024).</p>
+<h3>3.6. Feedback and reappraisal</h3>
+<p>Across studies, the response to a disclosure was consequential for what survivors did next. After contact with police and medical personnel, most rape survivors reported reluctance to seek further help (Campbell, 2005), as did 83% of female veterans who had reported to military officials (Campbell &amp; Raja, 2005). Negative institutional responses preceded decades of avoidance of care among women veterans (Kelly, 2021), and perceived invalidation was associated with shame and with altered re-disclosure in an experimental study (Catton et al., 2023). Survivors who shared their reasons for not reporting also cited invalidating responses to earlier disclosures (Yeo &amp; Chu, 2025). These effects were not confined to survivors&#x27; own experiences: observing other survivors being mistreated by institutions discouraged future reporting (PettyJohn et al., 2023). Evidence of positive feedback was thinner. Prior nonaggressive contact with police was associated with less reluctance to seek police help among transgender and gender non-conforming people (Lee &amp; Santiago, 2022), anonymous online disclosure was associated with subsequent help-seeking (Hu &amp; Gu, 2026), and a highly visible public testimony prompted first-time disclosures (Brown et al., 2026).</p>
+<p>We interpret these patterns as reappraisal: experienced consequences become inputs into subsequent strategic appraisal. Reappraisal is not a separate mechanism but strategic appraisal informed by what followed an earlier disclosure, and it does not imply that harmful responses invariably end disclosure; survivors often continued to seek help after problematic contacts (Dworkin &amp; Allen, 2018). Two features of the evidence qualify this construct. Nearly all supporting studies were cross-sectional, retrospective, or experimental analogues, and none followed disclosure decisions prospectively across recipients. Evidence of negative feedback (13 studies) was also considerably more extensive than evidence of positive feedback (4 studies;</p>
+<p>Table 2). Whether harmful experiences have a stronger or more durable influence than supportive ones therefore remains a proposition for testing rather than a finding of this synthesis.</p>
+<h3>3.7. The Social Costs of Disclosure Framework</h3>
+<p>Integrated, these constructs form a dynamic model (Figure 1): socially produced costs and anticipated benefits are weighed through strategic appraisal, producing disclosure configurations; recipient and system responses generate experienced consequences that feed back into reappraisal, so that configurations persist, change, or coexist across recipients over time. Table 2 traces each link in this chain to the empirical patterns and included studies from which it was derived, and shows where the evidence is extensive and where it is thin.</p>
+<h3>Social Costs (5 domains) → Strategic Appraisal → Disclosure Configurations → Outcomes</h3>
+<p>→ Feedback to future appraisal</p>
+<h3>4. Discussion</h3>
+<p>This synthesis of 104 studies develops the Social Costs of Disclosure (SCoD) Framework to explain disclosure as socially situated decision-making. Its central contribution is an explanatory mechanism, strategic appraisal and reappraisal, that links socially produced costs to disclosure configurations and thereby explains why disclosure varies across recipients, contexts, and time.</p>
+<h3>4.1. Contributions to the literature</h3>
+<p>This synthesis makes four contributions. First, and centrally, it specifies a mechanism. Existing models identify determinants of disclosure and the processes surrounding it (Liang et al., 2005; Chaudoir &amp; Fisher, 2010), and socio-ecological accounts locate these determinants at nested levels. The SCoD Framework explains how such determinants become decisions: socially produced conditions generate anticipated losses, these are weighed against anticipated benefits in relation to a particular recipient, and the resulting configuration is revised as responses are experienced. This explains why the same survivor may be silent with some people, selective or partial with others, and fully disclosing with one. Second, it distinguishes impediments to disclosure from the losses attached to disclosure, connecting structural conditions to survivor decision-making and identifying cost reduction, alongside barrier removal, as an intervention target. Third, it treats disclosure as revisable: experienced responses feed back into reappraisal, so that withdrawal and later re-disclosure are expressions of the same mechanism rather than inconsistency. Fourth, it specifies when silence is rational. Recent work already frames silence as agentic (Kakuru, 2023; Fohring, 2026); the framework adds the costs being appraised, the recipients to whom they apply, and the conditions under which the appraisal changes. These contributions rest on integrating psychology, sociology, law, anthropology, and feminist scholarship, which describe the same phenomenon in different vocabularies.</p>
+<h3>4.2. Implications for practice and policy</h3>
+<p>If anticipated social costs are central to disclosure decisions, improving disclosure requires reducing those costs, not only removing practical barriers or encouraging survivors to speak.</p>
+<p>Services can minimize institutional costs through trauma-informed, confidential, survivorcentred responses that avoid blame and disbelief; interpersonal and community interventions can strengthen supportive responses and challenge norms that stigmatize disclosure; and policy can reduce the material and legal consequences, such as immigration or custody risks, that make disclosure costly. Support should not be contingent on full disclosure, because selective and partial disclosure and strategic silence may be adaptive responses to context. The aim is not simply more disclosure but conditions in which disclosure, when chosen, carries fewer costs and greater benefits (Supplementary Table S6).</p>
+<h3>4.3. Implications for research</h3>
+<p>The framework&#x27;s propositions require empirical testing. Priorities include measures of anticipated social costs across the five domains; studies comparing recipient-specific with global measures of disclosure intention; prospective designs that follow disclosure decisions across recipients to test reappraisal; and research in settings underrepresented in the corpus.</p>
+<h3>4.4. Broader theoretical implications</h3>
+<p>Beyond GBV, the Social Costs of Disclosure Framework contributes to broader theories of helpseeking and decision-making under constraint. It extends existing cost-benefit models by explicitly incorporating the social consequences of disclosure, including threats to identity, relationships, belonging, and institutional trust, as central determinants of decision-making. In doing so, it also advances theoretical understandings of constrained agency (Giddens, 1984), showing that survivors exercise agency through strategic appraisal, but within social environments that may severely limit the range of acceptable choices.</p>
+<h3>4.5. Limitations</h3>
+<p>Several limitations should be acknowledged. As a Critical Interpretive Synthesis, the proposed framework represents an interpretive conceptualization rather than a definitive or exhaustive account of disclosure decision-making, and alternative syntheses might emphasize different constructs or relationships. The evidence base was heterogeneous in design, population, and context, and the synthesis prioritized conceptual integration over quantitative aggregation; consequently, the framework&#x27;s explanatory and predictive propositions require empirical testing.</p>
+<p>Although the review incorporated studies from multiple world regions, the literature remained weighted toward English-language publications and North American contexts, potentially limiting the representation of other cultural and institutional settings. In addition, the framework was developed primarily from research involving women and girls and should therefore be empirically examined among other survivors of GBV. Finally, because the theoretical constructs emerged through an iterative interpretive process, some degree of interpretive bias cannot be excluded, underscoring the need for independent replication and prospective validation. Support for the constructs was also uneven (Table 2). Anticipated costs, recipient-dependent reactions, experienced costs, and negative feedback were documented across many studies and designs, whereas partial disclosure, compelled disclosure, and positive feedback rested on few, mainly qualitative, studies, and no study followed disclosure decisions prospectively. The corpus was concentrated in North America (65 of 104 studies), sexual violence (67), and student samples, and much evidence on recipients&#x27; reactions came from hypothetical scenarios.</p>
+<p>Structural costs such as deportation or child removal were documented chiefly among migrant, suggesting that domain salience varies with social position. Older women, women with disabilities, and survivors in humanitarian and low-income settings were scarcely represented, and the framework should be tested in these settings.</p>
+<h3>5. Conclusion</h3>
+<p>The Social Costs of Disclosure Framework explains how survivors navigate anticipated and experienced consequences when deciding whether, how, and to whom to disclose gender-based violence. Strategic appraisal links these costs to disclosure configurations that evolve with circumstances and prior experiences. Recognising silence as a possible adaptation to social threats directs attention towards reducing those threats and respecting survivor autonomy.</p>
+<p>Research should examine these relationships across settings, while policy and practice should improve access to support regardless of disclosure. The goal is to create conditions in which disclosure, when chosen, is safe and supported.</p>
+<h3>Statements and Declarations</h3>
+<p>Funding. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.</p>
+<p>Declaration of conflicting interest. The author(s) declare no competing interests.</p>
+<p>Data availability. The full extraction grid documenting all 104 included studies, including design, population and context, theoretical framework, and constructs related to silence and help seeking, is available in the accompanying Supplementary File S3. Ethical considerations. Not applicable; this study synthesizes previously published research and did not involve human participants.</p>
+<p>Table 1. The five domains of social costs of disclosure, their core social costs, interpretive mechanisms, and illustrative studies. Domain Core Social Cost Principal Anticipated Costs Interpretive Mechanism Representative Studies 1. Intrapersona l Psychologica l threat to self • Shame, guilt, selfblame • Loss of narrative control • Re-traumatisation • Fear of disbelief Threatened identity &amp; self-integrity; anticipation of psychological harm from recounting violence Bhuptani &amp; Messman (2023); Catton et al. (2023); Strickland et al. (2023) 2. Interpersona l Rupture loss • Loss of partner, family, peer ties • Secondary victimisation by confidants • Erosion of support networks Social attachment calculus: disclosure may fracture bonds on which emotional and material survival depends Rich et al. (2021); Edwards &amp; Dardis (2020); Baeza et al. (2024) 3. Institutional Institutional harm • Disbelief / revictimisation by providers • Legal risks (custody, immigration) • Institutional mishandling Systemic betrayal: institutions designed for protection function as additional harm sources Sall &amp; Littleton (2022); DeCrosta &amp; Spear (2024); Taylor (2020) 4. Community Social exclusion • Community stigma and ostracism • Honour norms and family shame • Loss of community membership Honour-stigma economy: communities enforce silence through threat of social expulsion Knickmeyer et al. (2010); Pandey &amp; Chaudhuri (2026); Singleton et al. (2018) 5. Structural/s ocietal Structural vulnerability • Economic dependency and job loss • Housing insecurity • Hostile legal frameworks Structural entrapment: macro gender inequalities convert disclosure into a material survival threat Sripada (2021); Sultana et al. (2023); Waller et al. (2023); Buckley et al. (2026)</p>
+<p>Table 2. Evidence-to-concept pathway: empirical patterns across the included studies and the synthetic constructs derived from them. Framework link Empirical pattern across included studies Studies, n (designs) Illustrative studies Synthetic construct Social costs Survivors withheld or delayed disclosure citing expected blame, disbelief, retaliation, rejection, or loss 38 (17 QUAL, 9 QUAN, 4 MM, 7 REV, 1 THEO) Silva-Martínez (2016); Sultana et al. (2023); Wieberneit et al. (2024); Brown et al. (2026); Fohring (2026) Anticipated social costs Social costs Recipients and publics responded with blame, disbelief, or minimization, shaped by their beliefs (e.g., rape myth acceptance, ties to the perpetrator) 21 (14 QUAN, 4 THEO, 1 QUAL, 1 MM, 1 REV) Edwards &amp; Dardis (2020); Rich et al. (2021); Wilson et al. (2021); Mauer et al. (2022); Thompson et al. (2026) Costs grounded in recipients&#x27; likely responses Social costs Feared losses extended to income, housing, legal status, custody, career, and marriageability 14 (9 QUAL, 4 REV, 1 MM) Fiolet et al. (2021); Sripada (2021); Lorenz &amp; O&#x27;Callaghan (2022); Ullah et al. (2025); Yeo &amp; Chu (2025) Social cost distinguished from barrier Appraisal Silence or disclosure described as a reasoned choice that protected priorities such as safety, family, or livelihood 13 (6 QUAL, 4 MM, 2 REV, 1 QUAN) Callaghan et al. (2017); Koon-Magnin &amp; Schulze (2019); Kakuru (2023); Baeza et al. (2024); Yeo &amp; Chu (2025) Strategic appraisal Appraisal Disclosure patterns and reactions differed systematically by recipient (e.g., friends vs police; confidential vs adversarial services) 16 (7 QUAN, 4 MM, 3 QUAL, 2 REV) Fileborn (2019); Koon-Magnin &amp; Schulze (2019); Sall &amp; Littleton (2022); Ullman (2024); Hu &amp; Gu (2026) Recipientspecific appraisal Configurations Intentional non-disclosure framed as self-protection 13 (7 QUAL, 4 REV, 2 MM) Kakuru (2023); Waller et al. (2023); Baeza et al. (2024); Grinberg &amp; Aharoni (2025); Fohring (2026) Strategic silence Configurations Disclosure to some recipients while withholding it from others 8 (3 QUAL, 3 MM, 1 QUAN, 1 REV) Fileborn (2019); Koon-Magnin &amp; Schulze (2019); Ullman (2024); Hu &amp; Gu (2026) Selective disclosure Configurations Disclosure of some details while withholding others 4 (4 QUAL) Silva-Martínez (2016); Callaghan et al. (2017); Moore (2023); Ullman (2024) Partial disclosure Configurations Fuller disclosure where survivors were listened to, validated, given choice, or protected by anonymity 8 (6 QUAL, 1 MM, 1 QUAN) Strauss Swanson &amp; Szymanski (2020); Caswell et al. (2024); Hu &amp; Gu (2026) Full disclosure Framework link Empirical pattern across included studies Studies, n (designs) Illustrative studies Synthetic construct Configurations Cessation or reduction of further disclosure after invalidating or harmful responses 6 (3 QUAN, 2 QUAL, 1 MM) Campbell (2005); Dworkin &amp; Allen (2018); Kelly (2021); Catton et al. (2023) Disclosure withdrawal Configurations Disclosure that was prompted, coerced, mandated, or extracted 4 (2 QUAL, 1 MM, 1 THEO) Lorenz &amp; O&#x27;Callaghan (2022); Sall &amp; Littleton (2022); Ullman (2024); Volta (2024) Compelled disclosure (boundary condition) Consequences Negative reactions associated with PTSD, shame, and secondary victimization 16 (8 QUAN, 5 QUAL, 2 THEO, 1 MM) Campbell (2005); Nikulina et al. (2019); Taylor (2020); Nolin et al. (2023); Adams-Clark &amp; Freyd (2026) Experienced social costs Consequences Silence itself associated with isolation, shame, and loss of self 5 (5 QUAL) Silva-Martínez (2016); Baeza et al. (2024); Brown et al. (2026) Cost of silence Feedback Harmful responses, experienced or observed, followed by reluctance to disclose further or report 13 (5 QUAN, 5 QUAL, 2 MM, 1 THEO) Campbell (2005); Campbell &amp; Raja (2005); Kelly (2021); PettyJohn et al. (2023); Yeo &amp; Chu (2025) Reappraisal (negative) Feedback Validating or nonaggressive contact followed by further disclosure or help-seeking 4 (2 QUAL, 1 MM, 1 QUAN) Lee &amp; Santiago (2022); Hu &amp; Gu (2026); Brown et al. (2026) Reappraisal (positive)</p>
+<p>Note. Studies could support more than one link. Designs: QUAL = qualitative; QUAN = quantitative; MM = mixed methods; REV = review; THEO = theoretical, conceptual, discourse, or media analysis. The complete study-by-link mapping is provided in Supplementary Table S4.</p>
+<h3>Supplementary File S1</h3>
+<h3>Search Strategies From Social Costs to Strategic Appraisal: A Theoretical Account of Disclosure Decision-Making Following Gender-Based Violence</h3>
+<h3>1. Overview</h3>
+<p>All searches were conducted between 8 and 11 June 2026. Six bibliographic databases were searched: PubMed/MEDLINE, Scopus, Web of Science Core Collection, APA PsycInfo, CINAHL, and Sociological Abstracts. These were supplemented by targeted Google Scholar searches, grey literature searches on the websites of international organisations, forward and backward citation chasing, and iterative theoretical sampling consistent with Critical Interpretive Synthesis methodology.</p>
+<p>Each database search combined two conceptual blocks with AND: (1) gender-based violence terms (e.g., gender-based violence, intimate partner violence, sexual violence, domestic violence, sexual exploitation, coercive control) and (2) disclosure and silence terms (e.g., disclosure, non-disclosure, self-silencing, silencing, help-seeking, non-reporting, barriers to disclosure or reporting, fear of disclosure or retaliation). Controlled vocabulary (MeSH, APA Thesaurus, CINAHL Headings) was combined with free-text terms where available. No date or language restrictions were applied at retrieval; non-English records required an English abstract. Database-specific age limits and exclusions are reported below exactly as applied.</p>
+<p>Table 1. Summary of sources searched Source Platform / interface Date searched PubMed / MEDLINE PubMed (National Library of Medicine) 8-11 June 2026 Scopus Scopus (Elsevier) 8-11 June 2026 Web of Science (Core Collection) Web of Science Core Collection (Clarivate): SCI-EXPANDED, SSCI, A&amp;HCI, ESCI 8-11 June 2026 PsycINFO APA PsycInfo (EBSCOhost) 8-11 June 2026 CINAHL CINAHL (EBSCOhost) 8-11 June 2026 Sociological Abstracts Sociological Abstracts (ProQuest) 8-11 June 2026 Google Scholar (8 searches) scholar.google.com 8-11 June 2026 Grey literature Organisational websites (see Section 3) 8-11 June 2026 Citation chasing and theoretical sampling Reference lists, forward citations, key authors June-July 2026 (iterative)</p>
+<p>Note. Database searches yielded 4,119 records in total, which were screened by title and abstract (see Supplementary Figure S1). Records from Google Scholar, grey literature, citation chasing and theoretical sampling were identified iteratively and assessed against the same eligibility criteria.</p>
+<h3>2. Database search strategies</h3>
+<p>&gt;Database search strategies</p>
+<h3>2.1 PubMed / MEDLINE</h3>
+<p>Platform: PubMed (National Library of Medicine) Date searched: 8-11 June 2026 Limits: Humans; Adult or Adolescent (MeSH); no date or language limit.</p>
+<p>(&quot;Domestic Violence&quot;[MeSH] OR &quot;Sex Offenses&quot;[MeSH] OR &quot;Intimate Partner Violence&quot;[MeSH] OR &quot;Rape&quot;[MeSH] OR &quot;War Crimes&quot;[MeSH] OR &quot;gender-based violence&quot;[tiab] OR &quot;intimate partner violence&quot;[tiab] OR &quot;sexual violence&quot;[tiab] OR &quot;conflict-related sexual violence&quot;[tiab] OR &quot;domestic violence&quot;[tiab] OR &quot;sexual abuse&quot;[tiab] OR &quot;sexual exploitation&quot;[tiab] OR &quot;forced marriage&quot;[tiab] OR &quot;coercive control&quot;[tiab]) AND (&quot;Social Stigma&quot;[MeSH] OR &quot;Shame&quot;[MeSH] OR &quot;disclosure&quot;[tiab] OR &quot;non-disclosure&quot;[tiab] OR &quot;self-silencing&quot;[tiab] OR &quot;strategic silence&quot;[tiab] OR &quot;silencing&quot;[tiab] OR &quot;help-seeking&quot;[tiab] OR &quot;non-reporting&quot;[tiab] OR &quot;underreporting&quot;[tiab] OR &quot;barriers to disclosure&quot;[tiab] OR &quot;barriers to reporting&quot;[tiab] OR &quot;barriers to care&quot;[tiab] OR &quot;help-seeking barriers&quot;[tiab] OR &quot;fear of disclosure&quot;[tiab] OR &quot;fear of retaliation&quot;[tiab] OR &quot;avoidance coping&quot;[tiab] OR &quot;institutional trust&quot;[tiab]) AND (&quot;Adult&quot;[MeSH] OR &quot;Adolescent&quot;[MeSH]) AND &quot;humans&quot;[MeSH] 2.2 Scopus Platform: Scopus (Elsevier) Date searched: 8-11 June 2026 Limits: Adult or Adolescent (keyword/age limit); records on child sexual abuse excluded (NOT); no date or language limit.</p>
+<p>TITLE-ABS-KEY( (&quot;gender-based violence&quot; OR &quot;intimate partner violence&quot; OR &quot;sexual violence&quot; OR &quot;violence against women&quot; OR &quot;domestic violence&quot; OR &quot;sexual abuse&quot; OR &quot;sexual exploitation&quot; OR &quot;conflict-related sexual violence&quot; OR &quot;coercive control&quot; OR &quot;forced marriage&quot;) AND (&quot;disclosure&quot; OR &quot;non-disclosure&quot; OR &quot;self-silencing&quot; OR &quot;strategic silence&quot; OR &quot;silencing&quot; OR &quot;help-seeking&quot; OR &quot;non-reporting&quot; OR &quot;underreporting&quot; OR &quot;barriers to disclosure&quot; OR &quot;barriers to reporting&quot; OR &quot;barriers to care&quot; OR &quot;help-seeking barriers&quot; OR &quot;fear of disclosure&quot; OR &quot;fear of retaliation&quot; OR &quot;avoidance coping&quot; OR &quot;institutional trust&quot;) ) AND NOT TITLE-ABS-KEY(&quot;childhood sexual abuse&quot; OR &quot;child sexual abuse&quot;) AND (LIMIT-TO(EXACTKEYWORD, &quot;adult&quot;) OR LIMIT-TO(EXACTKEYWORD, &quot;adolescent&quot;) OR LIMIT-TO(AGE, &quot;Adult&quot;) OR LIMIT-TO(AGE, &quot;Adolescent&quot;))</p>
+<h3>2.3 Web of Science Core Collection</h3>
+<p>Platform: Web of Science Core Collection (Clarivate): SCI-EXPANDED, SSCI, A&amp;HCI, ESCI Date searched: 8-11 June 2026 Limits: Records on child sexual abuse excluded (NOT); no date or language limit.</p>
+<p>TS=(&quot;gender-based violence&quot; OR &quot;intimate partner violence&quot; OR &quot;sexual violence&quot; OR &quot;violence against women&quot; OR &quot;domestic violence&quot; OR &quot;sexual abuse&quot; OR &quot;sexual exploitation&quot; OR &quot;conflict-related sexual violence&quot; OR &quot;coercive control&quot;) AND TS=(&quot;disclosure&quot; OR &quot;non-disclosure&quot; OR &quot;self-silencing&quot; OR &quot;strategic silence&quot; OR &quot;silencing&quot; OR &quot;help-seeking&quot; OR &quot;non-reporting&quot; OR &quot;underreporting&quot; OR &quot;barriers to disclosure&quot; OR &quot;barriers to reporting&quot; OR &quot;barriers to care&quot; OR &quot;help-seeking barriers&quot; OR &quot;fear of disclosure&quot; OR &quot;fear of retaliation&quot; OR &quot;avoidance coping&quot; OR &quot;institutional trust&quot;) NOT TS=(&quot;childhood sexual abuse&quot; OR &quot;child sexual abuse&quot;)</p>
+<h3>2.4 APA PsycInfo</h3>
+<p>Platform: APA PsycInfo (EBSCOhost) Date searched: 8-11 June 2026 Limits: Adulthood or Adolescence (age descriptors); no date or language limit.</p>
+<p>(DE &quot;Domestic Violence&quot; OR DE &quot;Intimate Partner Violence&quot; OR DE &quot;Rape&quot; OR DE &quot;Sexual Abuse&quot; OR DE &quot;Battered Women&quot; OR DE &quot;Coercive Control&quot; OR TI,AB(&quot;gender-based violence&quot; OR &quot;sexual violence&quot;</p>
+<p>OR &quot;conflict-related sexual violence&quot; OR &quot;forced marriage&quot; OR &quot;sexual exploitation&quot;)) AND (DE &quot;Self-Disclosure&quot; OR DE &quot;Social Stigma&quot; OR DE &quot;Shame&quot; OR TI,AB(&quot;disclosure&quot; OR &quot;non-disclosure&quot; OR &quot;self-silencing&quot;</p>
+<p>OR &quot;strategic silence&quot; OR &quot;silencing&quot; OR &quot;help-seeking&quot; OR &quot;non-reporting&quot; OR &quot;underreporting&quot; OR &quot;barriers to disclosure&quot; OR &quot;barriers to reporting&quot; OR &quot;barriers to care&quot; OR &quot;help-seeking barriers&quot; OR &quot;fear of disclosure&quot; OR &quot;fear of retaliation&quot; OR &quot;avoidance coping&quot; OR &quot;institutional trust&quot;)) AND (DE &quot;Adulthood (18 yrs &amp; older)&quot; OR DE &quot;Young Adulthood (18-29 yrs)&quot; OR DE &quot;Adolescence (13-17 yrs)&quot;)</p>
+<h3>2.5 CINAHL</h3>
+<p>Platform: CINAHL (EBSCOhost) Date searched: 8-11 June 2026 Limits: Adult, Middle Aged or Adolescence (subject headings); no date or language limit.</p>
+<p>(MH &quot;Domestic Violence&quot; OR MH &quot;Intimate Partner Violence&quot; OR MH &quot;Rape&quot; OR MH &quot;Sexual Violence&quot; OR MH &quot;Battered Women&quot; OR TI,AB(&quot;gender-based violence&quot; OR &quot;sexual violence&quot; OR &quot;sexual exploitation&quot; OR &quot;conflict-related sexual violence&quot; OR &quot;coercive control&quot; OR &quot;forced marriage&quot;)) AND (MH &quot;Self Disclosure&quot; OR MH &quot;Social Stigma&quot; OR MH &quot;Shame&quot; OR TI,AB(&quot;disclosure&quot; OR &quot;non-disclosure&quot; OR &quot;self-silencing&quot;</p>
+<p>OR &quot;strategic silence&quot; OR &quot;silencing&quot; OR &quot;help-seeking&quot; OR &quot;non-reporting&quot; OR &quot;underreporting&quot; OR &quot;barriers to disclosure&quot; OR &quot;barriers to reporting&quot; OR &quot;barriers to care&quot; OR &quot;help-seeking barriers&quot; OR &quot;fear of disclosure&quot; OR &quot;fear of retaliation&quot; OR &quot;avoidance coping&quot; OR &quot;institutional trust&quot;)) AND (MH &quot;Adult&quot; OR MH &quot;Middle Aged&quot; OR MH &quot;Adolescence&quot;)</p>
+<h3>2.6 Sociological Abstracts</h3>
+<p>Platform: Sociological Abstracts (ProQuest) Date searched: 8-11 June 2026 Limits: Records on child sexual abuse excluded (NOT); all document types; no date or language limit. ab(&quot;gender-based violence&quot; OR &quot;intimate partner violence&quot; OR &quot;sexual violence&quot;</p>
+<p>OR &quot;violence against women&quot; OR &quot;domestic violence&quot; OR &quot;sexual abuse&quot; OR &quot;conflict-related sexual violence&quot; OR &quot;coercive control&quot;) AND ab(&quot;disclosure&quot; OR &quot;non-disclosure&quot; OR &quot;self-silencing&quot; OR &quot;strategic silence&quot; OR &quot;silencing&quot; OR &quot;help-seeking&quot; OR &quot;non-reporting&quot; OR &quot;underreporting&quot; OR &quot;barriers to disclosure&quot; OR &quot;barriers to reporting&quot; OR &quot;barriers to care&quot; OR &quot;help-seeking barriers&quot; OR &quot;fear of disclosure&quot; OR &quot;fear of retaliation&quot; OR &quot;avoidance coping&quot; OR &quot;social norms&quot; OR &quot;institutional trust&quot; OR &quot;agency&quot; OR &quot;resistance&quot;) NOT ab(&quot;childhood sexual abuse&quot; OR &quot;child sexual abuse&quot;) &gt;Supplementary searches</p>
+<h3>3.1 Google Scholar</h3>
+<p>Eight searches were run; the first 200 results of each, sorted by relevance, were screened by title and abstract. No date filter was applied.</p>
+<p>Search 1: &quot;strategic silence&quot; &quot;gender-based violence&quot; Search 2: &quot;social costs of disclosure&quot; violence women Search 3: &quot;non-disclosure&quot; &quot;intimate partner violence&quot; theory Search 4: silence &quot;help-seeking&quot; refugees &quot;humanitarian settings&quot; Search 5: &quot;self-silencing&quot; &quot;gender-based violence&quot; OR &quot;domestic violence&quot; Search 6: &quot;avoidance coping&quot; &quot;sexual violence&quot; disclosure Search 7: &quot;institutional trust&quot; &quot;gender-based violence&quot; disclosure Search 8: &quot;conflict-related sexual violence&quot; silence non-disclosure</p>
+<h3>3.2 Grey literature</h3>
+<p>Manual searches were conducted on the following websites and repositories using combinations of gender-based violence terms with disclosure, reporting, help-seeking or barriers terms. Englishlanguage publications were retained.</p>
+<p>• WHO: apps.who.int/iris -&#x27;gender-based violence&#x27; + disclosure OR help-seeking • UNHCR: unhcr.org/publications -GBV + disclosure OR reporting • IRC: rescue.org -GBV + services + barriers • UN Women: unwomen.org -GBV + silence OR disclosure • UNFPA: unfpa.org -GBV + help-seeking • SVRI: svri.org (Sexual Violence Research Initiative) -all GBV evidence • ReliefWeb: reliefweb.int -humanitarian GBV reports • OpenDOAR / DART-Europe for grey theses</p>
+<h3>3.3 Citation chasing and theoretical sampling</h3>
+<p>Reference lists of included studies were screened (backward citation chasing), citing articles were examined (forward citation chasing), and searches on key authors were conducted. In line with Critical Interpretive Synthesis, additional records were identified through iterative theoretical sampling during analysis (n = 9; see Figure 1).</p>
+<p>Consent to participate. Not applicable.</p>
+<p>Consent for publication. Not applicable.</p>
+<h3>Complete Bibliography of Included Studies (N = 104) From Social Costs to Strategic Appraisal: A Theoretical Account of Disclosure Decision-Making Following Gender-Based Violence</h3>
+<p>Note. The synthesis corpus comprises 104 unique studies: 95 studies meeting the primary eligibility criteria and 9 studies added through iterative theoretical sampling (see Supplementary Figure S1). References are listed alphabetically within each group. Works cited in the manuscript but not part of the corpus appear only in the main reference list.</p>
+<h3>References</h3>
+<p>Adams-Clark, A. A., &amp; Freyd, J. J. (2026). Contextual Factors Associated with Posttraumatic Stress Among Campus Sexual Assault Survivors. Journal of Trauma &amp; Dissociation, 27(2), 238- 256. https://doi.org/10.1080/15299732.2026.2613393</p>
+<p>Baeza, M. J., De Santis, J. P., Cianelli, R., Metheny, N., &amp; Villegas, N. (2024). Bearing (Aguantando) With Intimate Partner Violence: A Grounded Theory Study of Self-Silencing Among Hispanic Women Who Experienced Intimate Partner Violence. Qualitative Health Research, 34(7), 662-675. https://doi.org/10.1177/10497323231225144</p>
+<p>Bhuptani, P. H., &amp; Messman, T. L. (2023). Role of blame and rape-related shame in distress among rape victims. Psychological Trauma: Theory, Research, Practice, and Policy, 15(4), 557- 566. https://doi.org/10.1037/tra0001132</p>
+<p>Brown, T., Michael, E., Felber, E., Gore-Felton, C., &amp; Blasey Ford, C. (2026). Narratives on disclosure of sexual violence: Survivors&#x27; responses to public testimony to a high-profile case. Psychological Trauma: Theory, Research, Practice, and Policy, 18(4), 733-740. https://doi.org/10.1037/tra0001778</p>
+<p>Buckley, C., Radhakrishnan, A., Boran, L., Brennan, M., &amp; Travers, Á. (2026). Barriers and Facilitators of Help-Seeking for LGBTQ+ Survivors of Sexual Violence: A Systematic Review.</p>
+<p>Trauma, Violence, &amp; Abuse, 27(4), 1565-1583. https://doi.org/10.1177/15248380251355902</p>
+<p>Callaghan, J. E. M., Fellin, L. C., Mavrou, S., Alexander, J., &amp; Sixsmith, J. (2017). The management of disclosure in children&#x27;s accounts of domestic violence: Practices of telling and not telling. Journal of Child and Family Studies, 26(12), 3370-3387.</p>
+<p>Campbell, R. (2005). What really happened? A validation study of rape survivors&#x27; help-seeking experiences with the legal and medical systems. Violence and Victims, 20(1), 55-68.</p>
+<p>Campbell, R., &amp; Raja, S. (2005). The sexual assault and secondary victimization of female veterans: Help-seeking experiences with military and civilian social systems. Psychology of Women Quarterly, 29(1), 97-106.</p>
+<p>Caswell, R. J., Ross, J. D. C., &amp; Bradbury-Jones, C. (2024). Making sexual and reproductive healthcare environments safe and supportive for disclosure of sexual violence: Interview findings from patients and healthcare professionals using a realist approach. Sexually Transmitted Infections, 100(8), 492-496. https://doi.org/10.1136/sextrans-2024-056140</p>
+<p>Catton, A. K. H., Dorahy, M. J., &amp; Yogeeswaran, K. (2023). Disclosure of Sexual Victimization: Effects of Invalidation and Shame on Re-Disclosure. Journal of Interpersonal Violence, 38(13- 14), 8332-8356. https://doi.org/10.1177/08862605231155122</p>
+<p>Chaudoir, S. R., &amp; Fisher, J. D. (2010). The disclosure processes model: Understanding disclosure decision making and postdisclosure outcomes among people living with a concealable stigmatized identity. Psychological Bulletin, 136(2), 236-256. https://doi.org/10.1037/a0018193</p>
+<p>DeCrosta, L., &amp; Spear, A. M. (2024). Hegemonic masculinity and institutional betrayal: an oppressive silencing of the feminist ear in Burkina Faso secondary schools. Gender and Education, 36(3), 266-282. https://doi.org/10.1080/09540253.2024.2320923</p>
+<p>Dixon-Woods, M., Cavers, D., Agarwal, S., Annandale, E., Arthur, A., Harvey, J., Hsu, R., Katbamna, S., Olsen, R., Smith, L., Riley, R., &amp; Sutton, A. J. (2006). Conducting a critical interpretive synthesis of the literature on access to healthcare by vulnerable groups. BMC Medical Research Methodology, 6, 35. https://doi.org/10.1186/1471-2288-6-35</p>
+<p>Dworkin, E. R., &amp; Allen, N. (2018). Correlates of Disclosure Cessation After Sexual Assault. Violence Against Women, 24(1), 85-100. https://doi.org/10.1177/1077801216675743</p>
+<p>Edwards, K. M., &amp; Dardis, C. M. (2020). Disclosure Recipients&#x27; Social Reactions to Victims&#x27; Disclosures of Intimate Partner Violence. Journal of Interpersonal Violence, 35(1-2), 53-76. https://doi.org/10.1177/0886260516681155</p>
+<p>Ellsworth, R. S. (2023). Reducing barriers to reporting campus sexual victimization: Exploration of gender microaggressions, campus climate, institutional betrayal and institutional courage [Doctoral dissertation, Duquesne University]. Duquesne Scholarship Collection. https://dsc.duq.edu/etd/2140/</p>
+<p>Fileborn, B. (2019). Naming the unspeakable harm of street harassment: A survey-based examination of disclosure practices. Violence Against Women, 25(2), 223-248. https://doi.org/10.1177/1077801218768709</p>
+<p>Fiolet, R., Tarzia, L., Hameed, M., &amp; Hegarty, K. (2021). Indigenous peoples&#x27; help-seeking behaviors for family violence: A scoping review. Trauma, Violence, &amp; Abuse, 22(2), 370-380.</p>
+<p>Fohring, S. (2026). #WhyIDidntReport: Exploring victim accounts of non-reporting.</p>
+<p>Criminology &amp; Criminal Justice, 26(3), 922-938. https://doi.org/10.1177/17488958241283947</p>
+<p>Giddens, A. (1984). The constitution of society: Outline of the theory of structuration. Polity Press.</p>
+<p>Grinberg, O., &amp; Aharoni, S. B. (2025). The human rights archival gap: Ethno-archiving the silencing of radical activism and Israel&#x27;s violence against Palestinian women. The International Journal of Human Rights, 29(1), 129-154. https://doi.org/10.1080/13642987.2024.2383733</p>
+<p>Hayes, B. E., &amp; Franklin, C. A. (2017). Community effects on women&#x27;s help-seeking behaviour for intimate partner violence in India: gender disparity, feminist theory, and empowerment. International Journal of Comparative and Applied Criminal Justice, 41(1-2), 79-94. https://doi.org/10.1080/01924036.2016.1233443</p>
+<p>Hu, Y., &amp; Gu, Y. G. (2026). Breaking the silence in a &quot;digital backstage&quot;: A cyberfeminist analysis of Chinese women&#x27;s self-disclosure of intimate partner violence on social media. Psychology of Violence. Advance online publication. https://doi.org/10.1037/vio0000679</p>
+<p>Kakuru, D. (2023). Choice of non-disclosure as agency: A systematic review of non-disclosure of sexual violence in girlhood in Africa. Women, 3(2), 322-334.</p>
+<p>Kelly, U. A. (2021). Barriers to PTSD treatment-seeking by women veterans who experienced military sexual trauma decades ago: The role of institutional betrayal. Nursing Outlook, 69(3), 458-470. https://doi.org/10.1016/j.outlook.2021.02.002</p>
+<p>Kennedy, A. C., &amp; Prock, K. A. (2018). &quot;I Still Feel Like I Am Not Normal&quot;: A Review of the Role of Stigma and Stigmatization Among Female Survivors of Child Sexual Abuse, Sexual Assault, and Intimate Partner Violence. Trauma, Violence, &amp; Abuse, 19(5), 512-527. https://doi.org/10.1177/1524838016673601</p>
+<p>Knickmeyer, N., Levitt, H., &amp; Horne, S. G. (2010). Putting on Sunday Best: The Silencing of Battered Women Within Christian Faith Communities. Feminism &amp; Psychology, 20(1), 94-113. https://doi.org/10.1177/0959353509347470</p>
+<p>Koon-Magnin, S., &amp; Schulze, C. (2019). Providing and receiving sexual assault disclosures: Findings from a sexually diverse sample of young adults. Journal of Interpersonal Violence, 34(2), 416-441. https://doi.org/10.1177/0886260516641280</p>
+<p>Lee, Y.-J., &amp; Santiago, L. (2022). Race, class, and gender identity: Implications for transgender people&#x27;s police help seeking. Police Practice and Research, 24(1), 17-31.</p>
+<p>Liang, B., Goodman, L., Tummala-Narra, P., &amp; Weintraub, S. (2005). A Theoretical Framework for Understanding Help-Seeking Processes Among Survivors of Intimate Partner Violence. American Journal of Community Psychology, 36(1-2), 71-84. https://doi.org/10.1007/s10464-005-6233-6</p>
+<p>Lorenz, K., &amp; O&#x27;Callaghan, E. (2022). &quot;I Realized that I couldn&#x27;t Act Normal&quot;: a Qualitative Study of Sexual Assault Survivors&#x27; Experiences of Workplace Disclosure. Journal of Family Violence, 37(2), 381-393. https://doi.org/10.1007/s10896-020-00183-z</p>
+<p>Lorimer, K., Sime, P., &amp; McMillan, L. (2026). When class silences disclosure: Working-Class women, sexual violence and classed gender stigma in healthcare. Social Science &amp; Medicine, 405, 119564. https://doi.org/10.1016/j.socscimed.2026.119564</p>
+<p>Mauer, V. A., Edwards, K. M., Waterman, E. A., Dardis, C. M., Dworkin, E. R., Rodriguez, L.</p>
+<p>M., &amp; Ullman, S. E. (2022). Disclosure Recipients&#x27; Perceptions Related to Helping Victims of Dating and Sexual Violence. Journal of Interpersonal Violence, 37(23-24), NP21525-NP21548. https://doi.org/10.1177/08862605211063004</p>
+<p>Moore, A. (2023). MeToo moments: Teacher candidates&#x27; disclosures of sexual violence. Action in Teacher Education, 45(4), 302-314. https://doi.org/10.1080/01626620.2023.2242324</p>
+<p>Ngangue, P., Bayoulou, S., &amp; Dissak-Delon, F. N. (2026). Swallowed silence, strategic silence, and safe disclosure: A multi-level framework for understanding non-disclosure among internally displaced women experiencing gender-based violence. Social Science &amp; Medicine, 408, 119816. https://doi.org/10.1016/j.socscimed.2026.119816</p>
+<p>Nikulina, V., Bautista, A., &amp; Brown, E. J. (2019). Negative responses to disclosure of sexual victimization and victims&#x27; symptoms of PTSD and depression: The protective role of ethnic identity. Journal of Interpersonal Violence, 34(21), 4638-4660. https://doi.org/10.1177/0886260516676475</p>
+<p>Nolin, M. C., Bőthe, B., Bergeron, S., Godbout, N., Daspe, M. È., &amp; Vaillancourt-Morel, M. P. (2023). Social reactions to disclosure of sexual violence in adulthood and women&#x27;s sexuality: The mediating role of shame and guilt. Journal of Sex &amp; Marital Therapy, 49(3), 270-286. https://doi.org/10.1080/0092623X.2022.2099495</p>
+<p>Pandey, S., &amp; Chaudhuri, T. (2026). Silenced in sacred spaces: a netnographic study of marital rape disclosures in India and Bangladesh. Journal of Sexual Aggression, Advance online publication. https://doi.org/10.1080/13552600.2026.2616538</p>
+<p>PettyJohn, M. E., Kynn, J., Anderson, G. K., &amp; McCauley, H. L. (2023). Secondary institutional betrayal: Implications for observing mistreatment of sexual assault survivors secondhand. Journal of Interpersonal Violence, 38(17), 10127-10149.</p>
+<p>Rich, K., Seffrin, P. M., &amp; McNichols, E. (2021). College students&#x27; responses to their sexually assaulted friends: Impact of rape myth acceptance, prior victimization, and social relationships. Archives of Sexual Behavior, 50(1), 263-275. https://doi.org/10.1007/s10508-020-01842-4</p>
+<p>Sall, K., &amp; Littleton, H. (2022). Institutional Betrayal: A Mixed Methods Study of College Women&#x27;s Experiences With On-Campus Help-Seeking Following Rape. Journal of Trauma &amp; Dissociation, 23(5), 584-601. https://doi.org/10.1080/15299732.2022.2079795</p>
+<p>Silva-Martínez, E. (2016). &quot;El silencio&quot;: Conceptualizations of Latina immigrant survivors of intimate partner violence in the Midwest of the United States. Violence Against Women, 22(5), 523-544. https://doi.org/10.1177/1077801215607357</p>
+<p>Singleton, R., Winskell, K., Nkambule-Vilakati, S., &amp; Sabben, G. (2018). Young Africans&#x27; social representations of rape in their HIV-related creative narratives, 2005-2014: Rape myths and alternative narratives. Social Science &amp; Medicine, 198, 112-120. https://doi.org/10.1016/j.socscimed.2017.12.032</p>
+<p>Sripada, P. (2021). Help-seeking behavior of South Asian women in domestic violence: A scoping review. Journal of Human Behavior in the Social Environment, 31(6), 729-750. https://doi.org/10.1080/10911359.2020.1811823</p>
+<p>Strauss Swanson, C., &amp; Szymanski, D. M. (2020). From pain to power: An exploration of activism, the #Metoo movement, and healing from sexual assault trauma. Journal of Counseling Psychology, 67(6), 653-668. https://doi.org/10.1037/cou0000429</p>
+<p>Strickland, N. J., Tang, K. T. Y., Wekerle, C., &amp; Stewart, S. H. (2023). Fostering resilience and countering stigma: A qualitative exploration of risk and protective factors for negative psychological consequences among alcohol-involved sexual assault survivors. Psychological Trauma: Theory, Research, Practice, and Policy, 15(6), 1012-1021. https://doi.org/10.1037/tra0001300</p>
+<p>Sultana, R., Ozen-Dursun, B., Femi-Ajao, O., Husain, N., Varese, F., &amp; Taylor, P. (2023). A Systematic Review and Meta-Synthesis of Barriers and Facilitators of Help-Seeking Behaviors in South Asian Women Living in High-Income Countries who Have Experienced Domestic Violence: Perception of Domestic Violence Survivors and Service Providers. Trauma, Violence, &amp; Abuse, 24(5), 3187-3204. https://doi.org/10.1177/15248380221126189</p>
+<p>Taylor, P. (2020). System Entrapment: Dehumanization While Help-Seeking for Suicidality in Women Who Have Experienced Intimate Partner Violence. Qualitative Health Research, 30(4), 530-546. https://doi.org/10.1177/1049732319857671</p>
+<p>Thompson, A., McKimmie, B. M., Ribeiro, G., &amp; Mowle, C. (2026). The Effect of Myth Education on Responses to Disclosures of Sexual Assault. Behavioral Sciences &amp; the Law, 44(1), 131-141. https://doi.org/10.1002/bsl.70027</p>
+<p>Ullah, A., Hossain, M. S., &amp; Emo, S. Z. (2025). Key challenges experienced by Bangladeshi human trafficking survivors during social reintegration: Insights from survivors, experts, and social workers. Journal of Evidence-Based Social Work, 22(3), 334-356.</p>
+<p>Ullman, S. E. (2010). Talking about sexual assault: Society&#x27;s response to survivors. American Psychological Association.</p>
+<p>Ullman, S. E. (2024). Aspects of Selective Sexual Assault Disclosure: Qualitative Interviews With Survivors and Their Informal Supports. Journal of Interpersonal Violence, 39(1-2), 263- 289. https://doi.org/10.1177/08862605231195808</p>
+<p>Volta, E. (2024). From silencing to extracted testimony in trials for gender-based violence: A performative approach to ideological oppression. Rivista di Estetica, 87, 139-155. https://doi.org/10.4000/13tur</p>
+<p>Waller, B. Y., Joyce, P. A., Quinn, C. R., Hassan Shaari, A. A., &amp; Boyd, D. T. (2023). &quot;I Am the One That Needs Help&quot;: The Theory of Help-Seeking Behavior for Survivors of Intimate Partner Violence. Journal of Interpersonal Violence, 38(1-2), 288-310. https://doi.org/10.1177/08862605221084340</p>
+<p>Wieberneit, M., Thal, S., Clare, J., Notebaert, L., &amp; Tubex, H. (2024). Silenced survivors: A systematic review of the barriers to reporting, investigating, prosecuting, and sentencing of adult female rape and sexual assault. Trauma, Violence, &amp; Abuse, 25(5), 3742-3757. https://doi.org/10.1177/15248380241261404</p>
+<p>Wilson, L. C., Truex, H. R., Murphy-Neilson, M. C., Kunaniec, K. P., Pamlanye, J. T., &amp; Reed, R. A. (2021). How female disclosure recipients react to women survivors: The impact of rape acknowledgment and rejection of rape myths. Sex Roles, 84(5), 337-346. https://doi.org/10.1007/s11199-020-01169-3</p>
+<p>Yeo, T. E. D., &amp; Chu, T. H. (2025). Adaptive self-reflection as a social media self-effect: Insights from computational text analyses of self-disclosures of unreported sexual victimization in a hashtag campaign. Social Science Computer Review, 43(2), 341-355. https://doi.org/10.1177/08944393241252640</p>
+<p>Adair, J., &amp; Senn, C. Y. (2026). The Role of Rape Myth Acceptance, Situational Context, and Gender in Individual&#x27;s Perceptions of Image-Based Sexual Abuse Victims and Perpetrators. Journal of interpersonal violence, 41(3), 918-944.</p>
+<p>Adams-Clark, A. A., &amp; Freyd, J. J. (2026). Contextual Factors Associated with Posttraumatic Stress Among Campus Sexual Assault Survivors. Journal of Trauma &amp; Dissociation, 27(2), 238-256. https://doi.org/10.1080/15299732.2026.2613393</p>
+<p>Amar, A. F., Sutherland, M., Laughon, K., Bess, R., &amp; Stockbridge, J. (2012). Peer influences within the campus environment on help seeking related to violence. Journal of National Black Nurses&#x27; Association : JNBNA, 23(1), 1-7.</p>
+<p>Baeza, M. J., De Santis, J. P., Cianelli, R., Metheny, N., &amp; Villegas, N. (2024). Bearing (Aguantando) With Intimate Partner Violence: A Grounded Theory Study of Self-Silencing Among Hispanic Women Who Experienced Intimate Partner Violence. Qualitative Health Research, 34(7), 662-675. https://doi.org/10.1177/10497323231225144</p>
+<p>Ben Labidi, I. (2025). On silencing the subaltern in Tunisian docudrama. Journal of Arab &amp; Muslim Media Research. https://doi.org/10.1386/jammr_00113_1</p>
+<p>Bhuptani, P. H., &amp; Messman, T. L. (2023). Role of blame and rape-related shame in distress among rape victims. Psychological Trauma: Theory, Research, Practice, and Policy, 15(4), 557-566. https://doi.org/10.1037/tra0001132</p>
+<p>Blumell, Lindsey E., &amp; Huemmer, Jennifer (2017). Silencing survivors: how news coverage neglects the women accusing Donald Trump of sexual misconduct. Feminist Media Studies, 17(3), 506-509.</p>
+<p>Brown, T., Michael, E., Felber, E., Gore-Felton, C., &amp; Blasey Ford, C. (2026). Narratives on disclosure of sexual violence: Survivors&#x27; responses to public testimony to a high-profile case. Psychological Trauma, 18(4), 733-740. https://doi.org/10.1037/tra0001778</p>
+<p>Buisker, L. L. (2023). Weaponizing apologia in response to Me Too: Organizational silencing in CBS coverage of Charlie Rose. Women &amp; Language, 46(2), 331-361.</p>
+<p>Callaghan, J. E. M., Fellin, L. C., Mavrou, S., Alexander, J., &amp; Sixsmith, J. (2017). The Management of Disclosure in Children&#x27;s Accounts of Domestic Violence: Practices of Telling and Not Telling. Journal of Child and Family Studies, 26(12), 3370-3387.</p>
+<p>Campbell, R. (2005). What really happened? A validation study of rape survivors&#x27; help-seeking experiences with the legal and medical systems. Violence and Victims, 20(1), 55-68.</p>
+<p>Campbell, R., &amp; Raja, S. (2005). The sexual assault and secondary victimization of female veterans: Help- seeking experiences with military and civilian social systems. Psychology of Women Quarterly, 29(1), 97-106.</p>
+<p>Caswell, R. J., Ross, J. D. C., &amp; Bradbury-Jones, C. (2024). Making sexual and reproductive healthcare environments safe and supportive for disclosure of sexual violence: Interview findings from patients and healthcare professionals using a realist approach. Sexually Transmitted Infections, 100(8), 492- 496.</p>
+<p>Catton, A. K. H., Dorahy, M. J., &amp; Yogeeswaran, K. (2023). Disclosure of Sexual Victimization: Effects of Invalidation and Shame on Re-Disclosure. Journal of Interpersonal Violence, 38(13-14), 8332-8356. https://doi.org/10.1177/08862605231155122</p>
+<p>Chisale, S. S. (2018). Domestic abuse in marriage and self-silencing: Pastoral care in a context of self- silencing. HTS Teologiese Studies / Theological Studies, 74(2).</p>
+<p>Cole, Terri, Harvey, Orlanda, Healy, Jane C., &amp; Smith, Chloe (2025). Contemporary treatment of crime victims/survivors: Barriers faced by minority groups in accessing and utilizing domestic abuse services. Behavioral Sciences, 15.</p>
+<p>Da Silva, N., Verdejo, T. R., Dillon, F. R., Ertl, M. M., &amp; De La Rosa, M. (2021). Marianismo Beliefs, Intimate Partner Violence, and Psychological Distress Among Recently Immigrated, Young Adult Latinas. Journal of interpersonal violence, 36(7), 3755-3777.</p>
+<p>Dardis, C. M., Davin, K. R., Lietzau, S. B., &amp; Gidycz, C. A. (2021). Disclosing Unwanted Pursuit Victimization: Indirect Effects of Negative Reactions on PTSD Symptomatology Among Undergraduate Women. Journal of interpersonal violence, 36(21), 10431-10453.</p>
+<p>Davidson Mhonde, R. R., Mendoza, M. P., Hattery, A., &amp; Shaw, C. C. (2025). The myth of getting carried away: relationships between rape myth acceptance and disclosure of sexual violence among victims/survivors in university. Critical Public Health, 35(1).</p>
+<p>DeCrosta, L., &amp; Spear, A. M. (2024). Hegemonic masculinity and institutional betrayal: an oppressive silencing of the feminist ear in Burkina Faso secondary schools. Gender and Education, 36(3), 266- 282. https://doi.org/10.1080/09540253.2024.2320923</p>
+<p>Donaghy, P. (2026). &#x27;It&#x27;s women who suffer&#x27;: A case study in silencing obstetric violence in Australia. Australian Feminist Studies. https://doi.org/10.1080/08164649.2026.2615082</p>
+<p>Đorđević, Jasmina P. (2025). The Silencing of Rape Victims in Readers&#x27; Comments on Serbian News Websites. Journalism &amp; Mass Communication Quarterly, 102(1), 190-213.</p>
+<p>Douglas, Brooke Auriel, &amp; Orpinas, Pamela (2020). Responses of Academic Staff to Sexual Violence Disclosure: Factors Leading to Revictimization. ProQuest Dissertations and Theses, (27831148), 119.</p>
+<p>Dworkin, E. R., &amp; Allen, N. (2018). Correlates of Disclosure Cessation After Sexual Assault. Violence Against Women, 24(1), 85-100. https://doi.org/10.1177/1077801216675743</p>
+<p>Dworkin, E. R., Sessarego, S. N., Pittenger, S. L., Edwards, K. M., &amp; Banyard, V. L. (2017). Rape Myth Acceptance in Sexually Assaulted Adolescents&#x27; School Contexts: Associations with Depressed Mood and Alcohol Use. American Journal of Community Psychology, 60(3-4), 516-526. https://doi.org/10.1002/ajcp.12173</p>
+<p>Edwards, K. M., &amp; Dardis, C. M. (2020). Disclosure Recipients&#x27; Social Reactions to Victims&#x27; Disclosures of Intimate Partner Violence. Journal of Interpersonal Violence, 35(1-2), 53-76. https://doi.org/10.1177/0886260516681155</p>
+<p>Ellsworth, R. S. (2023). Reducing barriers to reporting campus sexual victimization: Exploration of gender microaggressions, campus climate, institutional betrayal and institutional courage [Doctoral dissertation, Duquesne University]. Duquesne Scholarship Collection. https://dsc.duq.edu/etd/2140/</p>
+<p>Fileborn, B. (2019). Naming the Unspeakable Harm of Street Harassment: A Survey-Based Examination of Disclosure Practices. Violence Against Women, 25(2), 223-248.</p>
+<p>Fleming, C. J. Eubanks, Belanger, Elizabeth, &amp; Bonanno, KellyAnn (2022). Examining peer response to sexual assault disclosure in two groups of college students with no history of college sexual assault. Journal of American College Health, 70(3), 883-890.</p>
+<p>Flicker, S. M., Cerulli, C., Swogger, M. T., &amp; Talbot, N. L. (2012). Depressive and posttraumatic symptoms among women seeking protection orders against intimate partners: relations to coping strategies and perceived responses to abuse disclosure. Violence against women, 18(4), 420-36.</p>
+<p>Fohring, S. (2026). #WhyIDidntReport: Exploring victim accounts of non-reporting. Criminology &amp; Criminal Justice, 26(3), 922-938. https://doi.org/10.1177/17488958241283947</p>
+<p>Fortin, Laurie, Jean-Thorn, Arianne, Allard-Cobetto, Pénélope, Théorêt, Valérie, &amp; Hebert, Martine (2024). The Interplay of Self-Esteem in the Relationship Between Sexual Dating Violence and Self-Silencing in Adolescent Girls. Partner Abuse, 15(4), 511-523.</p>
+<p>Franklin, C. A., &amp; Garza, A. D. (2021). Sexual Assault Disclosure: The Effect of Victim Race and Perpetrator Type on Empathy, Culpability, and Service Referral for Survivors in a Hypothetical Scenario. J Interpers Violence, 36(5), 2327-2352.</p>
+<p>Freitag, S. L., Lenzenweger, M. F., &amp; Crowson, H. M. (2024). Does Self-Silencing Behavior Mediate the Relation Between Rejection Sensitivity and Sexual Violence Victimization?. Violence Against Women, 30(5), 1075-1091.</p>
+<p>Grandgenett, Hanna M., Steel, Anne L., Brock, Rebecca L., &amp; DiLillo, David (2022). Responding to Disclosure of Sexual Assault: The Potential Impact of Victimization History and Rape Myth Acceptance. Journal of Interpersonal Violence, 37(5), 2102-2125.</p>
+<p>Grinberg, O., &amp; Aharoni, S. B. (2025). The human rights archival gap: Ethno-archiving the silencing of radical activism and Israel&#x27;s violence against Palestinian women. The International Journal of Human Rights, 29(1), 129-154. https://doi.org/10.1080/13642987.2024.2383733</p>
+<p>Hahn, C. K., Hahn, A. M., Gaster, S., &amp; Quevillon, R. (2020). Predictors of college students&#x27; likelihood to report hypothetical rape: Rape myth acceptance, perceived barriers to reporting, and self-efficacy.</p>
+<p>Ethics &amp; Behavior, 30(1), 45-62. https://doi.org/10.1080/10508422.2018.1552519</p>
+<p>Harber, K. D., Podolski, P., &amp; Williams, C. H. (2015). Emotional disclosure and victim blaming. Emotion, 15(5), 603-614.</p>
+<p>Hayes, B. E., &amp; Franklin, C. A. (2017). Community effects on women&#x27;s help-seeking behaviour for intimate partner violence in India: Gender disparity, feminist theory, and empowerment. International Journal of Comparative and Applied Criminal Justice, 41(1-2), 79-94. https://doi.org/10.1080/01924036.2016.1233443</p>
+<p>Heath, N. M., Lynch, S. M., Fritch, A. M., McArthur, L. N., &amp; Smith, S. L. (2011). Silent survivors: Rape myth acceptance in incarcerated women&#x27;s narratives of disclosure and reporting of rape. Psychology of Women Quarterly, 35(4), 596-610. https://doi.org/10.1177/0361684311407870</p>
+<p>Holland, K. J., Gustafson, A. M., Cortina, L. M., &amp; Cipriano, A. E. (2020). Supporting survivors: The roles of rape myths and feminism in university resident assistants&#x27; response to sexual assault disclosure scenarios. Sex Roles, 82(3), 206-218. https://doi.org/10.1007/s11199-019-01048-6</p>
+<p>Holliday, R., &amp; Monteith, L. L. (2019). Seeking help for the health sequelae of military sexual trauma: a theory-driven model of the role of institutional betrayal. Journal of trauma &amp; dissociation : the official journal of the International Society for the Study of Dissociation (ISSD), 20(3), 340-356.</p>
+<p>Hu, Y., &amp; Gu, Y. G. (2026). Breaking the silence in a &quot;digital backstage&quot;: A cyberfeminist analysis of Chinese women&#x27;s self-disclosure of intimate partner violence on social media. Psychology of Violence. Advance online publication. https://doi.org/10.1037/vio0000679</p>
+<p>Hung, W. L. (2026). The enforcement of intimate image offences and the effectiveness of victim services in Taiwan: A qualitative study using reflexive thematic analysis. International Journal of Environmental Research and Public Health, 23(4), 525. https://doi.org/10.3390/ijerph23040525</p>
+<p>Inman, E. M., &amp; London, B. (2022). Self-silencing mediates the relationship between rejection sensitivity and intimate partner violence. Journal of Interpersonal Violence, 37(13-14), NP12475-NP12494. https://doi.org/10.1177/0886260521997948</p>
+<p>Karathanasopoulou, E., &amp; Williams, H. (2023). Podcasting as a feminist space for the disclosure of trauma and intimate embodied experience: The Heart as a case study of quiet activism. Radio Journal, 21(1), 29- 44. https://doi.org/10.1386/rjao_00071_1</p>
+<p>Kelly, U. A. (2021). Barriers to PTSD treatment-seeking by women veterans who experienced military sexual trauma decades ago: The role of institutional betrayal. Nursing Outlook, 69(3), 458-470. https://doi.org/10.1016/j.outlook.2021.02.002</p>
+<p>Kenny, K. (2024). Feminist social movements and whistleblowing disclosures: Ireland&#x27;s Women of Honour. Gender, Work &amp; Organization, 31(3), 961-982. https://doi.org/10.1111/gwao.13023</p>
+<p>Knickmeyer, N., Levitt, H., &amp; Horne, S. G. (2010). Putting on Sunday Best: The Silencing of Battered Women Within Christian Faith Communities. Feminism &amp; Psychology, 20(1), 94-113. https://doi.org/10.1177/0959353509347470</p>
+<p>Koon-Magnin, S., &amp; Schulze, C. (2019). Providing and Receiving Sexual Assault Disclosures: Findings From a Sexually Diverse Sample of Young Adults. Journal of interpersonal violence, 34(2), 416-441.</p>
+<p>Kulbaga, T. A., &amp; Spencer, L. G. (2024). Injury Epistemology: Notes on a Silencing and Narrative Accompaniment. a/b: Auto/Biography Studies, 39(1), 103-129.</p>
+<p>Laing, L. (2017). Secondary Victimization: Domestic Violence Survivors Navigating the Family Law System. Violence against women, 23(11), 1314-1335.</p>
+<p>Larson, S. R. (2018). Survivors, Liars, and Unfit Minds: Rhetorical Impossibility and Rape Trauma Disclosure. Hypatia, 33(4), 681-699.</p>
+<p>Lelaurain, S., Fonte, D., Giger, J. C., Guignard, S., &amp; Lo Monaco, G. (2021). Legitimizing Intimate Partner Violence: The Role of Romantic Love and the Mediating Effect of Patriarchal Ideologies. Journal of interpersonal violence, 36(13), 6351-6368.</p>
+<p>Lett, C. (2023). Black women victims of police brutality and the silencing of their stories. UCLA Journal of Gender &amp; Law, 30(1), 131-. https://doi.org/10.5070/L330161548</p>
+<p>Lewis, R., &amp; McBride, A. (2025). Fear, &quot;discomfort,&quot; anger, and shame in the night-time economy: Women&#x27;s responses to unwanted sexual intrusions. Violence Against Women, 31(10), 2415-2436. https://doi.org/10.1177/10778012241259719</p>
+<p>Lichty, L. F., &amp; Gowen, L. K. (2021). Youth Response to Rape: Rape Myths and Social Support. Journal of interpersonal violence, 36(11), 5530-5557.</p>
+<p>Lorenz, K., &amp; O&#x27;Callaghan, E. (2022). &quot;I Realized that I couldn&#x27;t Act Normal&quot;: a Qualitative Study of Sexual Assault Survivors&#x27; Experiences of Workplace Disclosure. Journal of Family Violence, 37(2), 381- 393. https://doi.org/10.1007/s10896-020-00183-z</p>
+<p>Lumsden, Karen, &amp; Morgan, Heather (2017). Media framing of trolling and online abuse: silencing strategies, symbolic violence, and victim blaming. Feminist Media Studies, 17(6), 926-940.</p>
+<p>Mauer, V. A., Edwards, K. M., Waterman, E. A., Dardis, C. M., Dworkin, E. R., Rodriguez, L. M., &amp; Ullman, S. E. (2022). Disclosure Recipients&#x27; Perceptions Related to Helping Victims of Dating and Sexual Violence. Journal of Interpersonal Violence, 37(23-24), NP21525-NP21548. https://doi.org/10.1177/08862605211063004</p>
+<p>Moe, A. M. (2007). Silenced voices and structured survival: Battered women&#x27;s help seeking. Violence Against Women, 13(7), 676-699. https://doi.org/10.1177/1077801207302041</p>
+<p>Moore, A. (2023). MeToo moments: Teacher candidates&#x27; disclosures of sexual violence. Action in Teacher Education, 45(4), 302-314. https://doi.org/10.1080/01626620.2023.2242324</p>
+<p>Moore, T. R., Alejandro, J., Dougherty, M., Coulter, R. W. S., Burke, J. G., Miller, E., Futcher, R., Sumetsky, N., &amp; Mair, C. F. (2025). Addressing alcohol-involved sexual violence on college campuses: A collaborative system dynamics theory of change. Frontiers in Public Health, 13, 1620598. https://doi.org/10.3389/fpubh.2025.1620598</p>
+<p>Nikulina, V., Bautista, A., &amp; Brown, E. J. (2019). Negative Responses to Disclosure of Sexual Victimization and Victims&#x27; Symptoms of PTSD and Depression: The Protective Role of Ethnic Identity. Journal of interpersonal violence, 34(21), 4638-4660.</p>
+<p>Nolin, M. C., Bőthe, B., Bergeron, S., Godbout, N., Daspe, M. È, &amp; Vaillancourt-Morel, M. P. (2023). Social Reactions to Disclosure of Sexual Violence in Adulthood and Women&#x27;s Sexuality: The Mediating Role of Shame and Guilt. Journal of Sex and Marital Therapy, 49(3), 270-286.</p>
+<p>Orchowski, L. M., Uhlin, B. D., Probst, D. R., Edwards, K. M., &amp; Anderson, T. (2009). An assimilation analysis of clinician-assisted emotional disclosure therapy with survivors of intimate partner sexual assault. Psychotherapy research : journal of the Society for Psychotherapy Research, 19(3), 293-311.</p>
+<p>Pandey, S., &amp; Chaudhuri, T. (2026). Silenced in sacred spaces: a netnographic study of marital rape disclosures in India and Bangladesh. Journal of Sexual Aggression, Advance online publication. https://doi.org/10.1080/13552600.2026.2616538</p>
+<p>PettyJohn, M. E., Kynn, J., Anderson, G. K., &amp; McCauley, H. L. (2023). Secondary Institutional Betrayal: Implications for Observing Mistreatment of Sexual Assault Survivors Secondhand. Journal of interpersonal violence, 38(17), 10127-10149.</p>
+<p>Reyome, N. D., Ward, K. S., &amp; Witkiewitz, K. (2010). Psychosocial variables as mediators of the relationship between childhood history of emotional maltreatment, codependency, and self-silencing. Journal of Aggression, Maltreatment and Trauma, 19(2), 159-179.</p>
+<p>Rich, K., Seffrin, P. M., &amp; McNichols, E. (2021). College Students&#x27; Responses to Their Sexually Assaulted Friends: Impact of Rape Myth Acceptance, Prior Victimization, and Social Relationships. Archives of sexual behavior, 50(1), 263-275.</p>
+<p>Romero-Sánchez, M., Krahé, B., Moya, M., &amp; Megías, J. L. (2018). Alcohol-Related Victim Behavior and Rape Myth Acceptance as Predictors of Victim Blame in Sexual Assault Cases. Violence against women, 24(9), 1052-1069.</p>
+<p>Salim, S. R., Eshelman, L. R., &amp; Messman, T. L. (2022). Binegativity Exacerbates the Effects of Sexual Victimization Disclosure on Posttraumatic Stress and Drinking Among Bisexual Women. Journal of interpersonal violence, 37(21), NP19939-NP19960.</p>
+<p>Sall, K., &amp; Littleton, H. (2022). Institutional Betrayal: A Mixed Methods Study of College Women&#x27;s Experiences With On-Campus Help-Seeking Following Rape. Journal of Trauma &amp; Dissociation, 23(5), 584-601. https://doi.org/10.1080/15299732.2022.2079795</p>
+<p>Samardzic, T., Barata, P. C., Morton, M., &amp; Yen, J. (2025). Young Women&#x27;s Silencing-Type Behaviors in Heterosexual Relationships. Journal of interpersonal violence, 40(13), 3014-3043.</p>
+<p>Scoglio, A. A. J., Rachman, L., Kim, A. H., &amp; Marine, S. B. (2026). We Need Olivia Benson: College Student and Employee Perspectives on Norms and Beliefs About Sexual Violence. Journal of interpersonal violence, 41(9), 2075-2099.</p>
+<p>Seibold-Simpson, Susan M., McKinnon, Allison M., Mattson, Richard E., Ortiz, Edwin, Merriwether, Ann M., Massey, Sean G., &amp; Chiu, Ian (2021). Person-and Incident-Level Predictors of Blame, Disclosure, and Reporting to Authorities in Rape Scenarios. Journal of Interpersonal Violence, 36(9), NP4788- NP4814.</p>
+<p>Silva-Martínez, E. (2016). &quot;El silencio&quot;: Conceptualizations of Latina immigrant survivors of intimate partner violence in the Midwest of the United States. Violence Against Women, 22(5), 523-544. https://doi.org/10.1177/1077801215607357</p>
+<p>Singleton, R., Winskell, K., Nkambule-Vilakati, S., &amp; Sabben, G. (2018). Young Africans&#x27; social representations of rape in their HIV-related creative narratives, 2005-2014: Rape myths and alternative narratives. Social Science &amp; Medicine, 198, 112-120. https://doi.org/10.1016/j.socscimed.2017.12.032</p>
+<p>Sit, V., &amp; Schuller, R. A. (2018). Understanding Support Providers&#x27; Views of &quot;Helpful&quot; Responses to Sexual Assault Disclosures: The Impacts of Self-Blame and Physical Resistance. Journal of interpersonal violence, 33(8), 1236-1259.</p>
+<p>St George, S., Amin, A., &amp; Morgan, S. (2026). Disaggregating the Monolith: Exploring Differences in Rape Myth Acceptance Among People With Varied LGBTQ+ Identities. Behavioral sciences &amp; the law, 44(2), 235-248.</p>
+<p>Strauss Swanson, C., &amp; Szymanski, D. M. (2020). From pain to power: An exploration of activism, the #Metoo movement, and healing from sexual assault trauma. Journal of Counseling Psychology, 67(6), 653-668. https://doi.org/10.1037/cou0000429</p>
+<p>Strickland, N. J., Tang, K. T. Y., Wekerle, C., &amp; Stewart, S. H. (2023). Fostering resilience and countering stigma: A qualitative exploration of risk and protective factors for negative psychological consequences among alcohol-involved sexual assault survivors. Psychological Trauma: Theory, Research, Practice, and Policy, 15(6), 1012-1021. https://doi.org/10.1037/tra0001300</p>
+<p>Taylor, P. (2020). System Entrapment: Dehumanization While Help-Seeking for Suicidality in Women Who Have Experienced Intimate Partner Violence. Qualitative Health Research, 30(4), 530-546. https://doi.org/10.1177/1049732319857671</p>
+<p>Teitelman, Anne M., Tennille, Julie, Bohinski, Julia M., Jemmott, Loretta S., &amp; Jemmott 3rd, John B. (2011). Unwanted unprotected sex: condom coercion by male partners and self-silencing of condom negotiation among adolescent girls. Advances in Nursing Science, 34(3), 243-259.</p>
+<p>Teixeira, J. C., Silva, C. R., Mesquita, J. S., &amp; Rampazo, A. V. (2026). The banalization of sexual harassment that produces silencing in the Brazilian academic context of management. Gender, Work &amp; Organization, 33(2), 300-314.</p>
+<p>Thompson, A., McKimmie, B. M., Ribeiro, G., &amp; Mowle, C. (2026). The Effect of Myth Education on Responses to Disclosures of Sexual Assault. Behavioral Sciences &amp; the Law, 44(1), 131-141. https://doi.org/10.1002/bsl.70027</p>
+<p>Ullah, A., Hossain, M. S., &amp; Emo, S. Z. (2025). Key Challenges Experienced by Bangladeshi Human Trafficking Survivors During Social Reintegration: Insights from Survivors, Experts, and Social Workers. Journal of evidence-based social work (2019), 22(3), 334-356.</p>
+<p>Ullman, S. E. (2024). Aspects of Selective Sexual Assault Disclosure: Qualitative Interviews With Survivors and Their Informal Supports. Journal of Interpersonal Violence, 39(1-2), 263-289. https://doi.org/10.1177/08862605231195808</p>
+<p>Varshney, D. K. S., Agrawal, M., Tripathi, R. K., &amp; Rasaily, S. (2024). Pioneering approaches: Navigating mind wandering and self-silencing in dissociated adolescent female sexual trauma survivors -An interpretative phenomenological analysis. European Journal of Trauma and Dissociation, 8(4).</p>
+<p>Vizcaíno-Cuenca, R., Romero-Sánchez, M., &amp; Carretero-Dios, H. (2024). Making visible the myths about cyber-sexual violence against women: An analysis of social reactions toward victims on Twitter. Journal of Interpersonal Violence, 39(13), 2881-2903. https://doi.org/10.1177/08862605231222876</p>
+<p>Volta, E. (2024). From silencing to extracted testimony in trials for gender-based violence: A performative approach to ideological oppression. Rivista di Estetica, 87, 139-155. https://doi.org/10.4000/13tur</p>
+<p>Whitmer, L. N. (2023). Ay amiga, ¿qué puedo hacer? Oh friend, what can I do?: An ethnographic analysis of how socio-cultural and structural factors shape help-seeking relationships for intimate partner violence in Lambayeque, Peru [Doctoral dissertation, University of Michigan]. ProQuest Dissertations and Theses (No. 30747677).</p>
+<p>Wieberneit, M., Thal, S., Clare, J., Notebaert, L., &amp; Tubex, H. (2024). Silenced survivors: A systematic review of the barriers to reporting, investigating, prosecuting, and sentencing of adult female rape and sexual assault. Trauma, Violence, &amp; Abuse, 25(5), 3742-3757. https://doi.org/10.1177/15248380241261404</p>
+<p>Wilson, L. C., Truex, H. R., Murphy-Neilson, M. C., Kunaniec, K. P., Pamlanye, J. T., &amp; Reed, R. A. (2021). How female disclosure recipients react to women survivors: The impact of rape acknowledgment and rejection of rape myths. Sex Roles, 84(5), 337-346. https://doi.org/10.1007/s11199-020-01169-3</p>
+<p>Yeo, T. E. D., &amp; Chu, T. H. (2025). Adaptive self-reflection as a social media self-effect: Insights from computational text analyses of self-disclosures of unreported sexual victimization in a hashtag campaign. Social Science Computer Review, 43(2), 341-355. https://doi.org/10.1177/08944393241252640</p>
+<p>B. Studies added through iterative theoretical sampling (n = 9)</p>
+<p>Buckley, C., Radhakrishnan, A., Boran, L., Brennan, M., &amp; Travers, Á. (2026). Barriers and Facilitators of Help-Seeking for LGBTQ+ Survivors of Sexual Violence: A Systematic Review. Trauma, Violence, &amp; Abuse, 27(4), 1565-1583. https://doi.org/10.1177/15248380251355902</p>
+<p>Fiolet, R., Tarzia, L., Hameed, M., &amp; Hegarty, K. (2021). Indigenous Peoples&#x27; Help-Seeking Behaviors for Family Violence: A Scoping Review. Trauma Violence Abuse, 22(2), 370-380.</p>
+<p>Kakuru, Doris (2023). Choice of Non-Disclosure as Agency: A Systematic Review of Non-Disclosure of Sexual Violence in Girlhood in Africa. Women, 3(2), 322-334.</p>
+<p>Lee, Young-Joo, &amp; Santiago, Luis (2022). Race, class, and gender identity: implications for transgender people&#x27;s police help seeking. Police Practice and Research, 24(1), 17-31.</p>
+<p>Prior, A., Shilo, G., &amp; Peled, E. (2023). Help-Seeking and Help-Related Experiences of Commercially Sexually Exploited Youth: A Qualitative Meta-Synthesis. Trauma Violence Abuse, 24(3), 1693-1711.</p>
+<p>Sripada, P. (2021). Help-seeking behavior of South Asian women in domestic violence: A scoping review. Journal of Human Behavior in the Social Environment, 31(6), 729-750. https://doi.org/10.1080/10911359.2020.1811823</p>
+<p>Sultana, R., Ozen-Dursun, B., Femi-Ajao, O., Husain, N., Varese, F., &amp; Taylor, P. (2023). A Systematic Review and Meta-Synthesis of Barriers and Facilitators of Help-Seeking Behaviors in South Asian Women Living in High-Income Countries who Have Experienced Domestic Violence: Perception of Domestic Violence Survivors and Service Providers. Trauma, Violence, &amp; Abuse, 24(5), 3187-3204. https://doi.org/10.1177/15248380221126189</p>
+<p>Tucker, H. M., Odhiambo, R., Jadwin-Cakmak, L., Mbanda, A., Lacombe-Duncan, A., Rucah, C., Ubong, I. A., Akoth Ouko, C., Odero, W., &amp; Harper, G. W. (2024). &quot;Empowerment for Us by Us (E4UBU)&quot;: Developing a Model of Empowerment Using Feminist Participatory Methods with LBQT+ Persons Assigned Female at Birth in Western Kenya. Int J Environ Res Public Health, 21(7).</p>
+<p>Waller, B. Y., Joyce, P. A., Quinn, C. R., Hassan Shaari, A. A., &amp; Boyd, D. T. (2023). &quot;I Am the One That Needs Help&quot;: The Theory of Help-Seeking Behavior for Survivors of Intimate Partner Violence. Journal of Interpersonal Violence, 38(1-2), 288-310. https://doi.org/10.1177/08862605221084340</p>
+<p>of Nursing, Université Laval, Québec, Canada. 2. Interdisciplinary Training and Research Institute in Health and Education Sciences (IFRISSE), Ouagadougou, Burkina Faso. 3. Health Sciences Teaching and Research Unit, Université du Québec en Abitibi-Témiscamingue (UQAT), Rouyn-Noranda, Québec, Canada. 4. Faculty of Medicine and Pharmaceutical Sciences, University of Douala, Douala, Cameroon.</p>
+<p>Figure 1. The Social Costs of Disclosure Framework: a model of disclosure decision-making and its temporal dynamics.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
