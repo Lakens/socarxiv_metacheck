@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: In-work poverty and incident myocardial
+infarction and stroke: A register-based cohort study of the Swedish
+working-age population</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: In-work poverty and incident myocardial infarction and stroke: A register-based cohort study of the Swedish working-age population">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/xvf2a_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/xvf2a_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: In-work poverty and incident myocardial infarction and stroke: A register-based cohort study of the Swedish working-age population">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+In-work poverty and incident myocardial infarction and stroke: A
+register-based cohort study of the Swedish working-age population
+</p>
+<p class="meta">
+2026-12-16 · Metacheck 0.6.0.19
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, and it has an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Using the register-based Swedish Work, Illness, and Labour-market
+Participation (SWIP) cohort, we included 1,756,494 labour market
+participants aged 40–64 years registered in Sweden in 2010.</p>
+</blockquote>
+<blockquote>
+<p>Our cohort study uses data from the Swedish Work, Illness, and
+Labour-market Participation (SWIP) cohort, which includes all
+individuals aged 16–64 who were registered as residents of Sweden in
+2005, totalling approximately 5.8 million index persons.</p>
+</blockquote>
+<blockquote>
+<p>We limited our sample to this age range because CCVD is rare in
+younger populations, and individuals over 65 were likely to retire
+before follow-up began.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>The Regional Ethics Board of Stockholm granted ethical permission for
+the study (2017/1224–31), with an amendment for updated data (diary
+number 2022–02,725–02).</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 24 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 24 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 24 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Employment is widely regarded as protective for health, yet it does not always lift households out of poverty. This study examined whether in-work poverty (IWP) and other forms of weak labour market attachment are associated with incident myocardial infarction (MI) or stroke among Swedish workers. Using the register-based Swedish Work, Illness, and Labour-market Participation (SWIP) cohort, we included 1,756,494 labour market participants aged 40–64 years registered in Sweden in 2010. Labour market position was classified as full-year, non-poor (reference); full-year, poor (IWP); part-year, non-poor; part-year, poor; and long-term unemployed, with poverty defined as equivalised household disposable income below 60% of the national median. Participants were followed from 2011 to 2020 for first MI or stroke, including fatal events, using the National Patient Register and the Cause of Death Register. We estimated confounder-adjusted standardised risk differences (RD) and risk ratios (RR) at 2, 5 and 10 years. Compared with full-year, non-poor workers, workers in IWP had a higher 10-year risk of MI or stroke (RD 8.1 per 1,000, 95% CI 4.6–11.2; RR 1.25, 95% CI 1.14–1.35), approaching the excess risk among the long-term unemployed (RR 1.30, 95% CI 1.23–1.37). Absolute differences widened over follow-up. The excess risk was evident among men (RR 1.25, 95% CI 1.12–1.38) but not clearly among women (RR 1.13, 95% CI 0.95–1.29). These findings suggest that employment may not protect cardiovascular health when it fails to lift households out of poverty, making income adequacy a relevant target for cardiovascular prevention.</p>
+<p>Keywords: Poverty, employment, cardio-cerebral vascular disease, health inequalities, social determinants of health</p>
+<h3>Wooseong Kim PhD1,2, Sherry Baron MD, MPH3, Melody Almroth PhD 1, Gun Johansson PhD1,4, Theo Bodin MD, PhD1,4, Rod Hick PhD5, Kathryn Badarin PhD1, 6</h3>
+<p>Unit of Occupational Medicine, Institute of Environmental Medicine, Karolinska Institutet, Stockholm, Sweden</p>
+<p>Demography Unit, Department of Sociology, Stockholm University, Stockholm, Sweden</p>
+<p>Barry Commoner Centre for Health and the Environment, Queens College, City University of New York, Queens, NY, USA</p>
+<p>Centre for Occupational and Environmental Medicine, Region Stockholm, Stockholm, Sweden</p>
+<p>School of Social Sciences, Cardiff University, Cardiff, South Glamorgan, Wales, United Kingdom</p>
+<p>School of Sport, Nutrition and Allied Health Professions (SNAHP), Faculty of Health and Life Sciences, Oxford Brookes University, Oxford, United Kingdom</p>
+<p>Statements and declarations</p>
+<p>The authors report no competing interests.</p>
+<p>Ethical considerations</p>
+<p>The Regional Ethics Board of Stockholm granted ethical permission for the study (2017/1224–31), with an amendment for updated data (diary number 2022–02,725–02).</p>
+<p>Declaration of generative AI and AI-assisted technologies in the writing process</p>
+<p>During the preparation of this work, the authors used Claude Opus 5.5 (Anthropic) to improve the readability and language of the manuscript and to assist with writing and debugging code for the data analysis. After using these tools, the authors reviewed, edited, and verified the content and code as needed. The authors take full responsibility for the content of the published article.</p>
+<p>Funding Acknowledgements</p>
+<p>This research was funded by FORTE, the Swedish Research Council for Health, Working Life and Welfare (grant number 2023-01325). The funding bodies had no role in the study design, data collection, analysis, manuscript preparation, or the decision to publish.</p>
+<p>Data availability</p>
+<p>The data that have been used are confidential.</p>
+<p>Acknowledgements</p>
+<p>The authors presented preliminary versions of this paper at the 31st International Conference on Epidemiology in Occupational Health (EPICOH) in Stockholm, August 24-27, 2026. The authors are grateful for comments received during the conference.</p>
+<p>In-work poverty and incident myocardial infarction and stroke: A register-based cohort study of the Swedish working-age population</p>
+<h3>1 Introduction</h3>
+<p>Paid employment is widely regarded as the most effective route out of poverty, and labour market activation is central to social policy across European societies. However, concerning evidence shows that employment does not guarantee economic security for a proportion of workers in Europe. In 2024, 8.3% of individuals aged 18 or older who reported working in the European Union (EU) were at risk of poverty (European Commission, 2025). In-work poverty (IWP) is commonly defined by two criteria: a working threshold and a poverty threshold. The EU indicator classifies individuals as in-work poor if they were employed for more than half of the reference year (i.e., at least seven months) and lived in a household with an equivalised disposable income below 60% of the national median (Eurofound, 2017). Approaches differ in how each criterion is operationalised, but any definition of IWP must specify both (Plum et al., 2019). In this study, we define IWP as being employed for all 12 months of the year while living in a household below the poverty line. Workers who were employed for less than 12 months and lived below the poverty line could also be considered in-work poor under a less restrictive definition, and we examine them as a separate exposure group. Since IWP is measured at the household level, it captures economic insecurity that individual wages alone do not. Household composition and social transfers often determine whether low earnings translate into poverty (Crettaz, 2013).</p>
+<p>Low income is one of the most consistently documented social determinants of cardio-cerebrovascular disease (CCVD) in high-income countries (Schultz et al., 2018). Most of this evidence, however, is based on individual income, and the fewer studies using household measures have generally relied on total combined household income, showing, for example, that declines in household income are associated with higher CCVD incidence (Wang et al., 2019). Neither approach captures the combination of individual labour market attachment and equivalised disposable household income that defines IWP; thus, the association between IWP and CCVD risk remains unknown.</p>
+<p>Because IWP combines insufficient household resources with continued exposure to work, it may raise cardiovascular risk through several interrelated pathways, some related to income and others to employment itself. First, IWP may cause material deprivation that limits access to a healthy diet, suitable housing, and resources for recovery from work. Second, previous research shows that health-related behaviours, such as smoking and physical inactivity, are more prevalent among workers in IWP (Cooper et al., 2014). Third, chronic psychosocial stress arises from financial strains and from an imbalance between the effort invested in work and the economic rewards received (Siegrist, 1996). Such chronic stress may contribute both to the slow progression of atherosclerosis and to the short-term triggering of acute events in people already at high risk (Kivimäki &amp; Steptoe, 2018), so associations may depend on the length of follow-up. Last, beyond these income-related pathways, workers in IWP are disproportionately employed in low-skilled occupations (Kim et al., 2026), where exposure to chemical hazards such as silica dust, engine exhaust, welding fumes and lead, each associated with heart diseases, stroke or hypertension (Swedish Agency for Health Technology Assessment and Assessment of Social Services, 2017), is more common (Baker et al., 2024). Such physical work environment exposures may therefore contribute to, or partly confound, the association between IWP and CCVD. Whether the non-monetary benefits of employment, such as social contact, structure, and identity (Jahoda, 1982), sufficiently offset these health risks when work fails to provide economic security remains underexplored, especially with respect to physical health outcomes. Comparing workers in IWP with the long-term unemployed, among whom an elevated risk of acute myocardial infarction is well established (Dupre et al., 2012), offers a direct way to address this question.</p>
+<p>While evidence on health consequences of IWP has been growing, existing literature predominantly concentrates on mental health and self-reported/self-rated outcomes. Swedish-register-based cohort studies have associated IWP with a higher risk of diagnosed common mental health disorders and of psychotropic prescriptions (Gevaert et al., 2025; Kim et al., 2026). Studies from South Korea and Germany have linked IWP to poorer self-rated health and health-related quality of life (Lee &amp; Lee, 2021; Pförtner et al., 2022; Pförtner &amp; Schmidt-Catran, 2017). The few physical health studies have relied on self-reported disease history, pain, or self-rated physical health (Cooper et al., 2014; Pförtner et al., 2022; Plum et al., 2019). Both types of outcomes have limitations. Self-reported health is prone to reporting and recall bias, which may itself differ by demographic and socioeconomic characteristics of participants. Register-based mental health outcomes are clinically ascertained, but they depend on access to healthcare, symptom recognition and prescribing practice. A lack of primary care registries is also a common challenge for Swedish register-based studies of mental health outcomes. These outcomes therefore reflect healthcare contact as well as underlying morbidity. Since such contact is socially patterned, comparisons between labour market groups may be biased in either direction. To the best of our knowledge, no published quantitative study has examined IWP in relation to clinically defined physical health outcomes. Acute cardio-cerebrovascular events such as myocardial infarction and stroke depend far less on help-seeking: they typically lead to hospital admission or mortality; therefore, using National Patient Register data to investigate them provides high validity (Ludvigsson et al., 2011).</p>
+<p>Sweden provides a compelling case to address this gap. Despite its comprehensive welfare state, Sweden&#x27;s in-work at-risk-of-poverty rate was 7.1% in 2025 (European Commission, 2026). This is close to the EU average (8.3%) and more than two times the rate in neighbouring Finland, which had the lowest rate in the EU (3.1%). The Swedish rate has risen from 5.5% in 2005 (European Commission, 2025), while income inequality has reached its highest level since 1975 (Statistics Sweden, 2023). Swedish evidence from previous register-based studies highlights this concern. In a cohort of 2.6 million workers, IWP was associated with a higher risk of diagnosed mental disorders among both men and women. Risks were highest among those combining poverty with part-year employment and among the long-term unemployed (Gevaert et al., 2025). A follow-up study found that only substantial exits from IWP were associated with a lower risk of mental disorders, and only among men (Kim et al., 2026). Sex differences have been reported in other IWP studies too, but their direction varies across outcomes and settings (Gevaert et al., 2025; Kim et al., 2026; Pförtner et al., 2022). Whether these patterns, including differences between men and women, extend to severe physical health outcomes is unknown.</p>
+<p>Against this backdrop, this study investigates whether workers in IWP have a higher risk of CCVD in Sweden than full-year workers whose household income is above the national poverty line (the reference group). Because definitions of IWP differ in their employment threshold, we also examine part-year workers below the poverty line, who would be in-work poor under a less restrictive definition. We compare these groups with two other labour market positions: the long-term unemployed, to assess whether employment protects health when it fails to provide economic security, and part-year workers above the poverty line, to separate employment instability from poverty. We also examine how risk differences and risk ratios vary by follow-up length and sex. The study makes four novel contributions: 1) it moves beyond self-reported or self-rated health outcomes to clinically defined outcomes that are less likely to be subject to reporting bias and recall bias; 2) it compares the risk of cardiovascular disease of IWP with other labour market positions, including long-term unemployment; 3) it uses population register data suitable for adjusting for confounding and adopting a longitudinal approach; and 4) to our knowledge, it is the first empirical study to examine the association between IWP and physical health outcomes in the Swedish context.</p>
+<h3>2 Method</h3>
+<h3>2. 1 Data source</h3>
+<p>Our cohort study uses data from the Swedish Work, Illness, and Labour-market Participation (SWIP) cohort, which includes all individuals aged 16–64 who were registered as residents of Sweden in 2005, totalling approximately 5.8 million index persons. The SWIP cohort data links several Swedish administrative registers using unique personal identity numbers, enabling comprehensive longitudinal analyses while maintaining confidentiality through pseudonymisation by Statistics Sweden (SCB).</p>
+<p>For this study, we identified diagnoses of cardio-cerebrovascular diseases (CCVD) using the National Patient Register (including hospitalisations and specialist care visits). We obtained demographic information, including sex, year of birth, marital status, country of birth, region of residence, and migration record, from the Total Population Register. We retrieved sociodemographic information, including occupation, educational attainment, household income, household composition, and employment status, from the Longitudinal Integrated Database for Health Insurance and Labour Market Studies (LISA). Finally, we obtained information on the date and cause of death from the cause-of-death register.</p>
+<h3>2.2 Study population</h3>
+<p>The study sample included women and men registered in Sweden on 1 January 2011 and born between 1946 and 1970, corresponding to ages 40–64 in the baseline year (2010), one year before follow-up began. We limited our sample to this age range because CCVD is rare in younger populations, and individuals over 65 were likely to retire before follow-up began. Individuals were excluded if, in 2010, they 1) were students (receiving student allowance), 2) had long-term sickness absence (&gt;180 days), 3) received disability pension, 4) were self-employed or had combined self-employment with paid work, as information on their working threshold was not available in the study data, 5) were working as military personnel, as almost all workers in this occupational category were above the poverty line and their inclusion would have violated the positivity assumption, 6) had no established connection to the labour market, or 7) had missing data on variables included in the statistical models. Finally, we also excluded individuals who were diagnosed with either myocardial infarction or stroke before the follow-up. Overall, the final analytic sample comprised 1,756,494 individuals (845,395 men and 911,099 women; see Figure 1).</p>
+<p>[Figure 1 is located here.]</p>
+<h3>2.3 Exposure: in-work poverty (IWP) and other employment categories in 2010</h3>
+<p>The main exposure, IWP in 2010, combines two components: poverty line and employment threshold. For the first dimension, we measured household income using equivalised disposable household income (including labour market income, capital income, and income from pensions and other social benefits), adjusted for household composition by Statistics Sweden, to determine whether someone was below the national income poverty line. We then classified individuals whose equivalised disposable household income was below 60% of the 2010 Swedish median (205,000 SEK, approximately 21,500 EUR in 2010) as below the poverty line. The second dimension, the employment threshold, was based on annual employment status information obtained from the Register-based Activity Statistics (RAKS), compiled by SCB (Statistics Sweden, 2026). SCB created the RAKS variable for annual employment using control data (KU) that employers provide to the Swedish Tax Agency. For each employee, an employer reports whether the individual was employed each month of the year. SCB then used the KU to create a consolidated time stamp of employment (KTM) indicating whether a person worked 12 months or &lt;12 months of the year (Gevaert et al., 2025). Although we retain IWP to refer to full-year workers below the poverty line, the part-year poor group could also be considered in-work poor under less restrictive definitions that require fewer months in employment, such as the EU indicator for those working at least seven months (Eurofound, 2017).</p>
+<p>By combining these two dimensions, we created a final exposure variable with five categories (see Figure 2), as previously done by Gevaert et al. (2025). One category includes individuals in long-term unemployment who registered more than 180 days of unemployment in 2010, with no poverty classification. These individuals were unemployed in 2010 but seeking employment. This category was included to compare the risk of CCVD between the IWP category and presumably a worse labour market position. The other four categories include individuals without long-term unemployment: 1) Full-year and non-poor (working 12 months of the year and above the poverty line, the reference category); 2) IWP (working 12 months, below the poverty line); 3) Part-year and non-poor (working &lt;12 months, above the poverty line); and 4) Part-year, poor (working &lt;12 months, below the poverty line).</p>
+<p>[Figure 2. Exposure classification is located here.]</p>
+<h3>2.4 Outcomes</h3>
+<p>To measure outcomes, we identified diagnoses using International Classification of Diseases (ICD-10) codes from the National Patient Register, including hospitalisation and specialist care visits. We identified myocardial infarction (MI) using ICD-10 codes I21-I22 and stroke using ICD-10 codes I61, I63, and I64. Cases of death whose underlying cause of death was recorded as either myocardial infarction or stroke in the cause of death register were included, while deaths due to other causes were treated as competing events in our statistical analysis.</p>
+<h3>2.5 Confounders</h3>
+<p>We selected covariates based on previous research on demographic and socioeconomic factors associated with CCVD outcomes. We measured baseline confounders in 2009, one year before baseline, because these measures were predominantly annual, and we could not distinguish the temporal order between the exposure and confounders if we measured them in the same year.</p>
+<p>The following covariates were retrieved from the Total Population Register: approximate age (the difference between baseline year and year of birth), modelled with restricted cubic splines so that the association between age and the outcome could curve rather than being forced to follow a straight line; region of residence in 2009, following NUTS (Nomenclature of Territorial Units for Statistics) 2 level, divided into 1) Stockholm, 2) East Middle Sweden, 3) South Sweden, 4) North Middle Sweden, 5) Middle Norrland, 6) Upper Norrland, 7) Småland and the islands, and 8) West Sweden; country of birth, divided into 1) Sweden, 2) other Nordic countries, 3) other EU countries, and 4) non-EU countries; and marital status (married, unmarried, divorced, or widowed).</p>
+<p>The following covariates were retrieved from LISA in 2009: educational attainment (highest degree completed), categorised as 1) primary and lower secondary school or less (corresponding to International Standard Classification of Education (ISCED) 2011 levels 0-2), 2) upper secondary (corresponding to ISCED 2011 level 3), 3) post-secondary education of less than three years (approximately corresponding to ISCED 2011 levels 4-5), and 4) post-secondary education of three or more years (corresponding to ISCED 2011 levels 6-8); family type (married without children, married/cohabiting with children, single without children, or single with children); occupation category (measured by the first digit of the Swedish Standard Classification of Occupation, SSYK 96, corresponding to the major group of the International Standard Classification of Occupation ISCO-88) divided into 1) managers, 2) professionals, 3) technicians &amp; associate professionals, 4) clerical support workers, 5) service &amp; sales workers, 6) skilled agricultural &amp; fishery workers, 7) craft &amp; related trades workers, 8) plant &amp; machine operators &amp; assemblers, and 9) elementary occupations. In one robustness check, we ran the same analysis using industry category instead of occupational category. Industry category was based on the Swedish Standard Industrial Classification for businesses (SNI07), and divided into 1) agriculture, forestry &amp; fishing, 2) manufacturing &amp; extraction, 3) energy supply &amp; environmental activities, 4) construction, 5) trade, 6) transport &amp; storage, 7) hotel &amp; restaurant, 8) information &amp; communication, 9) financial &amp; insurance activities, 10) real estate, 11) business services, 12) public administration &amp; defence, 13) education, 14) health &amp; social work (reference), and 15) cultural &amp; personal services.</p>
+<h3>2.6 Study design and statistical analysis</h3>
+<p>In this cohort study, participants were followed from 1 January 2011 until the first diagnosis of MI or stroke (including death from MI or stroke), first registered emigration, death from other causes, or the end of the study period on 31 December 2020, whichever came first. Emigration was treated as censoring, and death from causes other than MI or stroke was treated as a competing event, because it precludes the subsequent occurrence of the outcome. We estimated cumulative incidence of MI or stroke at 2, 5, and 10 years of follow-up under each exposure category, standardised to the distribution of baseline confounders in the analytic sample. From these standardised cumulative incidences, we estimated risk differences (RD) and risk ratios (RR) at each time point, with the full-year and non-poor group as the reference. Risk differences were reported per 1,000 persons. Because death from other causes was treated as a competing event rather than censored, these estimates describe the risk of MI or stroke in a population in which other causes of death also operate (Young et al., 2020).</p>
+<p>This study estimated the standardised cumulative incidences using inverse probability weighting. A multinomial logistic regression model of exposure category, i.e., IWP status, was fitted on the baseline confounders: age (restricted cubic spline), sex (later omitted for sex-stratified models), country of birth, region of residence, educational attainment, marital status, family type, and occupation in 2009. We weighted each individual by the inverse of the predicted probability of their observed exposure category, with stabilised weights (Cole &amp; Hernán, 2008). Within each exposure category, we estimated the cumulative incidence of MI or stroke using the weighted Aalen–Johansen estimator, which accounts for competing events (Aalen &amp; Johansen, 1978). We obtained 95% confidence intervals by nonparametric bootstrapping with 500 replicates, re-estimating the weights in each replicate and taking the 2.5th and 97.5th percentiles of the bootstrap distribution. Analyses were repeated separately for men and women after the main analysis. All analyses were conducted in Stata 19.5. Data visualisations were created using R 4.6.1, and some figures were generated using Anthropic Claude Opus 5.5.</p>
+<h3>2.7 Sensitivity analysis</h3>
+<p>We conducted three sensitivity analyses to assess the robustness of the main findings, each performed in the full sample and separately for men and women. First, to examine whether the results depended on the estimation approach, we re-estimated the risks using g-computation based on flexible parametric survival models (Royston &amp; Parmar, 2002). Whereas the main analysis relies on correct specification of the exposure model used to construct the weights, g-computation relies on correct specification of the outcome model. We fitted Royston–Parmar models for the cause-specific hazards of CCVD and of non-CCVD death (Hinchliffe &amp; Lambert, 2013), each adjusted for the same baseline confounders and allowing the effect of age to vary over follow-up; emigration was treated as censoring in both models. The models were fitted in the full analytic sample. Because of the computational demands of standardisation, we standardised the predicted cumulative incidence of CCVD under each exposure category to the confounder distribution of a 10% random sample of the analytic sample. We derived risk differences and risk ratios at 2, 5, and 10 years from these standardised cumulative incidence functions, with 95% confidence intervals obtained using the delta method. Because the two approaches rest on different modelling assumptions, agreement between them reduces the likelihood that the findings reflect misspecification of either model.</p>
+<p>Second, because extreme weights can inflate variance and give undue influence to a small number of individuals, we truncated the stabilised weights at the 99th percentile of their distribution within each exposure category (Cole &amp; Hernán, 2008) and re-estimated the weighted Aalen–Johansen estimates, recalculating the truncation thresholds in each bootstrap replicate. The 95% confidence intervals were estimated in the same way as in the main analysis by nonparametric bootstrapping with 500 replicates.</p>
+<p>Third, we replaced occupational category with industry category as a baseline confounder because industry-specific exposures can vary across some occupational groups. Because the two classifications largely overlap, we did not include both in the model used to estimate the weights; instead, we estimated a separate set of weights with industry in place of occupation and report these results separately. For the second and third steps, we estimated the 95% confidence intervals the same way as in the main analysis, using nonparametric bootstrapping with 500 replicates (Supplementary Table S5–S6).</p>
+<h3>3 Results</h3>
+<p>3 Results [Table 1 is located here]</p>
+<h3>3.1 Descriptives</h3>
+<p>In 2010, 90.9% were in full-year employment above the poverty line (the reference group), 2.7% were in IWP, 3.6% were in part-year employment above the poverty line, 0.8% were in part-year employment below the poverty line, and 2.1% were in long-term unemployment (Table 1). Compared with the reference group, both men and women in other exposure categories were more likely to be born outside Sweden and less likely to have post-secondary education. People born in non-EU countries were particularly overrepresented in the IWP group and among part-year workers below the poverty line. The other groups were also less likely to be married and more likely to be divorced or widowed, except for women in part-year employment above the poverty line, whose marital status resembled that of the reference group. Those outside the reference group were also less likely to work in occupations that typically require high skill levels (e.g., “Managers”, “Professionals”, and “Technicians &amp; Associate Professionals”). Compared with the reference group, individuals in other exposure categories were also more likely to have missing occupation and industry information, although they met the eligibility criteria and were identified as fully or partly employed in 2010, except for the long-term unemployed. During the follow-up from 1 January 2011 to 31 December 2020, we identified 58,227 cases (3.3%) of the first diagnosis of MI or stroke, 47,117 cases of deaths due to other causes (2.7%), and 14,919 cases of out-migration from Sweden (0.8%).</p>
+<h3>3.2 IWP and the risk of MI or stroke</h3>
+<h3>3.2.1 Whole cohort</h3>
+<p>Figure 3 presents the standardised cumulative incidence of MI or stroke, risk differences per 1,000 persons and risk ratios at 2, 5 and 10 years by labour market position (i.e., exposure category) in 2010, for the whole cohort (exact estimates in Supplementary Table S1). In the reference group, the standardised cumulative incidence risk of MI or stroke was 0.52% at 2 years, 1.41% at 5 years and 3.27% at 10 years. All other labour market positions had a higher risk at every time point. At 10 years, the cumulative incidence among workers in IWP was 4.08% (95% CI 3.74–4.39). This corresponds to an RD of 8.1 (95% CI 4.6–11.2) per 1,000 persons and an RR of 1.25 (95% CI 1.14–1.35). The excess risk was of similar magnitude among the long-term unemployed (RD 9.8, 95% CI 7.5–12.0; RR 1.30, 95% CI 1.23–1.37) and among part-year workers above the poverty line (RD 8.2, 95% CI 6.2–10.0; RR 1.25, 95% CI 1.19–1.30). Part-year workers below the poverty line, who would be in in-work poverty under a less restrictive employment threshold, had the largest excess (RD 18.2, 95% CI 11.3–26.0; RR 1.56, 95% CI 1.35–1.80), although confidence intervals were wider because this category was smaller than the others (0.8%).</p>
+<p>[Figure 3 is located here]</p>
+<p>The groups followed a similar pattern over follow-up in absolute terms but differed in relative terms. For IWP, long-term unemployment and part-year employment above the poverty line, the RR remained broadly stable across the three time points (range 1.17–1.34). Their RD increased steadily, from 0.9–1.6 per 1,000 at 2 years to 8.1–9.8 per 1,000 at 10 years. Among part-year workers below the poverty line, the RR was highest early in follow-up (1.78, 95% CI 1.16–2.46 at 2 years; 1.75 at 5 years) and declined to 1.56 at 10 years. Their RD nevertheless continued to rise, from 4.0 per 1,000 at 2 years to 10.5 at 5 years and 18.2 at 10 years. The absolute excess in this group therefore continued to accumulate throughout follow-up, and faster than in the other groups.</p>
+<h3>3.2.2 Sex difference</h3>
+<p>Figures 4 and 5 show the corresponding estimates for men and women, respectively (Supplementary Tables S2 and S3). Among men, the 10-year risk in the reference group was 4.71%, higher than in the whole sample (Supplementary Table S2). The RRs were similar to those in the whole sample, but the higher baseline risk led to larger absolute differences in new diagnoses. For male workers in IWP, the 10-year RD was 11.8 (95% CI 5.5–18.0) per 1,000 and the RR 1.25 (95% CI 1.12–1.38). The risk was already elevated at 2 years (RR 1.36, 95% CI 1.05–1.67). At 10 years, the corresponding estimates were: long-term unemployed: RD 11.0 (95% CI 7.4–14.6), RR 1.23 (95% CI 1.16–1.31); part-year workers above the poverty line: RD 8.8 (95% CI 6.3–11.6), RR 1.19 (95% CI 1.13–1.25); part-year workers below the poverty line: RD 22.6 (95% CI 13.0–33.4), RR 1.48 (95% CI 1.27–1.71). The 2-year estimates for the two part-year groups should be interpreted with caution. The confidence interval for part-year workers below the poverty line included the null (RR 1.67, 95% CI 0.98–2.56), and the lower bound for those above the poverty line lay close to it (RR 1.14, 95% CI 1.01–1.31).</p>
+<p>Among women, the 10-year risk in the reference group was 1.94%, much lower than in the male equivalent group (Supplementary Table S3). Female workers in IWP had a smaller excess risk than men, and the confidence intervals included the null at all time points. At 10 years, the RD was 2.5 (95% CI −0.9 to 5.6) per 1,000 and the RR 1.13 (95% CI 0.95–1.29). Among part-year workers below the poverty line, the 10-year RD was 11.4 (95% CI 4.2–20.9) per 1,000 and the RR 1.59 (95% CI 1.22–2.07). Among the comparison groups, long-term unemployed women had a clearly higher risk from 5 years onward. At 10 years, their RD was 7.4 (95% CI 4.3–10.6) per 1,000 and their RR was 1.38 (95% CI 1.22–1.55). This relative excess was, if anything, larger than among men (RR 1.23, 95% CI 1.16–1.31).</p>
+<p>[Figures 4 and 5 are located here]</p>
+<h3>3.3 Sensitivity analysis</h3>
+<p>Supplementary Tables S4–S6 present the results of three sensitivity analyses replicating the main analysis (inverse probability weighting with weighted Aalen–Johansen estimators, for the whole cohort and for men and women separately) but using a different estimator, truncated weights, or industry instead of occupation as a confounder. In all three analyses, the direction of the associations was the same as in the main analysis, although the size of the excess risks depended on the estimator.</p>
+<p>First, when standardised risks were estimated by g-computation with cause-specific flexible parametric models, the risk in the reference group was virtually unchanged, but the excess risks were somewhat smaller and the confidence intervals narrower (Supplementary Table S4). In the whole cohort, the 10-year RD per 1,000 persons was 6.3 (95% CI 4.3–8.3) for IWP, 7.5 (95% CI 5.6–9.4) for long-term unemployment, 4.8 (95% CI 3.5–6.2) for part-year employment above the poverty line and 14.0 (95% CI 10.4–17.6) for part-year employment below the poverty line, compared with 8.1, 9.8, 8.2 and 18.2 in the main analysis. Among men, the estimates were closer to the main analysis. For women in IWP, the point estimates were nearly identical to the main analysis, but the confidence intervals excluded the null (10-year RR 1.13, 95% CI 1.03–1.24). Because the outcome models assumed that the effect of labour market position on each cause-specific hazard was constant over follow-up, this analysis does not inform the timing of the excess risk. For example, the 2-year RR for long-term unemployed women was 1.33 (95% CI 1.21–1.47), compared with 1.02 (95% CI 0.70–1.36) in the main analysis.</p>
+<p>Second, truncating the stabilised weights at the 99th percentile within each labour market position changed the estimates little (Supplementary Table S5). The largest changes were for IWP and part-year employment below the poverty line, the groups with the most extreme weights. In the whole cohort, the 10-year RD was 7.5 (95% CI 4.6–10.5) per 1,000 for IWP and 18.5 (95% CI 12.0–25.4) for part-year employment below the poverty line. Among women in IWP, the confidence intervals still included the null at all time points.</p>
+<p>Third, replacing occupation with industry in the weight model also changed the estimates little (Supplementary Table S6). In the whole cohort, all 10-year RDs were within 1.6 per 1,000 of those in the main analysis. Among women in IWP, the excess risk was slightly larger, and at 10 years the confidence interval excluded the null (RR 1.17, 95% CI 1.01–1.33).</p>
+<p>Overall, the findings from the sensitivity analyses support the robustness of the main results to alternative estimators, weight truncation and confounder specifications, although the size of the excess risks varied somewhat across estimators and the estimates for women in IWP remained imprecise.</p>
+<h3>4 Discussion</h3>
+<p>To the best of our knowledge, this is the first empirical study to examine the association between IWP and CCVD in Sweden. We estimated both absolute (risk differences) and relative risks (risk ratios) at different time points and further explored the differences between men and women. Compared with full-year workers above the poverty line, workers in IWP had a higher risk of MI or stroke after adjustment for measured baseline confounders and accounting for competing events and censoring. The risk was highest among part-year workers below the poverty line, who would be in-work poor under a less restrictive employment threshold. The two comparison groups, the long-term unemployed and part-year workers above the poverty line, had excess risks of similar magnitude to IWP. Relative risks stayed broadly stable over follow-up, while absolute differences widened. The excess risk associated with IWP was more pronounced among men; among women, it was smaller and imprecisely estimated.</p>
+<p>The association between IWP and an increased risk of CCVD is consistent with previous studies linking IWP to poorer self-reported physical health (Lee &amp; Lee, 2021; Pförtner et al., 2022; Pförtner &amp; Schmidt-Catran, 2017), and with Swedish register-based studies linking IWP to mental disorders (Gevaert et al., 2025; Kim et al., 2026). This study used diagnoses of severe CCVD outcomes, which are highly likely to lead to hospital admissions or death and are validly recorded. So, the observed association is unlikely to reflect differences in reporting or help-seeking, a known concern for self-rated and register-based mental health outcomes. Thus, our findings support earlier evidence on the negative health consequences of IWP being more than a measurement artefact.</p>
+<p>Our study does not allow us to identify the hypothesised mechanisms underlying the observed associations. However, the pathways outlined in the introduction offer plausible explanations. IWP may raise CCVD risk through material deprivation that limits access to a healthy diet, adequate housing and resources for recovery from work; through a higher prevalence of smoking and physical inactivity (Cooper et al., 2014); and through chronic psychosocial stress arising from financial strain and from an imbalance between effort and reward (Kivimäki &amp; Steptoe, 2018; Siegrist, 1996). Workers in IWP were also concentrated in low-skilled occupations, where exposure to cardiovascular hazards is likely to be more common (Swedish Agency for Health Technology Assessment and Assessment of Social Services, 2017). The excess risk persisted after adjustment for occupation or industry, suggesting it is not fully explained by broad occupational groups alone. Yet, in this study, occupation was measured only at the one-digit major group level, so differences within occupational groups in hazardous tasks, shift work, or job strain may still contribute.</p>
+<p>Comparing IWP with other labour market positions helps to address whether employment protects health when it fails to provide economic security. As discussed earlier, employment provides non-monetary benefits, such as time structure, social contact and identity, whose loss explains much of the harm of unemployment (Jahoda, 1982). If these benefits were protective, workers in IWP should have fared better than the long-term unemployed. Instead, their excess risk was of similar magnitude (10-year RD 8.1 vs 9.8 per 1,000), consistent with evidence that poor-quality employment confers few of the expected health benefits (Beck et al., 2025) and that re-employment in poor-quality jobs is associated with higher allostatic load than remaining unemployed (Chandola &amp; Zhang, 2018). This comparison does not, however, hold poverty constant, as the long-term unemployed were not classified by poverty status and many received unemployment benefits. The highest risk was observed among part-year workers below the poverty line, while part-year workers above it had an excess risk similar to that of IWP. This suggests that poverty and employment instability each carry risk and their combination carries the most. A similar pattern was reported for mental disorders by Gevaert et al. (2025), who used the same data source and operationalisation of IWP as this study. The agreement therefore indicates consistency across health outcomes within this framework rather than independent replication. The excess risk in all groups was robust across estimation approaches. Part-year workers below the poverty line had the highest 10-year risk in every analysis, whereas the ordering of IWP, long-term unemployment and part-year employment above the poverty line, whose excess risks were similar in the main analysis, varied by estimation method (Supplementary Tables S4-S6).</p>
+<p>The timing of the excess risk offers another important discussion point. For IWP, long-term unemployment and part-year employment above the poverty line, risk ratios remained largely stable while risk differences diverged over follow-up, suggesting a persistent, proportional elevation of risk rather than a short-term triggering effect concentrated early in follow-up (Kivimäki &amp; Steptoe, 2018). Among part-year workers below the poverty line, by contrast, the relative excess was largest at 2 years, and declined thereafter, although the early estimates were imprecise, and in the sex-stratified analyses their confidence intervals included the null. This pattern may reflect acute events triggered in individuals in this exposure group already at high risk, but health selection may also have played a role, as undiagnosed disease may have reduced working time and income before baseline, placing affected individuals in this group shortly before their first recorded event.</p>
+<p>The excess risk associated with IWP was larger among men than women in absolute terms (10-year RD 11.8 vs 2.5 per 1,000), but less so in relative terms (RR 1.25 vs 1.13). Part of this contrast reflects baseline risk: the 10-year risk in the reference group was 4.71% among men and 1.94% among women, as cardiovascular disease typically develops later in women (Freedman et al., 2026; Maas &amp; Appelman, 2010), so a similar relative excess yields fewer excess events. The estimate for women was imprecise rather than null; it was stable across sensitivity analyses and excluded the null in two of the three robustness checks (RR 1.13–1.17). Substantive differences are nonetheless plausible, because IWP appears to arise through different routes. Nearly half of women in IWP were single mothers (46.2% vs 12.2% of men who were single fathers), suggesting that their poverty more often reflects household composition, whereas men in IWP were more often born outside the EU and more often had an unclassified occupation, pointing to their own low earnings and weak labour market position. Notably, long-term unemployed women had a relative excess at least as large as men’s (RR 1.38 vs 1.23), suggesting that the weaker association among women is specific to full-year IWP rather than to weak labour market positions in general.</p>
+<h3>4.1 Strengths and limitations</h3>
+<p>This study has several strengths. Population-wide registers allowed us to follow nearly all labour market participants in the target age range without attrition, and their size permitted sex-stratified analyses and the inclusion of small groups such as part-year workers below the poverty line. We reported standardised absolute and relative risks at three time points; risk differences convey the excess burden at the population level and are not obscured by differences in baseline risk, such as between men and women. Treating death from other causes as a competing event avoided overstating cumulative incidence (Young et al., 2020). Finally, the main conclusions held under two estimation approaches that rest on different modelling assumptions.</p>
+<p>We also acknowledge several limitations. First, although we adjusted for a range of baseline confounders to approximate conditional exchangeability, residual confounding by unmeasured factors cannot be ruled out. In particular, register data lack information on health behaviours such as smoking and physical inactivity, as well as on pre-existing health conditions, which may influence both selection into IWP and CCVD risk. Second, to mitigate reverse causality concerns, we excluded individuals with a previous diagnosis of myocardial infarction or stroke identified from the national patient registers. However, our study did not exclude individuals with milder CCVD outcomes. Furthermore, for the foreign-born population, their history of CCVD outcomes prior to immigration to Sweden is largely unavailable; therefore, we may have eventually included individuals with myocardial infarction or stroke history. Third, IWP was measured only once, in 2010. The exposed group therefore combined workers in persistent and transient poverty, and many likely moved into or out of IWP during follow-up (Kim et al., 2026). Our estimates thus describe the association with IWP status at one point in midlife rather than sustained exposure, and resulting misclassification over time likely attenuated associations at longer follow-up. Future research could examine whether the duration or persistence of IWP is associated with CCVD risk, using methods that account for time-varying confounding and selection into IWP. Fourth, we excluded the self-employed and those combining self-employment with paid work, because the registers did not allow us to determine whether they met the employment threshold. As the self-employed face a high risk of IWP (Hartzén, 2022), our findings may not generalise to a substantial share of the working poor. Future research that can retrieve business activity information comparable to employment records should include these groups when investigating the health consequences of IWP. Finally, we could not use household information when calculating standard errors, as the SWIP data does not contain a household identifier. By linking the SWIP data to the Swedish dwelling register (Lägenhetsregistret) and other registers, future research on IWP in the Swedish context may be able to construct household identifiers (Kim et al., 2026).</p>
+<h3>5. Conclusion</h3>
+<p>This study adds to the limited evidence on IWP and physical health. After adjustment for baseline confounders, workers in IWP had a higher risk of CCVD than full-year workers above the poverty line, particularly among men, and the risk was highest among part-year workers below the poverty line, who would be in IWP under a less restrictive definition. That the excess risk in IWP was similar to that of the long-term unemployed suggests that employment alone may not protect cardiovascular health when it does not lift households out of poverty. Although the observational design limits causal interpretation and our study provides only associational evidence, our findings suggest that policies promoting labour market participation should also address earnings adequacy and household income, and that low-income workers may warrant greater attention in cardiovascular prevention.</p>
+<h3>References</h3>
+<p>Table 1. The distribution of the covariates across 5 exposure groups for men and women in 2009 (age was measured at the baseline year, 2010).</p>
+<p>Note: Values are column percentages unless otherwise indicated. Exposure groups refer to in-work poverty (IWP) status in 2010. Full-year, non-poor: employed the whole year with equivalised disposable household income above the poverty line (reference group); In-work poverty: employed the whole year with income below the poverty line; Long-term unemployed: unemployed &gt;180 days; Part-year, non-poor/poor: employed part of the year with income above/below the poverty line. SD, standard deviation. Percentages may not sum to 100 due to rounding. Total N = 1,756,494 (845,395 men; 911,099 women).</p>
+<p>Figure 1. Sample selection.</p>
+<p>Note: Missing occupation and industry in 2009 were coded as “unknown” and included in the analytic sample in order to include individuals in exposure categories other than “full-year, non-poverty” who did not report their main occupation and industry in 2009.</p>
+<p>Figure 2. Selection into five exposure categories used in this study and the proportion of men and women in each category.</p>
+<p>Figure 3. Standardised cumulative incidence, risk differences and risk ratios of myocardial infarction or stroke by labour market position in 2010: whole cohort.</p>
+<p>Note: Reference group: full-year, non-poor. Estimates from inverse probability weighting and weighted Aalen–Johansen estimators, adjusted for baseline confounders (see Methods), with death from other causes as a competing event. Bars show 95% percentile bootstrap CIs. Y-axes are the same in Figures 3–5. Exact estimates in Table S1. IWP, in-work poverty.</p>
+<p>Figure 4. Risk of myocardial infarction or stroke by labour market position, 2011–2020: men</p>
+<p>Note: Reference group: full-year, non-poor. Estimates from inverse probability weighting and weighted Aalen–Johansen estimators, adjusted for baseline confounders (see Methods), with death from other causes as a competing event. Bars show 95% percentile bootstrap CIs. Y-axes are the same in Figures 3–5. Exact estimates in Table S2. IWP, in-work poverty.</p>
+<p>Figure 5. Risk of myocardial infarction or stroke by labour market position, 2011–2020: women</p>
+<p>Note: Reference group: full-year, non-poor. Estimates from inverse probability weighting and weighted Aalen–Johansen estimators, adjusted for baseline confounders (see Methods), with death from other causes as a competing event. Bars show 95% percentile bootstrap CIs. Y-axes are the same in Figures 3–5. Exact estimates in Table S3. IWP, in-work poverty.</p>
+<p>Supplementary Table S1. Standardised risk of MI or stroke, risk differences and risk ratios at 2, 5 and 10 years by exposure category (labour market position in 2010): whole cohort</p>
+<p>Note: Standardised cumulative incidence (risk) of first myocardial infarction (MI) or stroke, including fatal events, estimated by inverse probability weighting and weighted Aalen–Johansen estimators. Stabilised weights were derived from a multinomial logistic model of labour market position in 2010 conditional on age (cubic splines), sex, country of birth, region, education, marital status, family type and occupation. Non-CCVD death was treated as a competing event and emigration as censoring. Follow-up from 1 January 2011 to 31 December 2020.</p>
+<p>95% CIs are percentile intervals from 500 bootstrap replications, with the weights re-estimated in each replicate. RD, risk difference per 1,000 persons; RR, risk ratio; IWP, in-work poverty; ref., reference category. Reference: full-year employed, non-poor (above the poverty line).</p>
+<p>Supplementary Table S2. Standardised risk of MI or stroke, risk differences and risk ratios at 2, 5 and 10 years by exposure category (labour market position in 2010): men</p>
+<p>Note: Standardised cumulative incidence (risk) of first myocardial infarction (MI) or stroke, including fatal events, estimated by inverse probability weighting and weighted Aalen–Johansen estimators. Stabilised weights were derived from a multinomial logistic model of labour market position in 2010 conditional on age (cubic splines), country of birth, region, education, marital status, family type and occupation. Non-CCVD death was treated as a competing event and emigration as censoring. Follow-up from 1 January 2011 to 31 December 2020.</p>
+<p>95% CIs are percentile intervals from 500 bootstrap replications, with the weights re-estimated in each replicate. RD, risk difference per 1,000 persons; RR, risk ratio; IWP, in-work poverty; ref., reference category. Reference: full-year employed, non-poor (above the poverty line).</p>
+<p>Supplementary Table S3. Standardised risk of MI or stroke, risk differences and risk ratios at 2, 5 and 10 years by exposure category (labour market position in 2010): women</p>
+<p>Note: Standardised cumulative incidence (risk) of first myocardial infarction (MI) or stroke, including fatal events, estimated by inverse probability weighting and weighted Aalen–Johansen estimators. Stabilised weights were derived from a multinomial logistic model of labour market position in 2010 conditional on age (cubic splines), country of birth, region, education, marital status, family type and occupation. Non-CCVD death was treated as a competing event and emigration as censoring. Follow-up from 1 January 2011 to 31 December 2020.</p>
+<p>95% CIs are percentile intervals from 500 bootstrap replications, with the weights re-estimated in each replicate. RD, risk difference per 1,000 persons; RR, risk ratio; IWP, in-work poverty; ref., reference category. Reference: full-year employed, non-poor (above the poverty line).</p>
+<p>Supplementary Table S4. Sensitivity analysis 1: standardised risk of MI or stroke, risk differences and risk ratios at 2, 5 and 10 years by labour market position in 2010, estimated by g-computation</p>
+<p>Note: Estimates from g-computation with cause-specific flexible parametric (Royston–Parmar) models for MI or stroke and for non-CCVD death, adjusted for age (cubic splines), country of birth, region, education, marital status, family type and occupation. Predicted cumulative incidence functions were standardised over a 10% random subsample of each cohort; in the whole cohort, standardisation over all individuals gave identical estimates to the second decimal. 95% CIs by the delta method. Emigration was treated as censoring. RD, risk difference per 1,000 persons; RR, risk ratio; IWP, in-work poverty; ref., reference category. Whole-cohort models also included sex. Main-analysis estimates are in Tables S1–S3.</p>
+<p>Supplementary Table S5. Sensitivity analysis 2: standardised risk of MI or stroke, risk differences and risk ratios at 2, 5 and 10 years by labour market position in 2010, with truncated weights</p>
+<p>Note: As in the main analysis (inverse probability weighting and weighted Aalen–Johansen estimators, non-CCVD death as a competing event, emigration as censoring), except that stabilised weights above the 99th percentile of the weight distribution within each labour market position were set to that percentile. Truncation thresholds were recomputed in each bootstrap replicate. 95% CIs are percentile intervals from 500 bootstrap replications. RD, risk difference per 1,000 persons; RR, risk ratio; IWP, in-work poverty; ref., reference category. Whole-cohort models also included sex. Main-analysis estimates are in Tables S1–S3.</p>
+<p>Supplementary Table S6. Sensitivity analysis 3: standardised risk of MI or stroke, risk differences and risk ratios at 2, 5 and 10 years by labour market position in 2010, with industry in place of occupation</p>
+<p>Note: As in the main analysis (inverse probability weighting and weighted Aalen–Johansen estimators, non-CCVD death as a competing event, emigration as censoring), except that industry (15 groups based on SNI 2007, plus a category for unknown industry), recorded before 2010, replaced occupation in the multinomial logistic model used to construct the stabilised weights. Occupation and industry were not included together because the two classifications largely overlap. Weights were untruncated. 95% CIs are percentile intervals from 500 bootstrap replications, with the weights re-estimated in each replicate. RD, risk difference per 1,000 persons; RR, risk ratio; IWP, in-work poverty; ref., reference category. Whole-cohort models also included sex. Main-analysis estimates are in Tables S1–S3.</p>
+<p>European Commission. (2025). Key figures on European living conditions: 2025 edition. Publications Office. https://doi.org/10.2785/1105614</p>
+<p>Eurofound. (2017). In-work poverty in the EU. Eurofound. https://doi.org/10.2806/125135</p>
+<p>Alexander Plum, Gail Pacheco, Rod Hick. (2019). In-work poverty in New Zealand: 2019. New Zealand Work Research Institute</p>
+<p>Eric Crettaz. (2013). A state-of-the-art review of working poverty in advanced economies: theoretical models, measurement issues and risk groups. Journal of European Social Policy, 23(4), 347-362. https://doi.org/10.1177/0958928713507470</p>
+<p>William M. Schultz, Heval M. Kelli, John C. Lisko, Tina Varghese, Jia Shen, Pratik Sandesara, Arshed A. Quyyumi, Herman A. Taylor, Martha Gulati, John G. Harold, Jennifer H. Mieres, Keith C. Ferdinand, George A Mensah, Laurence S. Sperling. (2018). Socioeconomic Status and Cardiovascular Outcomes. Circulation, 137(20), 2166-2178. https://doi.org/10.1161/CIRCULATIONAHA.117.029652</p>
+<p>Stephen Y. Wang, Andy S. L. Tan, Brian Claggett, Alvin Chandra, Sameed Ahmed M. Khatana, Pamela L. Lutsey, Anna Kucharska-Newton, Silvia Koton, Scott D. Solomon, Ichiro Kawachi. (2019). Longitudinal Associations Between Income Changes and Incident Cardiovascular Disease: The Atherosclerosis Risk in Communities Study. JAMA Cardiology, 4(12), 1203-1212. https://doi.org/10.1001/jamacardio.2019.3788</p>
+<p>Tara Cooper, Yongwen Jiang, Bruce Cryan, Samara Viner-Brown. (2014). Health risk profile of Rhode Island&#x27;s working poor. Rhode Island Medical Journal, 97(4), 36-39</p>
+<p>Johannes Siegrist. (1996). Adverse health effects of high-effort/low-reward conditions. Journal of Occupational Health Psychology, 1(1), 27-41. https://doi.org/10.1037/1076-8998.1.1.27</p>
+<p>Mika Kivimäki, Andrew Steptoe. (2018). Effects of stress on the development and progression of cardiovascular disease. Nature Reviews Cardiology, 15(4), 215-229. https://doi.org/10.1038/nrcardio.2017.189</p>
+<p>Wooseong Kim, Sherry Baron, Melody Almroth, Gun Johansson, Theo Bodin, Rod Hick, Kathryn Badarin. (2026). Escaping in-work poverty and mental health: A longitudinal study of Swedish workers. Social Science &amp; Medicine, 405, 119556. https://doi.org/10.1016/j.socscimed.2026.119556</p>
+<p>Swedish Agency for Health Technology Assessment and Assessment of Social Services. (2017). Occupational Chemical Exposures and Cardiovascular Disease – A systematic review and assessment of the social, medical and ethical aspects. Statens beredning för medicinsk och social utvärdering (SBU)</p>
+<p>Marissa G Baker, J Lavoué, Trevor K Peckham, SC Stephan-Recaido. (2024). Characterizing the Burden of Occupational Chemical Exposures by Sociodemographic Groups in the United States, 2021. American Journal of Public Health, 114(1), 57-67</p>
+<p>Marie Jahoda. (1982). Employment and unemployment : a social-psychological analysis / Marie Jahoda. Cambridge U.P</p>
+<p>Matthew E. Dupre, Linda K. George, Guangya Liu, Eric D. Peterson. (2012). The Cumulative Effect of Unemployment on Risks for Acute Myocardial Infarction. Archives of Internal Medicine, 172(22), 1731-1737. https://doi.org/10.1001/2013.jamainternmed.447</p>
+<p>Jessie Gevaert, Gun Johansson, Melody Almroth, Sherry Baron, Theo Bodin, Rod Hick, Kathryn Badarin. (2025). The impact of in-work poverty on mental health: A cohort study of the Swedish population. Psychiatry Research, 353, 116745. https://doi.org/10.1016/j.psychres.2025.116745</p>
+<p>Jin-Hwa Lee, Bokim Lee. (2021). Working Poverty and Health Disparities in Korean Workers. Journal of Korean Academy of Community Health Nursing, 31(4), 514-524</p>
+<p>Timo-Kolja Pförtner, Holger Pfaff, Frank J. Elgar. (2022). Dualized Labor Market and Polarized Health: A Longitudinal Perspective on the Association between Precarious Employment and Mental and Physical Health in Germany. Journal of Health and Social Behavior, 63(3), 357-374. https://doi.org/10.1177/00221465211066855</p>
+<p>Timo-Kolja Pförtner, Alexander W. Schmidt-Catran. (2017). In-Work Poverty and Self-Rated Health in a Cohort of Working Germans: A Hybrid Approach for Decomposing Within-Person and Between-Persons Estimates of In-Work Poverty Status. American Journal of Epidemiology, 185(4), 274-282. https://doi.org/10.1093/aje/kww218</p>
+<p>Jonas F. Ludvigsson, Eva Andersson, Anders Ekbom, Maria Feychting, Jeong-Lim Kim, Christina Reuterwall, Mona Heurgren, Petra Otterblad Olausson. (2011). External review and validation of the Swedish national inpatient register. BMC Public Health, 11(1), 450. https://doi.org/10.1186/1471-2458-11-450</p>
+<p>European Commission. (2026). Key figures on European living conditions. Publications Office of the European Union. https://doi.org/10.2785/5653978</p>
+<p>Statistics Sweden. (2023). Income inequality is increasing in Sweden (Inkomstskillnaderna ökar i Sverige). Statistikmyndigheten SCB</p>
+<p>Statistics Sweden. (2026). Mikrodata för Registerbaserad aktivitetsstatistik (RAKS). Statistikmyndigheten SCB</p>
+<p>Jessica G. Young, Mats J. Stensrud, Eric J. Tchetgen Tchetgen, Miguel A. Hernán. (2020). A causal framework for classical statistical estimands in failure-time settings with competing events. Statistics in Medicine, 39(8), 1199-1236. https://doi.org/10.1002/sim.8471</p>
+<p>Stephen R. Cole, Miguel A. Hernán. (2008). Constructing Inverse Probability Weights for Marginal Structural Models. American Journal of Epidemiology, 168(6), 656-664. https://doi.org/10.1093/aje/kwn164</p>
+<p>Odd O. Aalen, Søren Johansen. (1978). An Empirical Transition Matrix for Non-Homogeneous Markov Chains Based on Censored Observations. Scandinavian Journal of Statistics, 5(3), 141-150</p>
+<p>Patrick Royston, Mahesh K. B. Parmar. (2002). Flexible parametric proportional-hazards and proportional-odds models for censored survival data, with application to prognostic modelling and estimation of treatment effects. Statistics in Medicine, 21(15), 2175-2197. https://doi.org/10.1002/sim.1203</p>
+<p>Sally R. Hinchliffe, Paul C. Lambert. (2013). Flexible parametric modelling of cause-specific hazards to estimate cumulative incidence functions. BMC Medical Research Methodology, 13(1), 13. https://doi.org/10.1186/1471-2288-13-13</p>
+<p>Vanessa Beck, Tracey Warren, Clare Lyonette. (2025). Is Any Job Better Than No Job? Utilising Jahoda’s Latent Deprivation Theory to Reconceptualise Underemployment. Work, Employment and Society, 39(2), 404-425. https://doi.org/10.1177/09500170241254794</p>
+<p>Tarani Chandola, Nan Zhang. (2018). Re-employment, job quality, health and allostatic load biomarkers: prospective evidence from the UK Household Longitudinal Study. International Journal of Epidemiology, 47(1), 47-57. https://doi.org/10.1093/ije/dyx150</p>
+<p>Alexa A. Freedman, Laura A. Colangelo, Hongyan Ning, Jaclyn D. Borrowman, Cora E. Lewis, Pamela J. Schreiner, Sadiya S. Khan, Donald M. Lloyd‐Jones. (2026). Sex Differences in Age of Onset of Premature Cardiovascular Disease and Subtypes: The Coronary Artery Risk Development in Young Adults Study. Journal of the American Heart Association, 15(3), e044922. https://doi.org/10.1161/JAHA.125.044922</p>
+<p>A.H.E.M. Maas, Y.E.A. Appelman. (2010). Gender differences in coronary heart disease. Netherlands Heart Journal, 18(12), 598-603. https://doi.org/10.1007/s12471-010-0841-y</p>
+<p>Ann-Christine Hartzén. (2022). In-Work Poverty in Sweden. In-Work Poverty in Europe, 277-311</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
