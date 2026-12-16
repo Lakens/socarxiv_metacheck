@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: The Kia-Hyundai vehicle theft surge: the roles
+of anti-theft devices and co-occurring offenses</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: The Kia-Hyundai vehicle theft surge: the roles of anti-theft devices and co-occurring offenses">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/6yqnm_v4/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/6yqnm_v4/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: The Kia-Hyundai vehicle theft surge: the roles of anti-theft devices and co-occurring offenses">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+The Kia-Hyundai vehicle theft surge: the roles of anti-theft devices and
+co-occurring offenses
+</p>
+<p class="meta">
+2026-12-16 · Metacheck 0.6.0.19
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>2</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>2</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>12</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(2)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 1 imprecise <em>p</em> value out of 10 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>p &gt; 0.14</td><td>None produced a statistically significant effect (all p &gt; 0.14), in clear contrast to the highly significant result at the true 2011 break.</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Effect
+Sizes in t-tests and F-tests</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 7 t-tests and/or F-tests where effect sizes are not
+reported. Check these tests in the table below, and consider adding
+effect sizes.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We recommend checking the sentences below, and add any missing effect
+sizes.</p>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:8em;overflow:auto;"><table class="dt-static"><thead><tr><th></th></tr></thead><tbody><tr><td>The result was highly significant (paired t(20) = 4.88, p = 0.00009), confirming that KH theft rates differed from non-KH rates across the series as a whole.</td></tr><tr><td>A Welch&#39;s t-test comparing mean theft rates in MY Period 1 (2003) (2004) (2005) (2006) (2007) (2008) (2009) (2010) failed to reject the null hypothesis that KH and non-KH rates were equal (t = 0.63, p = 0.541), confirming that the two groups did not differ prior to the removal of immobilizers.</td></tr><tr><td>By contrast, a paired t-test comparing KH and non-KH rates within MY Period 2 (2011-2021) found a highly significant difference (t(10) = 15.27, p &lt; 0.000001), confirming that this period drove the divergence identified in the full-series test.</td></tr><tr><td>The interaction term, which tests whether the two groups&#39; slopes differ, was nonsignificant (t = 1.48, p = 0.166), suggesting no difference in trends in the pre-series (MY Period 1).</td></tr><tr><td>This more robust approach produced a similarly non-significant result (Welch&#39;s t = 0.91, p = 0.390).</td></tr><tr><td>The regression confirms the pattern shown in Table 2: non-KH theft rates declined modestly from the pre-to post-period (coefficient = -0.925, SE = 0.248, t = -3.72, p = 0.001), while KH rates rose sharply beyond that baseline shift, producing a differencein-differences estimate of 3.535 (SE = 0.351,…</td></tr><tr><td>The regression confirms the pattern shown in Table 2: non-KH theft rates declined modestly from the pre-to post-period (coefficient = -0.925, SE = 0.248, t = -3.72, p = 0.001), while KH rates rose sharply beyond that baseline shift, producing a differencein-differences estimate of 3.535 (SE = 0.351,…</td></tr></tbody></table></div></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating that effect sizes are often
+not reported:</p>
+<ul>
+<li>Peng, C.-Y. J., Chen, L.-T., Chiang, H.-M., &amp; Chiang, Y.-C.
+(2013). The Impact of APA and AERA Guidelines on Effect Size Reporting.
+Educational Psychology Review, 25(2), 157–209. <a href="doi:%5B10.1007/s10648-013-9218-2" class="uri">doi:[10.1007/s10648-013-9218-2</a>](<a href="https://doi.org/10.1007/s10648-013-9218-2" class="uri">https://doi.org/10.1007/s10648-013-9218-2</a>).</li>
+</ul>
+<p>For educational material on reporting effect sizes:</p>
+<ul>
+<li><a href="https://matthewbjane.quarto.pub/guide-to-effect-sizes-and-confidence-intervals/">Guide
+to Effect Sizes and Confidence Intervals</a></li>
+</ul>
+</details>
+<details>
+<summary>
+All detected and assessed stats
+</summary>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:15em;overflow:auto;"><table class="dt-static"><thead><tr><th>Sentence</th><th>Effect Size</th><th>Reported Test</th><th>Test Type</th><th>d Coherence</th><th>d Assumption</th><th>d Coherence Note</th><th>eta Coherence</th><th>eta Assumption</th><th>eta Coherence Note</th></tr></thead><tbody><tr><td>The result was highly significant (paired t(20) = 4.88, p = 0.00009), confirming that KH theft rates differed from non-KH rates across the series as a whole.</td><td data-na="1"></td><td>t(20) = 4.88</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable d effect size found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>A Welch&#39;s t-test comparing mean theft rates in MY Period 1 (2003) (2004) (2005) (2006) (2007) (2008) (2009) (2010) failed to reject the null hypothesis that KH and non-KH rates were equal (t = 0.63, p = 0.541), confirming that the two groups did not differ prior to the removal of immobilizers.</td><td data-na="1"></td><td>t = 0.63</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable t(df)=value found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>By contrast, a paired t-test comparing KH and non-KH rates within MY Period 2 (2011-2021) found a highly significant difference (t(10) = 15.27, p &lt; 0.000001), confirming that this period drove the divergence identified in the full-series test.</td><td data-na="1"></td><td>t(10) = 15.27</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable d effect size found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>The interaction term, which tests whether the two groups&#39; slopes differ, was nonsignificant (t = 1.48, p = 0.166), suggesting no difference in trends in the pre-series (MY Period 1).</td><td data-na="1"></td><td>t = 1.48</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable t(df)=value found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>This more robust approach produced a similarly non-significant result (Welch&#39;s t = 0.91, p = 0.390).</td><td data-na="1"></td><td>t = 0.91</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable t(df)=value found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>The regression confirms the pattern shown in Table 2: non-KH theft rates declined modestly from the pre-to post-period (coefficient = -0.925, SE = 0.248, t = -3.72, p = 0.001), while KH rates rose sharply beyond that baseline shift, producing a differencein-differences estimate of 3.535 (SE = 0.351,…</td><td data-na="1"></td><td>t = -3.72</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable t(df)=value found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>… the pattern shown in Table 2: non-KH theft rates declined modestly from the pre-to post-period (coefficient = -0.925, SE = 0.248, t = -3.72, p = 0.001), while KH rates rose sharply beyond that baseline shift, producing a differencein-differences estimate of 3.535 (SE = 0.351, t = 10.06, p &lt; 0.001).</td><td data-na="1"></td><td>t = 10.06</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable t(df)=value found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr></tbody></table></div></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(2)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, but we found no ethics statement. Such data need one:
+approval by an ethics committee, or a reason why none was needed. We
+based this on the sentences below. A paper can describe someone else’s
+study in the same words; if these data are not the authors’ own, no
+statement is needed.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>The number of arrestees aged 19 or under increased 38.2 percent,
+statistically significantly greater than the 1.9 percent increase in
+arrests of those aged over 19 (χ² = 635.40, p&lt;0.001).</p>
+</blockquote>
+<blockquote>
+<p>Put another way, arrestees aged 19 or under accounted for less than a
+quarter of vehicle theft arrests in 2019 but for 86.1 percent of the
+increase from 2019 to 2023.</p>
+</blockquote>
+<blockquote>
+<p>Arrests of those aged 15 or under increased by over half between 2019
+and 2023, with a three-quarters (74.8%) increase of those aged 13 or 14,
+and a two-thirds (68.3) increase in arrests of those aged between 10 and
+12.</p>
+</blockquote>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 4 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>Text</th><th>Sentence</th></tr></thead><tbody><tr><td>p = 0.541</td><td>A Welch&#39;s t-test comparing mean theft rates in MY Period 1 (2003) (2004) (2005) (2006) (2007) (2008) (2009) (2010) failed to reject the null hypothesis that KH and non-KH rates were equal (t = 0.63, p = 0.541), confirming that the two groups did not differ prior to the removal of immobilizers.</td></tr><tr><td>p = 0.166</td><td>The interaction term, which tests whether the two groups&#39; slopes differ, was nonsignificant (t = 1.48, p = 0.166), suggesting no difference in trends in the pre-series (MY Period 1).</td></tr><tr><td>p = 0.390</td><td>This more robust approach produced a similarly non-significant result (Welch&#39;s t = 0.91, p = 0.390).</td></tr><tr><td>p &gt; 0.14</td><td>None produced a statistically significant effect (all p &gt; 0.14), in clear contrast to the highly significant result at the true 2011 break.</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>We detected no errors in t-tests or F-tests.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(12)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 20 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 20 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 20 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Following 30 years of declining vehicle theft rates, the early 2020s witnessed a 40 percent increase in vehicle theft in the United States. This study examines whether and to what extent this was due to theft of Kia and Hyundai vehicles manufactured between 2011 and 2021 without electronic immobilizers, a highly effective anti-theft device routinely installed in most other vehicle makes. The study approaches it as a natural experiment, comparing theft rates across Kia and Hyundai model years to other makes before, during, and after immobilizer withdrawal. The analysis attributes all of the theft increase, and an estimated 1.1 million excess thefts by the end of 2024, to the withdrawal of immobilizers from Kia and Hyundai vehicles. It is proposed that the gradual accumulation of vulnerable vehicles eventually reached a critical mass, while a broader &#x27;brand vulnerability&#x27; effect increased thefts of other Kia-Hyundai model years. Arrest data suggest the offenders were mostly teens and pre-teens, consistent with the &#x27;Kia Boys&#x27; moniker and with vehicle theft for joyriding and transportation plus a rapid increase in co-occurring offenses. An estimated 320 thousand excess other offenses, including homicides, violence and other serious offenses cooccurred with vehicle thefts by the end of 2024. The theft surge began in 2020 and social media including the TikTok &#x27;Kia Challenge&#x27; may have helped amplify it from mid-2022 onwards. The findings raise the possibility that cohorts of young offenders have an elevated risk of further offending. More broadly, the study demonstrates how the withdrawal of effective situational crime prevention measures can increase crime and stimulate criminality, and threaten the sustainability of long-term crime declines in the US and elsewhere.</p>
+<h3>INTRODUCTION</h3>
+<p>An 11-year old boy was arrested in 2024 in New Mexico after a crime spree lasting a month that included vehicle theft, crashing a vehicle into a storefront, and shooting people. He was one of the &#x27;Kia Boyz&#x27; group according to one victim (Mannie 2024). This was not an isolated incident: news media ran hundreds, perhaps thousands, of local, national and international reports of teens and pre-teens stealing vehicles in the first half of the 2020s (Arango &amp; Fortin 2023; the Economist 2023; National Highway Traffic Safety Administration 2023; Highway Loss Data Institute 2021 , 2022 , 2023 , 2024a; Newsweek 2024; CBS News 2025). The cause was widely reported as easily-stolen Kia and Hyundai vehicles that had been manufactured without engine immobilizers, the highly effective anti-theft devices routinely installed on other vehicle makes. A key feature of these news reports was the serious additional offenses that often co-occurred with the vehicle thefts, including homicides, violence and a broad range of other offenses.</p>
+<p>The context is that by 2020 vehicle theft had been declining for three decades due to electronic engine immobilizers (&#x27;immobilizers&#x27;). In the 1980s, vehicles were often stolen by hotwiring or ignition-forcing, which are ways of starting the vehicle ignition without the key or transponder. Hotwiring involved breaking the steering column and connecting wires to complete the circuit between the battery and the ignition (Fujita 2014). Ignition forcing involved &quot;breaking the steering column and forcing the mechanism with a large screwdriver&quot; (Schroeder and Neuman 1986). What happened in the 2020s was a throwback -ignition forcing of Kias and Hyundais manufactured without immobilizers. Some news media noted that a USB cable could be used in ignition forcing, but the process was mechanical not electronic and, like in the 1980s, could be undertaken with a flat-nose screwdriver, pinch-nosed pliers or similar (Anderson 2022 , Stumpf 2022).</p>
+<p>In 1986, General Motors introduced its first electronic engine immobilizer, the PASS-Key immobilizer on high-risk vehicles from the late 1980s (Shroeder &amp; Neuman 1986 , National Highway Traffic Safety Administration 1998). The subsequent PASS-key II and the Passlock immobilizer preceded transponder systems in which the key emits a signal allowing the ignition to start. These were followed by Powerlock which disabled the starter system, biometric systems which require the owner&#x27;s permission, and cyber-security efforts to respond to hacking (Brown 2013 (Brown , 2017;; Maxfield &amp; Clarke 2009).</p>
+<p>Vehicle theft rates had increased from the 1950s to 1990, but then declined because of electronic immobilizers. This was shown in a study using a quasi-experimental design and a sample of over 140,000 vehicle thefts which compared vehicles with factory-installed immobilizers to a matched control group without. It found the theft rate declined 78 percent in the treatment group and concluded that the entirety of the long-term national decline in vehicle theft, and that in other high income countries, was due to the introduction and spread of such anti-theft devices (Farrell 2025). The national theft rate decline lasted three decades for two reasons. First, each year only a small proportion of vehicles on the road are replaced by new ones. This means it takes years for a factoryinstalled security improvement to spread through the national vehicle fleet. Second, as each generation of improved immobilizer was introduced it underwent the same gradual process of being introduced in new vehicles, each generation taking years, the whole iterative process continuing for three decades. There was variation in the downward theft trend, and even some short-term upticks, reflecting this gradual process plus efforts by some offenders to circumvent immobilizers. For example, from 2014 there was an uptick in the national theft rate, possibly due to use of immobilizer bypass technologies (Brown 2017), which levelled off in 2016 and declined from 2017. However, over the years, immobilizer improvements clearly overwhelmed any displacement or adaptation of methods by offenders, such that by the start of the period from 2020 on which we focus here, vehicle theft had declined for three decades and by 80 percent.</p>
+<p>Similar reductions in vehicle theft due to electronic immobilizers occurred across the Global North, shown for all countries for which statistically reliable research has been undertaken including Australia, Canada, Germany, the Netherlands and the United Kingdom (Farrell 2025). Not only does there appear to be scientific consensus that electronic immobilizers are highly effective in reducing vehicle theft, but the evidence suggests these anti-theft devices likely accounted for the entirety of the long-term vehicle theft decline in those countries. This left little room for other possible explanations, consistent with reduced crime opportunities as the primary cause of the long-term declines in many crime types, including violence, in the US and elsewhere. Note that countries where immobilizers were mandated for new vehicles implicitly provide an informal comparison group to the US in the 2020s because those countries did not, to our knowledge, experience the Kia-Hyundai theft increase that occurred in the US.</p>
+<p>From 2022, as detailed later, the terms &#x27;Kia Boys&#x27; and &#x27;Kia Boyz&#x27;, were adopted by adolescent vehicle thieves to glorify their offenses. As such, the terms minimise the harms to victims and society, including property damage, repair and inconvenience, emotional and psychological impact to victims, and the police and criminal justice costs. In many cases the costs of the further offenses that co-occur with vehicle theft result in vastly increased costs to society, particularly for fatalities, physical injuries, and serious offenses. Here, for the most part we refer to Kia-Hyundai vehicle theft or similar, and for brevity use KH for Kia-Hyundai, which squares with The Kia Corporation being owned by Hyundai Motor Group (O&#x27;Callaghan 2025; Darius 2026).</p>
+<p>Despite widespread news coverage there is little peer-reviewed academic research on the KH vehicle theft surge. A study of Los Angeles forecasts that vehicle theft will continue at aboveexpected levels for many years (Brantingham et al. in press). However the present study is believed to be the first to attribute cause by examining the issue as a natural experiment, the first to offer an explanation for the timing of the theft surge and the increased risk to other Kia-Hyundai vehicles, and to estimate excess vehicle theft and co-occurring offenses nationally. Other contributions of the study are discussed later.</p>
+<p>The study is framed by crime opportunity theory and concepts, including the rational choice perspective, situational crime prevention, hot products, and the diffusion of preventive benefits (Clarke 1980 (Clarke , 1992;; 1999 , 2018; Clarke &amp; Cornish 1985; Wortley 2017), plus Wilkins&#x27; deviancy amplification (Wilkins 1964). This posits that boundedly rational adolescent offenders were tempted to take easy and rewarding opportunities to steal particular vehicles which became hot products. An electronic engine immobilizer reduces vehicle theft by more than one situational prevention mechanism: It isolates, or removes access to, the ignition and fuel pump, increasing the time, effort and skill required to undertake theft. When the presence of an effective immobilizer is known, this deters theft because the reward is absent. It is also suggested here that immobilizers induce a diffusion of benefits because their preventive effect extends beyond vehicle theft. This issue is examined here via the estimates of other offenses recorded as co-occurring with vehicle theft. Notions of deviancy amplification developed by Wilkins in the 1960s fit with the possibility that online social media amplified the theft problem, though as discussed later this may have been exaggerated in some sources.</p>
+<p>The study sits alongside a broad evidence base showing situational crime prevention has been effective against many different crime types in different contexts, and that security improvements emerged as the leading explanation for the long-term crime drop (Clarke 2018 (Clarke , 2021)). A key difference, however, is that the focus here is the withdrawal of situational measures, creating a tempting new crime opportunity. We return to the broader implications of the study for policy and theory in the discussion section.</p>
+<p>Statistics (Hendrix &amp; Martin 2019). The introduction to this study described one such case, and here are three other media reports of vehicle thefts that illustrate likely co-occurring offenses 1 : &quot;Two teenagers were arrested in Washington state after a crime spree … The 14-and 16year-old crashed a stolen red Hyundai Sonata into a pole … [E]arlier that afternoon … a passenger in a red sedan had used a gun to threaten two young boys, ages 8 and 10… Chopper video … shows the Sonata driving in front of on-coming traffic and blowing through several red stop lights. The car drove at 65 mph and crossed the center lane multiple times, police said. … officials found &quot;a significant amount of marijuana product&quot; on one of the teenagers and learned that it was from a store brand that experienced a recent theft. &quot; (USA Today online, 2024) &quot;Officers from the Cleveland Police … were investigating a series of more than 30 &quot;fresh&quot; car break-ins… [T]hey approached the [stolen] Kia [Sportage] at around 4 a.m. and they found the 14-year-old boy … [H]e woke up as they approached the car and put it into drive, hitting a police car in the process. … [Then] the boy put the car into reverse, hitting a garage, before driving toward the officers… A firearm was also recovered from inside the Kia.&quot; (Phillipp, People, 2024).</p>
+<p>&quot;Buffalo police said six teenagers between the ages of 14 to 19 were speeding on a highway in a stolen Kia Sportage before the rollover crash. The car was reportedly stolen on Sunday night.&quot; (Do Couto, Global News 2022)</p>
+<h3>Data</h3>
+<p>The main source of vehicle theft data is offenses reported to police, and since most vehicle theft is reported the aggregate trends are held to be reliable (Tapp &amp; Coen 2025). The city-level analysis uses data from 65 of the nation&#x27;s 100 largest police departments that responded to freedom of information requests (Gordon 2023). The data ran from December 2019 to August 2023 and is here grouped by quarter from January 2020 to the third quarter of 2023. From counts of the number of vehicle thefts, the percentage that were Kias and Hyundais was calculated.</p>
+<p>The national vehicle theft trends used the Federal Bureau of Investigation&#x27;s (FBI) data from the Uniform Crime Reporting (UCR) and National Incident Based Recording System (NIBRS), with specific sources cited in the text below. Data on co-occurring offenses was extracted from the &#x27;offense linked to another offense&#x27; section for each year of motor vehicle thefts using the FBI Crime Data Explorer crime section. Age-related arrest data was extracted from the arrest section of the same source, with total annual arrests by age category calculated as the sum of male and female arrests for motor vehicle thefts for each age category.</p>
+<p>The causal analysis uses data from the Highway Loss Data Institute (HLDI, 2024a). The HLDI is an independent nonprofit organization that undertakes &quot;scientific studies of insurance data representing the human and economic losses resulting from the ownership and operation of different types of vehicles and by publishing insurance loss results by vehicle make and model.&quot; (HLDI undated). The HLDI data covers around 80 percent of insured vehicles on the road (International Risk Management Institute, 2025) and HLDI analysis by vehicle model normalizes for exposure, allowing accurate relative risk comparisons by vehicle model (HLDI 2024b). KH sales increased across the 2000s (GoodCarBadCar, n.d.), so theft rates per thousand vehicles are used.</p>
+<p>The models and model years of Kias and Hyundais which did not receive factory-installed immobilizers are listed in Table 1 based on information from Consumer Plaintiffs v. Hyundai Motor America et al. (2023). The Highway Loss Data Institute observed that &quot;only 26 percent of [Kia and Hyundai] 2015 vehicle series were equipped with standard immobilizers compared with 96 percent of all other makes combined.&quot; (HLDI 2021; 1). This is conservative because it refers to the number of vehicle &#x27;series&#x27; rather than the number of vehicles. Based on Kia sales data for the models listed in Table 1 compared to other Kia models, we estimated that, for model years 2011 to 2021, over 90 percent of Kia sales on average were models without the immobilizer option 2 . Although the table lists some 2022 model years we refer to the withdrawal of immobilizers from most Kia and Hyundais with model years from 2011 to 2021 because &quot;Hyundai announced that all its vehicles produced since November 2021 have engine immobilizers as standard … [and] Kia also said that all of its 2022 models and trims have immobilizers, applied either at the beginning of the year or as a running change.&quot; (HLDI 2024a; 13).</p>
+<p>Table 1: Kia-Hyundai vehicles and model years without electronic immobilizers sold in the United States (including Puerto Rico. Virgin Islands, and Guam) Hyundai Kia 2011-2022 Accent 2011-2021 Forte 2011-2022 Elantra 2021-2022 K5 2013-2020 Elantra GT 2011-2020 Optima 2011-2012 Elantra Touring 2011-2021 Rio 2011-2014 Genesis Coupe 2011-2021 Sedona 2018-2022 Kona 2021-2022 Seltos 2020-2021 Palisade 2011-2022 Soul 2011-2022 Santa Fe 2011-2022 Sorento 2013-2018 Santa Fe Sport 2011-2022 Sportage 2019 Santa Fe XL 2011-2019 Sonata 2011-2022 Tucson 2012-2017, 2019-2021 Veloster 2020-2021 Venue 2011-2012</p>
+<h3>Veracruz</h3>
+<h3>Analytic strategy</h3>
+<p>Most of the analysis is descriptive, with specifics detailed in the findings below. The effect of immobilizer withdrawal on vehicle theft is approached as a natural experiment. A natural experiment exploits a change that occurs independently of the research, allowing the isolation of one factor that might explain the outcome while controlling for other factors (Cook and Campbell 1979; Shadish et al. 2002). Here the study adopts a quasi-experimental design for causal inference comprising a nonequivalent control group pretest-posttest design with follow-up observations and difference-in-differences analysis. Vehicle thefts that occurred between 2019 and 2023 are examined. The treatment group is Kia-Hyundai vehicles and the control group is all other vehicles. The vehicle model years 2003-2010 are the pre-test (MY Period 1). The &#x27;treatment&#x27; or intervention (withdrawal of immobilizers from standard installation on KH vehicles) occurred in model years 2011-2021 (MY Period 2). Vehicle model years 2022-23 are the follow-up (MY Period 3) when installation of immobilizers in KH vehicles had resumed. Statistical significance tests and difference-in-differences analysis are offered to verify the effect on vehicle theft rates of the withdrawal of engine immobilizers from KH vehicles, with test specifications detailed in the findings section.</p>
+<p>Excess thefts and excess co-occurring offenses are estimated by comparison to the counterfactual. Here the counterfactual is the expected level of thefts or co-occurring offenses respectively in the absence of the intervention, taken as the number of each that occurred in 2019, discussed further in the relevant sections below. Identification of the expected level as the counterfactual is the usual approach as used in, for example, the estimation of excess mortality during the covid-19 pandemic (Covid-19 Excess Mortality Collaborators 2022), excess lives save by clean water (Cutler &amp; Miller 2004), excess infant mortality due to air pollution (Greenstone 2002) and many other studies including the evaluation of crime prevention and policing interventions (e.g. Braga et al. 2021).</p>
+<h3>FINDINGS</h3>
+<p>The increases in vehicle theft and co-occurring offenses are detailed first. This is followed by the causal analysis then the estimates of excess offenses. Some discussion and interpretation of findings is necessary in this section because some of the findings are sequential. In particular, the estimates of excess offenses depend upon the prior estimates of the extent of offenses and the causal analysis. The inclusion of some interpretation in this section also allows the subsequent discussion section to focus on further issues.</p>
+<h3>Trend in offenses</h3>
+<p>The city with the first widely documented increase in theft of Kia and Hyundai (KH) was Milwaukee, Wisconsin, where 2020 was the &#x27;deadliest year for traffic fatalities in Milwaukee County in nearly 20 years&#x27; (Lynch 2021). Thefts of Kia-Hyundai vehicles were six percent of vehicle thefts recorded by Milwaukee Police Department in mid-2020, but 70 percent by mid-2021 (top left panel of Figure 1). The KH theft increase also began in 2020 in other cities including Denver and Los Angeles, but did not occur until 2022 in some cities including Chicago (Figure 1). This wide city-level variation is inconsistent with social media publicity being the cause, since that would produce more consistent timings and trajectories, and we discuss this further later.</p>
+<p>In ten of the large cities, in the month where the proportion of KH thefts peaked they accounted for over 60 percent of all vehicle thefts. These were Rochester, NY (81.8%), Aurora, IL (77.6%), Milwaukee, WI (72.5%), Cincinnati, OH (66.6%), Syracuse, NY (65.9%), Buffalo, NY (65.5%), Minneapolis, MN (64.6%), Durham, NC (64.4%), Atlanta, GA (63.9%) and San Antoni, TX (62.9%).</p>
+<p>We ranked the 65 cities by the mean percentage of KH thefts across all quarters, and divided them into three groups or tertiles. Figure 2 shows the medians as bold lines and the inter-quartile ranges as shaded area, with fainter lines for individual cities. The bottom-right panel includes all 65 cities. In 2023, the mean and median percentage of KH thefts were over 40 percent in high-rate cities and around a quarter in medium-rate cities and for all 65 cities. Mean and median rates were highest in each tertile in 2023 but with considerable variation between cities. Appendix Tables 1 and 2 Consistent with the variation between cities, there was variation between states, with the surge emerging from 2020 in some and from 2022 in others. The Highway Loss Data Institute identified ten states with &#x27;earlier&#x27; and ten with &#x27;later&#x27; surges in Kia-Hyundai thefts. The ten with earlier surges were California, Colorado, Minnesota, Missouri, Nebraska, Nevada, New Mexico, Ohio, Oregon, and Wisconsin. The ten with later surges were Connecticut, Florida, Illinois, Kentucky, Louisiana, Maryland, Michigan, New York, Pennsylvania, and Washington. Nationally, and consistent with the cities and states, vehicle theft increased from 2020, and by 2023 had increased over 40 percent compared to 2019 (Figure 3). Other offenses did not have similar trends, the Bureau of Justice Statistics noting that &quot;[t]he motor vehicle theft victimization rate was the only violent or property victimization to increase from 2022 to 2023&quot; (Remrey &amp; Smith 2025). While the emphasis here is on how the national theft surge reflected withdrawal of KH immobilizers, the subsequent decline in the theft rate in 2024 may reflect the re-introduction of KH immobilizers and other security responses (HLDI 2024c).</p>
+<p>Between 2019 and 2023 there was a threefold increase in offenses co-occurring with vehicle theft (Figure 4). This is consistent with the KH thefts being primarily by adolescents who, having stolen a vehicle, were more involved in other offenses during transportation and joyriding. This suggests the greater increase in co-occurring offenses is attributable to the KH theft increase since, as documented earlier, other crime types declined. In 2023, a co-occurring offense occurred for one in every six vehicle thefts on average (6.48). Figure 5: Offenses co-occurring with vehicle theft in 2023 (Source: FBI)</p>
+<p>Damage and vandalism to property was the most common co-occurring offense in 2023, followed by theft from a vehicle (Figure 5). The third-ranked category in Figure 5 is &#x27;Other offenses&#x27; which combines the long statistical tail of other offenses outside the &#x27;top ten&#x27;. Other offenses includes diverse offense types, among which are various other types of violence and other serious offenses. Over six thousand simple and aggravated assaults co-occurred with vehicle theft in 2023 (Figure 7), while &#x27;Other offenses&#x27; included 690 robberies, 657 kidnappings, 61 rapes, and 99 murders (including nonnegligent manslaughter). Whereas vehicle theft is usually reported to police, aside from homicide the co-occurring offenses were generally less likely to be reported, so the true rate of co-occurring was higher than shown here. For example, 40.9 percent of simple assaults and 57.1 percent of aggravated assaults were reported to police in 2023 (Tapp &amp; Coen 2024; 6), suggesting close to 14 thousand assaults co-occurred with vehicle theft -more than double that in Figure 5.</p>
+<h3>Causal analysis</h3>
+<p>The causal analysis at the heart of this study is represented in Figure 6. It shows only vehicle thefts that occurred between 2019 and 2023. It shows annual theft rates per thousand insured vehicles for each model year of the stolen vehicle, using data from the Highway Loss Data Institute (HLDI 2024). For example , the year 2003 at the top of the figure refers to vehicles stolen between 2019 and 2023 that were manufactured in 2003 (the model year). Kia and Hyundai vehicles are our treatment group and all other makes of vehicle serve as our control group. The 2011-2021 model years for which most Kia and Hyundai did not receive immobilizers are in the shaded block.</p>
+<p>Figure 6: Theft rates by model year for thefts occurring 2019 to 2023 KH model years between 2003 and 2010 (MY Period 1)-with immobilizers -had theft rates similar to those of other vehicle makes, at 2.46 and 2.33 per thousand respectively, a difference of 0.14 or 5.9 percent. The theft rate of KH vehicles manufactured between 2011 and 2021 (MY Period 2) -without immobilizers -had far higher theft rates than other vehicle makes of the same model years: the mean annual difference between KH and other makes increased to 3.67 or 367 percent. For model years 2022 and 2023 (MY Period 3), for which immobilizers were installed (HLDI 2024a; 13), HK theft rates were more similar to those of other vehicles, the difference falling back to 1.80. The slightly elevated KH rate in 2022 likely reflected how some vehicles with that model year would have been stock that were manufactured earlier without immobilizers.</p>
+<p>Table 2: Mean annual theft rates by period Model Year Period (model years) n years KH mean Other makes (non-KH) mean Difference MY Period 1 (2003-2010) 8 2.46 2.33 0.14 MY Period 2 (2011-2021) 11 5.07 1.40 3.67 MY Period 3 (2022-2023) 2 1.80 1.40 0.40</p>
+<h3>Statistical tests</h3>
+<p>To formally test whether KH and &#x27;non-KH&#x27; (other vehicle makes) theft rates differed significantly, and whether that difference was concentrated in MY Period 2 as Figure 8 suggests, we ran a paired ttest. The test compares KH and non-KH annual theft rates across the full 2003-2023 model-year series, pairing each model year&#x27;s KH rate with its non-KH rate. This is a deliberately conservative test: because descriptive statistics on KH and non-KH rates were similar throughout MY Period 1 (2003) (2004) (2005) (2006) (2007) (2008) (2009) (2010), including those years in the test works against finding a difference, so any significant result is attributable to the divergence that emerged in MY Period 2. The result was highly significant (paired t(20) = 4.88, p = 0.00009), confirming that KH theft rates differed from non-KH rates across the series as a whole. Because this significance emerged despite including the similar MY Period 1 years, it indicates the divergence was concentrated in MY Period 2, consistent with the pattern in Figure 8. This test shows that mean rates across the entire period differed significantly. We then tested for differences within each MY Period separately. A Welch&#x27;s t-test comparing mean theft rates in MY Period 1 (2003) (2004) (2005) (2006) (2007) (2008) (2009) (2010) failed to reject the null hypothesis that KH and non-KH rates were equal (t = 0.63, p = 0.541), confirming that the two groups did not differ prior to the removal of immobilizers. By contrast, a paired t-test comparing KH and non-KH rates within MY Period 2 (2011-2021) found a highly significant difference (t(10) = 15.27, p &lt; 0.000001), confirming that this period drove the divergence identified in the full-series test.</p>
+<p>Before turning to the difference-in-differences estimate, we tested whether KH and non-KH vehicles were on parallel trends before immobilizer removal. Establishing a difference in trends in addition to a difference in means is a necessary condition for interpreting the post-2011 divergence causally. A t-test of grand means and a t-test of the pre-period do not by themselves establish that the two series were trending together. To test the parallel trends assumption, we ran an OLS regression of theft rate on model year, a binary variable (KH/non-KH group), and an interaction of year by group. The interaction term, which tests whether the two groups&#x27; slopes differ, was nonsignificant (t = 1.48, p = 0.166), suggesting no difference in trends in the pre-series (MY Period 1). Given the limited statistical power of this specification and the likelihood of autocorrelation in the small pre-period KH series, we treated the OLS result as suggestive rather than definitive and crosschecked it with a first-differenced t-test comparing year-over-year changes in each group. This more robust approach produced a similarly non-significant result (Welch&#x27;s t = 0.91, p = 0.390). Taken together, these results support treating MY Period 1 as a valid pre-intervention baseline with parallel trends.</p>
+<p>With parallel pre-trends established, we estimated a difference-in-differences model on the full series, defining the pre-period as MY 2003-2010 and the intervention period as MY 2011-2021 (MY 2022-2023 were excluded from this model). The regression confirms the pattern shown in Table 2: non-KH theft rates declined modestly from the pre-to post-period (coefficient = -0.925, SE = 0.248, t = -3.72, p = 0.001), while KH rates rose sharply beyond that baseline shift, producing a differencein-differences estimate of 3.535 (SE = 0.351, t = 10.06, p &lt; 0.001). As a robustness check, we conducted a series of placebo-in-time tests, re-estimating the same difference-in-differences model but assigning the treatment break to years other than 2011, the year we know the immobilizer removals occurred. The logic of this test is to check whether the specification tends to produce a significant effect regardless of which year is chosen as the break, which would suggest the true result simply reflects the year that happens to maximize the group difference rather than a genuine discontinuity. We tested placebo break years from 2005 through 2009 individually. None produced a statistically significant effect (all p &gt; 0.14), in clear contrast to the highly significant result at the true 2011 break. This supports the interpretation that the divergence in KH theft rates beginning in model year 2011 reflects a real discontinuity tied to the absence of engine immobilizers, rather than an artifact of model specification or an arbitrarily chosen break year.</p>
+<p>In short, the statistical tests confirm that the national theft surge of the 2020s was accounted for by KH vehicles in MY Period 2, that is, with model years from 2011 to 2021. This is consistent with fewer electronic immobilizers installed on those vehicles. From this we are able to infer the cause of the 2020s vehicle theft increase as the absence of engine immobilizers from KH vehicles manufactured between 2011 and 2021.</p>
+<h3>Brand vulnerability</h3>
+<p>An unanticipated finding was that, when KH theft surged in the 2020s, there was an increase in theft of KH vehicles manufactured before 2011. Figure 7 shows only thefts of KH vehicles (not other makes) between 2019 and 2023. So, for example, the top set of bars is theft rates for KH vehicles manufactured in 2003, with one bar for each theft year 2019 to 2023. Across the entire chart, the theft rates are far more pronounced for vehicles manufactured from 2011 to 2021, as expected. However it is also apparent that theft of vehicles manufactured in other model years increased when the theft rate surged. Consider model year 2008, for instance, for which the theft rate more than trebled from 2020 (the dark blue bar) to 2023 (the light blue bar). We explain this pattern as due to the perceived vulnerability of the KH vehicle brands. The ease with which KH vehicles without immobilizers could be stolen meant that, because of the brand association, even those manufactured in other years were more frequently targeted by thieves.</p>
+<p>While adolescent offenders could distinguish Kias and Hyundais from other brands, they would be less able to distinguish the year of manufacture. This is because the same model of vehicle manufactured in different years may differ only in minor aspects of trim or facia. The data in Figure 7 are consistent with offenders prowling more Kias and Hyundais irrespective of model year so that, other things equal, more of these were found with keys in the ignition or the engine running and were therefore stolen, producing a &#x27;brand vulnerability effect&#x27;.</p>
+<h3>Age of vehicle thieves</h3>
+<p>Arrest date are imperfect indicators of offending because many offenses do not result in an arrest. However, if the rate of under-estimation remains constant then changes in arrest rates may provide some indication of changes to offending. This section examines age-related arrests for motor vehicle thefts extracted from the FBI Crime Data Explorer.</p>
+<p>Table 3 shows the number of arrests for vehicle thefts in 2019 and 2023 for two age grouping. While the increase in arrests between was more modest than that in vehicle thefts, it was mostly accounted for by young arrestees. The number of arrestees aged 19 or under increased 38.2 percent, statistically significantly greater than the 1.9 percent increase in arrests of those aged over 19 (χ² = 635.40, p&lt;0.001). Put another way, arrestees aged 19 or under accounted for less than a quarter of vehicle theft arrests in 2019 but for 86.1 percent of the increase from 2019 to 2023. This is consistent with teens and pre-teens being primarily responsible for the Kia and Hyundai vehicle thefts and for the overall national increase.</p>
+<p>Table 3: Vehicle theft age-related arrests in years 2019 and 2023 (Source: FBI Crime Data Explorer) Age Arrests in 2019 Arrests in 2023 Change Number % Number % Number % 10-19 15887 23.5 21957 29.4 6070 86.1 20+ 51759 76.5 52736 70.6 977 13.9 Total 67646 100.0 74693 100.0 7047 100.0 Note: χ² = 635.40, p&lt;0.001.</p>
+<p>Within those who were arrested and aged under 19, the increase was proportionally greatest among the very youngest (Table 4). Arrests of those aged 15 or under increased by over half between 2019 and 2023, with a three-quarters (74.8%) increase of those aged 13 or 14, and a two-thirds (68.3) increase in arrests of those aged between 10 and 12. In contrast, between 2019 and 2023 there was no real change in the number of arrests of those aged 19. This is perhaps surprising given that those aged 19 in 2023 were aged 15 in 2019. The age distributions are consistent with KH thefts being particularly tempting for the youngest age groups, consistent with many news reports. The age distribution of vehicle theft arrests sheds further light on the model year theft rates in Figure 6. For the 2011-2021 model years when KH thefts increased markedly, there was a less pronounced decrease in theft of other vehicle makes. The likely explanation, we suggest, is that one of the generational improvement in immobilizer technologies, described earlier, coincided with and, if there was a cost involved, may have played a role in initiating, the KH immobilizer withdrawals while also reducing theft risk for other vehicle makes. We cannot exclude the possibility of a small amount of substitution between vehicle makes by offenders, but if any occurred then it was overwhelmed by the 40 percent national theft as a result of the KH theft surge. The age-related arrest analysis suggests that substitution from other vehicle makes to KH by offenders was unlikely because the increase was disproportionately children aged 15 or under who would seem least likely to have a prior history of vehicle theft of other makes with immobilizers.</p>
+<h3>Estimation of excess offenses</h3>
+<p>Excess is the amount above the expected level. Here, the expected level was taken as that for the year 2019 because the increase in KH-attributable offenses began in 2020. This produces conservative estimates because the national vehicle theft trend in 2019 was downwards and, consistent with the previous 30 years, can reasonably be expected to have continued downwards. This means that using the 2019 figure as the counterfactual likely under-estimates excess thefts.</p>
+<p>Table 5: Excess offenses Year Recorded vehicle thefts Co-occurring offenses Excess thefts relative to 2019 Excess co-occurring relative to 2019 2019 721,885 50,364 --2020 880,595 69,833 158,710 19,469 2021 932,329 97,802 210,444 47,438 2022 1,008,756 113,811 286,871 63,447 2023 1,020,729 157,379 298,844 107,015 2024 850,708 133,786 128,823 83,422 Total excess 1,083,692 320,791</p>
+<p>An estimated 1.1 million excess thefts and 320,791 excess co-occurring offenses were undertaken by the end of 2024 (Table 5). This suggests that, between 2020 and 2024, excess KH thefts were 20.0 percent of all vehicle thefts, and offenses co-occurring with KH thefts were 50.5 percent of offenses co-occurring with vehicle theft. Further analysis might include offenses beyond 2024 and consider the effect on the baseline of the previous long-term downward trend in vehicle theft.</p>
+<h3>DISCUSSION</h3>
+<p>The study allows us to infer that the 40 percent increase in vehicle theft nationally in the 2020s was due to the withdrawal of engine immobilizers from Kia and Hyundai vehicles. Teen and pre-teen adolescents were almost entirely responsible for the theft surge, even though they had previously accounted for less than a quarter of vehicle theft arrests. This section discusses other issues specific to the study followed by its broader implications then a summary of its contribution.</p>
+<h3>Issues specific to the study</h3>
+<p>The role of social media News stories often suggested that KH vehicle thefts were amplified by online social media (CBS News 2023; Arango &amp; Fortin 2023). As shown above, the primary cause of the 2020s vehicle theft surge was the absence of KH engine immobilizers, which means social media&#x27;s role could be at most secondary. There are at least three other reasons to doubt the overall significance of social media: First, the KH theft surge was shown above to have begun in 2020, well before online social media interest seems to have appeared. Social media&#x27;s two highest-profile elements were an informal online documentary about the so-called Kia Boys which was uploaded to YouTube in May 2022 (Bentley 2022), and a TikTok &#x27;Kia Challenge&#x27; video containing how-to-steal information which was first posted on 12 July 2022 (List 2022). However, a June 2021 news article highlighting the Milwaukee theft surge made no mention of social media or Kia Boys, consistent with social media having no significant role at that time (Robles 2021); Second, the direction of causality is unclear because it is plausible that the KH theft surge generated the social media interest rather than vice versa; Third, news media may have emphasized social media in order to distinguish vehicle theft in the 2020s from that of the 1980s, in an effort to make the stories more newsworthy.</p>
+<p>The concept of deviancy amplification was identified well before social media (Wilkins 1964). Information about easy targets and offending methods spreads by other mechanisms including peer observation and participation, word of mouth, prison networks, graffiti and coded messages, early internet forums and bulletin boards or, specifically for vehicle thefts, car clubs and chop shops. Historically, crime surges occurred without online social media: &quot;&#x27;Alarming&#x27; increases in robbery and violent crimes were reported throughout the country prior to the Revolution. . . .</p>
+<p>Crime and violence in the past took many forms. During the great railway strike of 1877 hundreds were killed across the country and almost 2 miles of railroad cars and buildings were burned in Pittsburgh in clashes between strikers and company police and the militia. … The looting and take-over of New York for 3 days by mobs in the 1863 draft riots rivalled the violence of Watts, while racial disturbances in Atlanta in 1907 , in Chicago, Washington, and East St. Louis in 1919 , Detroit in 1943 and New York in 1900 , 1935 , and 1943 marred big city life in the first half of the twentieth century. Lynchings took the lives of more than 4,500 persons throughout the country between 1882 and 1930 .&quot; (President&#x27;s Commission 1967; 23).</p>
+<p>The 1980s surge in vehicle theft was similarly rapid to, and more extensive than, the KH theft surge, but occurred before social media existed. Our overall assessment, then, is that social media was neither necessary nor sufficient causally to explain the KH vehicle theft surge, but may have played a role in amplification from mid-2022.</p>
+<h3>Other explanations for the theft surge</h3>
+<p>This study&#x27;s research design makes alternative explanations for the vehicle theft surge substantially less plausible. However, the prominence of certain events and issues in the 2020s means further clarification is beneficial. In particular, we suggest that the KH theft surge cannot be attributed to the covid-19 pandemic in the early 2020s, to George Floyd&#x27;s murder in 2020 (which generated significant social unrest), or to changes in police or criminal justice practices. It is implausible that any of these increased KH thefts without increasing thefts of other vehicle makes, or that they increased vehicle thefts but not other offense types. The same logic can be applied to other conjectured explanations that have not been identified here.</p>
+<h3>The time-lag and variation in thefts</h3>
+<p>There was a lag between the initial 2011 removal of KH immobilizers and the theft surge in the 2020s. This, we suggest, reflected the gradual spread of new vehicles across the KH vehicle fleet, producing the reverse process of the spread of immobilizers in the 1990s and 2000s. Here it was insecurity that spread, and it occurred less quickly because KH represent only a fraction of vehicles on the road. Specifically, in 2011 only a small proportion of KH vehicles on the road were new ones without immobilizers. In each subsequent year there was a gradual increase in the proportion without immobilizers as new vehicles replaced old ones. Most vehicles on the road were other makes of vehicles, so the proportion of vulnerable KH in the national fleet was low overall. It took close to a decade until a critical mass of vulnerable Kias and Hyundais was reached at which point their identification became sufficiently easy that it was attractive to juveniles.</p>
+<p>A simplified example will illustrate. Consider if, by the 2020s, KH comprised 10 percent of all vehicles on the road and that 60 percent of KH were easy to steal due to the absence of immobilizers. In such an instance, 1 in every 17 vehicles on a street or parking lot, on average, would be an easily-stolen Kia or Hyundai.</p>
+<p>There was variation in the timing and size of the KH theft surge. Neighborhoods, districts and cities with higher proportions of Kia and Hyundais would, other things equal, incur earlier, faster and more extensive thefts. This is consistent with evidence that, when car theft declined in the 1990s and 2000s it fell more slowly in lower income neighborhoods where cars were replaced less frequently (Hodgkinson et al. 2016), and a similar effect might be expected as KH thefts decline (Brantingham et al. in press).</p>
+<h3>Study limitations</h3>
+<p>A range of methodological issues have been discussed already. A potential limitation is that the study relied on offenses reported to police. Between 2019 and 2024, the period examined in detail here, the maximum and minimum reporting rates for vehicle theft were 80.9 percent in 2022 and 72.4 percent in 2023. Between 2020 and 2024, when the theft surge occurred, the average reporting rate was 76.0 percent (Morgan &amp; Thompson 2020; Thompson &amp; Tapp 2022; Tapp &amp; Coen 2024 , 2025). Other things equal, this means the study under-states KH vehicle theft by 32 percent, or around a third. The same sources indicate that reporting rates for other offenses are generally lower, meaning our estimates of co-occurring offenses are more conservative. The use of 2019 as the baseline measure of expected level of offenses was also conservative because the long-term national theft trend was downward. In short, the true number of excess offenses would be greater than our estimates.</p>
+<h3>Broader implications</h3>
+<h3>Co-occurring offenses</h3>
+<p>Co-occurring offenses are an important and under-researched topic. Here, increased vehicle theft brought dramatic increases in other offense types including many serious offenses. The increase was greater than that of vehicle theft. This suggests adolescent joyriding generates more cooccurring offenses than other forms of vehicle theft (for re-sale or chopping for parts). This adds indirectly to evidence supporting the keystone hypothesis as an explanation for the international crime drop. The keystone hypothesis posits that reduced property crimes helped induce the violent crime decline (Farrell et al. 2018). The vehicle theft increase in the 1980s was greater than that of the 2020s because other makes of vehicle were easily stolen, not just KH. This would have produced proportionally larger increases in co-occurring offenses which translated into reduced offenses when vehicle theft declined. That effect would be greater when multiplier effects are considered (Felson 2010). NIBRS offers significant opportunity for future research to explore cooccurring offenses including the potential to explore differences in co-occurring offense rates between primary offense types and contexts. Modelling of the relationship found here between joyriding thefts and co-occurring offenses, plus multiplier effects, should provide further insight.</p>
+<h3>Offender decision-making and situational crime prevention</h3>
+<p>The rational choice perspective on offender decision-making is sometimes criticised as being tautological. It is not, because it provides clear predictions that can be empirically tested. Here, the available evidence is consistent with adolescents being tempted into offending when presented with easy and rewarding crime opportunities, consistent with the rational choice perspective. While the age-related arrest data could not be parsed to determine the increase in the number of offenders and the increase in frequency of offending, it seems implausible that the surge did not involve significant new involvement in offending.</p>
+<p>It is well-established that situational crime prevention can be effective in reducing different crimes in different contexts (Clarke 2018). The present study is different because it shows how the withdrawal of effective situational measure can cause a rapid increase in offending. In this way, the study is consistent with other evidence that increased crime opportunities can cause criminality as well as crime (Farrell &amp; Tilley 2026). This sheds light on the relationship between situational and dispositional factors in offending. It supports the conclusion that, when there are few easy crime opportunities, dispositional factors may make little difference because there is no involvement decision to be made. Put another way, the choice architecture makes legal activity the default. While this does not preclude a role for dispositional factors in offending, it suggests they are secondary to the prevailing level of crime opportunities, that is, situational factors.</p>
+<p>Whether or not the &#x27;Kia Boys&#x27; cohorts continue to offend at a higher rate remains to be seen. Earlier involvement in offending predicts continuance, so it is a possibility that should be monitored. That possibility speaks to the further protracted harmful effects of easy crime opportunities, and the enduring benefits of situational prevention.</p>
+<h3>The long-term crime decline</h3>
+<p>The study is consistent with the causal role of the engine immobilizer in the long-term decline in vehicle theft, and with reduced crime opportunities causing the broader set of long-term national crime declines. But it suggests there is no room for complacency. This leads us to conclude that maintenance and improvement of reduced crime opportunities is necessary if the crime prevention gains of recent decades are to be sustained.</p>
+<p>The rapid increase in vehicle theft in the 2020s tends to falsify the possibility that long-term crime drops reflected changes to the lifestyles of young people. In the 2020s, teens and preteens were tempted by easy crime opportunities. Had lifestyle changes been the cause of the long-term decline in vehicle theft, this would not have occurred. This adds to evidence that lifestyle changes of recent decades were not causally related to the long-term declines in crime.</p>
+<p>The possibility that an increase in tempting crime opportunities led to an increase of offenders during the KH theft surge is consistent with crime drop research finding offender cohort size was determined by the prevailing level of crime opportunities during adolescence (Dixon &amp; Farrell 2020).</p>
+<p>It is also consistent with arguments that a general crime control strategy based on reducing crime opportunities would be the appropriate way to address other crime types including internet-related crime, and new and emerging forms of crime.</p>
+<h3>CONCLUSION</h3>
+<p>This study made several original contributions. It provided a quasi-experimental analysis of the Kia-Hyundai vehicle theft surge, estimated the scale of excess vehicle thefts and co-occurring offenses, and offered explanations for the timing and geographical variation of the surge. It introduced the concept of brand vulnerability and demonstrated the potential value of the study of co-occurring. The analysis drew together multiple independent data sources and used differencein-differences analysis, statistical significance testing and placebo tests to strengthen causal inference. Statistically significant change in the distribution of age-related arrests nationally proved consistent with a primary role for adolescent vehicle thieves.</p>
+<p>The study&#x27;s broader significance extends beyond vehicle theft. Whereas previous research has demonstrated how improved security can reduce crime, this study examined the consequences of withdrawing an effective situational prevention measure. The findings suggest that the resulting expansion of crime opportunities increased participation in offending, particularly among adolescents. It therefore contributes to understanding the relationship between crime opportunities, offender decision-making and criminality, while providing further evidence of the importance of security improvements in explaining the international crime drop. The findings also suggest that maintaining reductions in crime opportunities is essential to sustaining long-term crime declines.</p>
+<p>This study approached the vehicle theft increase of the 2020s as a natural experiment. At the core of the study was a quasi-experimental research design for causal inference. The analysis provided strong evidence that the 2020s national increase in vehicle theft and its co-occurring offenses is attributable to the absence of engine immobilizers from Kia and Hyundai vehicles manufactured between 2011 and 2021.</p>
+<p>A summary of further conclusions specific to the vehicle theft surge are that: -Social media may have played some partial and secondary amplification role, but the covid-19 pandemic, the murder of George Floyd, changes to police or other criminal justice practices, and other explanations, did not play a role. -Differences in theft increases between cities and states are likely to have largely reflected variation in vehicle ownership. -The lag between the 2011 start of the removal of engine immobilizers and the 2020s theft surge was consistent with the gradual spread of vulnerable vehicles that eventually achieved a critical mass. -The estimates of 1.1 million excess vehicle thefts and 320,000 excess co-occurring offenses by the end of 2024 are conservative. -Some effort to monitor the possibility of an increased risk of further offending among the &#x27;Kia Boys&#x27; cohorts may be warranted.</p>
+<p>A summary of the broader conclusions are that: -The withdrawal of effective situational crime prevention measures can increase crime and criminality. -Co-occurring offenses are an important and under-researched topic.</p>
+<p>-Adolescent decisions to become involved in offending are highly susceptible to situational temptation. -The surge in offending when tempting crime opportunities arose adds to evidence refuting arguments that long-term crime declines were due to changes in lifestyle or other factors. -The long-term crime declines known as the international crime drop, and its related major benefits to society, cannot be taken for granted.</p>
+<p>The study was underpinned by crime opportunity theory, combining the rational choice and routine activities perspectives with situational crime prevention. Elsewhere it has been suggested that crime opportunity theory should be the principle reference point for explaining and preventing crime (Farrell &amp; Tilley 2026). The present study&#x27;s findings are consistent with that suggestion. If this study helps inform theory, policy and practice in ways that reduce the possibility of future increases in vehicle theft or other crime types, then its primary goal will have been achieved.</p>
+<p>APPENDIX Appendix Table 1: The 65 cities by tertile group (% of Kia-Hyundai thefts) High Medium Low Atlanta Akron, OH Amarillo, TX Buffalo, NY Anaheim, CA Arlington, TX Chicago Aurora, IL Bakersfield Cincinnati Austin, TX Boise, ID Denver Chandler, AZ Corpus Cristi, TX Durham, NC Chula Vista, CA Dallas Glendale, AZ El Paso Eugene, OR Henderson, NV Fremont, CA Fort Worth Los Angeles, CA Irving, Texas Garland, TX Louisville Madison, WI Houston, TX Milwaukee, WI McKinney, TX Lubbock, TX Minneapolis, MN Newport News, VA Modesto, CA Montgomery County, MD Orlando, FL Oxnard, CA New Haven, CT Peoria, AZ Plano, TX Omaha, NE Pittsburgh, PA Raleigh, NC Prince George&#x27;s County, MD Portland Reno, NV Providence, RI Sacramento Riverside County, CA Rochester, NY San Diego Salt Lake City, UT San Antonio San Francisco San Bernardino, CA St. Petersburg, FL Stockton, CA San Jose, CA Syracuse, NY Vancouver, WA Spokane, WA Washington, D.C. Wichita, KS Appendix</p>
+<h3>References</h3>
+<p>Anderson, B. 2022. This is how easy it is to steal a Hyundai or Kia with a USB cable, Carscoops, at https://www.carscoops.com/2022/10/this-is-how-easy-it-is-to-steal-a-hyundai-or-kia-with-a-usb- cable/ accessed 24 March 2026.</p>
+<p>Arango, T. &amp; J. Fortin. 2023. &#x27;Teens are stealing more cars. They learn how on social media&#x27;. New York Times,10 March.</p>
+<p>Bentley, D. 2022. Criminal charges filed against a participant in the &#x27;Kia Boys&#x27; video. He could face 22 years in prison. Milwaukee Journal Sentinel, 28 June 2022.</p>
+<p>Braga, A.A., Kennedy, D.M., Waring, E.J. and Piehl, A.M. 2001. &#x27;Problem-oriented policing, deterrence, and youth violence: An evaluation of Boston&#x27;s Operation Ceasefire&#x27;, Journal of Research in Crime and Delinquency, 38(3), pp. 195-225.</p>
+<p>Brantingham, P.J., C.D. Uchida, F. Morstatter &amp; G. Mohler. (in press). Forecasting the impact of the viral &#x27;Kia Boys&#x27; social media trend on car thefts to 2050. International journal of Forecasting.</p>
+<p>Brown, R. (2013). Reviewing the effectiveness of electronic vehicle immobilisation: Evidence from four countries. Security Journal doi: 10.1057/sj.2012.55.</p>
+<p>Brown, R. 2017. Vehicle crime prevention and the co-evolutionary arms race: recent offender countermoves using immobiliser bypass technology. Howard Journal of Criminal Justice, 30(1); 60-</p>
+<p>CBS News. 2023. Hyundai and Kia upgrade security after TikTok challenge linked to thefts, 14 February 2023. at https://www.cbsnews.com/news/tiktok-hyundai-kia-challenge-car-thefts- security/ CBS News. 2025. Millions of Hyundai and Kia owners can get free repairs from settlement over anti- theft technology, CBS News, 16 December 2025, at https://www.cbsnews.com/news/hyundai-kia- theft-settlement-free-repair-35-states-restitution/ accessed 12 March 2026.</p>
+<p>Clarke, R.V.G. 1980. &#x27;Situational&#x27; Crime Prevention: theory and practice, British Journal of Criminology, 20(2); 136-147.</p>
+<p>Clarke, R.V. 1992. Introduction, in R.V. Clarke (Ed.) Situational Crime Prevention : Successful Case Studies. New York: Harrow &amp; Heston. (pp. 1-43).</p>
+<p>Clarke, R.V. 1999. Hot Products: Understanding, Anticipating and Reducing Demand for Stolen Goods. Police Research Series paper 112. London: Home Office.</p>
+<p>Clarke, R.V. 2018. The theory and practice of situational crime prevention. In H.N. Pontell (Ed.)</p>
+<p>Oxford Research Encyclopedia of Criminology and Criminal Justice. Oxford University Press. DOI: 10.1093/acrefore/9780190264079.013.327</p>
+<p>Clarke, R. V. 2021. Regulating crime and the international crime drop. International Criminal Justice Review, 31(3), 257-259.</p>
+<p>Clarke R.V. &amp; D. B. Cornish. 1985. &#x27;Modelling offenders&#x27; decisions: A framework for research and policy&#x27; in M. Tonry (Ed.) Crime and Justice: An Annual Review of Research, volume 6, Chicago: university of Chicago Press. (pp. 147-185)</p>
+<p>Consumer Plaintiffs v. Hyundai Motor America et al. (2023) Kia Hyundai Vehicle Theft Litigation: Proposed Settlement Agreement. Available at: https://www.classaction.org/media/kia-hyundai- vehicle-theft-litigation-proposed-settlement-agreement.pdf (Accessed: 6 March 2026). (page 4)</p>
+<p>Cook, T. D. &amp; Campbell, D. T., 1979. Quasi-experimentation: Design and analysis issues for field settings. Boston, MA: Houghton Mifflin COVID-19 Excess Mortality Collaborators. 2022. &#x27;Estimating excess mortality due to the COVID-19 pandemic: a systematic analysis of COVID-19-related mortality, 2020-21&#x27;, The Lancet, 399, pp. 1513-1536. https://doi.org/10.1016/S0140-6736(21)02796-3</p>
+<p>Cutler, D.M. and Miller, G. 2004. &#x27;The role of public health improvements in health advances: the 20th century United States&#x27;, NBER Working Paper No. 10511. Cambridge, MA: National Bureau of Economic Research. Available at: https://www.nber.org/papers/w10511</p>
+<p>Darius. 2026. &#x27;Who owns Kia?&#x27;, CH Companies History.com, 05 March 2026, at https://www.companieshistory.com/who-owns-kia/ accessed 12 March 2026.</p>
+<p>Dixon, A. and G. Farrell. 2020. Age-period-cohort effects for half a century of motor vehicle theft in the United States, Crime Science, 9(11);</p>
+<p>Do Couto, S. 2022. &#x27;4 teens dead in crash possibly linked to TikTok car theft challenge, police say&#x27;, Global News, 26 October 2022, at https://globalnews.ca/news/9227829/4-teens-dead-car-crash- buffalo-tiktok-kia-challenge-kiaboyz/ (accessed 04 April 2025).</p>
+<p>Economist, The. 2023. American cities are suing car manufacturers over auto theft. The Economist, 31 August.</p>
+<p>Farrell, G. 2025. The great American car crime decline, Security Journal, https://doi.org/10.1057/s41284-024-00452-2</p>
+<p>Farrell, G. &amp; N. Tilley. 2026. Crime opportunity theory: the state of the art, Crime Science, 15(12), https://doi.org/10.1186/s40163-026-00275-z</p>
+<p>Farrell, G., A. Tseloni and N. Chenevoy. 2018. &#x27;Did violence fall after property crime?&#x27; in G. Farrell and A. Sidebottom (Eds). (2018). Realistic Evaluation for Crime Science: Essays in Honour of Nick Tilley. London: Taylor and Francis.(pp. 141-155).</p>
+<p>Felson, M. 2010. What every mathematician should know about modelling crime, European Journal of Applied Mathematics, 21; 275-281.</p>
+<p>Federal Bureau of Investigation (FBI). 2023. National Incident-Based Recording System User Manual. (document date 06/30/2023). Washington D.C.: FBI Criminal Justice Information Services Division, U.S. Department of Justice. GoodCarBadCar. undated. U.S. Automotive Brand Sales Data &amp; Analysis (All Years), GoodCarBadCar, at https://www.goodcarbadcar.net/us-auto-sales-hub/u-s-automotive-brand- sales-hub/ accessed 11 November 2025.</p>
+<p>Gordon, A. 2023. U.S. Cities have a staggering problem of Kia and Hyundai thefts: This data show it. Vice Magazine, 21 September, at https://www.vice.com/en/article/us-cities-have-a-staggering- problem-of-kia-and-hyundai-thefts-this-data-shows-it/</p>
+<p>Greenstone, M. 2002. &#x27;The impacts of environmental regulations on industrial activity: Evidence from the 1970 and 1977 Clean Air Act Amendments and the Census of Manufactures&#x27;, Journal of Political Economy, 110(6), pp. 1175-1219. https://doi.org/10.1086/342808</p>
+<p>Hodgkinson, T., M.A. Andresen and G. Farrell. (2016). The decline and locational shift of automotive theft: a local level analysis, Journal of Criminal Justice, 44(1); 49-57.</p>
+<p>Hendrix, J.A. &amp; K. Martin, 2019. Multiple offense incidents in the National Incident-Based Reporting System. National Crime Statistics Exchange.</p>
+<p>Highway Loss Data Institute (HLDI). 2021. Hyundai and Kia Theft Losses, HLDI Bulletin, 38(28);</p>
+<p>Highway Loss Data Institute (HLDI). 2022. High-theft vehicles revisited. HLDI Bulletin, 39(10);</p>
+<p>Highway Loss Data Institute (HLDI). 2024a. Hyundai and Kia theft and vandalism losses, HLDI Bulletin, 41(15);</p>
+<p>Highway Loss Data Institute (HLDI). 2024b. Whole vehicle theft losses: 2021-23 passenger cars, pickups, SUVs, and vans. HLDI Insurance Report (WT-23).</p>
+<p>Highway Loss Data Institute (HLDI). 2024c. Anti-theft software tamps down viral theft trend targeting Hyundai, Kia vehicles. at https://www.iihs.org/news/detail/anti-theft-software-tamps- down-viral-theft-trend-targeting-hyundai-kia-vehicles accessed 25 November 2025. Highway Loss Data Institute (HLDI). Undated. Who we Are, at https://www.iihs.org/about , accessed 09 December 2025. International Risk Management Institute, Inc.. 2025. Highway Loss Data Institute HLDI, https://www.irmi.com/term/insurance-definitions/highway-loss-datainstitute , accessed 09 December 2025.</p>
+<p>List, M. 2022. TikTok trend blamed for spike in car thefts. These brands are being targeted the most. Miami Herald, 25 July 2022.</p>
+<p>Lynch, L.R. (2021) &#x27;We&#x27;ve had enough of it&#x27;: City leaders&#x27; special Traffic Safety Unit to battle reckless driving in Milwaukee, Milwaukee Journal Sentinel, 03 March 2021.</p>
+<p>Mannie, K. 2024.11-year old &#x27;Kia Boy&#x27; arrested for alleged month-long crime spree. Global News, 10</p>
+<p>Maxfield, M. &amp; R.V. Clarke. 2009. Parts Marking and Anti-Theft Devices Technology Study. Report to National Highway Traffic Safety Administration. Washington D.C.: Maryn Consulting</p>
+<p>Morgan, R. E. and A. Thompson. 2021. Criminal Victimization, 2020. Washington D.C.: Bureau of Justice Statistics, U.S. Department of Justice. National Highway Traffic Safety Administration. 1998. Auto Theft and Recovery: Effects of the Anti Car Theft Act of 1992 and the Motor Vehicle Theft Law Enforcement Act of 1984, Washington D.C.: Department of Transportation National Highway Traffic Safety Administration. 2024. Consumer Alert: NHTSA Reminds Drivers to Safeguard Their Vehicles, at https://www.nhtsa.gov/press-releases/reminder-to-safeguard- vehicles, last accessed 23 January 2026. National Insurance Crime Bureau. 2025.2024 Vehicle Theft Trends, at https://www.nicb.org/news/news-releases/vehicle-thefts-united-states-fell-17-2024 last accessed 30 January 2026.</p>
+<p>Newsweek. 2024. Big rise in US car thefts. 25 January 2024. At https://www.newsweek.com/car- theft-rise-fbi-council-criminal-justice-annual-report-2023-1863972</p>
+<p>O&#x27;Callaghan, D. 2025. Are Kia and Hyundai the same company? TopSpeed, 24 September 2025, at https://www.topspeed.com/are-kia-and-hyundai-the-same-company/ accessed 12 March 2026.</p>
+<p>Phillipp, C. 2024. Police shoot boy, 14, during car break-ins investigation in Cleveland. People Magazine, 15 December, at https://people.com/cleveland-police-shoot-boy-14-during-car-break- ins-investigation-8761762 , accessed 08 February 2025.</p>
+<p>President&#x27;s Commission on Law Enforcement and Administration of Justice. 1967. The Challenge of Crime in a Free Society, Washington D.C.: U.S. Department of Justice. February 1967.</p>
+<p>Remrey, L. and E.L. Smith. 2025. Crime Known to Law Enforcement, 2023. Washington D.C.: Bureau of Justice Statistics (NCJ 310188).</p>
+<p>Robles, C. 2021. Milwaukee has stepped up its response to reckless driving. With summer upon us, is it enough? Milwaukee Sentinel Journal, 10 June 2021.</p>
+<p>Schroeder, T. and J.G. Neuman. 1986. The Vehicle Anti-Theft System -VATS. SAE Transactions 95 (5): 228-235.</p>
+<p>Shadish, W. R., Cook, T. D. &amp; Campbell, D. T., 2002. Experimental and quasi-experimental designs for generalized causal inference. Boston, MA: Houghton Mifflin.</p>
+<p>Stumpf, R. 2022. How thieves are stealing Hyundais and Kias with just a USB cable, The Drive, at https://www.thedrive.com/news/how-thieves-are-stealing-hyundais-and-kias-with-just-a-usb- cable accessed 24 March 2026.</p>
+<p>Tapp, S.N. and E.J. Coen. 2024. Criminal Victimization, 2023. Washington D.C.: Bureau of Justice Statistics, U.S. Department of Justice.</p>
+<p>Tapp, S.N. and E.J. Coen. 2025. Criminal Victimization, 2024. Washington D.C.: Bureau of Justice Statistics, U.S. Department of Justice.</p>
+<p>Thompson, A. and S. N. Tapp. 2023. Criminal Victimization, 2022. Washington D.C.: Bureau of Justice Statistics, U.S. Department of Justice.</p>
+<p>USA Today. 2024. &#x27;Kia Boys&#x27; flee chopper in Washington before crashing, chopper footage shows, 02 April 2024.</p>
+<p>Wilkins, L.T. 1964. Social Policy, Action and Research: Studies in Social Deviance. London: Tavistock.</p>
+<p>Figure 1: Kia-Hyundai thefts as percentage of all vehicle thefts in four large cities</p>
+<p>list the 65 cities and descriptive statistics.</p>
+<p>Figure 2: Percent of Kia-Hyundai thefts for city tertiles and all 65 large cities (means in bold; interquartile ranges shaded)</p>
+<p>Figure 3: Vehicle theft in United States 2010 to 2024 (Source: FBI 3 )</p>
+<p>Figure 4: Number of other offenses co-occurring with vehicle theft 2017-2025 (Source: FBI Crime Data Explorer 4 )</p>
+<p>Figure 7: Kia and Hyundai theft rates 2019 to 2023 by model year (Source: HLDI 2024).</p>
+<p>Table 4 : Vehicle theft arrests of those aged 19 or under (Source: FBI Crime Data Explorer)</p>
+<p>Table 2 : Descriptive statistics by year for high, medium and low-rate cities (% Kia and Hyundai thefts, N=65 cities) These are media reports detailing offenses likely to be categorised as co-occurring but which, due to appropriate anonymisation, we were unable to formally identify in the NIBRS data.2 Global automotive sales data from https://www.goodcarbadcar.net/ accessed 13 March 2026.Years 2010 to 2019 from the FBI&#x27;s Crime in the United States (Table1) at https://www.fbi.gov/services/cjis/ucr and 2020 to 2024 from NICB (2025).</p>
+<p>Data for the figures on co-occurring offenses were retrieved from the FBI-CDE 12 February 2026. The population coverage for November and December 2025 was low when the data were downloaded, suggesting the 2025 total will increase if the reporting rate increases.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
