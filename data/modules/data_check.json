@@ -124,6 +124,7 @@
   "d3j8x_v2",
   "d78ja_v1",
   "d8t2x_v1",
+  "dbcag_v2",
   "dfzhv_v1",
   "dgrxs_v3",
   "dh29s_v1",
@@ -314,6 +315,305 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "dbcag_v2",
+   "title": "Bayesian multi-proxy modelling improves reconstructions of prehistoric demographic intensity: a case study from the north of the Swiss Alps",
+   "url": "https://osf.io/preprints/socarxiv/dbcag_v2/",
+   "published": "2026-12-16T16:05:44.806955",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 344 files: 174 data, 54 code, 34 documentation, 82 materials.\n-  We found 60 tabular data files and extracted 518 columns from 56 of them.\n-  We grouped the files into 1 study group (ex1), plus 2 collection-level files (README/ro-crate metadata).\n-  4 files read as a table but are not a usable rectangular dataset (analysis/outputs/tables/scalar_diagnostics_worst.csv: the file has no data rows or columns; analysis/outputs/tables/target_diagnostics_worst.csv: the file has no data rows or columns; project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/tables/scalar_diagnostics_worst.csv: the file has no data rows or columns; project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/tables/target_diagnostics_worst.csv: the file has no data rows or columns). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: analysis/outputs/tables/scalar_diagnostics_worst.csv, analysis/outputs/tables/target_diagnostics_worst.csv, project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/tables/scalar_diagnostics_worst.csv, project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/tables/target_diagnostics_worst.csv. We ran automated data-quality checks on 518 columns; 48 columns have at least one potential issue (34 columns with no observed values (entirely empty); 8 columns that look like geographic coordinates; 6 columns with inconsistent category casing). We detected demographic column for Age.",
+   "findings": [
+    {
+     "file": "analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "labnr",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: GRN-6906/GrN-6906; GRN-8843/GrN-8843; Ua-20068/UA-20068; Ua-20069/UA-20069; Ua-24629/UA-24629; B-659B/B-659b; Ua-12535/UA-12535; Ua-12534/UA-12534; Lv-608/LV-608; Lv-626/LV-626; Lv-615/LV-615; Lv-624/LV-624; GrN-8842/GRN-8842; GrN-8841/GRN-8841; Lv-625/LV-625; Lv-…"
+    },
+    {
+     "file": "analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "site",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Baume de Montandon/baume de Montandon"
+    },
+    {
+     "file": "analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "lat",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "lng",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "analysis/data/raw/pollen_locations.csv",
+     "column": "lat",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "analysis/data/raw/pollen_locations.csv",
+     "column": "lng",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "analysis/data/raw/site_data_fuzzy.csv",
+     "column": "cadastral_section",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Pierraz-Portay/Pierraz-portay"
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__expert_hyperprior__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__expert_hyperprior__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__expert_hyperprior__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__expert_value__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__expert_value__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__expert_value__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__leave_one_out__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__leave_one_out__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__leave_one_out__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__response_form__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 2 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__response_form__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 2 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__response_form__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 2 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__seed__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__seed__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__temporal_grid__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__temporal_grid__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "analysis/outputs/sensitivity/tables/sensitivity_summary__temporal_grid__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "labnr",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: GRN-6906/GrN-6906; GRN-8843/GrN-8843; Ua-20068/UA-20068; Ua-20069/UA-20069; Ua-24629/UA-24629; B-659B/B-659b; Ua-12535/UA-12535; Ua-12534/UA-12534; Lv-608/LV-608; Lv-626/LV-626; Lv-615/LV-615; Lv-624/LV-624; GrN-8842/GRN-8842; GrN-8841/GRN-8841; Lv-625/LV-625; Lv-…"
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "site",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Baume de Montandon/baume de Montandon"
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "lat",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/14c_swiss_plateau.csv",
+     "column": "lng",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/pollen_locations.csv",
+     "column": "lat",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/pollen_locations.csv",
+     "column": "lng",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/data/raw/site_data_fuzzy.csv",
+     "column": "cadastral_section",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Pierraz-Portay/Pierraz-portay"
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__expert_hyperprior__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__expert_hyperprior__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__expert_hyperprior__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__expert_value__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__expert_value__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__expert_value__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 7 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__leave_one_out__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__leave_one_out__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__leave_one_out__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__response_form__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 2 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__response_form__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 2 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__response_form__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 2 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__seed__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__seed__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__temporal_grid__sensitivity.csv",
+     "column": "random_seed",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__temporal_grid__sensitivity.csv",
+     "column": "target_accept",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "project-ester-hub/bayesian-multiproxy-demographic-intensity-paper-v1.0.0.zip/project-ester-hub-bayesian-multiproxy-demographic-intensity-paper-ae6ffaa/analysis/outputs/sensitivity/tables/sensitivity_summary__temporal_grid__sensitivity.csv",
+     "column": "max_treedepth",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    }
+   ]
+  },
   {
    "id": "sx7jy_v1",
    "title": "Group-serving language of authoritarian leaders tracks the scale of mass violence",
