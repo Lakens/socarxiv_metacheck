@@ -468,115 +468,59 @@
    "report_page": true,
    "findings": [
     {
-     "file": "03_analysis.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "09b_figE2_v2.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "07_crosscheck.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "08_register_index.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
      "file": "01_segment.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "03_prepare_dfm.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "06_downstream.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "09_figures.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "outcome": "errored",
+     "reason": "undefined",
+     "message": "Error in `mutate()`: ℹ In argument: `seg_id = sprintf(\"L%03d_S%04d\", leader_id, seg_index)`. Caused by error: ! object 'leader_id' not found",
      "missing_files": null
     },
     {
      "file": "05_seed_stability.R",
-     "outcome": "skipped_time_limit",
+     "outcome": "timed_out",
      "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "message": "timed out after 300s",
      "missing_files": null
     },
     {
      "file": "04_select_k.R",
-     "outcome": "skipped_time_limit",
+     "outcome": "timed_out",
      "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
-     "missing_files": null
-    },
-    {
-     "file": "02_covariates.R",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "message": "timed out after 300s",
      "missing_files": null
     },
     {
      "file": "01_build_outcomes.py",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/code/data_final'",
      "missing_files": null
     },
     {
      "file": "02_build_scores.py",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/code/corpus/annotations_llm_gpt-5.4-mini.csv'",
      "missing_files": null
     },
     {
      "file": "mask_corpus.py",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "outcome": "errored",
+     "reason": "other",
+     "message": "OSError: [E050] Can't find model 'en_core_web_trf'. It doesn't seem to be a Python package or a valid path to a data directory.",
      "missing_files": null
     },
     {
      "file": "run_masked.py",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "run_masked.py: error: the following arguments are required: cmd",
      "missing_files": null
     },
     {
      "file": "compare_runs.py",
-     "outcome": "skipped_time_limit",
-     "reason": "time",
-     "message": "not started: the time for all scripts together had run out",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/corpus/annotations_llm_gpt-5.4-mini.csv'",
      "missing_files": "annotations_llm_gpt-5.4-mini.csv"
     }
    ],
@@ -745,6 +689,128 @@
     }
    ],
    "scripts": 26
+  },
+  {
+   "id": "kqxy8_v1",
+   "title": "Hallucinated references in social science journals: Fabricated 1 works or wrong identifiers? A preregistered study of 10 million 2 DOIs",
+   "url": "https://osf.io/preprints/socarxiv/kqxy8_v1/",
+   "published": "2026-12-15T14:47:43.829860",
+   "report_page": true,
+   "findings": [
+    {
+     "file": "analysis_main.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/hallucinated_references_replication_v1_UPLOAD/hallucination/data/main_sample/main_articles.csv.gz'",
+     "missing_files": "articles.csv.gz, main_articles.csv.gz, abstracts.csv.gz, sentence_scores.npz"
+    },
+    {
+     "file": "draw_hand_check_c.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/hallucinated_references_replication_v1_UPLOAD/hallucination/data/main_sample/chunks'",
+     "missing_files": "refs.csv.gz, main_articles.csv.gz"
+    },
+    {
+     "file": "expand_panel.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "expand_panel.py: error: the following arguments are required: cmd",
+     "missing_files": "source_counts.csv"
+    },
+    {
+     "file": "explore_doi_types.py",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/hallucinated_references_replication_v1_UPLOAD/hallucination/data/main_sample/chunks'",
+     "missing_files": "classified.csv.gz, refs.csv.gz"
+    },
+    {
+     "file": "explore_fabrication_springer.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/hallucinated_references_replication_v1_UPLOAD/hallucination/data/main_sample/chunks'",
+     "missing_files": "refs.csv.gz"
+    },
+    {
+     "file": "exposure_simulation.py",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/hallucinated_references_replication_v1_UPLOAD/hallucination/data/processed/llm_share/abstracts.csv.gz'",
+     "missing_files": "abstracts.csv.gz, sentence_scores.npz"
+    },
+    {
+     "file": "verify_references_frozen_2026-11-27.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "verify_references_frozen_2026-11-27.py: error: the following arguments are required: cmd",
+     "missing_files": null
+    },
+    {
+     "file": "llm_share.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "llm_share.py: error: the following arguments are required: cmd",
+     "missing_files": "articles.csv.gz, sample.csv"
+    },
+    {
+     "file": "main_sample_counts.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "IndexError: list index out of range",
+     "missing_files": null
+    },
+    {
+     "file": "power_simulation.py",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: 'llm-style-pipeline/data/reports/panel/trend/dose_journals.csv'",
+     "missing_files": "dose_journals.csv"
+    },
+    {
+     "file": "prepare_deposit_paper2.py",
+     "outcome": "errored",
+     "reason": "file",
+     "message": "FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/hallucinated_references_replication_v1_UPLOAD/hallucination/reports/pilot_verification/validation_coded_round2.csv'",
+     "missing_files": "article_counts.csv.gz, main_articles.csv.gz"
+    },
+    {
+     "file": "profile_references.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "IndexError: list index out of range",
+     "missing_files": null
+    },
+    {
+     "file": "robustness_pubdate.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "robustness_pubdate.py: error: the following arguments are required: cmd",
+     "missing_files": "manifest.json, main_articles.csv.gz"
+    },
+    {
+     "file": "robustness_thresholds.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "robustness_thresholds.py: error: the following arguments are required: cmd",
+     "missing_files": "manifest.json"
+    },
+    {
+     "file": "run_main_lookups.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "run_main_lookups.py: error: the following arguments are required: cmd",
+     "missing_files": null
+    },
+    {
+     "file": "pipeline.py",
+     "outcome": "needs_a_person",
+     "reason": "interactive",
+     "message": "pipeline.py: error: the following arguments are required: cmd",
+     "missing_files": "journals.csv"
+    }
+   ],
+   "scripts": 34
   },
   {
    "id": "pf4ae_v2",
