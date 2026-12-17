@@ -266,6 +266,7 @@
   "s75jt_v2",
   "s78w2_v1",
   "s8zec_v1",
+  "sb4gz_v13",
   "sbrqa_v2",
   "skjq7_v1",
   "sx7jy_v1",
@@ -337,6 +338,743 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "sb4gz_v13",
+   "title": "Documentation Gap Analysis: Independent Audit of TGA COVID-19 Vaccine Safety Monitoring Plan",
+   "url": "https://osf.io/preprints/socarxiv/sb4gz_v13/",
+   "published": "2026-12-17T15:51:41.051390",
+   "report_page": true,
+   "light": "red",
+   "summary": "-  3 files could not be downloaded, so the checks did not see them.\n-  We classified 246 files: 8 data, 6 code, 214 documentation, 14 materials, 4 unknown.\n-  We found 8 tabular data files and extracted 115 columns from 7 of them.\n-  We grouped the files into 3 study groups (ex1, ex2, ex3), plus 40 collection-level files (README/ro-crate metadata).\n-  1 tabular data file could not be read because it was not downloaded. This can happen for private repositories or failed downloads; you can also pass `local_path` to point at a local copy. We ran automated data-quality checks on 115 columns; 35 columns have at least one potential issue (24 columns with numeric values stored as text; 4 columns of free text that may contain personal detail; 4 columns with leading/trailing whitespace; 3 columns whose name contains file-illegal characters or is excessively long). 3 of 7 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...2",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 2 values cannot be parsed: \"Count\", \"Fully Implemented\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...3",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 3 values cannot be parsed: \"Percentage\", \"Partially Implemented\", \"Avg Rating\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 2 values cannot be parsed: \"Not Documented\", \"Min\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 2 values cannot be parsed: \"Total\", \"Max\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Evidence Matrix]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 85% numeric but 3 values cannot be parsed: \"GOV.1\", \"GOV.2\", \"Last Updated: 30 November 2026\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Evidence Matrix]",
+     "column": "Key References",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 155 characters, 100% distinct, 11% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Output  ref #",
+     "label": "Numeric as text",
+     "detail": "Column is 85% numeric but 3 values cannot be parsed: \"GOV.1\", \"GOV.2\", \"Last Updated: 30 November 2026\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Plan Commitment/strategy",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "What Was Found",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"150+ weekly/fortnightly safety reports published March 2021–November 2023; TGA media releases on regulatory actions; public website content; consumer information materials \""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Documentation Gaps",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"None – extensive public communication documented. \""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Key References",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 155 characters, 100% distinct, 11% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "primary-sources/vaccination-data/covid-19-vaccination-vaccination-data-1-october-2025.xlsx",
+     "column": "Value",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"<500\""
+    },
+    {
+     "file": "primary-sources/vaccination-data/covid-19-vaccination-vaccination-data-27-july-2023.xlsx",
+     "column": "Value",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"N/A\", \"<500\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Outputs]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 2 values cannot be parsed: \"GOV.1\", \"GOV.2\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Commitments]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 2 values cannot be parsed: \"GOV.1\", \"GOV.2\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Gaps]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 2 values cannot be parsed: \"GOV.1\", \"GOV.2\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Crosswalk]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 2 values cannot be parsed: \"GOV.1\", \"GOV.2\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Findings]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 2 values cannot be parsed: \"GOV.1\", \"GOV.2\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Replication]",
+     "column": "Replication: reproducing the audit's headline figures from this workbook",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"); a length of 72 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A n…"
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Replication]",
+     "column": "...6",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 1 value cannot be parsed: \"Mean rating\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Replication]",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 1 value cannot be parsed: \"Min rating\""
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx [Replication]",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 1 value cannot be parsed: \"Max rating\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...2",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 2 values cannot be parsed: \"Count\", \"Fully Implemented\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...3",
+     "label": "Numeric as text",
+     "detail": "Column is 87% numeric but 3 values cannot be parsed: \"Percentage\", \"Partially Implemented\", \"Avg Rating\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 2 values cannot be parsed: \"Not Documented\", \"Min\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Summary]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 89% numeric but 2 values cannot be parsed: \"Total\", \"Max\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Evidence Matrix]",
+     "column": "Output ID",
+     "label": "Numeric as text",
+     "detail": "Column is 85% numeric but 3 values cannot be parsed: \"GOV.1\", \"GOV.2\", \"Last Updated: 30 November 2026\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Evidence Matrix]",
+     "column": "Key References",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 155 characters, 100% distinct, 11% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Output  ref #",
+     "label": "Numeric as text",
+     "detail": "Column is 85% numeric but 3 values cannot be parsed: \"GOV.1\", \"GOV.2\", \"Last Updated: 30 November 2026\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Plan Commitment/strategy",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "What Was Found",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"150+ weekly/fortnightly safety reports published March 2021–November 2023; TGA media releases on regulatory actions; public website content; consumer information materials \""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Documentation Gaps",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"None – extensive public communication documented. \""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx [Output Assessment]",
+     "column": "Key References",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 155 characters, 100% distinct, 11% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/primary-sources/vaccination-data/covid-19-vaccination-vaccination-data-1-october-2025.xlsx",
+     "column": "Value",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"<500\""
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/primary-sources/vaccination-data/covid-19-vaccination-vaccination-data-27-july-2023.xlsx",
+     "column": "Value",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"N/A\", \"<500\""
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "36 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "11 merged ranges (A7:B7, A1:B1, A2:B2, A3:B3, A4:B4) break the rectangular grid."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "13 fully empty rows inside the data range."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "57 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "1 merged range (A1:E1) breaks the rectangular grid."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "10 fully empty rows inside the data range."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "4 columns are empty or have a blank header."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "142 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "36 merged ranges (A93:D93, A94:D94, A95:D95, A84:D84, A86:D86) break the rectangular grid."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "30 fully empty rows inside the data range."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "3 columns are empty or have a blank header."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "350 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "73 merged ranges (A25:E25, A1:E1, A3:E3, A5:E5, A9:E9) break the rectangular grid."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "41 fully empty rows inside the data range."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "4 columns are empty or have a blank header."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Evidence Matrix",
+     "detail": "104 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Evidence Matrix",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Evidence Matrix",
+     "detail": "19 columns are empty or have a blank header."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "132 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "1 merged range (A1:J1) breaks the rectangular grid."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "6 fully empty rows inside the data range."
+    },
+    {
+     "file": "analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "11 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "26 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "6 merged ranges (B107:C107, B7:C7, B33:C33, B5:C5, B10:C10) break the rectangular grid."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "13 fully empty rows inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Outputs",
+     "detail": "90 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Outputs",
+     "detail": "8 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Commitments",
+     "detail": "220 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Commitments",
+     "detail": "10 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Gaps",
+     "detail": "140 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Gaps",
+     "detail": "6 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Crosswalk",
+     "detail": "440 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Crosswalk",
+     "detail": "9 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Sources",
+     "detail": "410 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Sources",
+     "detail": "13 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Findings",
+     "detail": "110 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Findings",
+     "detail": "10 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Codes",
+     "detail": "24 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Codes",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Codes",
+     "detail": "3 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "20 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "7 fully empty rows inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "3 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Replication",
+     "detail": "101 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Replication",
+     "detail": "15 merged ranges (A57:H57, E10:H10, A2:H2, B8:D8, E6:H6) break the rectangular grid."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Replication",
+     "detail": "4 fully empty rows inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Replication",
+     "detail": "7 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Analysis",
+     "detail": "161 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Analysis",
+     "detail": "4 merged ranges (A14:G14, A2:G2, A40:G40, A75:G75) break the rectangular grid."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Analysis",
+     "detail": "7 fully empty rows inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Analysis",
+     "detail": "6 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Using the data",
+     "detail": "54 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Using the data",
+     "detail": "9 merged ranges (A50:E50, A48:E48, A43:E43, A24:E24, A2:E2) break the rectangular grid."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Using the data",
+     "detail": "7 fully empty rows inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Using the data",
+     "detail": "4 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Output Lookup",
+     "detail": "26 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Output Lookup",
+     "detail": "9 merged ranges (B9:E9, B8:E8, A2:E2, B12:E12, B6:E6) break the rectangular grid."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Output Lookup",
+     "detail": "16 fully empty rows inside the data range."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "Output Lookup",
+     "detail": "5 columns are empty or have a blank header."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "References",
+     "detail": "40 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "tga-covid-19-vaccine-safety-monitoring-plan-implementation-and-governance-evidence-register-and-coded-findings-2021-2026-v13.xlsx",
+     "column": null,
+     "label": "References",
+     "detail": "4 columns are empty or have a blank header."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "36 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "11 merged ranges (A18:B18, A26:B26, A34:B34, A40:B40, A42:B42) break the rectangular grid."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "13 fully empty rows inside the data range."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "README",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "57 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "1 merged range (A1:E1) breaks the rectangular grid."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "10 fully empty rows inside the data range."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Summary",
+     "detail": "4 columns are empty or have a blank header."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "142 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "36 merged ranges (A53:D53, A1:D1, A3:D3, A5:D5, A7:D7) break the rectangular grid."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "30 fully empty rows inside the data range."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Methodology",
+     "detail": "3 columns are empty or have a blank header."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "350 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "73 merged ranges (A136:E136, A126:E126, A127:E127, A129:E129, A131:E131) break the rectangular grid."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "41 fully empty rows inside the data range."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Rating Criteria",
+     "detail": "4 columns are empty or have a blank header."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Evidence Matrix",
+     "detail": "104 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Evidence Matrix",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Evidence Matrix",
+     "detail": "19 columns are empty or have a blank header."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "132 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "1 merged range (A1:J1) breaks the rectangular grid."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "6 fully empty rows inside the data range."
+    },
+    {
+     "file": "paulrekaris/TGA-COVID19-Vaccine-Safety-Monitoring-Audit-1.9.7.zip/paulrekaris-TGA-COVID19-Vaccine-Safety-Monitoring-Audit-9db3cae/analysis/output-assessment-evidence-matrix.xlsx",
+     "column": null,
+     "label": "Output Assessment",
+     "detail": "11 columns are empty or have a blank header."
+    }
+   ]
+  },
   {
    "id": "byzuc_v1",
    "title": "DemoKin: An R package for formal kinship modeling",
