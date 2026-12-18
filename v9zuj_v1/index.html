@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: The Force of H.R.1 Immigrant Exclusions on
+Health-Inclusive Poverty</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: The Force of H.R.1 Immigrant Exclusions on Health-Inclusive Poverty">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/socarxiv_metacheck/v9zuj_v1/">
+<meta property="og:image" content="https://lakens.github.io/socarxiv_metacheck/v9zuj_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: The Force of H.R.1 Immigrant Exclusions on Health-Inclusive Poverty">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+The Force of H.R.1 Immigrant Exclusions on Health-Inclusive Poverty
+</p>
+<p class="meta">
+2026-12-18 · Metacheck 0.6.0.25
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>17</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(17)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a simulation study named in the title or abstract;
+figures about groups or things), so we do not expect an ethics
+statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>In this study, we simulate the poverty impacts of H.R.1 categorical
+exclusion of immigrant groups from Medicaid, ACA subsidies, and SNAP
+benefits.</p>
+</blockquote>
+<blockquote>
+<p>To support state-level estimation, we implement the HIPM in the
+American Community Survey (ACS) for the first time, drawing on the
+Census Bureau’s ACS SPM research variables for 2023, the most recent
+available.</p>
+</blockquote>
+<blockquote>
+<p>The ACS provides much larger sample sizes, even compared to 3-year
+pooled CPS samples that Census and others use for state-level poverty
+estimates (Creamer, 2025; Glassman &amp; Wilson, 2023).</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 30 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 30 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 30 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>The House reconciliation bill H.R.1 of 2025, otherwise known as the &quot;One Big Beautiful Bill&quot; Act (OBBBA), enacted unprecedented cuts in federal Medicaid and SNAP enrollment and funding and let expire enhanced insurance subsidies on the Affordable Care Act (ACA) Marketplace. In this study, we simulate the poverty impacts of H.R.1 categorical exclusion of immigrant groups from Medicaid, ACA subsidies, and SNAP benefits. To capture these effects, we use the Health Inclusive Poverty Measure (HIPM), which uniquely accounts for household health insurance needs and available resources to meet those needs. The HIPM builds on the Supplemental Poverty Measure (SPM), and both are regularly produced using Current Population Survey data. To support state-level estimation, we implement the HIPM in the American Community Survey (ACS) for the first time, drawing on the Census Bureau&#x27;s ACS SPM research variables for 2023, the most recent available. We identify H.R.1. target immigrant households using ACS&#x27;s detailed demographic data and a stepwise logical imputation of legal status for non-citizens following several published algorithms. We then estimate HIPM poverty levels at baseline and simulate changes in HIPM poverty with the loss of each benefit under H.R.1, following long-standing methods, and do not adjust for household behavioral or state policy responses to H.R.1. exclusions. Rather these estimates suggest the magnitude of responses necessary to blunt such impacts. We estimate that ~800,000 immigrants would lose ACA subsidies, 186,000 would lose Medicaid, and ~1.2 million would lose SNAP benefits. About 50% of these households are already HIPM-poor at baseline. With Medicaid loss, HIPM poverty rates rise by &gt;25 percentage points. Those with ACA subsidies or SNAP at baseline also see increases in poverty by over 6 points each. Combined, exclusion from Medicaid, SNAP and ACA subsidies across target households raises HIPM poverty by more than 8 percentage points, putting roughly 170,000 people into poverty, including about 100,000 due to loss of health insurance benefits. The effects on the poverty rates of immigrant groups appear relatively larger in states like AK, IA, and TN than in states with sizable non-citizen populations (CA, TX). Our analysis demonstrates the feasibility and importance of implementing the HIPM in the ACS as H.R.1 policies take hold. Our estimates of target populations to lose benefits due to H.R.1 non-citizen restrictions are roughly comparable to projections from the CBO and other groups. Our findings uniquely show substantial increases in poverty rates, particularly due to insurance benefit losses. Variation across states also warrants further investigation.</p>
+<h3>Introduction</h3>
+<p>The House reconciliation bill H.R.1 of 2025, otherwise known as the &quot;One Big Beautiful Bill&quot; Act (OBBBA), enacted unprecedented cuts in federal support for Medicaid and SNAP and let expire enhanced federal insurance subsidies for Affordable Care Act (ACA) Marketplace policies. Key changes in the bill include new or expanded work requirements for Medicaid and SNAP; additional restrictions on immigrant eligibility; and reductions in federal funding for program benefits and administration. The Congressional Budget Office (CBO) (2025a, 2025b) projected a reduction of approximately $1 trillion in Medicaid spending alone over 10 years. H.R.1 also includes income-tax provisions that, while largely benefitting upper-income households, modestly increase credits (e.g., the child tax credit) or reduce liabilities (e.g., temporary elimination of taxes on tips and overtime and increasing deduction cap for state and local taxes) for lower-income households (CBO, 2025a). About half of the projected spending cuts come from work requirements and exclusion of refugees, asylees, those in temporary protected status (TPS) and other humanitarian immigrants. Other major reductions result from changes in Medicaid provider reimbursements and in program rules, such as increased frequency of eligibility redeterminations and administrative burden (CBO, 2025b). With these cuts, H.R.1 may not only widen resource disparities but disproportionately harm the lowest-income families and deepen poverty (CBO, 2025a; Gale et al., 2026; Giannarelli et al., 2025; Jacoby et al., 2025; Ross &amp; Andara, 2025; Yale Budget Lab, 2025). Given the decentralized, joint nature of the US safety net (Bruch et al., 2022 (Bruch et al., , 2023)), H.R.1 effects depend on both baseline state policy environments and state responses to H.R.1. Among existing poverty measures, the Health-Inclusive Poverty Measure (HIPM) is uniquely suited for capturing the poverty impacts of H.R.1 (Creamer, 2021; Korenman et al., 2019a; Korenman &amp; Remler, 2016; Remler et al., 2017; Remler &amp; Korenman, 2023a). Unlike the Census Bureau&#x27;s Official and Supplemental Poverty Measures (SPM), the HIPM accounts for health insurance needs and resources, like Medicaid and Marketplace subsidies, as well as other safety-net benefits, like SNAP, and can thus measure the combined impacts of changes to health and non-health benefits (Creamer, 2025; NASEM, 2019 NASEM, , 2023)). For instance, Remler, Korenman and Hyson (2017) estimated that impacts of Medicaid on child poverty exceeded the combined impact of all other means-tested programs. The importance of the HIPM for analysis of H.R.1 is underscored by a recent ASPE policy brief (Berman et al., 2026) suggesting new Medicaid work requirements would reduce official poverty by incentivizing employment (cf. East &amp; McIntyre (2026)), while entirely missing poverty increases due to losing Medicaid benefits and greater medical out of pocket (MOOP) spending, which the HIPM is designed to capture. The Census Bureau produces an annual HIPM poverty research series, alongside the SPM series, using data from the Current Population Survey Annual Social and Economic Supplement (CPS-ASEC) (Creamer 2021 (Creamer , 2026)). However, generating reliable poverty estimates among H.R.1&#x27;s target populations, especially immigrant populations, and within states, requires much larger samples than the CPS offers.</p>
+<p>The primary goal of this study is to simulate the poverty impacts of H.R.1, focusing on the categorical eligibility restrictions on non-citizens for ACA subsidies, Medicaid, and SNAP benefits. We estimate how much poverty will rise due to loss of these benefits nationally and across states among H.R.1 target non-citizens. To do so, we conduct the first-ever implementation of the HIPM in the American Community Survey (ACS) drawing on modeled SPM research variables in the ACS from the Census Bureau (Fox et al., 2020). A second goal is to document how HIPM poverty estimates and program impacts from the ACS compare to the standard CPS estimates, e.g., Creamer (2025). While the ACS provides notable advantages for measuring poverty impacts among smaller populations, its limited data on household structure, health insurance coverage, and income sources pose challenges.</p>
+<p>Our impact analyses capture the static, &quot;mechanical force&quot; of H.R.1 on poverty through loss of benefits and suggest the extent of household behavioral adjustments and state policy responses needed to blunt those effects nationally, for individual states, and across major sociodemographic groups. While H.R.1 non-citizen restrictions took effect in 2026 for SNAP, Medicaid, and partially for ACA subsidies, with more to come in January 2027, we do not attempt to estimate the causal impacts of these restrictions. Indeed, we doubt causal estimation will ever be possible for this target population, given the sheer number of shocks that have accompanied H.R.1. The second Trump administration has imposed an unprecedentedly severe immigration enforcement regime, abruptly terminating protected status (NILC, 2026b; D. Pillai et al., 2026), employing quasi-military tactics to sweep up many categories of immigrants (East et al., 2026), denying due process (Abel, 2026; Das, 2025; NILC, 2026a), causing death (Chishti &amp; Ruiz Soto, 2026), injury, incarceration, deportation, including to third countries (Physicians for Human Rights, 2026), &quot;self-deportation&quot; (U.S. Department of Homeland Security, 2026), family separation (Thapa et al., 2026), widespread fear and hiding (KFF, 2025a), chilling the use of safety-net programs and civil institutions even among eligible immigrants (Butcher et al., 2024; KFF, 2025b). Our estimates are intended to describe another prong of this policy regime, less extreme than some of the others, yet potentially harmful in denying access to care and exacerbating material hardship among a vulnerable and economically disadvantaged population. This work contributes to the growing literature on H.R.1 effects (Buettgens et al., 2026; Campbell, 2026; Dadayan, 2025; Gaffney et al., 2026; Giannarelli et al., 2026) and on poverty measurement and HIPM refinement (Creamer, 2025; Fox et al., 2020; Hyson &amp; Korenman, 2025; Korenman et al., 2019b Korenman et al., , 2019a;; Remler &amp; Korenman, 2023b), as well as to the literature on immigrant poverty in the United States (Acevedo-Garcia et al., 2021; Bitler &amp; Hoynes, 2013; Brady et al., 2025; Laird et al., 2019; Thiede et al., 2021).</p>
+<p>The rest of this article proceeds as follows. First, we describe HIPM measurement and implementation in the ACS and then turn to identifying H.R.1 target non-citizens and estimating HIPM poverty impacts. Next, we compare our ACS-HIPM estimates to published CPS-HIPM figures and calibrate those comparisons against SPM differences between the two datasets. We then present our simulated incremental and combined impacts of losing benefits under H.R.1 for target non-citizens, nationally and by state, and compare to relevant published projections. The last section outlines conclusions and next steps.</p>
+<h3>Methods</h3>
+<p>The primary outcome measure is poverty according to the HIPM (Korenman &amp; Remler, 2016; Remler et al., 2017; Remler &amp; Korenman, 2023a). HIPM revisions to the SPM were recommended for Census&#x27;s consideration and adoption in two consensus studies by the National Academies (2019 Academies ( , 2023)). The HIPM adds a basic health insurance &quot;need&quot; to the SPM poverty threshold. For everyone except Medicare recipients, the threshold health insurance need is defined as the unsubsidized full plan cost of the ACA Marketplace benchmark (second lowestcost) silver plan in the household&#x27;s local &quot;rating area.&quot; In the ACS, a household&#x27;s rating area is identified using the county identifier provided in the public use files. When county identifiers are not provided, the threshold health insurance need is the maximum of the basic plan premiums for rating areas that intersect with the public-use microdata area (PUMA), the smallest identifiable geographic area in ACS public files. If there is more than one plan with a premium equal to the benchmark premium in a rating area, we chose the plan with the lowest out-of-pocket maximum.</p>
+<p>For Medicare recipients, the threshold health insurance need is the per-recipient federal spending on Medicare parts A, B, and D, plus the lowest-cost additional premium (above the Part-B premium) for a Medicare Advantage plan that includes a prescription drug plan (see NASEM (2023) Chapter 3 for additional discussion). In 2023, with very few exceptions, nearly every Medicare recipient had access to a zero additional-premium Medicare Advantage plan in their area of residence.</p>
+<p>In terms of health insurance resources, for those with government or employer-sponsored insurance (ESI) benefits, the HIPM adds to household resources an insurance value that depends on insurance type and income. The health insurance resource value is consistent with the insurance need, never exceeding that need, and is net of a capped premium payment. The HIPM also caps the SPM subtraction for non-premium MOOP spending (for details see Korenman, Remler and Hyson (2019b) and NASEM (2023) Chapter 3). Most importantly, uninsured individuals and those who buy a health insurance plan on an ACA Marketplace or directly from an insurer have no health insurance resources and no premium subtraction; however, the resources of those who are eligible are credited with premium subsidies that depend on their tax unit&#x27;s modified adjusted gross income (MAGI) which, in general, partially meet their basic need for health insurance.</p>
+<h3>HIPM Implementation in the ACS</h3>
+<p>We created the first version of the HIPM in ACS data, linked to premium data for Marketplace and Medicare Advantage plans (from HIX Compare and the CMS, respectively).</p>
+<p>Census also makes available ACS SPM research variables (Fox et al., 2020; Glassman &amp; Wilson, 2023; Renwick, 2015), which are key ingredients for HIPM measurement, including imputed premium and non-premium MOOP and other calculated or imputed resource variables for SPM measurement.</p>
+<p>The ACS differs from the CPS-ASEC in several ways relevant to HIPM poverty measurement. First, the ACS insurance questions measure current insurance status and type, rather than coverage over the previous year, the standard period for income and poverty measurement. The CPS questions about health insurance type are more detailed than those in the ACS and refer to type and status over the past year. The CPS also collects detailed information about Medicaid coverage (in months) over the prior year. If accurately reported, this information could be useful in detecting churning due to administrative burden (e.g., frequent eligibility redeterminations and compliance with work requirements) and chilling effects of immigration enforcement. Unfortunately, information on duration of coverage is not available in the ACS. We identify those reporting Medicaid and other types of coverage (other than Medicare) at the time of the interview as potentially transitioning from one type of coverage to another and treat them as having part-year coverage for Medicaid. We use a hierarchical logical scheme to assign a single insurance type to the many respondents who report multiple types, first prioritizing insurance types that were directly reported or logically edited by the Census or the IPUMS project (Minnesota Population Center), over those allocated via imputation. We use imputed values only to fill in insurance type, hierarchically, for cases that are still missing it after the first round of assignment.</p>
+<p>Second, the ACS does not by default identify SPM measurement units. However, the Census Bureau has constructed these units and made them available on the ACS SPM research data files (Fox et al., 2020). Third, the CPS includes a set of questions used to identify the policyholder of health insurance plans, which enables linkage of each household member to the holder of the policy that covers them (if co-resident in the household). In prior work with the CPS, we used responses to these questions to define HIPM HISUs (health insurance sharing units; co-residing persons covered by the same policies), which differ from the health insurance eligibility units developed by IPUMS for the ACS following SHADAC methods (Fox et al., 2020). The HISUs are building blocks for HIPM construction (Korenman et al., 2019b; Korenman &amp; Remler, 2016); health insurance resources and health insurance needs for the HISUs are aggregated to the SPM-unit level, combined with SPM needs and resource variables (after adjusting SPM MOOP subtractions) to complete the HIPM construction. In the ACS, we identify HISU policyholders presumptively as the first person listed with the assigned insurance type in the household roster of the ACS survey, which in most cases is the oldest or reference person within the household or subfamily unit. Fourth, the ACS asks fewer questions about sources of income and transfers, although it does collect information on SNAP receipt, and collects no information on MOOP spending for premiums, patient cost-sharing, or direct payments to providers. Census imputes values for variables not included in the ACS for SPM measurement, including for MOOP premium and non-premium spending (Fox, 2017; Glassman &amp; Wilson, 2023; Renwick, 2015). For this analysis, we use ACS SPM data from the IPUMS project (Ruggles et al., 2025) and supplement it with other data (e.g., person-level imputed premiums) from the Census ACS SPM research file. We review and apply logical constraints (e.g., no premium MOOP if fully uninsured or receiving VA coverage) and use those imputed measures for HIPM construction.</p>
+<p>The disadvantages of the ACS for HIPM measurement must be weighed against substantial advantages. The ACS provides much larger sample sizes, even compared to 3-year pooled CPS samples that Census and others use for state-level poverty estimates (Creamer, 2025; Glassman &amp; Wilson, 2023). For 2023, the ACS SPM file includes 3.2 million records; sample sizes range from 6,000 for small states (e.g., WY, VT) to over 370,000 for CA. Large samples are needed for at least two reasons. First, the impacts of the H.R.1 depend importantly on states&#x27; safety-net environments and policy responses, underscoring the importance of reliable state-level estimates. Further, several H.R.1 policy changes make large cuts in assistance to small populations. While the overall impact on poverty of those changes may be small, small overall impacts can mask large effects on target populations. Large samples are needed, even at the national level, for precise estimates of poverty changes in target populations.</p>
+<h3>Identifying H.R.1. Target Populations</h3>
+<p>We identify H.R.1. target households using the ACS demographic data and stepwise logical imputation of immigration status for non-citizens based on detailed birthplace, immigration year, occupation, and benefit receipt, following several published algorithms (Borjas, 2017; Borjas &amp; Cassidy, 2019; Connor, 2024; Heinzel et al., 2021; Spence et al., 2025 Spence et al., , 2026)). We validate our construction of immigration status by comparing population sizes to published figures by Pew and US government sources (Allen et al., 2026; Kramer &amp; Passel, 2025; Passel &amp; Krogstad, 2024) Pillai et al., 2026; D. Pillai et al., 2025). The detailed demographic and immigration data in the ACS allows reasonable identification of most target non-citizen groups. See Appendix-Table 1 for a timeline of key H.R.1 provisions and target populations.</p>
+<h3>Estimating H.R.1. Impacts</h3>
+<p>To assess static impacts on HIPM poverty due to each H.R.1 provision (e.g., noncitizens&#x27; loss of Medicaid coverage), we subtract the value of lost benefits/subsidies under that provision among target individuals (or HISUs for loss of insurance benefits) from their SPM unit&#x27;s available resources and calculate their simulated HIPM poverty status under H.R.1. This direct accounting approach follows long-standing methods in the poverty measurement literature (Citro &amp; Michael, 1995; Remler et al., 2017; Shrider &amp; Bijou, 2025). A provision&#x27;s static effect on poverty for a target group is the difference between the simulated and baseline HIPM poverty levels for that group. We estimate incremental static impacts of the loss of ACA subsidies, Medicaid, and SNAP, each and in combination, relative to baseline HIPM poverty levels that reflect expiration of enhanced ACA subsidies (among those with directly purchased health insurance). We also separately measure HIPM poverty levels with the enhanced subsidies. We label our impact estimates &quot;static&quot; since they incorporate neither household behavioral adjustments (e.g., seeking other insurance or working more hours) and or state policy responses.</p>
+<p>(We allow limited possible behavioral adjustment by uncapping non-premium MOOP spending for those who lose benefits since they may well incur non-discretionary out-of-pocket costs to seek care under insurance loss.)</p>
+<h3>Results</h3>
+<h3>HIPM Poverty in the ACS vs. CPS</h3>
+<p>Our ACS 2023 sample included 3,229,844 respondents. Table 1 shows our baseline ACS-HIPM poverty levels overall and for select demographic groups, in comparison with CPS HIPM estimates from Creamer (2025). To calibrate our comparison, we also show our tabulation of the SPM levels from the ACS against Census SPM estimates in column (1) from Creamer (2025) as well, also as in Shrider (2024). As in previous research (Creamer, 2025; Remler et al., 2017), HIPM poverty levels (Table 1, columns 4 and 5) are higher than the corresponding SPM levels (columns 1 and 2), reflecting unmet health insurance needs, which is particularly striking among the uninsured (CPS HIPM poverty rate is 44.7% vs. SPM 26.4%). The exception to that pattern is individuals 65 years or older due to their near universal coverage by Medicare. The HIPM poverty rate is the same as or slightly lower than the SPM rate for this group. SPM poverty rates are higher in the ACS than in the CPS. Glassman and Wilson (2023) note that the ACS rate for the SPM was 2 to 2.5 points higher than the SPM CPS rate from 2017 to 2021; we see a similar difference in 2023 of about 2.3 percentage points (Table 1, column 3).</p>
+<p>The ACS-CPS SPM differences are larger for non-Hispanic Blacks and American Indians/Alaska Natives. The difference for those with Medicaid, VA coverage, and the dualeligible are also large (4.5 -8.7 percentage points; Table 1, column 3). For the HIPM, we observe similar patterns (Figure 1a). Nationally, the difference between the ACS and CPS HIPM levels is about 2.6 percentage points (Table 1, column 6), with larger differences for the same groups (4.4 -9.9 percentage points; Table 1, column 6). However, HIPM levels in the ACS are also particularly different than in the CPS for two more groups: those with directly purchased coverage and the uninsured. Calibrating those dataset differences for the HIPM against corresponding differences for the SPM, we estimate HIPM poverty levels that are higher by 4.3 percentage points among those with directly purchased coverage and lower by 3.1 percentage points among the uninsured (Table 1, column 7; Figure 1b). We suspect that those differences are driven by differences in MOOP amounts for each of these groups (reported in the CPS vs. imputed in the ACS); by assignment of original rather than enhanced ACA subsidies in our analysis to simulate expiration under H.R.1 in 2025, relative to Creamer&#x27;s (2025) description of actual HIPM poverty rates in 2023; and by potential differences in the composition of uninsured group across the two analyses (e.g., although we both included Indian Health Services recipients as uninsured, some in our analysis still have other allocated coverage with lower imputed MOOP amounts). Figure 1 (a-b) summarizes the net ACS-CPS differences between the HIPM and the SPM by key demographics and insurance status.</p>
+<p>Across states (Figure 2), baseline HIPM poverty levels range from 10% in Minnesota to 22% in Mississippi, with California, Texas, and Florida at or above 21%. These patterns are comparable to those of SPM poverty in the ACS as well (Fox et al., 2020). The differences between ACS and CPS HIPM levels across states are about the same as the overall difference in levels, &lt;3 percentage points, though they tend to be more pronounced in smaller states (e.g., Wyoming and South Dakota, Appendix Table 2).</p>
+<h3>Size of H.R.1 Target Non-Citizen Populations</h3>
+<p>We estimate the population size of non-citizen groups previously receiving ACA subsidies (803,241), Medicaid (186,254), and/or SNAP (1,220,872) who would lose those benefits under HR1 eligibility restrictions, totaling over 2.1 million individuals. These figures are not far from estimates by the CBO and others of the size of the population losing Medicaid and subsidies. (~900,000 losing ACA subsidies, 100,000 losing Medicaid) but our SNAP estimate is roughly double other credible SNAP estimates (~650,000) though still within the number of recipients (1.8 million) who are either refugees or other non-citizens (CBO, 2025c (CBO, , 2025a;; Center on Budget and Policy Priorities, 2025; Dankner et al., 2025; D. Pillai et al., 2025; USDA, 2025). States with large immigrant populations, particularly liminal and undocumented groups (Passel &amp; Krogstad, 2024), have significant populations subject to H.R.1 (Figure 3); California, Texas, and Florida each has over 300,000 non-citizen individuals likely to lose benefits under H.R.1.</p>
+<h3>National Impacts on Target Non-Citizens</h3>
+<p>Loss of benefits does not automatically result in a corresponding rise in poverty, given variation in the size of those benefits (e.g., small SNAP benefits) and in household resources (e.g., eligibility for subsidies at income levels above the poverty line). We estimate that loss of health insurance and SNAP benefits would raise HIPM poverty levels by only 0.11 percentage points nationally and by 1.34 percentage points among all liminal/undocumented immigrants (Table 2, column 7). However, we observe substantial impacts among the directly affected groups, who also are particularly vulnerable, with baseline HIPM poverty rates around 50% (Table 2, column 2). Targeted immigrant groups who had Medicaid at baseline see increases in poverty of over 25 percentage points (or 57% relative to their baseline HIPM) as a result of Medicaid loss (Table 2, column 4; Figure 4b). This is consistent with the significant resources Medicaid coverage provides households to meet basic health insurance needs and its large antipoverty effects (Korenman et al., 2019a; Remler et al., 2017; Sommers &amp; Oellerich, 2013).</p>
+<p>Those with ACA subsidies or SNAP at baseline also see poverty increase by over 6 points each (Table 2, columns 3 and 5; Figure 4a,c). Combined, exclusion from Medicaid, SNAP and ACA subsidies across target households increases HIPM poverty by more than 8 percentage points (Figure 4d), or 16% in relative terms, which translates to over 170,000 people falling into poverty, including ~100,000 from loss of health insurance benefits (Table 3, columns 5 and 6).</p>
+<h3>Impacts Across States</h3>
+<p>H.R.1 poverty impacts on target non-citizens appear particularly large in states like Alaska, Iowa, Wisconsin, Mississippi, and Tennessee (Figure 5). Alaska&#x27;s SNAP benefits are about twice the national average; loss of SNAP benefits there appears to drive its high HIPM poverty under H.R.1. non-citizen restrictions, as in other (SPM-based) work (Giannarelli et al., 2026). In other states, lack of Medicaid expansion (WI, TN, MS) and limited safety net (e.g., in TN, MS), combined with a uniquely precarious immigrant population (e.g., agricultural and meatpacking workers in IA, WI) who might disproportionately rely on federally funded benefits could explain the impacts in these states. On the other hand, states with substantial non-citizen target populations (e.g., CA, TX, FL) have HIPM poverty rates that are already very high, potentially reflecting a mix of high cost of living (e.g., CA) and limited safety nets (FL, TX), leaving limited room for further rise in poverty even with benefit loss (a possible ceiling effect).</p>
+<p>It will be important to investigate the sources of this variation across states, by comparatively tracing the profiles of H.R.1 target non-citizens and state safety net coverage.</p>
+<h3>Conclusion</h3>
+<p>Our analysis demonstrates the feasibility and promise of implementing HIPM poverty measurement in the ACS, a timely tool for monitoring H.R.1 effects. Differences between our ACS-HIPM estimates and published CPS-HIPM estimates appear more driven by differences between SPM data and methods in the ACS and CPS, than by divergence in HIPM measurement methods across the two datasets. Our findings show sizable increases in HIPM poverty rates (16%), particularly due to Medicaid losses (57%), among highly vulnerable target non-citizens with already extreme baseline poverty rates. Substantive variation in H.R.1. impacts across states also warrants further investigation. We expect to update these impact estimates following further refinement of Census-imputed ACS-SPM variables, logical imputation of detailed immigration status, and accounting for state safety net variation and interactions among taxes and transfers.</p>
+<p>Ongoing work also separately analyzes the HIPM poverty impacts of H.R.1 work requirements for Medicaid and SNAP and considers behavioral adjustments across all estimates.</p>
+<p>Tables &amp; Figures (a) Net Differences by Demographics (b) Net Differences by Insurance Status (a) Loss of ACA Subsidies (b) Loss of Medicaid (c) Loss of SNAP (d) Loss of Any Benefit</p>
+<h3>References</h3>
+<p>Abel, J. (2026). Trial by ICE: Immigration Detention as Adjudication and the &quot;Great Writ&quot; of Habeas Corpus (SSRN Scholarly Paper No. 7456659). Social Science Research Network. https://doi.org/10.2139/ssrn.7456659</p>
+<p>Acevedo-Garcia, D., Joshi, P. K., Ruskin, E., Walters, A. N., Sofer, N., &amp; Guevara, C. A. (2021). Including Children in Immigrant Families in Policy Approaches to Reduce Child Poverty. Academic Pediatrics, Child Poverty and Health 2021: Addressing Equity and Economic Justice, 21(8, Supplement), S117-S125. https://doi.org/10.1016/j.acap.2021.06.016</p>
+<p>Allen, R., Warren, R., &amp; Pacas, J. (2026). Estimates of the Size and Composition of the Undocumented Immigrant Population in the U.S. in 2024. Journal on Migration and Human Security, 14(3), 220-231. https://doi.org/10.1177/23315024261466218</p>
+<p>Berman, D., Burnszynski, J., Ghertner, R., Macartney, Swenson, K., Mulligan, C. B., &amp; Bai, G. (2026). Medicaid Work Requirements Incentivize Employment and Are Estimated to Reduce Poverty [Research Brief]. Office of Human Services Policy, Assistant Secretary for Planning and Evaluation (ASPE), U.S. Department of Health and Human Services. https://aspe.hhs.gov/reports/medicaid-work-requirements-should-incentivize- employment-reduce-poverty</p>
+<p>Bitler, M. P., &amp; Hoynes, H. W. (2013). Immigrants, Welfare Reform, and the U.S. Safety Net. In D. Card &amp; S. Raphael (Eds.), Immigration, Poverty, and Socioeconomic Inequality (pp. 315-380). Russell Sage Foundation. JSTOR. http://www.jstor.org.ccny- proxy1.libr.ccny.cuny.edu/stable/10.7758/9781610448048.15</p>
+<p>Borjas, G. J. (2017). The labor supply of undocumented immigrants. Labour Economics, 46, 1-13. https://doi.org/10.1016/j.labeco.2017.02.004</p>
+<p>Borjas, G. J., &amp; Cassidy, H. (2019). The wage penalty to undocumented immigration. Labour Economics, 61, 101757. https://doi.org/10.1016/j.labeco.2019.101757</p>
+<p>Brady, D., Bocanegra, A., Cervantes, D., Macy, L., &amp; Saravia, N. R. (2025). The Heterogeneities of Immigrant Poverty in the U.S. Population Research and Policy Review, 44(4), 41. https://doi.org/10.1007/s11113-025-09964-0</p>
+<p>Bruch, S. K., Gornick, J. C., &amp; van der Naald, J. (2022). Geographic Inequality in Social Provision: Variation across the US States. In Measuring Distribution and Mobility of Income and Wealth, R Chetty JN Friedman JC Gornick, B Johnson &amp; A Kennickell, eds. University of Chicago Press.</p>
+<p>Bruch, S. K., Naald, J. V. D., &amp; Gornick, J. C. (2023). Poverty Reduction through Federal and State Policy Mechanisms: Variation over Time and across the United States. Social Service Review, 97(2), 270-319. https://doi.org/10.1086/724556</p>
+<p>Buettgens, M., Karpman, M., Haley, J. M., Carter, J., &amp; Kenney, G. M. (2026). Projected Reductions in Medicaid Expansion Enrollment Under OBBBA&#x27;s Work Requirements and Six-Month Redeterminations: National and State Estimates for 2028. Urban Institute. JSTOR. http://www.jstor.org/stable/resrep83618</p>
+<p>Butcher, K. F., Hu, L., &amp; Perry, R. (2024). The Public Charge Rule and Program Participation Among U.S. Citizens. The ANNALS of the American Academy of Political and Social Science, 711(1), 170-198. https://doi.org/10.1177/00027162241293910</p>
+<p>Campbell, A. L. (2026). Policy Design and Democratic Accountability. Journal of Health Politics, Policy and Law, 51(4), 485-492. https://doi.org/10.1215/03616878-12461739</p>
+<p>CBO. (2025a). Distributional Effects of Public Law 119-21 (No. 61367). Congressional Budget Office. https://www.cbo.gov/publication/61367</p>
+<p>CBO. (2025b). Estimated Budgetary Effects of Public Law 119-21, to Provide for Reconciliation Pursuant to Title II of H. Con. Res. 14, Relative to CBO&#x27;s January 2025 Baseline (No. 61570). https://www.cbo.gov/publication/61570</p>
+<p>CBO. (2025c). The Estimated Effects of Enacting Selected Health Coverage Policies on the Federal Budget and on the Number of People With Health Insurance (No. 61734). Congressional Budget Office. https://www.cbo.gov/publication/61734</p>
+<p>Center on Budget and Policy Priorities. (2025). House Reconciliation Bill Proposes Deepest SNAP Cut in History, Would Take Food Assistance Away From Millions of Low-Income Families. https://www.cbpp.org/research/food-assistance/house-reconciliation-bill-proposes-deepest-snap-cut-in- history-would-take</p>
+<p>Chishti, M., &amp; Ruiz Soto, A. G. (2026). ICE&#x27;s Fast-Growing Detention Network Faces Scrutiny amid Record Deaths and Alleged Waste. Migration Policy Institute. https://www.migrationpolicy.org/journal/policy- beat/ice-mandatory-detention-deaths</p>
+<p>Citro, C. F., &amp; Michael, R. T. (1995). Measuring Poverty: A New Approach. NAS Panel on Poverty and Family Assistance: Concepts, Information Needs, and Measurement Methods (National Research Council).</p>
+<p>Connor, P. (2024). Protected, Yet Undocumented: The U.S. Case of Growing Liminal Immigration Status and the Theoretical, Advocacy, and Policy Implications for the U.S. and Beyond. International Migration Review, 58(4), 2118-2140. https://doi.org/10.1177/01979183241275603</p>
+<p>Creamer, J. (2021). Incorporating Health Insurance in Poverty Measurement: Implementing a Health Inclusive Poverty Measure in the United States (SEHSD-WP-2021-26). US Census Bureau. https://www.cbo.gov/publication/58867</p>
+<p>Creamer, J. (2025). Health Inclusive Poverty Measure in the United States: 2024 (SEHSD-WP2025-14). US Census Bureau. https://www.census.gov/library/working-papers/2025/demo/sehsd-wp2025-14.html</p>
+<p>Dadayan, L. (2025, August 12). The OBBBA Is Here And States Are Making Some Big Choices. Brookings/Urban Institute. Tax Policy Center. https://taxpolicycenter.org/taxvox/obbba-here-and-states-are-making-some- big-choices</p>
+<p>Dankner, M., Gonzales, S., Lower-Basch, E., &amp; Rachamallu, K. (2025). Harmful Republican Megabill Takes Away Health Coverage, Food Assistance, Tax Credits From Millions of Immigrants and Their Families | Center on Budget and Policy Priorities. Center on Budget and Policy Priorities. https://www.cbpp.org/research/immigration/harmful-republican-megabill-takes-away-health-coverage- food-assistance-tax</p>
+<p>Das, A. (2025). The Law and Lawlessness of U.S. Immigration Detention Harvard Law Review. Harvard Law Review, 138(5), 1186.</p>
+<p>East, C. N., &amp; McIntyre, A. (2026, June 9). The Trump Administration&#x27;s Dubious Case for Work Requirements. Substack: Can We Still Govern? https://donmoynihan.substack.com/p/the-trump-administrations-dubious</p>
+<p>East, C. N., Patler, C., &amp; Cox, E. (2026). ICE arrests, 2015-2026: Variation in targeting, method, and geography. Proceedings of the National Academy of Sciences, 123(31), e2618096123. https://doi.org/10.1073/pnas.2618096123</p>
+<p>Fox, L. (2017). The Supplemental Poverty Measure: 2016 (Current Population Reports). U.S. Census Bureau.</p>
+<p>Fox, L., Glassman, B., &amp; Pacas, J. (2020). The Supplemental Poverty Measure using the American Community Survey (Nos. 2020-09). US Census Bureau. https://www.census.gov/library/working- papers/2020/demo/SEHSD-WP2020-09.html</p>
+<p>Gaffney, A., McCormick, D., Bor, D., Himmelstein, D. U., &amp; Woolhandler, S. (2026). What Happens When Coverage is Cut? Looking Backward and Forward From the One Big Beautiful Bill. The Milbank Quarterly, 104(2), 324-360. https://doi.org/10.1111/1468-0009.70082</p>
+<p>Gale, W., Page, B., Patel, E., &amp; Rosenberg, J. (2026). One Big Beautiful Bill? A Preliminary Assessment. Tax Policy Center, Urban Institute &amp; Brookings Institution. https://www.brookings.edu/articles/one-big-beautiful-bill- a-preliminary-assessment/</p>
+<p>Giannarelli, L., Minton, S., Wheaton, L., Dehry, I., Johnson, P., Morton, J., &amp; Werner, K. (2025). House Reconciliation Bill Will Hit Lowest-Income Families the Hardest: A Summary of Preliminary Research Findings. Urban Institute. https://www.urban.org/research/publication/house-reconciliation-bill-will-hit- lowest-income-families-hardest</p>
+<p>Giannarelli, L., Wheaton, L., Haralampoudis, A., &amp; Johnson, P. (2026). Who Gains and Who Loses from Key Provisions in the OBBBA? Updated Estimates by Poverty Status, Characteristics, and State. Urban Institute. https://www.urban.org/research/publication/who-gains-and-who-loses-key-provisions-obbba</p>
+<p>Glassman, B., &amp; Wilson, D. (2023). Strategies to Counter 2021-Specific Challenges in Producing the Supplemental Poverty Measure in the American Community Survey (Nos. 2023-21). US Census Bureau. https://www.census.gov/library/working-papers/2023/demo/SEHSD-WP-2023-21.html</p>
+<p>Heinzel, J., Heller, R., &amp; Tawil, N. (2021). Estimating the Legal Status of Foreign-Born People (Working Paper Nos. 2021-02). Congressional Budget Office. https://www.cbo.gov/publication/61377</p>
+<p>Hyson, R. T., &amp; Korenman, S. (2025). Simulating Impacts on Poverty in New York State of Health Insurance Policy Changes of the One Big Beautiful Bill Act of 2025. The Robinhood Foundation and CUNY Baruch College.</p>
+<p>Jacoby, S., Marr, C., &amp; Kris Cox. (2025). Republican Megabill Tax Provisions Are Skewed to the Rich, Fail to Deliver for Families, and Are Fiscally Irresponsible. Center on Budget and Policy Priorities. https://www.cbpp.org/research/federal-tax/republican-megabill-tax-provisions-are-skewed-to-the-rich-fail- to-deliver-for KFF. (2025a, November 18). Immigrants Report Rising Fear, Negative Economic and Health Impacts, and Changing Political Views During the First Year of President Trump&#x27;s Second Term. https://www.kff.org/racial-equity-and-health-policy/immigrants-report-rising-fear-negative-economic-and- health-impacts-and-changing-political-views-during-the-first-year-of-president-trumps-second-term/ KFF. (2025b, December 2). Potential &quot;Chilling Effects&quot; of Public Charge and Other Immigration Policies on Medicaid and CHIP Enrollment. KFF. https://www.kff.org/medicaid/potential-chilling-effects-of-public- charge-and-other-immigration-policies-on-medicaid-and-chip-enrollment/</p>
+<p>Korenman, S., &amp; Remler, D. K. (2016). Including health insurance in poverty measurement: The impact of Massachusetts health reform on poverty. Journal of Health Economics, 50(Supplement C), 27-35. https://doi.org/https://doi.org/10.1016/j.jhealeco.2016.09.002</p>
+<p>Korenman, S., Remler, D. K., &amp; Hyson, R. T. (2019a). Accounting for the Impact of Medicaid on Child Poverty (Working Paper No. 25973). National Bureau of Economic Research. https://doi.org/10.3386/w25973</p>
+<p>Korenman, S., Remler, D. K., &amp; Hyson, R. T. (2019b). Medicaid Expansions and Poverty: Comparing Supplemental and Health-Inclusive Poverty Measures. Social Service Review, 93(3), 429-483. https://doi.org/10.1086/705319</p>
+<p>Kramer, S., &amp; Passel, J. S. (2025, August 21). What the data says about immigrants in the U.S. Pew Research Center. https://www.pewresearch.org/short-reads/2024/09/27/key-findings-about-us-immigrants/</p>
+<p>Laird, J., Santelli, I., Waldfogel, J., &amp; Wimer, C. (2019). Forgoing Food Assistance out of Fear: Simulating the Child Poverty Impact of a Making SNAP a Legal Liability for Immigrants. Socius, 5, 2378023119832691. https://doi.org/10.1177/2378023119832691</p>
+<p>NASEM (Ed.) (with Committee on Building an Agenda to Reduce the Number of Children in Poverty by Half in 10 Years, Board on Children, Youth, and Families, Committee on National Statistics, Division of Behavioral and Social Sciences and Education, &amp; National Academies of Sciences, Engineering, and Medicine). (2019). A Roadmap to Reducing Child Poverty. National Academies Press. https://doi.org/10.17226/25246</p>
+<p>NASEM (Ed.) (with Panel on Evaluation and Improvements to the Supplemental Poverty Measure, Committee on National Statistics, Division of Behavioral and Social Sciences and Education, &amp; National Academies of Sciences, Engineering, and Medicine). (2023). An Updated Measure of Poverty: (Re)Drawing the Line. National Academies Press. https://doi.org/10.17226/26825</p>
+<p>NILC. (2026a, October 28). On National Immigrants Day, New Survey Reveals Chilling Effect of Immigration Enforcement Across Immigrant Communities. National Immigration Law Center. https://www.nilc.org/press/on-national-immigrants-day-new-survey-reveals-chilling-effect-of-immigration- enforcement-across-immigrant-communities/</p>
+<p>NILC. (2026b, December 16). New Lawsuit: Administration Cannot Pick and Choose Which Laws to Follow. National Immigration Law Center. https://www.nilc.org/press/new-lawsuit-administration-cannot-pick- and-choose-which-laws-to-follow/</p>
+<p>Passel, J. S., &amp; Krogstad, J. M. (2024, July 22). What we know about unauthorized immigrants living in the U.S. Pew Research Center. https://www.pewresearch.org/short-reads/2024/07/22/what-we-know-about- unauthorized-immigrants-living-in-the-us/ Physicians for Human Rights. (2026). &quot;We Will Take You Wherever We Want&quot;: Health Harms from U.S. Third- Country Removals. Physicians for Human Rights. https://phr.org/our-work/resources/we-will-take-you- wherever-we-want-health-harms-from-u-s-third-country-removals/</p>
+<p>Pillai, A., Pillai, D., &amp; Artiga, S. (2026). State Health Coverage for Immigrants and Implications for Health Coverage and Care. KFF: The Henry J Kaiser Family Foundation. https://www.kff.org/racial-equity-and- health-policy/state-health-coverage-for-immigrants-and-implications-for-health-coverage-and-care/</p>
+<p>Pillai, D., Nduga, N., &amp; Artiga, S. (2026, May 1). Recent Changes to Temporary Protected Status Designations: Potential Impacts on Health and Health Care. KFF. https://www.kff.org/immigrant-health/recent-changes- to-temporary-protected-status-designations-potential-impacts-on-health-and-health-care/</p>
+<p>Pillai, D., Rao, A., &amp; Artiga, S. (2025). 1.4 Million Lawfully Present Immigrants are Expected to Lose Health Coverage due to the 2025 Tax and Budget Law. KFF: The Henry J Kaiser Family Foundation. https://www.kff.org/immigrant-health/1-4-million-lawfully-present-immigrants-are-expected-to-lose- health-coverage-due-to-the-2025-tax-and-budget-law/</p>
+<p>Remler, D. K., &amp; Korenman, S. (2023a). Health insurance and poverty measurement. In Research Handbook on Measuring Poverty and Deprivation (pp. 262-272). Edward Elgar Publishing. https://www.elgaronline.com/edcollchap/book/9781800883451/book-part-9781800883451-37.xml</p>
+<p>Remler, D. K., &amp; Korenman, S. (2023b). On the Importance and Intrinsic Difficulties of Incorporating Health Insurance Benefits in Absolute Poverty Trends. Journal of Health Politics, Policy and Law, 48(5), 761- 798. https://doi.org/10.1215/03616878-10637735</p>
+<p>Remler, D. K., Korenman, S., &amp; Hyson, R. T. (2017). Estimating The Effects Of Health Insurance And Other Social Programs On Poverty Under The Affordable Care Act. Health Affairs, 36(10), 1828-1837. https://doi.org/10.1377/hlthaff.2017.0331</p>
+<p>Renwick, T. (2015). Using the ACS to Implement a Supplemental Poverty Measure (SPM) (Working Paper SEHSD- WP2015-09). US Census Bureau. https://www.census.gov/library/working-papers/2015/demo/SEHSD- WP2015-09.html</p>
+<p>Ross, K., &amp; Andara, K. (2025). Poverty in America Remained Flat in 2024 But Will Likely Rise as the One Big Beautiful Bill Act Goes Into Effect. Center for American Progress. https://www.americanprogress.org/article/poverty-in-america-remained-flat-in-2024-but-will-likely-rise-as- the-one-big-beautiful-bill-act-goes-into-effect/</p>
+<p>Ruggles, S., Flood, S., Sobek, M., Backman, D., Cooper, G., Rivera Drew, J. A., Richards, S., Rodgers, R., Schroeder, J., &amp; Williams, K. C. W. (2025). IPUMS USA: Version 16.0 [Data set]. IPUMS. https://doi.org/https://doi.org/10.18128/D010.V16.0</p>
+<p>Shrider, E. A. (2024, September 10). Poverty in the United States: 2023. US Census Bureau. https://www.census.gov/library/publications/2024/demo/p60-283.html</p>
+<p>Shrider, E. A., &amp; Bijou, C. (2025). Poverty in the United States, 2024 (Nos. P60-287; Current Population Reports). U.S. Census Bureau.</p>
+<p>Sommers, B. D., &amp; Oellerich, D. (2013). The poverty-reducing effect of Medicaid. Journal of Health Economics, 32(5), 816-832. https://doi.org/https://doi.org/10.1016/j.jhealeco.2013.06.005</p>
+<p>Spence, C., Bachmeier, J. D., Altman, C. E., Van Hook, J., &amp; Lowrey, K. (2025). Migration Status Gradients in Immigrant Poverty: A Comparison of Imputation Methods. Sociological Methods &amp; Research, 00491241251379461. https://doi.org/10.1177/00491241251379461</p>
+<p>Spence, C., Bachmeier, J. D., Altman, C. E., Van Hook, J., &amp; Lowrey, K. (2026). Migration Status Gradients in Immigrant Poverty: A Comparison of Imputation Methods. Sociological Methods &amp; Research, 55(4), 1444-1477. https://doi.org/10.1177/00491241251379461</p>
+<p>Thapa, K., Patler, C., &amp; Saadi, A. (2026). Children&#x27;s health before, during, and after parental/caregiver immigration detention in the United States: Findings from a cross-sectional survey. Lancet Regional Health -Americas, 65, 101658. https://doi.org/10.1016/j.lana.2026.101658</p>
+<p>Thiede, B. C., Brooks, M. M., &amp; Jensen, L. (2021). Unequal From the Start? Poverty Across Immigrant Generations of Hispanic Children. Demography, 58(6), 2139-2167. https://doi.org/10.1215/00703370-9519043</p>
+<p>U.S. Department of Homeland Security. (2026, September 1). CBP HOME: Assistance to Voluntarily Self-Deport. https://www.dhs.gov/cbphome USDA. (2025). Characteristics of Supplemental Nutrition Assistance Program Households: Fiscal Year 2023. https://www.fna.usda.gov/research/snap/characteristics-fy23</p>
+<p>Yale Budget Lab. (2025). Combined Distributional Effects of the One Big Beautiful Bill Act and of Tariffs. The Budget Lab at Yale. https://budgetlab.yale.edu/research/combined-distributional-effects-one-big-beautiful- bill-act-and-tariffs-0</p>
+<p>. H.R.1. restricts benefit eligibility uniformly to four specific groups: (1) US citizens/nationals; (2) &quot;qualified&quot; legal permanent residents with 5+ years of residence or meeting certain exemptions; (3) Cuban-Haitian entrants (CHEs); and (4) Compact of Free Association Act (COFA) Pacific Islander immigrants. All other immigrants, including refugees, asylees, parolees, TPS or deferred action (DACA) recipients, and other non-qualified legal residents previously eligible for some benefits are now excluded (CBO, 2025c, 2025b; A.</p>
+<p>Figure 1. Net ACS-CPS Differences in HIPM and SPM Poverty Rates</p>
+<p>Figure 3. Non-citizen Benefit Recipients Subject to H.R.1 Eligibility Restrictions Across States</p>
+<p>Figure 4. Incremental and Cumulative Static Impacts on HIPM Poverty Levels of HR1 Among Target Non-Citizens</p>
+<p>Table 1. Percent in SPM and HIPM Poverty, CPS vs. ACS, 2023</p>
+<p>Table 2. Incremental and Cumulative Static Impacts on HIPM Poverty Levels of HR1 Non-Citizen Exclusion from Marketplace Subsidies, Medicaid, and SNAP (2023 American Community Survey,</p>
+<p>Table 3. Incremental and Cumulative Static Impacts on HIPM Poverty Headcounts of HR1 Non-Citizen Exclusion from Marketplace Subsidies, Medicaid, and SNAP (2023 American Community Survey, n = 3,229,844) Static Impacts (percentage points) on HIPM Poverty Among Non-Citizens Losing ACA Subsidies, Medicaid, and/or SNAP Under H.R.1 by State SEs for CPS estimates are the authors&#x27; calculation dividing the 90% MOE reported in Creamer (2025) AppendixTable 3 by 1.645. CPS stats were generated using survey replicate weights. Source: U.S. Census Bureau, Current Population Survey, 2023 to 2025 Annual Social and Economic Supplements (CPS ASEC) and ACS 2023 IPUMS files.</p>
+<p>Figure 2. Baseline HIPM Poverty Levels Across States</p>
+<p>Table 1. Timeline of H.R.1. provisions and key target and exempt groupsAuthors&#x27; synthesis based on KFF (2025). Implementation Dates for 2025 Budget Reconciliation Law and Center for American Progress (2025). The Implementation Timeline of the One Big Beautiful Bill Act, among other cited sources in the main text.</p>
+<p>Table 2: HIPM Poverty Rates (%) by State, CPS-ASEC 3-Year Average, 2022-2024 vs. ACS, 2023</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
