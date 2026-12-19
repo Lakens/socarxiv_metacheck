@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Migrant Social Integration Before Arrival:
+Evidence from 3.9 Billion Facebook Friendships</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Migrant Social Integration Before Arrival: Evidence from 3.9 Billion Facebook Friendships">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/zjaut_v2/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/zjaut_v2/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Migrant Social Integration Before Arrival: Evidence from 3.9 Billion Facebook Friendships">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Migrant Social Integration Before Arrival: Evidence from 3.9 Billion
+Facebook Friendships
+</p>
+<p class="meta">
+2026-12-19 · Metacheck 0.6.0.31
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, but we found no ethics statement. Such data need one:
+approval by an ethics committee, or a reason why none was needed. We
+based this on the sentences below. A paper can describe someone else’s
+study in the same words; if these data are not the authors’ own, no
+statement is needed.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Facebook’s reach is broad but uneven: in 2022, monthly active users
+aged 18 and over corresponded to roughly 40 to 70 percent of the adult
+population in the five destination countries in our study, and to
+between roughly one quarter of adults and near-universal coverage in the
+largest sending countries, with women underrepresented relative to men
+in several South Asian, Middle Eastern, and North African origins (for
+details, see Table A3).</p>
+</blockquote>
+<blockquote>
+<p>Several insights emerge from Figure 3a, which uses male migrants aged
+18-24 with under 200 Facebook friends as the reference category.</p>
+</blockquote>
+<blockquote>
+<p>Second, migrants aged 25-34 make approximately the same number of
+friendships as migrants aged 18-24, while people aged 35-44 and 45+ make
+on average approximately 3 and 5 fewer friendships, respectively.</p>
+</blockquote>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 58 of 60 references; 2 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 58 of 60 references; 2 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 58 of 60 references; 2 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Social media platforms have the theoretical potential to enable migrants to build social ties and begin the process of social integration in their destination country before they physically relocate, yet research on migrant social integration has largely focused on the post-arrival period. Using de-identified Facebook data from 4.2 million recent international migrants from 163 sending countries to five major destination countries -Canada, Germany, Spain, the United Kingdom, and the United States -we track 3.9 billion friendships formed before and after migration. We identify a distinct six-month migration preparatory phase preceding physical relocation, during which migrants sharply increase the number of new online social ties formed with individuals in the destination country. In the period before and after migration, approximately half of migrants joined online community groups; qualitative analysis shows that these groups commonly centered on community-building, employment, and housing for migrants. These findings suggest that, during the migration preparatory phase, migrants use social media to establish or activate destination-country ties, highlighting the role of these platforms as part of the social infrastructure supporting integration.</p>
+<h3>1 Introduction</h3>
+<p>The social integration of migrants is a longstanding policy priority, as increased social integration is associated with improved migrant well-being and economic productivity (Adger et al., 2024; Laurentsyeva and Venturini, 2017; National Academies, 2015). Immigration research often conceptualizes social integration as a post-arrival process, with migrants building social ties after their arrival. However, social media platforms can help migrants search for housing and employment, build social connections, and access informal migration-related knowledge before arrival (Dekker and Engbersen, 2014; Liu and Karimi, 2026), suggesting that some aspects of social integration occur through digital channels before migrants physically move.</p>
+<p>Despite the theoretical potential of social media for reshaping migrant social integration, we have limited direct evidence on when migrants begin to integrate into their destination country and the role that social media platforms play in this process. This leaves two central empirical questions unresolved: when do migrants first begin to form online ties with people in their destination country, and what types of support do they seek through social media?</p>
+<p>Answering these questions allows us to better understand the temporal trajectory of social integration and the type of support migrants receive through social media.</p>
+<p>We use de-identified microdata from Facebook to identify international migrants from 163 sending countries who moved in 2022 to five major destinations: Canada, Germany, Spain, the United Kingdom, and the United States (N = 4.2 million). For each migrant, we obtain longitudinal information on their Facebook friendship network, allowing us to track the formation of online social ties before and after physical relocation. We identify a distinct migration preparatory phase beginning approximately six months prior to arrival, during which migrants sharply increase online connections with individuals in the destination country. Approximately half of the migrants studied joined Facebook groups-spaces for Facebook users to interact, share content, and discuss shared interests-centered on community-building, employment, and housing. After matching on demographics and platform usage, group membership is associated with approximately 18 additional destination-country ties over the three-year window surrounding migration, relative to migrants who did not join a group.</p>
+<p>Many of these connections are classified as strong ties several years later by a model that predicts relational closeness from on-platform interactions.</p>
+<p>This study makes three contributions to our understanding of social media and migration. First, it connects pre-and post-migration processes, broadening the temporal scope of our understanding of migrant social integration. Second, we provide large-scale empirical evidence that digital platforms function as infrastructure through which migrants establish destination-country ties, access migrant support groups, and organize early social integration.</p>
+<p>Finally, we document the prevalence and substantive content of migrant community groups, showing that these groups are primarily organized around community-building, employment, housing, and the exchange of goods and services. Together, these findings highlight the role of digital platforms as part of the social infrastructure supporting migration.</p>
+<h3>2 Background</h3>
+<h3>2.1 Social integration of migrants</h3>
+<p>Migrant integration is a complex and multidimensional process shaped by migrants&#x27; resources and the social and institutional conditions of both sending and destination countries (Kalter, 2022; Maxwell, 2010; Ager and Strang, 2008). 1 One framework for measuring integration distinguishes six key dimensions of integration: economic, linguistic, navigational, political, psychological, and social (Harder et al., 2018). Across these dimensions, language barriers, restricted access to institutions, and discrimination can constrain and delay migrants&#x27; integration in the destination country (Laurentsyeva and Venturini, 2017).</p>
+<p>This study focuses on social integration. Although definitions and measures vary, social relationships occupy a central place in conceptualizations of social integration (Ager and Strang, 2008; Savaş, Henkens and Kalmijn, 2026; Wessendorf and Phillimore, 2019). Connections with native-born residents, migrants from the same sending country, and migrants from other countries can provide access to support, resources, and information, and contribute to a sense of belonging (Wessendorf and Phillimore, 2019). Within this relational perspective, we examine migrants&#x27; online social ties with destination-country residents, measured through Facebook friendships, as one component of social integration.</p>
+<h3>2.2 Migration, social networks, and social media</h3>
+<p>Social networks influence the decision to migrate, and prior work has identified two key mechanisms: as a conduit of information (Borjas, 1992; Topa, 2001) and as a source of social and economic support (Edin, Fredriksson and Åslund, 2003; Munshi, 2003; Dolfin and Genicot, 2010). Recent work using large-scale digital trace data highlighted the importance of network structure : Blumenstock, Chi and Tan (2023) found that migrants derive more social capital through interconnected networks (i.e., most of a migrant&#x27;s friends are friends with each other) than extensive networks (i.e., most of a migrant&#x27;s friends do not know each other), which are more effective at transmitting information. Existing migrant networks can also encourage further migration through cumulative causation, where migration expands connections between sending and destination communities, reducing the costs and risks of migration for others and lowering barriers to migration (Massey, 1990).</p>
+<p>The migration process itself creates new needs and opportunities to maintain existing relationships and establish new connections (Ryan, 2011). These ties serve both instrumental functions, such as job searching and navigating immigration systems (Chen and Zamani, 2023; McKenzie and Rapoport, 2010; Simko et al., 2018), and expressive functions, such as social belonging and maintaining ties to friends and family in the country of origin (Coles-Kemp, Jensen and Talhouk, 2018). Scholarship on migration and social networks distinguishes the existence of social connections from migrants&#x27; ability to access and mobilize resources through them. Whether relationships provide useful information or assistance depends on the resources available to contacts, migrants&#x27; positions within these networks, and the specific circumstances in which support is sought (Anthias, 2007; Ryan, 2011). Migration may also change the functions of existing relationships: migrants may seek destination-specific advice from established contacts, reactivate dormant relationships, or obtain introductions through friends and relatives to extend their social networks (Munshi, 2020).</p>
+<p>Research on ethnic enclaves and immigrant social capital shows that social networks can create opportunities through solidarity, trust, and access to community resources (Portes and Sensenbrenner, 1993). These benefits depend in part on the characteristics of the relationships involved. Tie strength refers to the closeness or intensity of a social relationship, typically characterized by frequent interactions, emotional closeness, mutual support, and reciprocity (Marsden and Campbell, 1984). Strong ties may provide concrete resources, while weak ties may offer novel information (Liu, 2013). However, social networks can also impose obligations and constraints on members (Portes and Sensenbrenner, 1993), and negative social ties (&quot;hasslers&quot;) are associated with worse health outcomes (Lee et al., 2026). The implications of social networks therefore depend on both the resources they make available and the demands they place on their members.</p>
+<p>Social media can provide access to resources and relationships that support migration and settlement (Dekker et al., 2018). Dekker and Engbersen (2014) identify four ways in which social media facilitate international migration: maintaining strong ties with family and friends, mobilizing and strengthening weak ties, creating an infrastructure of latent ties that can later be established, and providing access to informal migration-related knowledge. This perspective suggests that social media can support both the mobilization of existing relationships and establishing new relationships.</p>
+<h3>2.3 Digital trace data to study international migration</h3>
+<p>Digital trace data-the records generated as a byproduct of people&#x27;s use of digital technology and services-create valuable new opportunities for migration research (Tjaden, 2021; Breen and Feehan, 2024; Kashyap et al., 2022). Digital trace data have several properties that make them especially appealing for studying international migration: they are often generated at high volume and recorded at fine temporal resolutions (Cesare et al., 2018); they can also help improve measurement of hard-to-study migrant populations that might otherwise be difficult to capture through conventional data sources (Drouhot et al., 2023); and they can be obtained from platforms or through web scraping techniques (Tjaden, 2025). In an early application of digital trace data for migration research, Zagheni and Weber (2012) used a large sample of 54 million anonymized email messages from Yahoo! to estimate international migration rates. The key insight was that anonymized email users could be linked to their geographic locations, which were mapped from IP addresses, allowing the researchers to infer residence and international migration rates. Twitter data have also been used to directly study the online social integration of migrants: Kim et al. (2023) find that migration led to an expansion of migrants&#x27; social networks relative to non-migrants.</p>
+<p>Data from Facebook, the world&#x27;s largest social media platform with over 3 billion users, are especially appealing for studying migration. Facebook connections reflect real-world connections (Jones et al., 2013), and have been used to study a wide range of social and economic topics, including migration patterns (Chi et al., 2025; Rampazzo et al., 2025 Rampazzo et al., , 2021;; Alexander, Polimis and Zagheni, 2022), Syrian social integration in Germany (Bailey et al., 2026), international trade patterns (Bailey et al., 2021), and gaps in internet and mobile phone adoption (Breen et al., 2025; Fatehkia, Kashyap and Weber, 2018). Researchers have drawn on two main sources of Facebook data to study migration: aggregate counts of users from the Facebook advertising platform and de-identified microdata obtained from a research partnership with internal researchers at Meta.</p>
+<p>The Facebook advertising platform provides estimates of monthly active Facebook users by characteristics such as country of residence and inferred migrant status. This allows researchers to treat the platform as a census of Facebook users and track the number of users classified on the platform as international migrants (Zagheni, Weber and Gummadi, 2017).</p>
+<p>Other work estimating migrant stocks has combined data from the Facebook Advertising Platform with Labor Force Survey data in a Bayesian framework to reduce potential biases of both (Rampazzo et al., 2021) or with American Community Survey data to nowcast migrant stocks (Alexander, Polimis and Zagheni, 2022).</p>
+<p>Internal collaborations allow researchers to access de-identified microdata, which can be used to estimate migration flows between countries. For instance, using data on 3 billion Facebook users, Chi et al. (2025) used the predicted country location for each user based on a combination of factors, including the IP address and self-reported location on Facebook.</p>
+<p>The individual-level migration events are aggregated to the country-pair level for each month and weighted to be representative of the population level, producing a longitudinal set of estimates of monthly migration.</p>
+<h3>2.4 Conceptual framework</h3>
+<p>Our conceptual framework seeks to connect migration-related needs with the opportunities social media provides to build ties with people in the destination country before and after relocation. Our central argument is that migrants&#x27; needs for information, practical help, and a sense of belonging as part of migration create a strong incentive for them to begin the social integration process and connect online with people in the destination country. Social media platforms now offer opportunities to make these connections-possible prior to social media but more challenging to establish-through online groups and existing offline networks. As the date of physical migration approaches, these needs may become more pressing, encouraging prospective migrants to increasingly build connections before they physically relocate. This may involve forming new relationships or turning to people they already know for information and support (Dekker and Engbersen, 2014). After arrival, everyday encounters and settlement activities may create further opportunities for social integration.</p>
+<p>Online groups also offer a setting where migrants can seek information and connect with people who share a destination, language, or national background (Dedecek Gertz, 2023). Friends and family may also direct prospective migrants toward these groups as a means of finding targeted support (i.e., finding housing or employment). Group joining and destination-country friendship additions may therefore increase together as migrants prepare to move. This could happen because groups provide opportunities to meet people, because existing contacts introduce migrants to both groups and other people, or because some migrants are more actively seeking information and social connections. These connections may include ties with other migrants that provide support and belonging even when they do not bridge ethnic or national boundaries (Ziersch, Walsh and Due, 2023). This framework draws attention to the temporal dimension of when migrants build destination-country connections, how these patterns relate to online group membership, and the strength of these relationships several years later. We examine these questions through descriptive, longitudinal patterns of Facebook friendship additions and membership in online community groups before and after physical relocation. We also identify which connections recorded around migration are classified as strong ties several years later, based on interaction frequency on Facebook.</p>
+<h3>3 Data and Methods</h3>
+<p>Identifying international migrants. Facebook has over 3 billion monthly active users, making it the largest online social network. It is also a popular platform for international migrants, who use the platform to stay in touch with family in their country of origin and verify migration-related information with their close community (Dekker et al., 2018).</p>
+<p>Facebook&#x27;s reach is broad but uneven: in 2022, monthly active users aged 18 and over corresponded to roughly 40 to 70 percent of the adult population in the five destination countries in our study, and to between roughly one quarter of adults and near-universal coverage in the largest sending countries, with women underrepresented relative to men in several South Asian, Middle Eastern, and North African origins (for details, see Table A3).</p>
+<p>We use de-identified, individual-level data from the social networking site Facebook to identify international migrants and study their social integration in their destination country. This contrasts with most research that uses Facebook data, which uses the Facebook Advertising Platform (Alexander, Polimis and Zagheni, 2022) or Facebook advertisements to target a sample (Pötzschke and Ramos, 2025; Schneider and Harknett, 2022; Tjaden et al., 2026).</p>
+<p>Access to the de-identified, individual-level data was facilitated through a research partnership with Meta&#x27;s Computational Social Science Team. We analyzed de-identified individuallevel data through remote terminal connections to Meta&#x27;s secure computing environment.</p>
+<p>Researchers also underwent privacy training as part of working with these de-identified data.</p>
+<p>To identify migrants, we use Facebook&#x27;s home-location prediction. This prediction, which is updated daily, is based on a user&#x27;s self-reported home location and IP address. We define a migrant in our study to be an individual who had a consistent home location prediction in one country for at least one year, followed by a consistent home location prediction in a different country for at least another year. This criterion helps distinguish true migrants from people who simply had extended stays (e.g., long vacations) in other countries. The model has been benchmarked against gold-standard migration statistics, accurately estimating both levels and trends in migration over time (Chi et al., 2025). For our analysis, we focus on immigrants who moved internationally in 2022, the most recent year with available data. 2Facebook friends and social integration. We use Facebook friendships between migrants and residents in the destination country to capture one component of social integration. Facebook friendships are initiated by one person sending a friend request to another person. For a friendship to be established, the receiver of the friend request must approve the friend request. Each user may have a maximum of 5,000 friends on Facebook, which largely reflect real-world ties (Jones et al., 2013).</p>
+<p>Identifying migrant community groups. On the platform, Facebook groups are spaces for Facebook users to interact, share content, and discuss shared interests. These groups are generally structured around shared interests, such as sports teams, hobbies, advice-seeking, or finding a job after moving to a new country. These groups can either be public or private, requiring the approval of an administrator to join.</p>
+<p>Facebook users interact in groups by posting, liking, or simply viewing the content within groups. Facebook groups are used for socializing, entertainment, and information (Park, Kee and Valenzuela, 2009). Facebook groups have been used for highly specialized use cases, including seeking migration-related information (Chen and Zamani, 2023).</p>
+<p>We define a migrant community group using the following procedure. We first compiled a complete list of Facebook groups joined by members of our study sample. For each group, we randomly sampled approximately 1,000 users who joined the group in 2022 and calculated the proportion who migrated internationally that year. We classified the group as a migrant community group if more than 5% of these sampled users had migrated internationally in 2022. We selected the 5% threshold through an iterative assessment of the substantive relevance of groups identified using alternative cutoffs. For instance, a 10% threshold excluded relevant migrant community groups, whereas a 3% threshold risked including groups unrelated to migrant communities. We therefore retained the 5% cutoff to capture relevant migrant community groups while limiting the inclusion of groups with little substantive connection to these communities. This resulted in a total of 9,100 migrant community groups.</p>
+<p>This definition is appealing for several reasons. First, it is easy to operationalize and apply consistently across a large set of groups. Second, it is broad enough to capture groups that may not on the surface be about supporting migrants explicitly but still provide avenues for support and general social integration. For example, a group focused on finding affordable housing composed of migrants can foster social integration, even when not explicitly migration-focused. Finally, it avoids potentially subjective decisions surrounding what constitutes a migrant community group.</p>
+<p>Qualitative analysis of groups. To validate that the groups we selected are migrant groups and to understand their role, one of the authors qualitatively analyzed a random sample of 300 publicly available migrant community groups, out of the 9,100 migrant community groups we had identified. All groups we analyze refer to communities in the United States, the largest destination-country subsample in our study.</p>
+<p>Our coding focused on identifying each group&#x27;s stated purpose, as conveyed by its name and, when available, its description. Group names often identified a geographic location, national or linguistic community, or substantive topic, such as employment or housing. Descriptions ranged from brief statements of purpose to longer explanations of intended activities, membership expectations, and posting rules. Of the 300 sampled groups, 240 had a description; for the remaining 60, we coded the group name alone. Descriptions were in Spanish (128), English (62), Russian (31), Portuguese (17), and Ukrainian (2). The coding team included a native Spanish speaker, who translated Spanish-language group titles and descriptions while coding. For other languages, we translated these using Google Translate before coding. When neither the name nor the description made a group&#x27;s purpose clear, the coder visited the group&#x27;s public page and read a sample of its posts, focusing on the kinds of requests and offers members posted, and coded the group on that basis.</p>
+<p>We used these materials to develop a codebook inductively. To build the codebook, one author reviewed the names and descriptions of the groups and assigned codes representing each group&#x27;s stated purpose. Groups could receive multiple codes to capture overlapping purposes. The final codebook comprised 12 categories, including social support, resource exchange, and employment seeking. A second coder independently applied the codebook to a random subsample of 30 groups, yielding an inter-rater agreement of Cohen&#x27;s κ = 0.93 (Cohen, 1960). The two coders resolved disagreements through meetings and email, which led to slight revisions to some category definitions. The complete codebook, with definitions and example excerpts for each code, is provided in Table A2.</p>
+<h3>Matching analysis.</h3>
+<p>Establishing any direct causal effects of joining these groups on social integration is outside of the scope of this analysis. However, to adjust for observable differences between migrants who did and did not join migrant community groups, we use propensity score matching, which allows us to better assess the relationship between joining a migrant community group and establishing new destination-country Facebook friendships.</p>
+<p>Specifically, propensity score matching helps us adjust for observable characteristics such as age, sending country, and platform usage habits that are associated both with the probability of joining a migrant community group and number of new Facebook friendships with people living in the destination country. To implement matching, we use the R package MatchIt (Ho et al., 2011). We used a logistic regression to estimate propensity scores based on age, gender, sending country, Facebook account age, number of Facebook friends, and frequency of Facebook usage. We did not use a caliper and performed nearest-neighbor matching without replacement.</p>
+<p>Strong-tie friendships. We identify strong-tie friendships using a machine-learning model developed internally at Facebook, which predicts relational closeness between Facebook users and their friends. The model was trained on survey responses collected internally at Facebook, in which a subset of Facebook users reported their real-world closeness with their Facebook friends. These responses serve as training labels, and recorded interactions on the platform, including likes, comments, and direct messages, serve as predictors in a model. The resulting scores provide model-based estimates of relational closeness for every friendship in the Facebook network. Previous studies using Facebook data have found that interaction patterns predict survey-based indicators of relational closeness (Jones et al., 2013; Gilbert and Karahalios, 2009), supporting the use of behavioral data to capture aspects of tie strength. 3We classify a friendship as a strong tie if it satisfies both of the following criteria: (1) the friend is among the migrant&#x27;s top 50 Facebook friends by predicted tie strength; and (2) the predicted score is at or above approximately the 93rd percentile of the distribution across all scored Facebook friendships. These criteria identify friendships that rank highly within the migrant&#x27;s network and have high predicted scores relative to the overall Facebook friendship network. The number of qualifying friendships can range from 0 to 50.</p>
+<p>We measure tie strength as of January 1, 2025, between two and three years after migration. This was the only observation of tie strength available for the analysis. Our measure therefore captures whether friendships qualify as strong ties at this later date. It does not reveal when they became strong, whether they remained strong throughout the intervening period, or whether they were already close relationships when added on Facebook. The available data consequently do not permit an analysis of the trajectories through which newly added friendships develop into strong ties.</p>
+<h3>4 Results</h3>
+<p>Migrants in our sample begin increasing their rate of forming new connections in their destination country approximately six months before migration. Drawing on 3.9 billion friendships formed between 2018 and 2023, Figure 1a shows the number and timing of new Facebook friendships formed with people living in the destination country. Across all five destination countries considered, we observe relatively low levels of friending in the destination country until approximately six months prior to migration, when there is a sharp uptick in new connections established in the destination country. The United States stands out as having the highest levels of destination-country friending before, during, and after migration. Migrants who joined migrant community groups generally formed more new friendships around and after migration than those who did not, with Germany an exception (Figure 1b). Finally, the timing of these patterns is consistent across age groups, although younger migrants have higher friending rates and larger peaks in the month of migration (Figure 1c).</p>
+<p>Migrants in our sample were in a median of 35 groups (mean = 72.3), counting both regular Facebook groups and migrant community groups (see Figure A6). Focusing specif-ically on migrant community groups, Figure 2a shows that 50.5% of migrants join migrant community groups in the window spanning 24 months before and 12 months after migration.</p>
+<p>Of those that join migrant community groups, approximately half join 1-3 groups, but with nearly a quarter joining 10 or more migrant community groups. Migrants also begin joining migrant community groups during this preparatory phase. Figure 2b shows the timing of when people joined migrant community groups relative to their migration date. Up until six months prior to physical migration, migrants in our sample joined relatively few migrant community groups; in the six months leading up to migration, there is a large uptick in the number joined, with over 1.2 million instances of our focal migrants joining community groups in the month of physical relocation alone. This is approximately an order of magnitude higher than the number of migrant community groups joined one year prior to migration. Following the migration event, there is a steady, consistent decline in the number of migrant community groups joined per month.</p>
+<h3>4.1 New Connections and the Role of Community Groups</h3>
+<p>To investigate the correlates of new friend formation in the destination country, we regress the total number of friendships formed from 24 months prior to 12 months after the migration event on observable individual-level characteristics. Several insights emerge from Figure 3a, which uses male migrants aged 18-24 with under 200 Facebook friends as the reference category. First, the number of new ties established was correlated with platform usage: having more than 501 total Facebook friends was associated with an additional 28 Facebook friends established, and a one-standard-deviation increase in Facebook usage (measured as number of days in the past 30 days a user logged on Facebook) was associated with an additional 8 friendships. Second, migrants aged 25-34 make approximately the same number of friendships as migrants aged 18-24, while people aged 35-44 and 45+ make on average approximately 3 and 5 fewer friendships, respectively. Finally, women established on average modestly more connections than men.</p>
+<p>We then investigate the relationship between joining a migrant community group and the number of new ties formed in the destination country. As shown in Figure 1b, new migrants who join a migrant community group form approximately the same number of new connections in the pre-period, but beginning six months before the migration event, migrants who joined community groups formed substantially more connections to people in the destination country. After propensity score matching, new migrants in our sample who joined one or more migrant community groups formed approximately 18 more destinationcountry ties than migrants who did not join a migrant community group. However, migrants who join migrant community groups differ from migrants who do not join migrant community groups in important ways: on average, those who join at least one migrant community group use the platform more often, have more friends, and were slightly more likely to be younger and more likely to be male (see Figure A4).</p>
+<p>Our unadjusted and balanced estimates using the matching approach outlined above are shown in Figure 3b. Unadjusted, we estimate joining a migrant community group is associated with an average of 25 additional friends. Using the propensity score matching to balance covariates, we find joining a community group is associated with approximately 18 additional friends in the destination country (63% average increase in ties).</p>
+<p>In Figure A7, we show the association between joining a migrant community group and the number of new friends established by sending country. The estimates are based on a parallel matching analysis conducted separately by sending country, balancing on age, gender, Facebook account age, total Facebook friends, and frequency of Facebook usage. There is large variation across sending countries, with the largest observed association for Cuba, Guatemala, Honduras, and Nicaragua, and the smallest observed association for Bosnia, Albania, Australia, and New Zealand.</p>
+<p>Figure 4 shows the proportion of our qualitatively coded random sample of 300 U.S. migrant community groups by stated purposes. We found that the most common stated purposes of migrant community groups were community seeking (46%), goods/services exchange (30%), and employment (30%). Other notable stated purposes included self-promotion (18%) and housing (14%).</p>
+<h3>4.2 Strong-tie friendships</h3>
+<p>Figure 5: Average number of Facebook friendships added in a given month, relative to date of arrival (dashed line). These friendships are classified as strong ties in January 2025.</p>
+<p>As a sensitivity analysis, we examine Facebook friendships classified as strong ties in January 2025. In our sample, the timing of these friendship additions closely mirrors the overall pattern of friendship formation relative to the migration date. As shown in Figure 5, starting approximately six months before migration, the number of destination-country Facebook friendship additions classified as strong ties in January 2025 rises sharply, peaking near the month of arrival at roughly one such friendship addition per month before stabilizing over the following six months. The pattern for sending-country friendships classified as strong ties moves in the opposite direction: prior to migration, migrants add more such friendships in the sending country than in the destination country, but the two series cross around the time of migration, and by ten months after arrival migrants are adding roughly 0.75 such destination-country friendships per month compared to 0.5 in the sending country. Few such friendships are added with individuals outside either the sending or destination country across the entire observation window.</p>
+<p>We also find a consistent relationship between joining a migrant community group and adding Facebook friendships classified as strong ties in January 2025. Using the same propensity score matching approach described above, we estimate that migrants who joined a migrant community group added approximately 4.2 additional such friendships in the destination country compared to matched non-joiners (Figure A8). We conduct a parallel analysis examining these friendship additions in the sending country and find a much smaller association: joining a migrant community group is associated with approximately 0.9 additional such sending-country friendships, with confidence intervals overlapping zero. The estimated association is larger for destination-country ties, although differences in platform engagement and other unobserved characteristics may still contribute to this pattern.</p>
+<h3>5 Discussion</h3>
+<p>This study identifies a six-month migration preparatory phase during which migrants increase their rate of adding Facebook connections in the destination country before their physical arrival. The timing of this pattern holds across gender, age, and destination country. This preparatory phase is also when migrants most actively begin joining migrant community groups. Our qualitative coding of 300 U.S. groups identifies stated purposes including community building, employment, and housing. Migrants who join these groups form substantially more destination-country ties than comparable migrants who do not. The association between migrant community group joining and destination-country tie formation varies across sending countries.</p>
+<p>Our findings document migrants&#x27; use of social media platforms during the migration preparatory phase. Social media is widely recognized as a communication tool for migrants to maintain ties and coordinate the logistics of their move, and prior qualitative work has argued that platforms also transform migration networks themselves through creating a network of latent ties (Dekker and Engbersen, 2014). Our results expand this perspective by providing large-scale behavioral evidence on the timing of destination-country Facebook connections and their association with migrant community group joining. The coded groups are organized around many of the same themes that more traditional, formal integration programs often target, such as community-building, employment, and housing.</p>
+<p>Theoretically, our findings address questions of temporality in migration research (Riosmena, 2024) by examining when the social connections that may support integration develop.</p>
+<p>Given the importance of social connections to integration (Ager and Strang, 2008), these findings suggest that some of its social foundations may develop before physical arrival. They highlight the importance of incorporating digitally mediated network formation into theoretical accounts of social integration, building on research showing how social media transform migrant networks (Dekker and Engbersen, 2014). Our work also provides an empirical foundation for more targeted investigations of how these digital connections provide access to different forms of social capital and facilitate integration, as well as how these processes vary temporally and across types of migration.</p>
+<p>For policymakers, our findings suggest two opportunities to support migrant integration. First, the formation of destination-country social connections before arrival identifies a potential window for support during the migration preparatory phase. Policies that facilitate the spread of information about housing and employment, connections to local community organizations, and other opportunities for social integration before departure could support pre-migration preparation and network building. The approximately six-month preparatory phase observed in our study provides a reasonable starting point for testing the timing of such outreach. Second, the migrant community groups we identified on Facebook provide a potential channel for connecting migrants to information and formal services. In practice, this may involve partnering with group administrators and community organizations to bring additional forms of integration support into these community groups. Such outreach should also account for potential surveillance or misuse of group information. We note, however, that migrants who use social media or join online groups may differ systematically from those who do not. Outreach through these channels should therefore account for this selectivity and complement other forms of support.</p>
+<p>There are several limitations and avenues for future research. First, our method for identifying migrants relies on an algorithm, and it is possible that some users are misclassified. However, comparisons with gold-standard migration statistics support the accuracy of aggregate migration estimates (Chi et al., 2025). Our data do not allow us to distinguish migrants&#x27; reasons for moving, such as employment, education, or forced displacement, or their legal status in the destination country. Future research could supplement these data with follow-up surveys to examine how online group use and preparation periods vary across migration circumstances and legal statuses. Such surveys could collect information on migration motives and explore indirect questioning techniques, such as list experiments, to estimate the prevalence of undocumented status without requiring respondents to disclose it directly (Tjaden et al., 2026). Second, our propensity score analysis does not provide causal identification, and residual confounding likely remains: those who join migrant community groups are likely selected on their eagerness to socially integrate and may differ in active Facebook engagement and sociability. This analysis therefore is descriptive and suggestive in nature. Third, we cannot determine whether friendships originated in the analyzed groups due to data limitations. Facebook friendship additions may also reflect pre-existing relationships or introductions through online or offline networks.</p>
+<p>Finally, our study is limited to Facebook users, who may differ in important ways from migrants who did not use Facebook during the study period. Facebook&#x27;s reach among adults varies widely across the countries in our study, and in several major sending countries women are substantially less likely than men to use the platform (Table A3), so our findings describe migrants who used Facebook rather than all migrants. Facebook is also one of many social media platforms, and changes in platform popularity over time may also limit the ability to use Facebook to study migrants in the future. However, similar processes likely occur on other new and emerging social media platforms, although the specific form and extent may differ.</p>
+<p>Despite these limitations, this study advances understanding of social media&#x27;s role in migrant integration by documenting how migrants expand their destination-country networks and join migrant community groups on Facebook. These findings position social media as a setting in which migrants develop connections to destination societies across geographic boundaries prior to physical relocation. They highlight the importance of incorporating digitally mediated network formation into theories of migrant integration and examining Figure A4: Results from a logistic regression model predicting odds ratio of joining a migrant community group. Higher platform usage, namely having 501 or more platform friends and using the platform more often, is associated with a higher likelihood of joining a group. Being older and identifying as female is associated with being less likely to join a migrant community group.</p>
+<p>Code Definition Example Excerpt Healthcare Related to finding healthcare providers and/or seeking/giving healthcare advice Syrian American Healthcare professionals: MEDICAL: Members can ask or post any medical topic or question as long as it does not have any political or religious background. Education Related to finding/giving advice about schools and education; anything related to school (e.g., a group for people in a graduating class) Indian Students Association (ISA), UMass Lowell: Indian Students Association (ISA) is formed by Indian students at UMass Lowell to offer support to the Indian students&#x27; community at UML. Employment Related to finding/posting/learning about job opportunities or receiving advice about jobs; groups for posting job opportunities Dallas (DFW) Nepalis: This Facebook group provides a space for Nepalis in the Dallas-Fort Worth area to network, share information, and explore social and business opportunities... Members are encouraged to post about job openings, events, services, and other subjects relevant to Nepalis locally. Transportation Related to finding/giving advice about transportation options; groups for posting about transportation options, including selling cars Venta de carros en Houston (Car sales in Houston): Ventas de carros en Houston y sus alrededores , no busque más , aquí encuentras lo que busca. (Car sales in Houston and surrounding areas, look no further, here you will find what you are looking for). Housing Related to finding/giving advice about housing or how to find a place to live; groups for posting about available house options APARTAMENTOS POR RENTA Houston Marketplace (Apartments for rent Houston Marketplace): Si está buscando un nuevo hogar, ¡nos encantaría ayudarlo con su búsqueda! Por favor envíenos un mensaje! (If you are looking for a new home, we would love to help you with your search. Please send us a message). Navigating Culture Related to navigating new cultural norms Nicaragua Ayudémonos (Nicaragua let&#x27;s help each other): Este grupo fue creado con la intención de ayudarnos entre nicaragüenses con dudas de cualquier pregunta . Si tienen preguntas y alguien nos puede ayudar con respuestas se agradecerá mucho. (This group was created with the intention of us Nicaraguans helping each other with doubts and questions. If you have questions that somebody can help answer it would be much appreciated). Navigating Language Related to navigating a new language Latinos En Orlando &amp; Kissimmee Anunciate Y Promocionate Aqui (Latinos in Orlando and Kissimmee Announcements and Promotions here): Este grupo fue creado con el fin de que los latinos nos anunciemos en español (This group was created so that latinos can make announcements in Spanish). Navigating Infrastructure or Laws Related to navigating legal infrastructure (e.g., visa issues) NVC processing US Consulate Pakistan: USCIS and NVC Visa processing share your experience and help each other. Maintaining Ties Related to staying in touch with home country (e.g., by sending money back home to family members, keeping up with traditions from back home) Colombianos en murfreesboro tn (Colombians in murfreesboro tn): Esta página fue creada para unir a nuestra comunidad colombiana en Murfreesboro TN. Lejos de nuestra amada tierra pero unidos en alcanzar metas. (This page was created to unite our Colombian community in Murfreesboro TN. Far away from our beloved land but united in reaching our goals). Community-seeking Related to connecting with others from home country (e.g., Latinos in the Bay Area) Eventos Latinos Sioux Falls (Latino Events Sioux Falls): Esta página está diseñada para promocionar cualquier tipo de eventos que sean de interés o beneficio para la Comunidad Latina de Sioux Falls y sus alrededores. (This page was created to promote any event that may be of interest or benefit to the Latina community of Sioux Falls and the surrounding areas). Exchange of Goods/Services Related to selling products or services or buying products or services from others Stamford Ct. Babysitting: This place is to find or request for a babysitting or a Housekeeper, and meet great people&#x27;s who likes to help other.</p>
+<p>Self-promotion Related to promoting a business or service Latinos en Carrollton -Texas: Publica tu anuncio empresarial. Translation: Latinos in Carrollton Texas. Publish your enterprise&#x27;s announcement.</p>
+<p>Table A2: Codebook for classifying Facebook groups. Each group can be assigned one or more codes.</p>
+<h3>Acknowledgments</h3>
+<p>For helpful feedback and discussions, the authors thank Michelle Niemann.</p>
+<h3>Funding</h3>
+<p>The authors acknowledge infrastructure grants from the Eunice Kennedy Shriver National Institute of Child Health and Human Development (P2CHD042849) and the NIA (P30AG066614).</p>
+<h3>Data and Materials Availability</h3>
+<p>The Facebook data analyzed in this study were accessed by CB during his work as a contractor at Meta, under the company&#x27;s internal research and privacy policies. The authors no longer have access to the underlying data or analysis code, and these materials cannot be shared due to user privacy commitments and Meta&#x27;s data governance policies.</p>
+<h3>Competing interests</h3>
+<p>Casey Breen, Elissa Redmiles, and Veronica Rivera were contractors for Meta when this work was conducted. Guanghua Chi and Mike Bailey were employees at Meta when this work was conducted.</p>
+<h3>Author contributions</h3>
+<p>• Conceptualization: CB, GC, ER, EZ, MB, VR • Methodology: CB, GC, ER, EZ, MB, VR • Analysis: CB, VR • Writing -original draft: CB • Writing -review and editing: CB, ER, EZ, VR how the social foundations of integration develop before physical relocation.</p>
+<h3>Supplemental Information</h3>
+<p>Migrant Social Integration Before Arrival: Evidence from 3.9 Billion Facebook Friendships</p>
+<p>Table of Contents Figures A1-A8 Tables A1-A3 Figure A1: Overview of sample construction Country Number of Migrants United States of America 2,001,530 Germany 600,497 United Kingdom 596,645 Canada 498,694 Spain 464,656 Table A1: Number of migrants by destination country. % of adults 18+ % of adults 18+ Country All Women Men Country All Women Men Destination countries United States 71 78 65 Spain 54 56 52 United Kingdom 70 73 66 Germany 39 38 40 Canada 69 73 65 Largest sending countries Philippines 95+ 95+ 95+ Romania 67 65 69 Peru 95+ 95+ 95+ Venezuela 65 68 62 Ecuador 95+ 95+ 95+ Honduras 65 67 62 Mexico 95+ 95+ 95+ France 63 62 63 Vietnam 95+ 93 95+ Poland 59 60 58 Colombia 92 91 92 Türkiye 56 39 74 El Salvador 91 85 95+ Ukraine 44 48 40 Argentina 89 92 85 India 34 17 51 Nicaragua 78 75 81 Pakistan 31 12 50 Dominican Republic 76 73 78 Nigeria 24 19 28 Guatemala 76 71 80 Brazil 75 79 72 Morocco 73 56 91 Table A3: Facebook penetration among adults aged 18+. Each estimate is based on Meta&#x27;s upper-bound monthly active user audience estimate for Facebook users aged 18 and over, averaged over 2022, divided by the 2022 adult population from the United Nations World Population Prospects 2024.</p>
+<h3>References</h3>
+<p>Adger, William Neil, Sonja Fransen, Ricardo Safra de Campos and William C. Clark. 2024. &quot;Migration and Sustainable Development.&quot; Proceedings of the National Academy of Sci- ences 121(3):e2206193121.</p>
+<p>Ager, A. and A. Strang. 2008. &quot;Understanding Integration: A Conceptual Framework.&quot; Journal of Refugee Studies 21(2):166-191.</p>
+<p>Alexander, Monica, Kivan Polimis and Emilio Zagheni. 2022. &quot;Combining Social Media and Survey Data to Nowcast Migrant Stocks in the United States.&quot; Population Research and Policy Review 41(1):1-28.</p>
+<p>Anthias, Floya. 2007. &quot;Ethnic Ties: Social Capital and the Question of Mobilisability.&quot; The Sociological Review 55(4):788-805.</p>
+<p>Bailey, Michael, Abhinav Gupta, Sebastian Hillenbrand, Theresa Kuchler, Robert Richmond and Johannes Stroebel. 2021. &quot;International Trade and Social Connectedness.&quot; Journal of International Economics 129:103418.</p>
+<p>Bailey, Michael, Drew Johnston, Martin Koenen, Theresa Kuchler, Dominic Russel and Johannes Stroebel. 2026. &quot;The Social Integration of International Migrants: Evidence from the Networks of Syrians in Germany.&quot; Journal of Political Economy 134(4):1159- 1209.</p>
+<p>Blumenstock, Joshua E, Guanghua Chi and Xu Tan. 2023. &quot;Migration and the Value of Social Networks.&quot; The Review of Economic Studies p. rdad113.</p>
+<p>Borjas, George J. 1992. &quot;Ethnic Capital and Intergenerational Mobility*.&quot; The Quarterly Journal of Economics 107(1):123-150.</p>
+<p>Breen, Casey F. and Dennis M. Feehan. 2024. &quot;New Data Sources for Demographic Re- search.&quot; Population and Development Review 51(1):539-573.</p>
+<p>Breen, Casey F., Masoomali Fatehkia, Jiani Yan, Xinyi Zhao, Douglas R. Leasure, Ingmar Weber and Ridhi Kashyap. 2025. &quot;Mapping Subnational Gender Gaps in Internet and Mo- bile Adoption Using Social Media Data.&quot; Proceedings of the National Academy of Sciences 122(42):e2416624122.</p>
+<p>Cesare, Nina, Hedwig Lee, Tyler McCormick, Emma Spiro and Emilio Zagheni. 2018. &quot;Promises and Pitfalls of Using Digital Traces for Demographic Research.&quot; Demography 55(5):1979-1999.</p>
+<p>Chen, Mei and Efpraxia D Zamani. 2023. Online Communities and the Immigration Journey: A Mixed-Methods Study on Facebook Groups. In UK Academy for Information Systems Conference Proceedings 2023.</p>
+<p>Chi, Guanghua, Guy J. Abel, Drew Johnston, Eugenia Giraudy and Mike Bailey. 2025. &quot;Mea- suring Global Migration Flows Using Online Data.&quot; Proceedings of the National Academy of Sciences 122(18):e2409418122.</p>
+<p>Cohen, Jacob. 1960. &quot;A Coefficient of Agreement for Nominal Scales.&quot; Educational and Psychological Measurement 20:37-46.</p>
+<p>Coles-Kemp, Lizzie, Rikke Bjerg Jensen and Reem Talhouk. 2018. In a New Land: Mobile Phones, Amplified Pressures and Reduced Capabilities. In Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems. Montreal QC Canada: ACM pp. 1- 13.</p>
+<p>Dedecek Gertz, Helena. 2023. &quot;Migration and Education on Social Media: What Migrants Discuss about Education in Facebook Groups.&quot; Frontiers in Sociology 8:1177411.</p>
+<p>Dekker, Rianne and Godfried Engbersen. 2014. &quot;How Social Media Transform Migrant Networks and Facilitate Migration.&quot; Global Networks 14(4):401-418.</p>
+<p>Dekker, Rianne, Godfried Engbersen, Jeanine Klaver and Hanna Vonk. 2018. &quot;Smart Refugees: How Syrian Asylum Migrants Use Social Media Information in Migration Decision-Making.&quot; Social Media + Society 4(1):2056305118764439.</p>
+<p>Dolfin, Sarah and Garance Genicot. 2010. &quot;What Do Networks Do? The Role of Networks on Migration and &quot;Coyote&quot; Use.&quot; Review of Development Economics 14(2):343-359.</p>
+<p>Drouhot, Lucas G., Emanuel Deutschmann, Carolina V. Zuccotti and Emilio Zagheni. 2023. &quot;Computational Approaches to Migration and Integration Research: Promises and Chal- lenges.&quot; Journal of Ethnic and Migration Studies 49(2):389-407.</p>
+<p>Edin, Per-Anders, Peter Fredriksson and Olof Åslund. 2003. &quot;Ethnic Enclaves and the Economic Success of Immigrants-Evidence from a Natural Experiment.&quot; The Quarterly Journal of Economics 118(1):329-357.</p>
+<p>Fatehkia, Masoomali, Ridhi Kashyap and Ingmar Weber. 2018. &quot;Using Facebook Ad Data to Track the Global Digital Gender Gap.&quot; World Development 107:189-209.</p>
+<p>Gilbert, Eric and Karrie Karahalios. 2009. Predicting Tie Strength with Social Media. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems. CHI &#x27;09 New York, NY, USA: Association for Computing Machinery pp. 211-220.</p>
+<p>Harder, Niklas, Lucila Figueroa, Rachel M. Gillum, Dominik Hangartner, David D. Laitin and Jens Hainmueller. 2018. &quot;Multidimensional Measure of Immigrant Integration.&quot; Pro- ceedings of the National Academy of Sciences 115(45):11483-11488.</p>
+<p>Ho, Daniel E., Kosuke Imai, Gary King and Elizabeth A. Stuart. 2011. &quot;Nonparametric Preprocessing for Parametric Causal Inference.&quot; Journal of Statistical Software 42(8).</p>
+<p>Jones, Jason J., Jaime E. Settle, Robert M. Bond, Christopher J. Fariss, Cameron Marlow and James H. Fowler. 2013. &quot;Inferring Tie Strength from Online Directed Behavior.&quot; PLoS ONE 8(1):e52168.</p>
+<p>Kalter, Frank. 2022. Integration in Migration Societies. In Handbook of Sociological Science, ed. Klarita Gërxhani, Nan De Graaf and Werner Raub. Edward Elgar Publishing pp. 135- 153.</p>
+<p>Kashyap, Ridhi, R. Gordon Rinderknecht, Aliakbar Akbaritabar, Diego Alburez-Gutierrez, Sofia Gil-Clavel, André Grow, Jisu Kim, Douglas R. Leasure, Sophie Lohmann, Daniela Veronica Negraia, Daniela Perrotta, Francesco Rampazzo, Chia-Jung Tsai, Mark D. Verhagen, Emilio Zagheni and Xinyi Zhao. 2022. &quot;Digital and Computational Demography.&quot;.</p>
+<p>Kim, Jisu, Soazic Elise Wang Sonne, Kiran Garimella, André Grow, Ingmar Weber and Emilio Zagheni. 2023. &quot;Online Social Integration of Migrants: Evidence from Twitter.&quot; Migration Studies 11(4):544-571.</p>
+<p>Koopmans, Ruud. 2013. &quot;Multiculturalism and Immigration: A Contested Field in Cross- National Comparison.&quot; Annual Review of Sociology 39(1):147-169.</p>
+<p>Laurentsyeva, Nadzeya and Alessandra Venturini. 2017. &quot;The Social Integration of Immi- grants and the Role of Policy -A Literature Review.&quot; Intereconomics 2017(5):285-292.</p>
+<p>Lee, Byungkyu, Gabriele Ciciurkaite, Siyun Peng, Colter Mitchell and Brea L. Perry. 2026. &quot;Negative Social Ties as Emerging Risk Factors for Accelerated Aging, Inflammation, and Multimorbidity.&quot; Proceedings of the National Academy of Sciences 123(8):e2515331123.</p>
+<p>Liu, Mao-Mei. 2013. &quot;Migrant Networks and International Migration: Testing Weak Ties.&quot; Demography 50(4):1243-1277.</p>
+<p>Liu, Sophie Xiaoyi and Aryan Karimi. 2026. &quot;Refugee Integration Goes Transnational: Afghans and Ukrainians Prepare for Integration in Canada Before and After Arrival.&quot; Global Networks 26(1):e70042.</p>
+<p>Marsden, Peter V. and Karen E. Campbell. 1984. &quot;Measuring Tie Strength*.&quot; Social Forces 63(2):482-501.</p>
+<p>Massey, D. S. 1990. &quot;Social Structure, Household Strategies, and the Cumulative Causation of Migration.&quot; Population Index 56(1):3-26.</p>
+<p>Maxwell, Rahsaan. 2010. &quot;Evaluating Migrant Integration: Political Attitudes across Gen- erations in Europe1.&quot; International Migration Review 44(1):25-52.</p>
+<p>McKenzie, David and Hillel Rapoport. 2010. &quot;Self-Selection Patterns in Mexico-U.s. Migra- tion: The Role of Migration Networks.&quot; The Review of Economics and Statistics 92(4):811- 821.</p>
+<p>Munshi, Kaivan. 2003. &quot;Networks in the Modern Economy: Mexican Migrants in the U.S. Labor Market.&quot; The Quarterly Journal of Economics 118(2):549-599.</p>
+<p>Munshi, Kaivan. 2020. &quot;Social Networks and Migration.&quot; Annual Review of Economics 12(Volume 12, 2020):503-524.</p>
+<p>National Academies. 2015. The Integration of Immigrants into American Society. Washing- ton, D.C.: National Academies Press.</p>
+<p>Park, Namsu, Kerk F. Kee and Sebastián Valenzuela. 2009. &quot;Being Immersed in Social Net- working Environment: Facebook Groups, Uses and Gratifications, and Social Outcomes.&quot; CyberPsychology &amp; Behavior 12(6):729-733.</p>
+<p>Portes, Alejandro and Julia Sensenbrenner. 1993. &quot;Embeddedness and Immigration: Notes on the Social Determinants of Economic Action.&quot; American Journal of Sociology 98(6):1320-1350.</p>
+<p>Pötzschke, Steffen and Howard Ramos. 2025. &quot;Magic Bullet or Questionable Remedy? Dis- cussing the Use of Meta Advertising to Recruit Hard-to-Reach Migrants for Surveys.&quot; Journal of Refugee Studies 38(4):1229-1237.</p>
+<p>Rampazzo, Francesco, Jakub Bijak, Agnese Vitali, Ingmar Weber and Emilio Zagheni. 2021. &quot;A Framework for Estimating Migrant Stocks Using Digital Traces and Survey Data: An Application in the United Kingdom.&quot; Demography 58(6):2193-2218.</p>
+<p>Rampazzo, Francesco, Jakub Bijak, Agnese Vitali, Ingmar Weber and Emilio Zagheni. 2025. &quot;Assessing Timely Migration Trends Through Digital Traces: A Case Study of the UK Before Brexit.&quot; International Migration Review 59(1):119-140.</p>
+<p>Riosmena, Fernando. 2024. &quot;Worlds in Motion Redux? Expanding Migration Theories and Their Interconnections.&quot; Population and Development Review 50(3):677-726.</p>
+<p>Ryan, Louise. 2011. &quot;Migrants&#x27; Social Networks and Weak Ties: Accessing Resources and Constructing Relationships Post-Migration.&quot; The Sociological Review 59(4):707-724.</p>
+<p>Savaş, Esma Betül, Kène Henkens and Matthijs Kalmijn. 2026. &quot;Describing and Explain- ing the Social Integration of International Retirement Migrants: A Study in Thirty-Five Destination Countries.&quot; European Sociological Review 42(5):727-744.</p>
+<p>Schinkel, Willem. 2018. &quot;Against &#x27;Immigrant Integration&#x27;: For an End to Neocolonial Knowl- edge Production.&quot; Comparative Migration Studies 6(1):31.</p>
+<p>Schneider, Daniel and Kristen Harknett. 2022. &quot;What&#x27;s to Like? Facebook as a Tool for Survey Data Collection.&quot; Sociological Methods &amp; Research 51(1):108-140.</p>
+<p>Simko, Lucy, Ada Lerner, Samia Ibtasam, Franziska Roesner and Tadayoshi Kohno. 2018. Computer Security and Privacy for Refugees in the United States. In 2018 IEEE Sympo- sium on Security and Privacy (SP). San Francisco, CA: IEEE pp. 409-423.</p>
+<p>Tjaden, Jasper. 2021. &quot;Measuring Migration 2.0: A Review of Digital Data Sources.&quot; Com- parative Migration Studies 9(1):59.</p>
+<p>Tjaden, Jasper. 2025. &quot;Web Scraping for Migration, Mobility, and Migrant Integration Studies: Introduction, Application, and Potential Use Cases.&quot; International Migration Review 59(3):1367-1384.</p>
+<p>Tjaden, Jasper, Alejandra Rodríguez-Sánchez, Jennifer Van Hook and Hannah Persaud. 2026. &quot;Eliciting Legal Status Through Social Media Surveys Among Immigrants- Evidence from a List Experiment, Direct Question and Stepwise Exclusion.&quot; Sociological Methods &amp; Research p. 00491241261444957.</p>
+<p>Topa, Giorgio. 2001. &quot;Social Interactions, Local Spillovers and Unemployment.&quot; The Review of Economic Studies 68(2):261-295.</p>
+<p>Wessendorf, Susanne and Jenny Phillimore. 2019. &quot;New Migrants&#x27; Social Integration, Em- bedding and Emplacement in Superdiverse Contexts.&quot; Sociology 53(1):123-138.</p>
+<p>Zagheni, Emilio and Ingmar Weber. 2012. You Are Where You E-Mail: Using e-Mail Data to Estimate International Migration Rates. In Proceedings of the 4th Annual ACM Web Sci- ence Conference. WebSci &#x27;12 New York, NY, USA: Association for Computing Machinery pp. 348-351.</p>
+<p>Zagheni, Emilio, Ingmar Weber and Krishna Gummadi. 2017. &quot;Leveraging Facebook&#x27;s Ad- vertising Platform to Monitor Stocks of Migrants.&quot; Population and Development Review 43(4):721-734.</p>
+<p>Ziersch, Anna, Moira Walsh and Clemence Due. 2023. &quot;&#x27; Having a Good Friend, a Good Neighbour, Can Help You Find Yourself &#x27;: Social Capital and Integration for People from Refugee and Asylum-Seeking Backgrounds in Australia.&quot; Journal of Ethnic and Migration Studies 49(15):3877-3899.</p>
+<p>Figure 1: (A) Monthly average of new Facebook friendships formed by migrants, disaggregated by destination country. (B) Monthly average of new Facebook friendships among migrants who joined vs. those who did not. (C) Monthly average of new Facebook friendships by gender and age group. Vertical dashed lines mark the month of physical relocation. Across destination countries, age groups, and genders, migrants form new connections in the months preceding migration.</p>
+<p>Figure 2: (A) Distribution of the number of migrant community groups joined across all sending and destination countries considered. (B) Timing of joining migrant community groups, relative to month of physical relocation (red dashed line). Points show the total count of migrant community groups joined in each month relative to the date of physical relocation.</p>
+<p>Figure 3: (A) Variation in number of Facebook friends formed in the observation window by sociodemographic characteristics and past platform behavior (B) Total friendships established (24 months prior, 12 months following migration) between migrants who did join a migrant community group and those who did not (unadjusted = &quot;unbalanced&quot; and propensity score-matched estimates = &quot;balanced.&quot;)</p>
+<p>Figure4: Migrant community groups were categorized based on qualitative coding of a random sample of 300 groups. Groups could be assigned multiple purposes. Community seeking, goods/services exchange, and employment were the most common purposes. Uncertainty bars show 95% confidence intervals.</p>
+<p>FigureA2: Distribution of proportion of migrants in groups. Migrant community groups are defined as groups where more than 5% of members recently migrated in the last year.</p>
+<p>Figure A3: The distribution of relative timing of when migrants joined migrant community groups (blue) and other groups (red).</p>
+<p>FigureA6: Distribution of total number of Facebook groups migrants in our sample had ever joined, including both regular groups and migrant community groups.</p>
+<p>Figure A7: Additional number of new Facebook friendships established in destination country by joining a migrant community group, measured in the 24 months prior to and 12 months following the migration date. Estimates are from propensity score matching conducted separately by sending country, balancing on age, gender, Facebook account age, total Facebook friends, and Facebook usage.</p>
+<p>Figure A5: Number of new Facebook connections formed with people in the destination country relative to migration date.</p>
+<p>Figure A8: Additional strong-tie friendships from joining a migrant community group. Estimates are from propensity score matching, balancing on age, gender, Facebook account age, total Facebook friends, and frequency of Facebook usage. Strong ties are measured as of January 2025 (2-3 years after migration). Bars show 95% confidence intervals.</p>
+<p>The concept of integration is contested and disputed within migration research. Critics question whether integration is a normative framework that places responsibility for integration on migrants and treats the receiving society as a fixed standard against which they are assessed(Schinkel,</p>
+<p>2018). Related debates concern the effects of multicultural policies and backlashes to these policies on different dimensions of integration(Koopmans, 2013). Our interest in migrant social integration centers on migrants&#x27; lived experiences, opportunities, and well-being in the receiving country.</p>
+<p>Migration data from2023 were not yet available at the time of writing, as we require at least a one-year observation period to validate our estimates. While data from 2019-2021 were available, we chose to focus on migration in 2022, a more typical period when international migration was not impacted to the same extent by the COVID-19 pandemic.</p>
+<p>Tie strength is multidimensional, and both survey-based measures and observed interaction patterns capture only some of its dimensions. We interpret our interaction-based measure as an imperfect but nevertheless operational and useful proxy for relational closeness.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
