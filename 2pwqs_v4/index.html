@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: How Climate Risk Information Shapes Behaviour:
+Evidence from Floods Events in Italy</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: How Climate Risk Information Shapes Behaviour: Evidence from Floods Events in Italy">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/2pwqs_v4/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/2pwqs_v4/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: How Climate Risk Information Shapes Behaviour: Evidence from Floods Events in Italy">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+How Climate Risk Information Shapes Behaviour: Evidence from Floods
+Events in Italy
+</p>
+<p class="meta">
+2026-12-20 · Metacheck 0.6.1.2
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>2</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>2</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>12</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(2)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 1 <em>p</em> value reported as exactly zero out of 29
+detected <em>p</em> values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p><em>P</em> values are never exactly zero. A <em>p</em> value of .000
+is a rounding artifact — the actual value is simply smaller than the
+reported precision. Very small <em>p</em> values should be reported as
+<em>p</em> &lt; .001 rather than <em>p</em> = .000. A <em>p</em> = 0 can
+also be a model parameter, such as an ARIMA order; check that it is a
+<em>p</em> value.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>p &lt; 0.0</td><td>Notes: Standard errors in parentheses. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.0 Table A2 -Treatment Effects on Support for Green Policies (Wave 2) Support for green policies -Wave 2 Requiring that 50% of all vehicles sold in Italy by 2030 be electric Requiring all cities to use renewable energy Increasi…</td></tr></tbody></table></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: report <em>p</em> values less than .001 as
+<em>p</em> &lt; .001.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Effect
+Sizes in t-tests and F-tests</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 2 t-tests and/or F-tests where effect sizes are not
+reported. Check these tests in the table below, and consider adding
+effect sizes.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We recommend checking the sentences below, and add any missing effect
+sizes.</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th></th></tr></thead><tbody><tr><td>This result is corroborated by a paired t-test (t = 11.81, p &lt; 0.001), confirming the robustness of the increase in preparedness following the 2024 floods.</td></tr><tr><td>None of the interaction terms are individually statistically significant, and a joint F-test does not reject the null hypothesis of no moderation (F(3,20) = 1.10, p = 0.373).</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating that effect sizes are often
+not reported:</p>
+<ul>
+<li>Peng, C.-Y. J., Chen, L.-T., Chiang, H.-M., &amp; Chiang, Y.-C.
+(2013). The Impact of APA and AERA Guidelines on Effect Size Reporting.
+Educational Psychology Review, 25(2), 157–209. <a href="doi:%5B10.1007/s10648-013-9218-2" class="uri">doi:[10.1007/s10648-013-9218-2</a>](<a href="https://doi.org/10.1007/s10648-013-9218-2" class="uri">https://doi.org/10.1007/s10648-013-9218-2</a>).</li>
+</ul>
+<p>For educational material on reporting effect sizes:</p>
+<ul>
+<li><a href="https://matthewbjane.quarto.pub/guide-to-effect-sizes-and-confidence-intervals/">Guide
+to Effect Sizes and Confidence Intervals</a></li>
+</ul>
+</details>
+<details>
+<summary>
+All detected and assessed stats
+</summary>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Sentence</th><th>Effect Size</th><th>Reported Test</th><th>Test Type</th><th>d Coherence</th><th>d Assumption</th><th>d Coherence Note</th><th>eta Coherence</th><th>eta Assumption</th><th>eta Coherence Note</th></tr></thead><tbody><tr><td>This result is corroborated by a paired t-test (t = 11.81, p &lt; 0.001), confirming the robustness of the increase in preparedness following the 2024 floods.</td><td data-na="1"></td><td>t = 11.81</td><td>t-test</td><td>indeterminate</td><td>none</td><td>No parseable t(df)=value found.</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td></tr><tr><td>None of the interaction terms are individually statistically significant, and a joint F-test does not reject the null hypothesis of no moderation (F(3,20) = 1.10, p = 0.373).</td><td data-na="1"></td><td>F(3,20) = 1.10</td><td>F-test</td><td data-na="1"></td><td data-na="1"></td><td data-na="1"></td><td>indeterminate</td><td>none</td><td>No parseable eta-squared effect size found.</td></tr></tbody></table></div>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(2)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, but we found no ethics statement. Such data need one:
+approval by an ethics committee, or a reason why none was needed. We
+based this on the sentences below. A paper can describe someone else’s
+study in the same words; if these data are not the authors’ own, no
+statement is needed.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Participants were randomly assigned to watch a 75-second video
+explaining the causes, consequences and future risks of flooding.</p>
+</blockquote>
+<blockquote>
+<p>We use data from two original surveys that we administered to a
+representative sample of adults (aged 18 years and older) residents in
+the Italian regions of Emilia-Romagna and Tuscany.</p>
+</blockquote>
+<blockquote>
+<p>A total of 3,472 individuals completed the survey and gave consent to
+participate.</p>
+</blockquote>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 1 non-significant p value that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>Text</th><th>Sentence</th></tr></thead><tbody><tr><td>p = 0.373</td><td>None of the interaction terms are individually statistically significant, and a joint F-test does not reject the null hypothesis of no moderation (F(3,20) = 1.10, p = 0.373).</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>We detected no errors in t-tests or F-tests.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(12)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 59 of 66 references; 7 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 59 of 66 references; 7 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 59 of 66 references; 7 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>This study investigates how direct flood experience and risk communication shape individual responses to climate risk. We combine a two-wave panel survey of 887 adults in Emilia-Romagna and Tuscany, conducted around major floods in 2023 and 2024, with a preregistered randomised information experiment. First, the panel analysis examines whether direct flood damage is associated with household preparedness and whether risk perception mediates this relationship. Preparedness increased significantly between waves (a 57% relative increase) but remained low. Direct flood damage was associated with greater subsequent preparedness, and this relationship was partly mediated by heightened perceptions of future flood risk. Second, the experiment examines whether risk communication influences risk perceptions and mitigation-related attitudes and behavioural intentions. Participants were randomly assigned to watch a 75-second video explaining the causes, consequences and future risks of flooding. Assignment to the video significantly increased the perceived probability of future flood impacts by approximately 3 percentage points and the stated probability of voting for a party prioritising climate action by 3.7 percentage points, although effects on other mitigation outcomes were limited. Together, the findings show that direct experience is associated with greater household flood preparedness, while concise visual communication can increase risk awareness and selected forms of support for climate mitigation. Risk communication may therefore help motivate climate action.</p>
+<h3>1. Introduction</h3>
+<p>Europe has experienced several destructive floods in recent years. According to Copernicus data, in 2023, river flows on one third of the European river network exceeded the level expected once every five years (a 20% annual chance), and on 16% of the network they exceeded the once-in-twenty-years level (a 5% annual chance) (C3S 2024). Flooding continued to have major consequences in 2024, when storms and floods affected an estimated 413,000 people, caused at least 335 deaths, and generated approximately €18 billion in economic losses across Europe (C3S and WMO 2025).</p>
+<p>In Italy, storm Minerva heavily hit the Emilia-Romagna and Marche regions in May 2023, causing significant flooding. In early November of the same year, a powerful storm unleashed damaging winds and torrential rain across much of Western Europe. The Tuscany region of Italy was one of the hardest affected areas, with widespread flooding clearly visible in satellite images (Nasa Earth Observatory 2023). Less than a year later, in October 2024, another major event hit Northern Italy. Given projections of more frequent and intense flooding (Seneviratne et al. 2021), coupled with the growing concentration of people living close to rivers (Rentschler et al. 2023; Ceola, et al., 2014), and an expected increase in flood hazard in the twenty-first century (Swain et al. 2020), it is increasingly important to monitor flood risk and strengthen preparedness in exposed regions and communities. Reducing the impacts of floods requires action on two fronts. The first is adaptation: adjusting systems, infrastructure and behaviour to manage the consequences of extreme climatic events. Adaptation efforts span a wide spectrum, from large-scale structural interventions such as dykes, flood barriers and urban drainage systems, to individual-level measures including purchasing flood insurance, storing emergency supplies, and emergency evacuation protocols. As reducing flood risks also requires addressing its underlying drivers, the second front is climate mitigation: supporting and adopting measures that reduce greenhouse gas emissions and thereby limit future flood hazards. While governments and business sectors bear primary responsibility for both, individual behaviour also matters considerably on each front, from flood preparedness to supporting climate policy. Yet evidence consistently shows that even populations living in flood-prone regions remain poorly prepared (Palazzoli et al. 2026), and that proenvironmental behaviour is difficult to sustain without targeted intervention (Nisa et al. 2019).</p>
+<h3>2. Conceptual framework</h3>
+<p>We study how flood experience and information provision shape adaptation and mitigation through the mediating role of risk perception. We distinguish two pathways: an experience pathway, rooted in direct exposure to flooding, and an information pathway, based on experimentally provided informationfoot_0 . Both operate through risk perception, which has been shown to motivate both adaptation and mitigation actions by increasing awareness of climate hazards and their perceived severity (Bouman et al., 2020; van Valkengoed and Steg, 2019). Individual socioeconomic and demographic characteristics, as well as geographical exposure, may further shape these relationships by influencing exposure, vulnerability and information processing (Barendrecht et al., 2021).</p>
+<h3>2.1 -The experience pathway</h3>
+<p>A well-established finding in the disaster risk literature is that direct experience of extreme climatic events is one of the strongest drivers of subsequent preparedness behaviour. Individuals who have experienced flooding first-hand, particularly those who suffered property damage, required evacuation or sustained personal losses, are significantly more likely to adopt protective measures in the aftermath (Choi et al., 2024; Diakakis et al., 2018; Lawrence et al., 2014; Osberghaus, 2017; Turner et al., 2014). This relationship is robust across a range of hazard types, including earthquakes (Becker et al., 2017; Oral et al., 2015) and storms (Silver and Andrey, 2014), suggesting that the relationship between disaster experience and preparedness reflects a general behavioural mechanism rather than one that is specific to particular hazards or contexts.</p>
+<p>Direct flood experience updates risk perception, i.e., the subjective assessment of the likelihood and personal relevance of future flood events, in ways that abstract information often cannot. The vividness of personal memory, the salience of observed damage, and the emotional intensity of lived exposure can increase both the perceived likelihood and severity of future flooding (Slovic, 1987; Wachinger et al., 2013). Consistently with this, individuals with prior flood experience generally report higher levels of perceived risk (e.g. Botzen et al., 2009; Bronfman et al., 2020; Chan et al., 2014; Ho et al., 2008; Wachinger et al., 2013; Palazzoli et al., 2026).</p>
+<p>Risk perception may therefore constitute a key mechanism mediating the relationship between flood experience and subsequent preparedness. Exposure to flooding updates cognitive and affective assessments of future risk, which in turn may motivate mitigationoriented behaviour by enhancing the sense of urgency and the propensity to adopt preparedness actions (Bradley et al., 2020; Castañeda et al. 2020; Kikko and Ishigaki 2025; Wolstenholme et al. 2026).</p>
+<p>However, direct empirical evidence of this mediation effect is limited, and the relationship between flood experience, risk perception and preparedness remains largely unexplored.</p>
+<p>Establishing whether risk perception transfers the effect of experience to preparedness has relevant policy implications: if risk perception is the key ingredient, then effectively communicating flood risk may be an important component of strategies aimed at promoting preparedness.</p>
+<h3>2.2 -The information pathway</h3>
+<p>Although direct experience is a powerful driver of behavioural change, individuals may learn about flood consequences without experiencing them personally, either through news reports or by knowing family members, friends or neighbours who have been affected. Such vicarious exposure may increase perceived flood risk even in the absence of direct experience (Becker et al., 2017). Empirical evidence on this pathway, however, remains scarce, with few exceptions (Castañeda et al., 2020; Kim et al., 2024).</p>
+<p>A growing body of research demonstrates that providing flood-risk information can increase awareness, strengthen risk perception and encourage preparedness behaviour (Bodoque et al., 2019; Maidl and Buchecker, 2015). Randomised information experiments further show that relatively low-cost informational interventions can increase individual preparedness and support for collective climate action (Leeffers, 2026; Wong-Parodi et al., 2018). Several contributions have shown that receiving information can increase willingness to pay, support for climate policy and pro-environmental behaviour (Arin et al., 2026; Binelli, Loveless and Schaffner, 2023; Greaves et al., 2023). The effectiveness of information provision depends, however, on how the information is framed and delivered.</p>
+<p>Two design principles have emerged as particularly important: clarity and local relevance, and temporal framing. First, clarity and local relevance: straightforward, concrete language grounded in the local impacts of climate change is more effective than abstract global statistics in increasing risk awareness and encouraging behavioural change (Bruine de Bruin et al. 2021; Bruine de Bruin and Dugan 2022; Taylor et al. 2014). Second, temporal framing: prospective information about future climate risks is more effective than retrospective information about past events (Binelli and Loveless, 2025; Manski, 2004; Van Lange and Joireman, 2008). Pro-environmental behaviour is an example of such choices since it tends to be costly for the present but beneficial in the future. Therefore, when individuals consider the future beyond the present, they can accept constraints and make efforts to achieve future benefits (Binelli, Loveless and Schaffner, 2023; Collet et al., 2023).</p>
+<h3>3. Data and Methods</h3>
+<p>We use data from two original surveys that we administered to a representative sample of adults (aged 18 years and older) residents in the Italian regions of Emilia-Romagna and Tuscany. We conducted the first data collection in July 2024 and a follow-up survey in December 2024.</p>
+<p>The first data collection (Wave 1) took place between July 4 th and July 18 th , 2024. A total of 3,472 individuals completed the survey and gave consent to participate. After retaining only respondents who provided a valid ZIP code, the final Wave 1 sample consisted of 3,423 participants for Survey 1, 51.65% of whom resided in Emilia-Romagna and 48.35% in Tuscany (Palazzoli et al. 2026). The second round of data collection (Wave 2) took place between December 19 th and December 23 rd , 2024. A total of 887 individuals (representing 25% of the Wave 1 sample) completed the follow-up survey. The sample that we use in this paper consists of the panel of 887 individuals who completed both surveys.</p>
+<p>The surveys were programmed in Qualtrics, and respondents were recruited by the survey firm Demetra, which provided a pool of respondents balanced by gender, age, and province of residence to reflect the demographic profile of the adult population residing in Emilia-Romagna and Tuscany.</p>
+<p>In addition to a standard module concerning sociodemographic variables (included only in Wave 1), both survey waves included a module on (i) adopted preparedness measures, (ii) awareness and management of flood risk, and (iii) the impacts of flooding on individuals&#x27; assets, health and work. In Wave 2, respondents also participated in a randomised experiment: the treatment group watched a short video on the risks associated with flooding, while the control group did not. Both groups then completed a concluding module on future expectations and climate change perceptions. Further information on the experimental design is provided in Section 3.2.</p>
+<h3>3.1 -Flood experience and preparedness</h3>
+<p>We measure flood preparedness using a survey question that asks respondents about the protective measures in place in their home ahead of extreme weather events. In Wave 1, the question was: &quot;Prior to the 2023 floods in Emilia-Romagna/Tuscany, was your home equipped to deal with extreme weather events?&quot;, while in Wave 2 the question was: &quot;Between September and October 2024, Emilia-Romagna/Tuscany was repeatedly hit by intense floods. As a result of these floods, did you equip your home to deal with extreme weather events?&quot;. In each survey, respondents who answered affirmatively were then asked to indicate which specific preparedness measures they had taken, selecting one or more of the following eleven options: 1.</p>
+<p>With emergency food supplies.</p>
+<p>2. With emergency potable water supplies.</p>
+<p>3. With a first aid kit. 4. With a medication kit. 5. With an emergency power generator. 6. With an emergency plan that includes instructions for residents on where to go and what to do in case of danger. 7. With structural repairs or improvements to your home. 8. By increasing the elevation of the home. 9. With flood preparedness equipment (e.g. water pumps and/or sandbags). 10. With insurance against extreme weather events. 11. With other (please specify).</p>
+<p>Despite the similarity in answer options between the two surveys, one major difference emerges: in Wave 1, we elicit a measure of ex-ante preparedness (i.e., the existing stock of preparedness), while in Wave 2, we measure ex-post preparedness (i.e., newly adopted preparedness behaviour undertaken in response to the 2024 floods). This allows us to assess baseline preparedness (Wave 1), newly adopted preparedness (Wave 2) and cumulative preparedness (Waves 1 and 2), derived as a continuous latent score from a two-parameter logistic item response theory (2PL IRT) model. Rather than simply counting the number of items selected, IRT accounts for the fact that the ten response options vary considerably in the effort, cost and commitment they require-from stocking emergency food supplies to undertaking structural repairs or purchasing flood insurancefoot_1 . The 2PL model estimates a latent preparedness trait from respondents&#x27; pattern of item responses, allowing each item to contribute to the score according to its discriminating power. For the baseline and newly adopted preparedness measures, we pool the corresponding item-level responses across waves and estimate a single IRT model, ensuring that the two latent scores are anchored to a common scale. The cumulative measure is estimated separately: for each of the ten preparedness items, we construct a binary indicator equal to one if the respondent reported having that measure in place either at baseline or as newly adopted following the 2024 floods, and zero otherwise. Because it does not isolate newly adopted behaviour, the cumulative measure is not informative about the timing of adoption, but avoids the artificial understatement of preparedness among households that were already equipped before 2023 and took no additional action in 2024.</p>
+<p>We then apply the same 2PL specification to the ten cumulative item indicators among matched respondents. In all cases, latent scores are standardised to a [0,1] range using minmax normalisation, with higher values indicating greater preparedness.</p>
+<h3>3.2 -Information provision and mitigation measures</h3>
+<p>To assess the effectiveness of providing information on the severity and intensity of floods in increasing risk awareness, pro-environmental behaviour and support for green policies, we exploited a pre-registered randomised experiment that we included in Wave 2, in which respondents were randomly assigned to either the treatment group (n=439) or the control group (n=448). Treatment group respondents viewed a 75-second video explaining the causes, consequences and risks of floods, created by editing an original contribution from the American television channel The Weather Channel (The Weather Channel, 2019). All respondents answered a final battery of questions that we use as the outcome variables in our analysis. We estimate the effect of the treatment on four key sets of outcomes: support for green policies, mitigation measures, flood risk perceptions, and willingness to bear climate mitigation costs.</p>
+<h3>Support for green policies</h3>
+<p>The first group of dependent variables captures support for green policies, which we elicit using two main survey questions assessing (i) respondents&#x27; support for or opposition to five climate-related policies, and (ii) the probability, on a scale from 0 to 100, of voting in the next national election for a political coalition that addresses climate change in its political agenda. The five climate policies considered are: (1) Requiring that 50% of all vehicles sold in Italy by 2030 be electric; (2) Requiring every city to use electricity produced from renewable sources (wind, solar, and hydroelectric), even if electricity prices increase; (3) Increasing taxes on fossil fuels; (4) Increasing government subsidies for renewable energy, such as solar and wind power; (5) Banning the sale of household appliances that do not meet energy efficiency standards. A pro-climate position would be to support each of the five listed policies. These items were combined into a single scale using a 2PL IRT model to create a single latent variable with a mean of 0 and standard deviation of 1. We then rescaled it to a range from 0 to 1 with higher values representing greater support for climate policies.</p>
+<h3>Mitigation measures: current adoption and future intentions</h3>
+<p>The second group of dependent variables measures respondents&#x27; self-reported engagement with personal climate mitigation behaviours. Specifically, respondents were asked whether they had already undertaken, were planning to undertake, or had no intention of undertaking each of the following actions: (1) Installing solar panels at home; (2) Purchasing a hybrid or electric car; (3) Increasing home energy efficiency; (4) Reducing weekly amount of meat consumption; (5) Taking fewer trips by plane. Responses were re-coded by attributing 1 if the respondent had already undertaken or were planning to undertake that action and 0 otherwise. As above, we combined these items using an IRT two-parameter logistic model and re-scaled the resulting latent variable in a 0-1 range, with higher values indicating respondents who were taking more climate-friendly actions.</p>
+<h3>Flood risk perceptions</h3>
+<p>The third group of dependent variables captures flood risk perception across two dimensions. The first dimension measures the perceived likelihood of being personally affected by floods across three life domains: work, health, and residential decisions.</p>
+<p>Respondents rate (on a 0-100 scale) the probability that they and their household members will experience flood impacts in each domain. The second dimension measures the perceived likelihood that flood-related policies and interventions will be implemented over the next five years, assessed separately at the municipal and national levels using the same 0-100 scale.</p>
+<h3>Willingness to bear climate mitigation costs</h3>
+<p>The fourth group of dependent variables captures attitudes toward climate change mitigation costs. We distinguish three dimensions: willingness to bear direct economic costs, acceptance of lifestyle restrictions, and support for redistributive climate spending.</p>
+<p>Economic costs are measured through a two-part question. Respondents were first asked whether they would support a monthly surcharge on their electricity bill to reduce the impact of climate change (binary: in favour vs. not in favour). Those expressing support were then asked to indicate their maximum willingness to pay, selecting one of four options (€1, €10, €20, €75), which we treated as an ordinal variable.</p>
+<p>Acceptance of lifestyle restrictions is captured by a single item asking respondents whether they would be willing to accept reductions in their own standard of living for climate change mitigation purposes. Support for redistributive climate spending is measured through four items. The first asks whether respondents would support an increase in taxes to reduce climate change impacts (binary: yes vs. no). The remaining three items -agreement with increased climate spending even at the cost of cuts to social benefits, support for tax increases on high-income earners only, and support for tax increases across all income brackets -were assessed on a 5-point Likert scale ranging from &quot;completely agree&quot; to &quot;completely disagree,&quot; with an additional &quot;don&#x27;t know&quot; option. Responses were dichotomised such that full or partial agreement was coded 1 and neutrality or disagreement was coded 0, with &quot;don&#x27;t know&quot; treated as missing.</p>
+<h3>3.3 -Empirical strategy</h3>
+<p>Our empirical strategy consists of three steps. First, we explore the relationship between flood experience and preparedness. Second, we investigate the role of risk perception as a potential mediating and moderating factor through which experience can affect adaptation behaviour. Third, we test the effectiveness of providing information on the severity and intensity of flood risk to improve risk awareness and promote pro-environmental behaviour and support for green policies.</p>
+<h3>The association between flood experience and preparedness</h3>
+<p>We study the relationship between flood experience and preparedness by conducting a Wilcoxon signed-rank test comparing baseline preparedness (Wave 1) to the cumulative post-2024 preparedness measure, which combines baseline stock with newly adopted measures reported in Wave 2. In addition, we compare the mean levels of preparedness at the two time points, further performing a paired t-test to assess the robustness of the results.</p>
+<h3>The role of risk perception</h3>
+<p>In examining the role of risk perception as a mediating and moderating factor through which experience affects adaptation behaviour, we measure risk perception as the average perceived probability of being affected by floods in the next five years across three domains (health, work, and relocation). In measuring flood experience, we consider three types of flood impacts: whether the respondent suffered property damage from either of the two floods, the number of workdays lost due to the floods, and whether the respondent had to relocate because of the floods. We begin by examining the association between flood experience and Wave 2 (flow) preparedness: we estimate a linear regression model that includes a set of sociodemographic controls, a binary indicator for whether the individual had adopted any preparedness measure before the 2023 floods, and a dummy variable for residing in a flooded municipality, with standard errors clustered at the municipality level. To assess whether this association extends beyond directly affected respondents, we additionally regress our cumulative preparedness measure on flood damage experience, without conditioning on baseline preparedness, and estimate predicted preparedness levels across categories of flood damage exposure.</p>
+<p>We then investigate the role of risk perception as a mechanism linking flood damage experience to preparedness by exploring its mediating and moderating role. We perform a mediation analysis (Baron and Kenny 1986) to assess whether the association between flood damage and preparedness operates through changes in perceived flood risk. We estimate three linear regression models and assess the joint significance of the interaction terms: Model 1 (M1) examines the association between flood damage experience, as derived from Wave 1, and Wave 2 (flow) preparedness (total effect); Model 2 (M2) regresses perceived flood risk on damage experience (mediator model); Model 3 (M3) repeats M1 while adding perceived risk as a control (direct effect). We then test whether risk perception moderates this relationship by interacting flood damage experience with quartiles of perceived flood risk and assess the joint significance of the interaction terms.</p>
+<h3>Information treatment</h3>
+<p>The last step of our empirical strategy assesses the influence of the information provision on mitigation behaviour. Since all outcome variables (support for green policies, mitigation measures, flood risk perceptions, and willingness to bear climate mitigation costs) are discrete, we use a series of linear regression models, controlling for a set of covariates accounting for the impact of two main groups of factors: sociodemographic characteristics (gender, marital status, level of education, employment status, net monthly income, number of children), and flood-related damages (whether the respondent experienced any damage from one or both floods, whether they had to relocate because of any flood, and the maximum number of workdays lost because of any flood), together with a control for whether the respondent resides in a flooded municipality. Again, we cluster standard errors at the municipality level.</p>
+<h3>4. Results</h3>
+<p>&gt;Results</p>
+<h3>4.1 -Descriptive statistics</h3>
+<p>Table 1 provides summary descriptive statistics of our sample. The sample is genderbalanced, with a marginally higher proportion of females (52%) over males (48%). As for marital status, more than half of individuals are married (56%), followed by single/unmarried (33%) individuals. Smaller groups are separated/divorced (9%) and widowed (2%). Regarding education, most respondents have a high school diploma, followed by individuals with a university degree, while only less than 10% have a middle school degree or lower education. Concerning employment status, most of the sample (67%) participates in the workforce, followed by retired individuals (17%). Monthly income is distributed across various bands, with the largest proportions in the middleincome ranges (2,001 to 3,000 euros: 27%; 3,001 to 5,000 euros: 22%). Regarding floodrelated damages, approximately 14% of the sample suffered damages from one flood and 3% from both events in 2023 and 2024. A small share (3%) had to relocate following one of the floods. Lost workdays were reported by about a quarter of the sample: 16% lost 1-2 days, 8% lost 3-7 days, and 3% lost more than a week.</p>
+<p>Turning to support for climate-related policies, 35% of respondents favour requiring that 50% of vehicles sold in Italy by 2030 be electric, while 61% support mandating the use of renewable energy sources in every city, even at the cost of higher electricity prices. Support for increasing taxes on fossil fuels stands at 38%, whereas large majorities back increasing government subsidies for renewable energy (84%) and banning the sale of energyinefficient household appliances (79%). The mean likelihood of voting for a pro-climate political party is 51 out of 100.</p>
+<p>Regarding personal climate mitigation behaviours, 48% of respondents have already installed or plan to install solar panels, and 41% have purchased or intend to purchase a hybrid or electric vehicle. The share is notably higher for home energy efficiency improvements (76%), while 42% report reducing or planning to reduce meat consumption and 33% air travel.</p>
+<p>Overall, public willingness to bear the costs of climate mitigation is limited. About 34% of respondents support a monthly surcharge on their electricity bill. Among those in favour, 39% would accept €1 per month, 45% would pay €10, 14% would accept €20, and only 1% would be willing to pay €75. Support for other forms of personal financial sacrifice is even lower: only 22% support higher taxes to address climate change, while 55% agree that people should accept some reduction in their standard of living to mitigate climate change.</p>
+<p>When climate action involves trade-offs with other public spending, support also remains limited, with only 24% agreeing that climate spending should increase even if it requires cuts to social benefits. However, respondents clearly distinguish between who should bear the financial burden, with 61% supporting raising taxes on high-income earners, whereas only 15% support tax increases across all income groups.</p>
+<p>Finally, respondents perceive a moderate level of flood risk. On average, they estimate a 33% probability of experiencing flood-related health impacts and a 31% probability of experiencing work-related impacts within the next five years, while the perceived likelihood of being forced to relocate is even lower, at 25%. The perceived likelihood of policy implementation is somewhat higher: respondents assign on average a 44% probability to their municipality adopting measures to address extreme weather events, and 40% at the national level.</p>
+<p>Table 1: Descriptive Statistics N (%) Mean (SE) Sociodemographic characteristics Gender Male (48%) Female (52%) Marital status Single/Unmarried (33%) Married (56%) Separated/Divorced (9%) Widowed (2%) Education Middle school or lower (9%) High school (53%) Bachelor&#x27;s degree or higher (38%) Employment status Employed (67%) Unemployed (6%) Student (6%) Retired (17%) Inactive (4%) Net monthly income Less than €1,001 (4%) €1,001-1,500 (8%) €1,501-2,000 (17%) €2,001-3,000 (27%) €3,001-5,000 (22%) €5,001-10,000 (6%) More than €10,000 (5%) Don&#x27;t know 90 (10%) Flood damage No damage (83%) Damage by one flood (14%) Damage by both floods (3%) Relocation after any flood Relocated after one of the floods (3%) Lost workdays due to any flood None (73%) 1-2 days (16%) 3-7 days (8%) More than 7 days (3%) Support for climate-related policies Requiring that 50% of all vehicles sold in Italy by 2030 be electric (35%) Requiring every city to use electricity from renewable sources, even if prices increase (61%) Increasing taxes on fossil fuels (38%) Increasing government subsidies for renewable energy (solar, wind) (84%) Banning the sale of household appliances not meeting energy efficiency standards (79%) Likelihood of voting for a party focused on combating climate change 51 (31) Adoption of climate mitigation measures Installation of solar panels at home (48%) Purchase of hybrid/electric car (41%) Improvement of home energy efficiency (76%) Reduction of weekly meat consumption (42%) Reduction of air travel (33%) Willingness to bear climate mitigation costs Support for a monthly surcharge on electricity bills (34%) Supported surcharge amount 1€ (39%) 10€ (45%) 20€ 42 (14%) 75€ 4 (1%) Support for higher taxes to reduce climate change impacts 196 (22%) Willingness to accept limits to own standard of living for climate mitigation (55%) Agreement: more should be spent on climate even if it requires cuts in social benefits (24%) Agreement: taxes on high-income earners should be raised to fund climate mitigation (61%) Agreement: taxes on all income brackets should be raised to fund climate mitigation (15%) Flood risk perception: next 5 years Perceived probability of work-related flood impacts 31 (26) Perceived probability of health-related flood impacts 33 (25) Perceived probability of flood impacts on likelihood to move house 25 (27) Perceived probability of implementation of policies to address extreme weather events, in municipality of residence 44 (27) Perceived probability of implementation of policies to address extreme weather events, in Italy 40 (25) Source: Authors&#x27; calculations on original survey data.</p>
+<h3>4.2 -Flood preparedness: Between-wave change and association with flood experience</h3>
+<p>To assess whether preparedness changed following the 2024 floods and investigate its association with flood experience, we conduct a Wilcoxon signed-rank test comparing baseline preparedness (Wave 1) with the cumulative post-2024 preparedness measure.</p>
+<p>We find that, among the 887 respondents, 228 show an increase in preparedness, 116 show a decrease, and 543 report no change. The test rejects the null hypothesis of no difference (z = -7.59, p &lt; 0.001), indicating a statistically significant increase in preparedness following the 2024 floods. Mean preparedness rose from 0.098 at baseline to 0.154 in the cumulative measure, a 57% relative increase, though the shift remains modest in absolute terms given the overall low levels of preparedness observed in both periods. This result is corroborated by a paired t-test (t = 11.81, p &lt; 0.001), confirming the robustness of the increase in preparedness following the 2024 floods. This pattern is consistent with a subset of respondents adopting additional protective measures following the 2024 floods. Source: Authors&#x27; calculations on original survey data.</p>
+<p>To explore the relationship between flood experience and preparedness, we then estimate a linear regression model looking at the association between the experience of flood-related impacts and Wave 2 (flow) preparedness.</p>
+<p>Table 2 reports the results. One important finding is the role of flood-related damages: we find that experiencing direct damage from either of the two flood events, through flooding of either the external or internal areas of the home, is a significant predictor of subsequently choosing to equip the house against extreme weather events. This result is consistent with several previous studies reporting previous disaster experience as a key determinant of flood preparedness (Choi et al., 2024; Diakakis et al., 2018; Hoffmann and Muttarak, 2017; Lawrence et al., 2014; Osberghaus, 2017; Richert, Erdlenbruch and Grelot 2019; Turner et al., 2014). Similarly, having been forced to relocate and having lost workdays because of any of the floods are both positively and statistically significantly associated with preparedness: the greater the number of days lost, the higher the level of subsequent preparedness. Interestingly, individuals living in flooded municipalities are not statistically significantly more likely than individuals living in non-flooded municipalities to adopt preparedness measures after the events. This pattern is consistent with findings from Wave 1, which showed that although residents of flooded municipalities in 2023 perceived a larger share of land in their municipalities as flood-prone, they were not more likely to exhibit higher levels of preparedness (Palazzoli et al., 2026).</p>
+<p>In addition to direct flood experience, two further factors are associated with preparedness.</p>
+<p>First, individuals who had already taken preparedness measures before the 2023 floods are more likely to have adopted additional measures following the 2024 floods, pointing to a degree of persistence in preparedness behaviour. Second, individuals who reported being satisfied with information on flood risk in the area where they live are more likely to have adopted preparedness measures than those who were not satisfied. Regarding sociodemographic predictors, we find that, following the 2024 flood events, widowed individuals are less likely to report having adopted any preparedness measure, relative to married respondents.</p>
+<p>Table 2 -Results of linear regression model: Flood experience and preparedness against floods Model 1 Got damaged by the floods (Ref. No) Yes, one 0.06 *** (0.02) Yes, both 0.05 (0.04) Had to relocate because of any flood (Ref. No) 0.06 (0.06) Number of lost workdays because of any flood (Ref. None) 1-2 0.07 *** (0.02) 3-7 0.10 *** (0.03) &gt;7 0.14 *** (0.05) Satisfied with information on flood risk (Ref. No) Yes 0.04 *** (0.01) Lives in a flooded municipality (Ref. No) Yes -0.00 (0.01) Any preparedness measure taken before the first flood (Ref. No measure taken) Yes 0.08 *** (0.02) Gender (Ref. Male) Female 0.01 (0.01) Education (Ref. Middle School or lower) High school -0.03 (0.02) Bachelor&#x27;s or higher -0.03 (0.02) Employment status (Ref. Worker) Unemployed -0.01 (0.02) Student -0.00 (0.03) Retired -0.01 (0.02) Inactive (Not working nor looking for work) 0.00 (0.03) Marital status (Ref. Married) Single/Unmarried 0.01 (0.02) De facto or legally separated/Divorced -0.00 (0.02) Widow -0.08 *** (0.02) N. of children (Ref. None) 1 0.03 * (0.01) 2 0.02 (0.02) 3 or more 0.04 (0.03) N. of elderly people (75+) in the household 0.00 (0.02) Type of property (Ref. For rent) Owned by you (or by the person with whom you live with) -0.00 (0.02) N. of years lived in house (Ref. &lt;1) Between 1 and 4 years 0.01 (0.02) Between 5 and 9 years 0.03 (0.02) 10 years or more 0.03 * (0.02) Constant -0.02 (0.03) Observations 887 Source: Authors&#x27; calculations on original survey data. Notes: The table reports beta-coefficients and, in parenthesis, standard errors. *** p&lt;0.1, ** p&lt;0.05, * p&lt;0.1. The model includes municipality-level fixed effects. Preparedness is measured as a continuous scale using a two-parameter logistic item response theory (2PL IRT) model to estimate a latent trait from individuals&#x27; answers among the ten response items respondents could select in the preparedness questions. We standardised the latent scores to a [0,1] scale using min-max normalization; higher values of the constructed scale indicate greater preparedness.</p>
+<p>We further investigate whether the observed increase in preparedness is confined to individuals who suffered flood-related damages or whether it extends to the entire sample, including those who were not directly affected but may have been indirectly exposed -for instance, through media coverage or the experience of friends, relatives and acquaintances.</p>
+<p>To address this question, we regress our cumulative preparedness measure (combining baseline stock and newly adopted measures) on flood damage experience and estimate predicted preparedness values by damages suffered, holding other covariates at their mean.</p>
+<p>Unlike the model in Table 2, this specification does not control for baseline preparedness, since our goal is to capture overall preparedness levels observed following the 2024 floods, rather than the marginal adoption of new measures conditional on the starting point. Figure 2 presents the results, with a dashed reference line indicating ex-ante preparedness.</p>
+<p>Predicted preparedness is notably higher among respondents who experienced direct damage from a flood, relative to those who experienced no damage. While the increase is most pronounced among directly affected respondents, preparedness levels also increased among individuals who were not directly affected by either flood. This pattern points to a more generalised behavioural response rather than a purely experience-driven one, and suggests an important role for indirect and vicarious experience in shaping preparedness behaviours. Source: Authors&#x27; calculations on original survey data. Note: The small size of the &quot;Damage from both floods&quot; group (n = 29) warrants caution in interpreting its estimate.</p>
+<h3>4.3 -The mediating and moderating role of risk perception</h3>
+<h3>Mediation analysis</h3>
+<p>Table 3 presents the results of the mediation analyses (key predictors only; full estimates in Appendix, Table A1). Having suffered damages in the 2023 floods is associated with significantly higher ex-post preparedness (β=0.062, p&lt;0.001) compared to not having reported any damage (M1). To test whether this effect operates through increased risk perception, we first regress perceived flood probability on flood damages (M2). We find that respondents who experienced damage report substantially higher levels of perceived risk (β=10.980, p&lt;0.001). When perceived risk is included as a control (M3), the damage coefficient decreases (from 0.062 to 0.046) but retains its statistical significance, while perceived risk is positively associated with preparedness. This pattern is consistent with partial mediation: once perceived risk is accounted for, the direct association between flood damage and preparedness diminishes in magnitude, suggesting that risk perception partially accounts for the observed relationship. All models control for sex, education, employment status, marital status, number of children, number of elderly people in the household, type of dwelling, years lived in the house. Municipality f.e. are included. Full models are provided in Appendix, Table A1.</p>
+<h3>Moderation analysis</h3>
+<p>To assess the moderating role of risk perception, we estimate an additional linear regression model that interacts flood-related damage from the 2023 floods with quartiles of the perceived probability of being impacted by floods in the next five years. None of the interaction terms are individually statistically significant, and a joint F-test does not reject the null hypothesis of no moderation (F(3,20) = 1.10, p = 0.373). To complement this result with a graphical representation, Figure 3 reports the marginal effect of flood damage experience on ex-post preparedness across the four risk perception quartiles, holding other covariates at their means. Consistent with the joint test, confidence intervals overlap substantially across quartiles, and no clear or monotonic pattern emerges, indicating that the association between flood damage and preparedness does not vary systematically with the level of perceived flood risk. Taken together with the mediation results reported above, these findings suggest that risk perception partly accounts for the link between flood damage and preparedness, while we find no evidence that its role varies with its intensity. Source: Authors&#x27; calculations on original survey data.</p>
+<h3>4.4 -The effect of an informational campaign</h3>
+<p>We estimate the impact of providing climate change information on four main categories (iv) willingness to bear climate mitigation costs (e.g., support for a surcharge on electricity bills, acceptance of lifestyle restrictions).</p>
+<p>Table 4 reports the estimated effects of the information treatment on the outcomes for which statistically significant effects were detected (full estimates are reported, separately for each group of dependent variables, in Tables A2-A5 in the Appendix). Exposure to effective visual information on flood risk significantly increases the intention to vote for a political party that prioritises climate change, by 3.71 percentage points. Additionally, the treatment further increases the willingness to undertake personal mitigation actions-particularly installing solar panels (+7 percentage points)-and the perceived probability of experiencing flood impacts within the next five years-particularly health-related impacts.</p>
+<p>Taken together, the results show that the information treatment increased perceived flood risk while also encouraging selected mitigation intentions.</p>
+<p>Table 4 -Results of linear probability model of treatment effects Treatment effect S.E. Obs. Likelihood of voting for a party that puts combating climate change at the centre of its political agenda 3.71 ** 1.75 887 Willingness to install solar panels at home 0.07 * 0.04 743 Perceived probability of flood impacts in the next 5 years 2.96 ** 1.38 887 Perceived probability of health-related flood impacts in the next 5 years 4.51 ** 1.48 887 Source: Authors&#x27; elaborations on primary data. Notes: *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1. Models estimated for dependent variables on willingness to undertake actions to mitigate climate change are only estimated for individuals reporting not having yet undertaken each of mitigation action. By showing that exposure to flood-risk information increases risk perceptions, support for green policies, and willingness to adopt some mitigation actions, our results contribute to the extensive literature on the behavioural impacts of using climate change information to increase risk awareness and promote behavioural changes.</p>
+<p>Several recent studies also find that providing climate change information can be highly effective. Fang and Innocenti (2023) show that video interventions correcting misperceived norms about climate action and explaining policy proposals can boost support, even if the effect tends to fade over time. Guiso and Jappelli (2026) find that providing information about the consequences of hydrogeological risk increases both support for public spending and individual willingness to pay for related policies. This is consistent with Soni and Mistur (2022), who show that the frequency of natural disasters significantly affects public support for environmental spending, with heterogeneous impacts depending on the type of disaster (wildfires and severe winter climatic events being the most impactful).</p>
+<h3>5. Discussion and conclusion</h3>
+<p>Flooding is becoming one of the most pressing climate risks facing Europe. Recent years have seen increasingly frequent and destructive flood events across the continent, with projections indicating that both the frequency and intensity of extreme precipitation and flood hazards will continue to increase (Guerreiro et al., 2018; Steinhausen et al., 2022).</p>
+<p>Italy is among the European countries expected to experience increasing exposure to extreme rainfall and flood hazards (Ojeda et al., 2022; Scoccimarro et al., 2025), as illustrated by the succession of severe flood events in Emilia-Romagna and Tuscany during 2023 and 2024.</p>
+<p>Against this backdrop, an urgent policy question is how to motivate individuals to undertake adaptation and mitigation actions before they experience devastating losses. This paper addresses this question by examining two pathways to climate action: one rooted in direct flood experience and another based on information provision.</p>
+<p>Three main contributions are highlighted. First, we provide further evidence that direct flood experience increases preparedness, consistent with a large body of research demonstrating that individuals who experience disaster impacts are more likely to adopt protective measures afterwards (Choi et al., 2024; Diakakis et al., 2018; Lawrence et al., 2014; Osberghaus, 2017; Turner et al., 2014). Second, regarding the role of risk perception as a mediating factor between disaster experience and preparedness, our results are consistent with the long-held assumption that this relationship operates, at least in part, through changes in perceived flood risk (Botzen et al., 2009; Bubeck et al., 2012; Kousky, 2010; Rufat and Botzen, 2022). Individuals who suffered flood damages reported substantially higher perceptions of future flood risk, which in turn translated into greater preparedness.</p>
+<p>Third, we assess the effectiveness of providing information on the severity and intensity of flood risk to improve risk awareness and promote pro-environmental behaviour and support for green policies. We find that exposure to a short video communicating the causes, consequences and future risks of flooding increased perceived flood risk, support for political parties prioritising climate action and willingness to undertake mitigation behaviours such as installing solar panels. These findings are consistent with a growing literature showing that climate information can influence environmental attitudes and behavioural intentions (Binelli, Loveless and Schaffner, 2023; Binelli and Loveless, 2025; Fang and Innocenti, 2023; Guiso and Jappelli, 2026; Wong-Parodi et al., 2018).</p>
+<p>Our findings also contribute to the broader literature on climate communication. Previous studies have shown that carefully designed information campaigns increase support for climate policies and pro-environmental behaviour (Binelli and Loveless 2025; Fang and Innocenti 2023; Guiso and Jappelli 2026). Our study complements this literature by explicitly comparing the effects of information provision with those associated with direct disaster experience, showing that effective risk communication can reproduce some of the behavioural changes typically observed among individuals with firsthand exposure. Our experiment has two related limitations. First, it measures stated behavioural intentions rather than observed actions; the estimated effects therefore should not be interpreted as evidence of actual behavioural change. Yet, recent research has shown that the effective provision of information also affects actual behaviour. For instance, Bonan et al. (2023) show that providing information that increases climate change salience produces measurable reductions in energy consumption. Second, outcomes were measured immediately after the information treatment, preventing an assessment of the persistence of treatment effects. Future work should examine whether repeated or sustained information campaigns can generate persistent behavioural change. Overall, our findings suggest that risk perception represents a key psychological mechanism linking direct experience and information to climate action. The experimental results show how delivering a clear effective message on floods risks can affect proenvironmental behaviour and support for climate mitigation policies. Assessing whether this effectiveness is confirmed across other hazards, different countries and institutional contexts remains an important question for future research. As flood risks continue to escalate across Europe and elsewhere, investing in effective risk communication should become a central component of climate adaptation policy alongside investments in physical infrastructure and early warning systems.</p>
+<h3>7. Appendix A</h3>
+<p>Table A1 -Mediation Analysis: Flood Damage on Preparedness Total Effect Mediator Effect Direct Effect Treated (Ref. Not treated) 0.062*** (0.021) 10.980*** (2.266) 0.046** (0.020) Sex (Ref. Male) Female -0.002 (0.013) 2.166* (1.216) -0.005 (0.014) Education (Ref. Middle School or lower) High school diploma -0.033 (0.022) -4.135 (2.833) -0.027 (0.023) Bachelor&#x27;s degree or higher -0.031 (0.020) -3.209 (2.607) -0.026 (0.020) Employment status (Ref. Working) Unemployed -0.028 (0.022) -4.149 (2.935) -0.022 (0.022) Student -0.005 (0.025) 0.869 (3.325) -0.006 (0.025) Retired -0.008 (0.021) -7.795*** (1.668) 0.003 (0.021) Inactive (Not working nor looking for work) -0.034 (0.030) -7.013*** (2.623) -0.024 (0.029) Marital status (Ref. Married) Single/unmarried 0.016 (0.017) 2.625 (2.095) 0.012 (0.016) De facto or legally separated/Divorced -0.007 (0.022) 0.365 (2.316) -0.008 (0.022) Widow -0.095*** (0.017) -7.664** (3.433) -0.084*** (0.018) N. of children (Ref. Childless) 1 0.040*** (0.015) 0.734 (2.064) 0.039*** (0.014) 2 0.024 (0.018) 0.837 (2.066) 0.023 (0.017) 3 or more 0.033 (0.039) -6.439** (2.851) 0.042 (0.039) N. of elderly household members 0.006 (0.015) -3.639** (1.553) 0.011 (0.015) Home ownership (Ref. For rent) Owned by you (your own or the person with whom you live with) -0.001 (0.017) -5.511*** (1.723) 0.007 (0.017) Length of residence (Ref. Less than 1 year) Between 1 and 4 years 0.058*** (0.019) -15.994*** (2.162) 0.081*** (0.020) Between 5 and 9 years 0.087*** (0.021) -10.677*** (2.324) 0.103*** (0.023) 10 years or more 0.075*** (0.017) -16.944*** (1.589) 0.100*** (0.019) Perceived probability of flood impact 0.001*** (0.000) Constant 0.016 (0.032) 44.095*** (3.894) -0.049 (0.036) Observations 887 887 887 Source: Authors&#x27; elaborations on primary survey data. Notes: Standard errors in parentheses. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.0 Table A2 -Treatment Effects on Support for Green Policies (Wave 2) Support for green policies -Wave 2 Requiring that 50% of all vehicles sold in Italy by 2030 be electric Requiring all cities to use renewable energy Increasing taxes on fossil fuels Increasing state subsidies for renewable energy sources Banning sale of household appliances that do not meet energy efficiency standards Prob. of voting for a party that places the fight against climate change at the core of its political agenda Treated (Ref. Not treated) 0.04 (0.02) 0.05 (0.04) 0.03 (0.03) 0.05 (0.03) 0.03 (0.02) 0.02 (0.03) 3.71** (1.75) Sex (Ref. Male) Female 0.03 (0.02) 0.04 (0.04) 0.04 (0.04) -0.02 (0.03) 0.06*** (0.02) 0.03 (0.03) 2.11 (1.85) Marital status (Ref. Married) Single/unmarried 0.01 (0.03) -0.01 (0.05) -0.01 (0.04) 0.04 (0.05) 0.01 (0.04) 0.05 (0.04) -2.44 (2.41) De facto or legally separated/Divorced -0.02 (0.04) 0.02 (0.06) -0.07 (0.06) 0.02 (0.05) 0.00 (0.04) -0.07 (0.06) 0.07 (3.89) Widow 0.08 (0.08) 0.03 (0.12) 0.05 (0.12) 0.09 (0.12) 0.06 (0.08) 0.22*** (0.04) 1.16 (7.73) Education (Ref. Middle School or lower) High school diploma -0.02 (0.04) -0.06 (0.06) -0.05 (0.06) 0.02 (0.06) 0.01 (0.05) 0.00 (0.05) -1.60 (3.66) Bachelor&#x27;s degree or higher 0.05 (0.03) 0.02 (0.05) 0.05 (0.06) 0.14*** (0.05) 0.03 (0.04) 0.04 (0.05) 6.39* (3.66) Employment status (Ref. Working) Unemployed -0.01 (0.05) -0.02 (0.07) -0.05 (0.07) 0.05 (0.07) -0.05 (0.06) 0.05 (0.06) 4.72 (4.45) Student 0.17*** (0.04) 0.25*** (0.06) 0.08 (0.08) 0.37*** (0.07) 0.08** (0.04) 0.07 (0.06) 8.29** (3.93) Retired 0.03 (0.04) 0.04 (0.06) 0.02 (0.06) 0.11** (0.04) -0.01 (0.04) 0.00 (0.04) 1.61 (4.59) Inactive (Not working nor looking for work) 0.01 (0.06) 0.03 (0.07) -0.04 (0.10) 0.08 (0.08) -0.03 (0.07) 0.07 (0.06) -1.15 (6.48) Net monthly income (Ref. &lt; 1,001) 1,001 to 1,500 € -0.04 (0.08) -0.13 (0.12) -0.12 (0.12) -0.00 (0.12) 0.11 (0.09) 0.03 (0.08) 1.71 (6.91) 1,501 to 2,000 € -0.06 (0.07) -0.15* (0.09) -0.08 (0.11) -0.06 (0.09) 0.08 (0.07) -0.06 (0.07) 1.69 (6.33) 2,001 to 3,000 € -0.04 (0.07) -0.14 (0.10) -0.08 (0.11) -0.06 (0.09) 0.10 (0.07) 0.02 (0.07) 3.44 (6.51) 3,001 to 5,000 € -0.03 (0.07) -0.13 (0.10) -0.09 (0.11) -0.03 (0.10) 0.12 (0.08) 0.04 (0.07) 3.93 (6.89) 5,001 to 10,000 € 0.01 (0.09) -0.04 (0.12) 0.03 (0.14) 0.04 (0.11) 0.03 (0.09) 0.01 (0.09) -0.26 (8.21) More than 10,000 € -0.03 (0.08) -0.12 (0.10) -0.10 (0.13) 0.04 (0.12) 0.11 (0.08) -0.01 (0.10) -2.74 (7.37) Don&#x27;t know -0.08 (0.07) -0.13 (0.10) -0.17* (0.09) -0.09 (0.11) 0.07 (0.08) 0.03 (0.07) 2.31 (6.31) N. of children (Ref. Childless) 1 0.04 (0.03) 0.04 (0.05) 0.00 (0.05) 0.11** (0.05) -0.02 (0.04) 0.07 (0.04) -1.39 (3.10) 2 0.02 (0.03) -0.03 (0.05) 0.05 (0.05) 0.01 (0.04) 0.03 (0.04) 0.05 (0.04) -1.76 (2.84) 3 or more 0.01 (0.05) -0.07 (0.08) 0.02 (0.07) 0.12 (0.08) 0.04 (0.05) -0.03 (0.07) -6.89 (5.44) Got damaged by any of the two floods (Ref. No) Damage by a flood -0.00 (0.04) -0.06 (0.06) 0.03 (0.05) -0.01 (0.06) 0.00 (0.04) 0.00 (0.04) 4.34 (2.99) Damage by both floods -0.06 (0.05) -0.24*** (0.08) -0.04 (0.09) -0.01 (0.08) 0.04 (0.07) -0.03 (0.13) 3.52 (7.82) Had to relocate after one of the floods (Ref. No) Yes 0.03 (0.06) -0.01 (0.10) 0.12 (0.10) 0.06 (0.09) 0.04 (0.07) -0.13 (0.10) 2.81 (4.19) N. of workdays lost because of the flood (Ref. None) 1-2 0.07** (0.03) 0.16*** (0.04) 0.06 (0.05) 0.03 (0.05) 0.05* (0.03) 0.02 (0.04) 5.10* (3.05) 3-7 0.04 (0.04) 0.15** (0.06) -0.00 (0.07) 0.10 (0.06) -0.01 (0.04) -0.05 (0.07) -0.23 (3.61) &gt;7 -0.00 (0.06) 0.12 (0.09) -0.05 (0.10) 0.09 (0.11) -0.17* (0.09) -0.03 (0.08) 4.30 (6.73) Municipality was hit by the 2024 flood (Ref. No) Yes -0.01 (0.02) -0.04* (0.03) -0.02 (0.06) 0.01 (0.04) 0.04* (0.03) -0.05 (0.03) 2.29 (3.00) Constant 0.53*** (0.09) 0.41*** (0.12) 0.65*** (0.13) 0.22* (0.12) 0.65*** (0.09) 0.70*** (0.09) 42.97*** (7.22) Observations 887 887 887 887 887 887 887 Source: Authors&#x27; elaborations on primary survey data. Notes: Standard errors in parentheses. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01 Table A3 -Treatment Effects on Willingness to Take Personal Climate Actions (Wave 2) Willingness to take personal actions to address climate change -Wave 2 Installing solar panels at home Purchasing hybrid/electric car Improving house energy efficiency Reducing weekly meat consumption Reducing the number of air travel trips _s2 Treated (Ref. Not treated) 0.02 (0.02) 0.07* (0.04) 0.02 (0.04) -0.01 (0.04) -0.04 (0.05) 0.08 (0.05) Sex (Ref. Male) Female 0.02 (0.01) 0.02 (0.04) -0.02 (0.03) 0.07 (0.04) 0.15*** (0.04) 0.02 (0.06) Marital status (Ref. Married) Single/unmarried 0.02 (0.02) -0.01 (0.06) 0.07 (0.05) 0.07 (0.05) 0.03 (0.07) 0.01 (0.07) De facto or legally separated/Divorced -0.06* (0.03) -0.24*** (0.07) 0.05 (0.07) -0.08 (0.08) -0.10 (0.11) -0.09 (0.09) Widow -0.08 (0.06) -0.23 (0.15) 0.07 (0.14) 0.05 (0.20) -0.59*** (0.09) -0.04 (0.13) Education (Ref. Middle School or lower) High school diploma -0.03 (0.03) 0.12* (0.06) -0.03 (0.06) 0.03 (0.08) -0.17* (0.09) -0.30*** (0.11) Bachelor&#x27;s degree or higher 0.03 (0.03) 0.17** (0.07) 0.11* (0.06) 0.13 (0.09) -0.05 (0.10) -0.19* (0.11) Employment status (Ref. Working) Unemployed 0.02 (0.03) 0.02 (0.07) -0.03 (0.07) 0.15* (0.09) -0.11 (0.12) 0.28** (0.11) Student 0.11*** (0.04) 0.22*** (0.07) 0.20** (0.08) 0.14 (0.10) -0.12 (0.12) 0.04 (0.11) Retired 0.05** (0.03) 0.08 (0.07) 0.02 (0.05) 0.09 (0.06) 0.02 (0.08) 0.19*** (0.07) Inactive (Not working nor looking for work) 0.04 (0.04) -0.01 (0.11) -0.09 (0.08) 0.15* (0.09) 0.07 (0.18) 0.19 (0.16) Net monthly income (Ref. &lt; 1,001) 1,001 to 1,500 € 0.01 (0.06) -0.02 (0.12) -0.01 (0.10) 0.20* (0.12) 0.09 (0.18) -0.11 (0.22) 1,501 to 2,000 € 0.05 (0.05) 0.04 (0.08) 0.05 (0.10) 0.32*** (0.11) 0.20 (0.13) -0.12 (0.23) 2,001 to 3,000 € 0.02 (0.05) 0.03 (0.08) 0.05 (0.09) 0.23* (0.13) 0.06 (0.13) -0.24 (0.23) 3,001 to 5,000 € 0.06 (0.05) 0.05 (0.09) 0.10 (0.10) 0.28** (0.12) 0.17 (0.13) -0.16 (0.23) 5,001 to 10,000 € 0.08 (0.06) 0.12 (0.09) 0.22 (0.14) 0.33** (0.15) 0.03 (0.14) -0.11 (0.27) More than 10,000 € 0.11* (0.06) 0.17 (0.11) 0.19* (0.11) 0.28* (0.15) 0.29 (0.18) -0.06 (0.23) Don&#x27;t know 0.04 (0.05) -0.08 (0.08) 0.02 (0.09) 0.29** (0.13) 0.20 (0.14) -0.12 (0.28) N. of children (Ref. Childless) 1 0.06** (0.02) 0.04 (0.05) 0.10* (0.06) 0.11** (0.05) 0.10 (0.08) 0.15** (0.06) 2 0.04* (0.02) 0.02 (0.05) 0.07 (0.06) 0.11** (0.06) -0.05 (0.08) 0.07 (0.06) 3 or more -0.01 (0.04) 0.05 (0.09) 0.02 (0.09) -0.14 (0.12) 0.08 (0.13) -0.04 (0.12) Got damaged by any of the two floods (Ref. No) Damage by a flood -0.01 (0.03) -0.02 (0.06) -0.03 (0.06) 0.04 (0.08) 0.01 (0.09) 0.10 (0.07) Damage by both floods -0.00 (0.04) 0.20*** (0.08) -0.08 (0.11) 0.02 (0.11) -0.07 (0.14) 0.03 (0.18) Had to relocate after one of the floods (Ref. No) Yes 0.04 (0.05) 0.01 (0.12) 0.08 (0.12) 0.10 (0.10) -0.02 (0.13) -0.00 (0.16) N. of workdays lost because of the flood (Ref. None) 1-2 0.09*** (0.02) 0.10* (0.05) 0.15** (0.06) 0.11* (0.06) 0.21*** (0.07) 0.17** (0.07) 3-7 0.10*** (0.04) 0.14** (0.07) 0.12* (0.07) 0.11 (0.07) 0.26** (0.10) 0.21* (0.11) &gt;7 0.04 (0.05) 0.07 (0.12) -0.04 (0.09) 0.10 (0.11) 0.14 (0.17) 0.15 (0.17) Municipality was hit by the 2024 flood (Ref. No) Yes -0.03 (0.02) -0.05 (0.06) -0.08** (0.04) -0.04 (0.06) -0.02 (0.05) 0.03 (0.06) Constant 0.39*** (0.07) 0.24* (0.14) 0.23* (0.14) 0.26* (0.15) 0.28* (0.16) 0.49** (0.20) Observations 887 743 743 443 360 371 Source: Authors&#x27; elaborations on primary survey data. Notes: Standard errors in parentheses. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01 Table A4 -Treatment Effects on Perceived Flood Impact Probabilities and Political Trust (Wave 2) Probability in the next 5 years… of being affected by floods (Mean) of being affected by floods in the domain of work of being affected by floods in the domain of health of being affected by floods in the domain of residential location of implementation of policies to address the impact of extreme weather events in the municipality of residence of implementation of policies to address the impact of extreme weather events in Italy Treated (Ref. Not treated) 2.96** (1.38) 2.90 (1.91) 4.51*** (1.48) 1.48 (1.71) 0.23 (1.88) 0.36 (1.97) Sex (Ref. Male) Female 3.49** (1.39) 4.14** (1.64) 5.23*** (1.49) 1.08 (1.82) 3.07* (1.84) 2.01 (1.52) Marital status (Ref. Married) Single/unmarried 4.19** (2.03) 2.70 (2.30) 2.39 (2.51) 7.49*** (2.38) -5.22** (2.31) -4.91** (2.20) De facto or legally separated/Divorced 0.30 (2.45) -0.43 (3.15) -1.93 (2.78) 3.26 (2.98) -2.00 (3.56) -3.12 (2.72) Widow -7.87** (3.68) -10.32*** (3.59) -7.73 (5.02) -5.57 (6.08) -14.43*** (4.43) -7.80 (5.04) Education (Ref. Middle School or lower) High school diploma -8.96*** (2.59) -8.55*** (3.24) -9.03*** (2.74) -9.29*** (3.42) -2.41 (3.29) -4.80 (3.00) Bachelor&#x27;s degree or higher -4.11 (2.79) -3.76 (3.79) -4.76* (2.83) -3.82 (3.38) 2.91 (3.12) 0.19 (2.91) Employment status (Ref. Working) Unemployed 2.39 (3.69) -2.25 (4.35) 1.57 (3.92) 7.85* (4.21) 1.70 (3.75) -0.47 (3.50) Student 6.35* (3.24) 4.85 (3.51) 5.02 (3.65) 9.18** (4.41) 3.68 (3.32) 0.20 (4.16) Retired -8.62*** (1.49) -14.90*** (1.80) -4.10** (1.91) -6.87*** (1.95) -1.35 (2.55) -6.31** (3.10) Inactive (Not working nor looking for work) -6.80* (3.54) -7.57* (4.25) -6.26* (3.79) -6.56* (3.95) 7.78 (5.16) 4.24 (4.78) Net monthly income (Ref. &lt; 1,001) 1,001 to 1,500 € -4.97 (3.48) -2.48 (4.52) -5.00 (4.79) -7.42 (5.26) -5.49 (5.56) -7.00 (4.99) 1,501 to 2,000 € -2.36 (3.79) -2.94 (4.69) -3.37 (3.97) -0.78 (5.50) -5.75 (5.49) -6.07 (4.66) 2,001 to 3,000 € -2.41 (3.52) -2.77 (4.32) -3.68 (3.87) -0.78 (5.38) -2.41 (5.01) -3.75 (4.56) 3,001 to 5,000 € -1.43 (3.41) -0.19 (4.07) -1.56 (4.04) -2.53 (5.56) -2.50 (5.06) -2.71 (4.96) 5,001 to 10,000 € -7.66** (3.79) -6.07 (4.36) -7.89 (4.99) -9.02* (4.85) -8.64 (6.58) -4.01 (5.09) More than 10,000 € -2.95 (5.46) -3.02 (6.26) -4.69 (5.97) -1.13 (7.19) -1.13 (6.04) 5.21 (5.29) Don&#x27;t know -2.86 (3.52) 1.52 (4.02) -3.10 (4.65) -7.01 (5.30) -4.94 (5.80) -2.39 (5.04) N. of children (Ref. Childless) 1 2.18 (2.02) 1.19 (2.54) 0.58 (2.40) 4.76* (2.57) -2.85 (2.61) -1.07 (2.18) 2 1.82 (2.05) 2.88 (2.50) 0.74 (2.41) 1.85 (2.56) -4.18* (2.38) -2.61 (2.08) 3 or more 0.03 (2.84) 0.35 (4.53) 0.23 (3.49) -0.49 (3.71) -5.70 (4.21) -2.07 (5.25) Got damaged by any of the two floods (Ref. No) Damage by a flood 6.98*** (2.08) 5.43** (2.72) 8.91*** (2.57) 6.61** (2.86) 9.48*** (2.78) 5.71** (2.38) Damage by both floods 10.91** (4.71) 3.66 (5.08) 11.20** (5.43) 17.88** (7.08) 3.17 (4.36) 0.94 (4.35) Had to relocate after one of the floods (Ref. No) Yes 10.21*** (3.35) -0.26 (4.94) 11.36*** (4.12) 19.52*** (5.72) -2.47 (5.31) -2.39 (4.03) N. of workdays lost because of the flood (Ref. None) 1-2 8.32*** (1.78) 10.66*** (2.44) 9.21*** (2.18) 5.09** (2.35) 5.39* (2.89) 2.53 (2.48) 3-7 13.22*** (2.63) 20.03*** (3.63) 15.60*** (3.45) 4.02 (2.92) 7.19* (3.70) 3.18 (3.07) &gt;7 12.14*** (4.48) 13.97** (6.73) 13.83*** (5.09) 8.62 (5.38) 9.51** (4.80) 5.18 (4.94) Municipality was hit by the 2024 flood (Ref. No) Yes -0.93 (1.22) -1.34 (1.72) -1.54 (1.64) 0.09 (1.61) 8.75*** (1.94) 1.93 (1.50) Constant 29.97*** (4.11) 31.93*** (4.89) 32.56*** (4.57) 25.44*** (5.97) 45.43*** (6.44) 46.37*** (5.34) Observations 887 887 887 887 887 887 Source: Authors&#x27; elaborations on primary survey data. Notes: Standard errors in parentheses. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01 Table A5 -Results of OLS Regression Models. Treatment Effects on Perceived Probabilities in the Next 5 Years In favour of a monthly surcharge on electricity bills In favour of higher taxes to reduce climate change impacts Willing to accept limits to own standard of living for climate mitigation Agrees more should be spent on climate even if it requires cuts in social benefits Agrees taxes on high-income earners should be raised to fund climate mitigation Agrees taxes on all income brackets should be raised to fund climate mitigation Treated (Ref. Not treated) -0.02 (0.03) -0.01 (0.03) 0.01 (0.03) 0.00 (0.03) -0.01 (0.03) -0.00 (0.02) Sex (Ref. Male) Female -0.04 (0.03) -0.06** (0.03) 0.01 (0.03) -0.04 (0.03) -0.00 (0.03) -0.07** (0.03) Marital status (Ref. Married) Single/unmarried 0.04 (0.04) -0.04 (0.04) 0.02 (0.05) -0.00 (0.04) 0.06 (0.05) -0.02 (0.04) De facto or legally separated/Divorced 0.05 (0.06) -0.05 (0.05) 0.10 (0.06) 0.07 (0.06) 0.00 (0.06) 0.09* (0.05) Widow 0.17 (0.12) 0.04 (0.12) -0.10 (0.12) -0.03 (0.10) 0.06 (0.10) 0.02 (0.09) Education (Ref. Middle School or lower) High school diploma -0.01 (0.05) -0.07* (0.04) -0.03 (0.07) -0.11* (0.06) 0.02 (0.06) -0.03 (0.04) Bachelor&#x27;s degree or higher 0.15*** (0.05) 0.07 (0.05) 0.10 (0.07) -0.04 (0.07) 0.07 (0.06) 0.04 (0.04) Employment status (Ref. Working) Unemployed -0.03 (0.06) -0.01 (0.05) 0.06 (0.08) 0.07 (0.07) -0.03 (0.08) -0.02 (0.04) Student 0.14* (0.08) 0.18*** (0.07) 0.07 (0.10) -0.00 (0.06) 0.12 (0.08) 0.07 (0.05) Retired 0.10* (0.05) 0.08* (0.04) 0.11** (0.06) 0.01 (0.04) 0.03 (0.06) 0.04 (0.05) Inactive (Not working nor looking for work) 0.03 (0.07) -0.04 (0.06) -0.05 (0.09) 0.04 (0.07) 0.07 (0.09) -0.03 (0.05) Net monthly income (Ref. &lt; 1,001) 1,001 to 1,500 euros -0.14 (0.10) -0.19** (0.09) -0.01 (0.12) -0.07 (0.08) -0.04 (0.09) -0.08 (0.06) 1,501 to 2,000 euros -0.11 (0.10) -0.09 (0.09) 0.03 (0.11) 0.01 (0.09) -0.04 (0.09) -0.02 (0.06) 2,001 to 3,000 euros -0.16 (0.10) -0.13 (0.10) 0.11 (0.12) -0.01 (0.09) -0.04 (0.09) 0.03 (0.05) 3,001 to 5,000 euros -0.05 (0.10) -0.04 (0.09) 0.11 (0.12) 0.04 (0.09) -0.09 (0.10) 0.02 (0.05) 5,001 to 10,000 euros -0.13 (0.11) -0.14 (0.10) 0.03 (0.12) 0.06 (0.09) -0.06 (0.09) -0.01 (0.07) More than 10,000 euros 0.01 (0.12) -0.01 (0.11) 0.11 (0.13) 0.13 (0.09) -0.11 (0.10) 0.07 (0.09) Don&#x27;t know -0.21** (0.09) -0.15* (0.08) -0.07 (0.11) -0.04 (0.09) -0.24*** (0.09) -0.03 (0.06) N. of children (Ref. Childless) 1 0.07 (0.04) 0.05 (0.04) 0.05 (0.05) -0.00 (0.05) 0.08* (0.04) -0.02 (0.04) 2 0.06 (0.04) -0.01 (0.04) 0.04 (0.05) 0.02 (0.05) 0.06 (0.05) -0.01 (0.04) 3 or more 0.07 (0.07) 0.04 (0.06) 0.06 (0.07) -0.14** (0.07) 0.01 (0.08) -0.01 (0.07) Got damaged by any of the two floods (Ref. No) Damage by a flood -0.02 (0.04) -0.10** (0.04) 0.02 (0.06) 0.08 (0.05) 0.00 (0.05) -0.08** (0.03) Damage by both floods -0.13 (0.09) -0.13* (0.07) -0.01 (0.08) 0.11 (0.10) 0.00 (0.09) -0.06 (0.08) Had to relocate after one of the floods (Ref. No) Yes 0.28*** (0.10) 0.18** (0.08) -0.06 (0.11) 0.18* (0.10) 0.01 (0.09) 0.02 (0.07) N. of workdays lost because of the flood (Ref. None) 1-2 0.08* (0.05) 0.07 (0.05) 0.08 (0.06) 0.07 (0.05) -0.01 (0.05) 0.07* (0.04) 3-7 0.16*** (0.06) 0.17*** (0.06) 0.13* (0.07) 0.08 (0.06) -0.15* (0.09) 0.01 (0.04) &gt;7 0.20* (0.11) 0.09 (0.08) -0.05 (0.10) -0.01 (0.10) 0.14* (0.08) 0.10 (0.07) Municipality was hit by the 2024 flood (Ref. No) Yes -0.09* (0.05) -0.05 (0.04) 0.06 (0.04) 0.02 (0.04) -0.00 (0.05) -0.04* (0.02) Constant 0.33*** (0.12) 0.34*** (0.09) 0.35** (0.15) 0.27*** (0.09) 0.59*** (0.10) 0.18** (0.08) Observations 887 887 758 870 872 874 Source: Authors&#x27; elaborations on primary survey data. Notes: Standard errors in parentheses. * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01</p>
+<h3>References</h3>
+<p>References</p>
+<p>Arin, K. P., Ortiz, J. M., &amp; Sayour, N. (2026). Information framing and willingness to pay for climate policy: evidence from a cross-national survey experiment. Journal of Economic Studies, 1-18.10.1108/JES-12-2025-0974</p>
+<p>Barendrecht, M. H., McCarthy, S., &amp; Viglione, A. (2021). A comparative analysis of the relationship between flood experience and private flood mitigation behaviour in the regions of England. Journal of Flood Risk Management, 14(2), e12700.10.1111/jfr3.12700</p>
+<p>Baron, R. M., &amp; Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research: Conceptual, strategic, and statistical considerations. Journal of Personality and Social Psychology, 51, 1173-1182.10.1037//0022-3514.51.6.1173</p>
+<p>Becker, J. S., Paton, D., Johnston, D. M., Ronan, K. R., &amp; McClure, J. (2017). The role of prior experience in informing and motivating earthquake preparedness. International Journal of Disaster Risk Reduction, 22, 179-193.10.1016/j.ijdrr.2017.03.006</p>
+<p>Binelli, C., &amp; Loveless, M. (2025). Environmental Actions, Support for Policy and Information Provision: Experimental Evidence from the US, Climatic Change 178:100 10.1007/s10584-025-03941-4</p>
+<p>Binelli, C., Loveless, M., &amp; Schaffner, B. F. (2023). Explaining perceptions of climate change in the US. Political research quarterly, 76(1), 365-380.</p>
+<p>1177/10659129211070856</p>
+<p>Bodoque, J. M., Díez-Herrero, A., Amérigo, M., García, J. A., &amp; Olcina, J. (2019). Enhancing flash flood risk perception and awareness of mitigation actions through risk communication: A pre-post survey design. Journal of hydrology, 568, 769-779.</p>
+<p>Bonan, J., Curzi, D., d&#x27;Adda, G., &amp; Ferro, S. (2023). Climate change salience and electricity consumption: evidence from twitter activity. Resour Fut Work Paper, 23-324.</p>
+<p>Botzen, W. J. W., Aerts, J. C. J. H., &amp; van den Bergh, J. C. J. M. (2009). Dependence of flood risk perceptions on socioeconomic and objective risk factors. Water Resources Research, 45(10). 10.1029/2009WR007743</p>
+<p>Bouman, T., Verschoor, M., Albers, C. J., Böhm, G., Fisher, S. D., Poortinga, W., ... &amp; Steg, L. (2020). When worry about climate change leads to climate action: How values, worry and personal responsibility relate to various climate actions. Global environmental change, 62, 102061.0.1016/j.gloenvcha.2020.102061</p>
+<p>Bradley, G. L., Babutsidze, Z., Chai, A., &amp; Reser, J. P. (2020). The role of climate change risk perception, response efficacy, and psychological adaptation in pro-environmental behavior: A two nation study. Journal of Environmental Psychology, 68, 101410.10.1016/j.jenvp.2020.101410</p>
+<p>Bronfman, N. C., Cisternas, P. C., Repetto, P. B., Castañeda, J. V., &amp; Guic, E. (2020). Understanding the Relationship Between Direct Experience and Risk Perception of Natural Hazards. Risk Analysis, 40(10), 2057-2070.10.1111/risa.13526</p>
+<p>Bruine de Bruin, W., &amp; Dugan, A. (2022). On the differential correlates of climate change concerns and severe weather concerns: evidence from the world risk poll. Climatic Change, 171(3), 33.10.1007/s10584-022-03353-8</p>
+<p>Bruine de Bruin, W., Rabinovich, L., Weber, K., Babboni, M., Dean, M., &amp; Ignon, L. (2021). Public understanding of climate change terminology. Climatic Change, 167(3), 37.10.1007/s10584-021-03183-0</p>
+<p>Bubeck, P., Botzen, W. J. W., &amp; Aerts, J. C. (2012). A review of risk perceptions and other factors that influence flood mitigation behavior. Risk Analysis: An International Journal, 32(9), 1481-1495.10.1111/j.1539-6924.2011.01783.x</p>
+<p>Castañeda, J. V., Bronfman, N. C., Cisternas, P. C., &amp; Repetto, P. B. (2020). Understanding the culture of natural disaster preparedness: Exploring the effect of experience and sociodemographic predictors. Natural Hazards, 103(2), 1881-1904.10.1007/s11069-020-04060-2</p>
+<p>Ceola, S., Laio, F., &amp; Montanari, A. (2014). Satellite nighttime lights reveal increasing human exposure to floods worldwide. Geophysical Research Letters, 41(20), 7184-7190.10.1002/2014GL061859</p>
+<p>Chan, E. Y. Y., Kim, J. H., Lin, C., Cheung, E. Y. L., &amp; Lee, P. P. Y. (2014). Is Previous Disaster Experience a Good Predictor for Disaster Preparedness in Extreme Poverty Households in Remote Muslim Minority Based Community in China? Journal of Immigrant and Minority Health, 16(3), 466-472.10.1007/s10903-012-9761-9</p>
+<p>Choi, J., Diffenbaugh, N. S., &amp; Burke, M. (2024). The effect of flood exposure on insurance adoption among US households. Earth&#x27;s Future, 12(7), e2023EF004110.</p>
+<p>Collet, C., Gastineau, P., Chèze, B., Mahieu, P. A., &amp; Martinez, F. (2023). Combining economics and psychology: Does CO2 framing strengthen pro-environmental behaviors?. Ecological Economics, 214, 107984.10.1016/j.ecolecon.2023.107984</p>
+<p>Copernicus Climate Change Service (C3S), World Meteorological Organization (WMO), 2025. European State of the Climate 2024. European Centre for Medium-Range Weather Forecasts.</p>
+<p>Diakakis, M., Priskos, G., &amp; Skordoulis, M. (2018). Public perception of flood risk in flash flood prone areas of Eastern Mediterranean: The case of Attica Region in Greece. International journal of disaster risk reduction, 28, 404-413.10.1016/j.ijdrr.2018.03.018</p>
+<p>Fang, X., &amp; Innocenti, S. (2023). Increasing the acceptability of carbon taxation: the role of social norms and economic reasoning (No. 2023-25). Institute for New Economic Thinking at the Oxford Martin School, University of Oxford. RePEc:amz:wpaper:2023-25</p>
+<p>Greaves, S., Harvey, C., &amp; Kotera, Y. (2023). Exposure to climate change information on affect and pro-environmental behavioural intentions: a randomised controlled trial. Earth, 4(4), 845-858.10.3390/earth4040045</p>
+<p>Guerreiro, S. B., Dawson, R. J., Kilsby, C., Lewis, E., &amp; Ford, A. (2018). Future heat- waves, droughts and floods in 571 European cities. Environmental Research Letters, 13(3), 034009.10.1088/1748-9326/aaaad3</p>
+<p>Guiso, L., &amp; Jappelli, T. (2026). Are People Willing to Pay to Prevent Natural Disasters?. CSEF, Centre for Studies in Economics and Finance, Department of Economics, University of Naples. 10.1016/j.jebo.2026.107416</p>
+<p>Ho, M.-C., Shaw, D., Lin, S., &amp; Chiu, Y.-C. (2008). How Do Disaster Characteristics Influence Risk Perception? Risk Analysis, 28(3), 635-643.10.1111/j.1539-6924.2008.01040.x</p>
+<p>Hoffmann, R., &amp; Muttarak, R. (2017). Learn from the past, prepare for the future: Impacts of education and experience on disaster preparedness in the Philippines and Thailand. World development, 96, 32-51.10.1016/j.worlddev.2017.02.016</p>
+<p>Kikko, Y., &amp; Ishigaki, T. (2025). Divergent effects of environmental concern and risk perception on pro-environmental intention: An international study across 17 countries. Scientific Reports, 15(1), 7766.10.1038/s41598-025-91677-7</p>
+<p>Kim, C., Jang, S., &amp; Chung, J.-B. (2024). Differences between the Effects of Direct and Indirect Earthquake Experiences on Disaster Preparedness. Natural Hazards Review, 25(1), 05023015.10.1061/NHREFO.NHENG-1840</p>
+<p>Kousky, C. (2010). Learning from extreme events: Risk perceptions after the flood. Land Economics, 86(3), 395-422.10.3368/le.86.3.395</p>
+<p>Lawrence, J., Quade, D., &amp; Becker, J. (2014). Integrating the effects of flood experience on risk perception with responses to changing climate risk. Natural Hazards, 74(3), 1773- 1794.10.1007/s11069-014-1288-z</p>
+<p>Leeffers, S. (2026). It will rain: The effect of information on flood preparedness in urban Mozambique. Journal of Development Economics, 103787.10.1016/j.jdeveco.2026.103787</p>
+<p>Maidl, E., &amp; Buchecker, M. (2015). Raising risk preparedness by flood risk communication. Natural Hazards and Earth System Sciences, 15(7), 1577-1595.10.5194/nhess-15-1577-2015</p>
+<p>Manski, C. (2004). Measuring Expectations. Econometrica, 72(5), 1329-1376.</p>
+<p>1111/j.1468-0262.2004.00537.x</p>
+<p>Motta, M., Chapman, D., Stecula, D., &amp; Haglin, K. (2019). An experimental examination of measurement disparities in public climate change beliefs. Climatic Change, 154(1), 37- 47.10.1007/s10584-019-02406-9</p>
+<p>Nasa Earth Observatory (2023) Flooding in Tuscany, NASA Science. Available at: https://science.nasa.gov/earth/earth-observatory/flooding-in-tuscany-152051/ (Accessed: 13 October 2026).</p>
+<p>Nisa, C.F., Bélanger, J.J., Schumpe, B.M., Faller, D.G., 2019. Meta-analysis of randomised controlled trials testing behavioural interventions to promote household action on climate change. Nature Communications 10, 4545. https://doi.org/10.1038/s41467-019-12457-2.</p>
+<p>Ojeda, M. G. V., Di Sante, F., Coppola, E., Fantini, A., Nogherotto, R., Raffaele, F., &amp; Giorgi, F. (2022). Climate change impact on flood hazard over Italy. Journal of Hydrology, 615, 128628.10.1016/j.jhydrol.2022.128628</p>
+<p>Oral, M., Yenel, A., Oral, E., Aydin, N., &amp; Tuncay, T. (2015). Earthquake experience and preparedness in Turkey. Disaster Prevention and Management, 24(1), 21-37.</p>
+<p>1108/DPM-01-2013-0008</p>
+<p>Osberghaus, D. (2017). The effect of flood experience on household mitigation-Evidence from longitudinal and insurance data. Global Environmental Change, 43, 126-136.10.1016/j.gloenvcha.2017.02.003</p>
+<p>Palazzoli, I., Puglisi, C., Binelli, C., Muttarak, R., &amp; Ceola, S. (2026). Public perceptions and responses to flood risk: Evidence from the 2023 flood events in Italy. International Journal of Disaster Risk Reduction, 132, 105981.10.1016/j.ijdrr.2025.105981</p>
+<p>Rentschler, J., Avner, P., Marconcini, M. et al. Global evidence of rapid urban growth in flood zones since 1985. Nature 622, 87-92 (2023). 10.1038/s41586-023-06468-9</p>
+<p>Richert, C., Erdlenbruch, K., Grelot, F., 2019. The impact of flood management policies on individual adaptation actions: Insights from a French case study. Ecological Economics 165, 106387. https://doi.org/10.1016/j.ecolecon.2019.106387</p>
+<p>Rufat, S., &amp; Botzen, W. W. (2022). Drivers and dimensions of flood risk perceptions: Revealing an implicit selection bias and lessons for communication policies. Global Environmental Change, 73, 102465.10.1016/j.gloenvcha.2022.102465</p>
+<p>Scoccimarro, E., Borrelli, A., Sangelantoni, L., Cavicchia, L., Pasqui, M., Tibaldi, S., &amp; Boccaletti, G. (2025). A cul-de-sac effect makes Emilia-Romagna more prone to floods in a changing climate. Scientific Reports, 15(1), 36823.10.1038/s41598-025-24486-7</p>
+<p>Seneviratne, S. I., Zhang, X., Adnan, M., Badi, W., Dereczynski, C., Di Luca, A., Ghosh, S., Iskandar, I., Kossin, J., Lewis, S., Otto, F., Pinto, I., Satoh, M., Vicente-Serrano, S. M., Wehner, M., &amp; Zhou, B. (2021). Weather and climate extreme events in a changing climate.</p>
+<p>In V. Masson-Delmotte, P. Zhai, A. Pirani, . . . B. Zhou (Eds.), Climate change 2021: The physical science basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change (pp. 1513-1766). Cambridge University Press. 10.1017/9781009157896.013</p>
+<p>Silver, A., &amp; Andrey, J. (2014). The influence of previous disaster experience and sociodemographics on protective behaviors during two successive tornado events. Weather, climate, and society, 6(1), 91-103.10.1175/WCAS-D-13-00026.1</p>
+<p>Slovic, P. (1987). Perception of risk. science, 236(4799), 280-285.</p>
+<p>Soni, A. &amp; Mistur, E.M. (2022). Flirting with Disaster: Impacts of natural disasters on public support for environmental spending. Global Environmental Change, 75.</p>
+<p>1016/j.gloenvcha.2022.102552</p>
+<p>Steinhausen, M., Paprotny, D., Dottori, F., Sairam, N., Mentaschi, L., Alfieri, L., ... &amp; Schröter, K. (2022). Drivers of future fluvial flood risk change for residential buildings in Europe. Global Environmental Change, 76, 102559.10.1016/j.gloenvcha.2022.102559</p>
+<p>Swain, D. L., Wing, O. E. J., Bates, P. D., Done, J. M., Johnson, K. A., &amp; Cameron, D. R. (2020). Increased flood exposure due to climate change and population growth in the United States. Earth&#x27;s Future, 8, e2020EF001778.10.1029/2020EF001778</p>
+<p>Taylor, A., De Bruin, W. B., &amp; Dessai, S. (2014). Climate change beliefs and perceptions of weather-related changes in the United Kingdom. Risk Analysis, 34(11), 1995-2004.10.1111/risa.12234</p>
+<p>The Weather Channel. (2019). The dangers of flash flood [Video]. YouTube. https://www.youtube.com/watch?v=PvJuocemHS4</p>
+<p>Turner, G., Said, F. &amp; Afzal, U. Microinsurance Demand After a Rare Flood Event: Evidence From a Field Experiment in Pakistan. Geneva Pap Risk Insur Issues Pract 39, 201-223 (2014). 10.1057/gpp.2014.8</p>
+<p>Van Lange, P. A., &amp; Joireman, J. A. (2008). How we can promote behavior that serves all of us in the future. Social Issues and Policy Review, 2(1), 127-157.10.1111/j.1751-2409.2008.00013.x</p>
+<p>Van Valkengoed, A., &amp; Steg, L. (2019). The psychology of climate change adaptation. Cambridge University Press. 10.1017/9781108595438</p>
+<p>Wachinger, G., Renn, O., Begg, C., &amp; Kuhlicke, C. (2013). The Risk Perception Paradox- Implications for Governance and Communication of Natural Hazards. Risk Analysis, 33(6), 1049-1065.10.1111/j.1539-6924.2012.01942.x</p>
+<p>Wolstenholme, E., Steentjes, K., Demski, C., &amp; Poortinga, W. (2026). Examining the relationship between climate concern, climate anxiety and climate action in the UK. BMC psychology, 14(1), 731.10.1186/s40359-026-04170-9</p>
+<p>Wong-Parodi, G., Fischhoff, B., &amp; Strauss, B. (2018). Effect of risk and protective decision aids on flood preparation in vulnerable communities. Weather, climate, and society, 10(3), 401-417.10.1175/WCAS-D-17-0069.1</p>
+<p>This literature is directly relevant to our randomised information experiment, in which participants in the follow-up survey were exposed to a video message communicating the causes, consequences and future dangers of flood events. The information treatment is expected to increase risk awareness and the perceived severity of future flood risk, thereby strengthening risk perception and encouraging climate action. Taken together, the experience and information pathways provide a unified framework for examining how individuals respond to flood risk. While previous research has largely examined experience and risk communication separately, our empirical design allows to study both within the same population and to assess the role of risk perception in linking exposure and information provision to behavioural responses. The panel dimension allows us to study how flood experience relates to change in preparedness and perceived risk over time, while the randomised information intervention embedded in the follow-up survey identifies the causal effect of risk information on mitigation-related behaviour. These results have direct implications for climate communication and adaptation policy in an era of increasing flood risk.</p>
+<p>Figure 1 plots the kernel density estimates of the baseline and cumulative preparedness scores. Both distributions are markedly right skewed, reflecting generally low preparedness in both waves. Consistent with the modest increase documented above, the cumulative distribution shows a somewhat higher density at low-to-intermediate preparedness levels among respondents in Wave 2.</p>
+<p>Figure 1 -Kernel density curves of preparedness in Survey 1 and in Survey 2</p>
+<p>Figure 2 -Mean predicted value of preparedness measured in Wave 2 by damages suffered from the two floods.</p>
+<p>Figure 3 -Marginal effect of having suffered damages from the 2023 flood on preparedness after the 2024 flood, by quartiles of risk perception</p>
+<p>of outcome variables: (i) support for green policies; (ii) adoption of climate mitigation measures (e.g., installing solar panels, reducing air travel); (iii) flood risk perceptions (e.g., perceived probability of flood impacts, perceived likelihood of policy implementation); and</p>
+<p>Table 3 -Mediation analysis of the relationship between experience of flood-related damages, risk perception, and preparedness. The table reports beta-coefficients and, in parenthesis, standard errors. *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1.</p>
+<p>We abstract from other important information channels such as active media exposure and vicarious experience through social networks and peers.</p>
+<p>An eleventh item, capturing residual &quot;other&quot; measures validated through open-text responses, was excluded due to its low prevalence (under 1% in both waves), which precluded stable estimation of its parameters.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
