@@ -12,6 +12,7 @@
   "34qut_v1",
   "35w7h_v1",
   "369hq_v1",
+  "3bhwr_v1",
   "3bztx_v1",
   "3d5kn_v1",
   "3eazu_v2",
@@ -399,6 +400,179 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "3bhwr_v1",
+   "title": "Protecting Pages, Organising Work: Selective Editing Rights on Wikipedia",
+   "url": "https://osf.io/preprints/socarxiv/3bhwr_v1/",
+   "published": "2026-12-21T16:44:57.974935",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 542 files: 115 data, 380 code, 27 documentation, 4 materials, 15 output, 1 unknown.\n-  We found 85 tabular data files and extracted 988 columns from 85 of them.\n-  We grouped the files into 1 study group (ex1), plus 18 collection-level files (README/ro-crate metadata). We ran automated data-quality checks on 988 columns; 20 columns have at least one potential issue (9 columns with no observed values (entirely empty); 9 columns whose values look like personal information; 4 columns of free text that may contain personal detail; 3 columns with leading/trailing whitespace; 1 column with numeric values stored as text; 1 column whose name contains file-illegal characters or is excessively long).",
+   "findings": [
+    {
+     "file": "talk_replies_check.csv",
+     "column": "sender_name",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (16 values, 8%). Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "sender_name_in_sig",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (14 values, 7%). Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "receiver_name",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (9 values, 6%). Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "opener_name",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (11 values, 7%). Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "parent_snippet",
+     "label": "Whitespace",
+     "detail": "13 values with leading/trailing whitespace: \":::{{ping|Orientls}} I'm not sure what \"\"usual ones\"\" are that you're speaking of, as separatism has a pretty wide range of manifestations including mass movements, unilateral independence declarations \", \":::::No, as the political aspect of this topic c…"
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "parent_snippet",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (3 values, 2%). Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "parent_snippet",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 200 characters, 100% distinct, 50% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "snippet",
+     "label": "Whitespace",
+     "detail": "60 values with leading/trailing whitespace: \" :::<s>I am well aware of both Lucas's [[rational expectations]] models and the hypothesis that underpins it. I am also aware of the efficient market hypothesis. You clearly don't understand Austrian theory because that's not what Austrians are getting a…"
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "snippet",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (14 values, 7%). Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "snippet",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 396 characters, 100% distinct, 58% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "ok",
+     "label": "Empty column",
+     "detail": "Column is empty: all 200 values are missing."
+    },
+    {
+     "file": "talk_replies_check.csv",
+     "column": "note",
+     "label": "Empty column",
+     "detail": "Column is empty: all 200 values are missing."
+    },
+    {
+     "file": "first_stage_summary.csv",
+     "column": "conf_low",
+     "label": "Empty column",
+     "detail": "Column is empty: all 4 values are missing."
+    },
+    {
+     "file": "first_stage_summary.csv",
+     "column": "conf_high",
+     "label": "Empty column",
+     "detail": "Column is empty: all 4 values are missing."
+    },
+    {
+     "file": "rem_edit_fullnn_main.csv",
+     "column": "control_draw_sd",
+     "label": "Empty column",
+     "detail": "Column is empty: all 19 values are missing."
+    },
+    {
+     "file": "rem_talk_full_diagnostics.csv",
+     "column": "value",
+     "label": "Numeric as text",
+     "detail": "Column is 86% numeric but 9 values cannot be parsed: \"reply\", \"/home/user/githubRepos/wikipediaData/wpp-analysis/data/interim/julia/full/talk_replies.arrow\", \"product\", \"high,medium\", \"protected;since_grant;since_deny;denied_post\", \"true\", \"false\", \"sender\", \"section\""
+    },
+    {
+     "file": "y3_summary.csv",
+     "column": "statistic",
+     "label": "Empty column",
+     "detail": "Column is empty: all 25 values are missing."
+    },
+    {
+     "file": "y3_summary.csv",
+     "column": "p_value",
+     "label": "Empty column",
+     "detail": "Column is empty: all 25 values are missing."
+    },
+    {
+     "file": "y3_summary.csv",
+     "column": "conf_low",
+     "label": "Empty column",
+     "detail": "Column is empty: all 25 values are missing."
+    },
+    {
+     "file": "y3_summary.csv",
+     "column": "conf_high",
+     "label": "Empty column",
+     "detail": "Column is empty: all 25 values are missing."
+    },
+    {
+     "file": "dimension_by_year.csv",
+     "column": "D · THE OUTSIDE VOICE — the board as the excluded editor's channel",
+     "label": "Problematic column name",
+     "detail": "Column name has a length of 66 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores."
+    },
+    {
+     "file": "diachronic_grid.csv",
+     "column": "text",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (1 value, 0%). Review before sharing."
+    },
+    {
+     "file": "diachronic_grid.csv",
+     "column": "text",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 144 characters, 100% distinct, 15% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "lda_exemplars.csv",
+     "column": "text",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Reason: I'd like access to these 26 pages to address the Tidy Font bug errors and other WP:LINT found within, as I have with similar recent requests. Each of these pages was either selfprotected by the former admin, so asking the protecting admin prior to…"
+    },
+    {
+     "file": "lda_exemplars.csv",
+     "column": "text",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (2 values, 0%). Review before sharing."
+    },
+    {
+     "file": "lda_exemplars.csv",
+     "column": "text",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 178 characters, 86% distinct, 19% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "lda_exemplars.csv",
+     "column": "page",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (1 value, 0%). Review before sharing."
+    }
+   ]
+  },
   {
    "id": "9g3rk_v1",
    "title": "Collaborative Embeddedness and Institutional Survival under the 2025 NSF Funding Contraction",
