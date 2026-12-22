@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Bridging the Conceptual Gap between Inter-Firm
+Transaction Networks and Input-Output Tables for Any Year and Region in
+Japan</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Bridging the Conceptual Gap between Inter-Firm Transaction Networks and Input–Output Tables for Any Year and Region in Japan">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/vx3jq_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/vx3jq_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Bridging the Conceptual Gap between Inter-Firm Transaction Networks and Input–Output Tables for Any Year and Region in Japan">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Bridging the Conceptual Gap between Inter-Firm Transaction Networks and
+Input-Output Tables for Any Year and Region in Japan
+</p>
+<p class="meta">
+2026-12-22 · Metacheck 0.6.1.11
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals, but it has an ethics statement.</p>
+<p>Ethics statement:</p>
+<blockquote>
+<p>Under the authors’ institutional policies, research of this kind does
+not require ethics review.</p>
+</blockquote>
+<blockquote>
+<p>Ethics approval.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 24 of 53 references; 29 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 24 of 53 references; 29 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 24 of 53 references; 29 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Official input-output (IO) tables appear every five years, four to five years after the reference year, and only for administrative units. A six-stage procedure expands Teikoku Databank records on about 1.5 million firms and 4.7 million inter-firm transactions into about 120 million establishment-level sales and purchases and supplies the IO concepts that firm networks lack, yielding a table for any January cross-section and any region delimited by establishment locations. In 2020, national input compositions have a median cosine similarity of 0.726 with the official table across 51 goods-producing sectors. The direction of 2015-2020 change in sector shares of gross output agrees with the official tables for 0.75 of compared sectors, although the change in aggregate gross output is not reproduced. In a seven-prefecture Kanto table, 39.7 % of intra-region transaction value crosses prefectural borders. For example, nested tables reach Chiba City&#x27;s wards, which lack a current official table.</p>
+<h3>1 Introduction</h3>
+<p>Inter-firm transaction records, such as electronic invoices (e-invoices) and transaction data collected by credit-research agencies, could serve as primary records that increase the compilation frequency and regional granularity of input-output (IO) tables. IO tables describe the economic structure of a country or region and are used to compile national accounts and conduct impact analysis, among other purposes [1, pp. 1-2][2, p. 66]. In the European Union, the United States, and Japan alike, however, benchmark tables based on surveys of establishments are compiled only about every five years, and the tables for the intervening years are estimated without such surveys, partly from the structural trends of earlier tables [2, pp. 31, 66][1, p. 134]. Regional tables are compiled for administrative units such as states and prefectures; because compiling them from surveys is expensive, a regional table can instead be estimated by adapting a national or another region&#x27;s table [1, p. 303]. Under the current systems, therefore, the economic structure cannot be measured at finer temporal or regional granularity. This paper raises the compilation frequency and regional granularity of IO tables by constructing IO tables that can be compiled every year and for any region. It builds them from inter-firm transaction records available in Japan today, those of Teikoku Databank (TDB), one of Japan&#x27;s largest corporate credit-research agencies.</p>
+<p>The first constraint of the current systems is the long interval between benchmark tables and the lengthy publication lag. In Japan, national benchmark tables have been compiled at five-year intervals since 1955 [3] and are published four to five years after the reference year: the 2015 table in June 2019 [4] and the 2020 table in June 2024 [3, p. 44]. Annual estimates of the national accounts are reconciled within a supply-and-use framework, but they are compiled only for Japan as a whole. The reconciled third annual estimate is published no earlier than the end of the third year after the reference year [5, p. 4].</p>
+<p>The second constraint concerns the choice and granularity of regions. Official regional IO tables are compiled by administrative unit, primarily for prefectures and, among municipalities, mainly for designated cities [6, p. 5], so the regions they cover are fixed by administrative boundaries. Because each government compiles tables only for its own jurisdiction, no table covers a region that crosses administrative boundaries; studies of metropolitan areas have instead derived tables from larger-area ones using location quotients, as in assessments of the pandemic for the New York metropolitan area [7] and the Cardiff Capital Region [8]. Compiling survey-based tables requires substantial time and financial resources, so municipalities other than designated cities rarely have them [9, p. 6]; a municipality that needs one compiles it on its own, a process that takes about a year and requires specialist knowledge, for which the cooperation of specialists is recommended [10, pp. 3, 9].</p>
+<p>The regional tables that are compiled are published even later than the national table and often rest on its input coefficients. The Chiba Prefecture tables for 2015 and 2020 were published in 2020 and 2025 [11, 12], and the latest table that Chiba City has published is for 2015 [13]. Prefectures also build provisional input tables by multiplying regional output by the input coefficients of the national table, and none of the 46 prefectures that responded to a survey conducted an input survey [6, p. 10].</p>
+<p>The long interval between benchmark tables constrained the analysis of periods in which economic structure changed abruptly, such as the COVID-19 pandemic. Inoue and Todo [14], who estimated the supply-chain production losses that a one-month lockdown of Tokyo in 2020 would cause, lacked recorded inter-firm transaction values and derived them from firm sales and the 2015 IO table. Bonadio et al. [15], who decomposed the transmission of the April 2020 contraction through international supply chains, likewise used the inter-country IO tables for 2015, the latest year available. Because the 2020 national table was not published until June 2024, analyses of this kind conducted during the pandemic relied on the economic structure of five years earlier. The pandemic also increased demand for timely and granular statistics and prompted national statistical offices to explore data sources other than surveys and administrative records, such as scanner and financial transaction data, in collaboration with private institutions [16, pp. 1, 3].</p>
+<p>E-invoices and other machine-readable transaction records could meet this demand. Before the pandemic, a vision developed primarily in Finland was being pursued in Europe: a real-time economy (RTE), a digital ecosystem in which transactions between diverse economic actors take place in or near real time through an increasingly automated exchange of digital, structured, and machine-readable data in standardized formats [17, pp. 13, 17]. In this vision, state agencies would use the same transaction data to compile national statistics without imposing reporting burdens on firms and to monitor the country&#x27;s economic situation continuously [17, p. 44]. Akagi [18] proposed a method for compiling IO tables from the e-invoices exchanged in an RTE, an approach we call invoice-based compilation. Because e-invoices record the date of each transaction and the locations of the transacting parties, they retain temporal and regional detail that aggregated tables lack. Records of this kind are already collected for value-added tax (VAT) purposes in many countries [19, p. 4], and firm networks constructed from them have been aggregated. In Belgium, a network is constructed from the annual customer listings that accompany VAT filings, in which each seller reports its yearly sales to each customer [20, pp. 2-3]. In Hungary, firms have reported their purchases to the tax authority invoice by invoice since 2018 [19, p. 22], and the network constructed from these reports has been aggregated into an industry network to compare shock propagation across the two networks [21].</p>
+<p>A firm network and an IO table, however, rest on different concepts, and aggregating the former does not necessarily yield quantities comparable with those in the national accounts [19, p. 6]. Interfirm transactions include intermediate inputs and investment without distinguishing between them, and wholesale and retail trade appear as purchases and resales of goods rather than as the producer-to-user flows and trade margins recorded in IO tables [19, p. 20]. The basic unit of a firm network is the firm, so the output of a firm that sells multiple goods must be split across industries [19, p. 20]; the industry network for Hungary instead assigns each firm to a single principal industry [21]. E-invoices exhibit the same gaps (Section 2.1). No study is known to have reconciled firm-network data with the national accounts [19, p. 21], and invoice-based compilation has been demonstrated only with a hypothetical example [18, pp. 8, 11]. The full conversion from transaction records to IO tables has therefore not yet been carried out on actual data.</p>
+<p>This paper assembles the full conversion into a single estimation procedure and applies it to the TDB records. Earlier studies on the TDB records supplied only parts of the conversion, each separately [22] [23] [24] [25] [26]. Invoice records cannot be used for statistics in Japan, and among the sources available today the TDB records come closest to invoices (Section 2.3). They also cover about 1.5 million firms, and for about 0.61 million of them (January 2021 cross-section) they are linked to the firm&#x27;s financial statements, so they provide, for those firms, the gross output, value added, inventories, and fixed assets that invoices do not record.</p>
+<p>The procedure addresses the two constraints described above. It runs on any January cross-section of the records (Section 3.1), so a table can be compiled every year rather than at the five-year interval of benchmark tables [3]. It builds tables for any region that establishment locations can delimit, rather than for administrative units whose tables often take national input coefficients [6, p. 10] through nonsurvey methods [1, p. 303]. The January 2026 cross-section yields estimates for reference year 2025, with financialstatement quantities referring mainly to 2024; the publication lag achievable with inputs available at the time has not been established.</p>
+<p>This paper makes three contributions toward addressing these two constraints. First, we implement a single procedure that builds IO tables with commodity identity, commercial margins, the distinction between current and capital use, input compositions, and establishment locations from inter-firm transaction records and each firm&#x27;s financial statements (Section 3.2). With the financial statements, the procedure proceeds consistently on the records of the same firms, from the split of purchases into intermediate consumption, gross fixed capital formation, and changes in inventories through to the gross-output and value-added rows. This split of purchases corresponds to the demand categories of the commodity-flow method in the national accounts. Invoices do not record value added and similar items [18, p. 18], so invoice-based compilation must take them from sources other than invoices, such as financial statements or other statistics.</p>
+<p>Second, we compare the constructed tables, built without official values in the estimation, with the official tables for the same reference years. The comparison aligns the definitions of the constructed and official tables and assesses their aggregate structure, not whether individual cells are reproduced, and it shows where tables built from inter-firm transaction data agree with the official tables and where they differ (Section 4.1). National input compositions agree moderately with the official table (median cosine similarity 0.726 over 51 goods-producing sectors), and the ranking of sector gross output is consistent with the official tables. The comparison of changes between years shows that a table built from the TDB records can lag official statistics because of the closing dates of the firms&#x27; financial statements. The change in total gross output does not match that in the official tables, but in manufacturing, measuring official statistics one year earlier brings them closer to the constructed change, consistent with the one-year lag of the financial statements. The direction of change in sector shares of gross output nevertheless agrees with the official tables for 0.75 of the sectors compared. We also show that, because many official prefectural tables are built on the input coefficients of the national table, agreement with them does not test the accuracy of regional input structures.</p>
+<p>Third, for regional granularity, we show that tables can be constructed for any region that establishment locations can delimit, from the same records under the same definitions (Sections 4.1 and 4.2). Such a region can be a prefecture, a city, a ward, or any other area drawn to suit the purpose of an analysis. All 47 prefectures can thus be compared across the same sectors, whereas the official prefectural tables use ten different sector counts. As cases, we construct a table for a Kanto macroregion that crosses administrative boundaries, and nested tables from Chiba Prefecture to the six wards of Chiba City. The Kanto table differs from the sum of its member-prefecture tables because it counts transactions between the member prefectures as transactions within the region.</p>
+<p>Section 2 derives the data requirements of compiling IO tables in an RTE from invoice-based compilation and evaluates existing approaches against them. Section 3 describes the six stages of the estimation procedure and the evaluation design, and Section 4 reports the results for Japan, the prefectures, and two cases, the Kanto macroregion and the nested regions from Chiba Prefecture to the wards of Chiba City. Section 5 discusses what agreement with the official tables measures, pathways to official use, and the limits of the evidence, and concludes.</p>
+<h3>2 Data requirements and existing approaches</h3>
+<p>Section 2.1 derives the data requirements of compiling IO tables in an RTE from invoice-based compilation as proposed by Akagi [18]. Section 2.2 then evaluates existing approaches against those requirements, and Section 2.3 compares the TDB records with two other sources of input information against the same requirements.</p>
+<h3>2.1 Data requirements</h3>
+<p>Invoice-based compilation allows the spatial boundary and the reference period of a table to be chosen. It builds the intermediate-demand block of an IO table from e-invoice lines. Each line records a supplier, a customer, an item, a quantity, and a price, and aggregating the lines over firms yields the block [18, pp. 4, 7]. Because invoices keep the location and date of each transaction, a table could be assembled for any set of locations and any period for which records exist. Realizing this requires source data that meet seven data requirements, which form the first seven rows of Table 1.</p>
+<p>The seven data requirements concern the choice of the spatial boundary and the reference period, the conversion into commodity-by-commodity accounts, and institutional access for statistical use. Four of them determine whether the spatial boundary and the reference period can be chosen when a table is built rather than fixed by a benchmark table. To choose the boundary, the source must observe individual counterparties, their locations, and the network linking them; to choose the period, it must be updated often enough. We call these four the boundary-and-period requirements. Measured transaction values and commodity identity compatible with IO classifications concern the conversion of the records into commodity-by-commodity accounts. The seventh, institutional access for statistical use, determines whether a source can be used for compiling tables at all.</p>
+<p>The conceptual gap described in the introduction remains even with complete invoice access, because the conversion into accounts needs concepts that invoices do not record, such as commercial margins and the distinction between capital goods and intermediate inputs [18, pp. 18-19]. The items and entities that invoices do identify also differ from those of the accounts. Item classification codes under the Japanese Peppol e-invoice specification come from the classification schemes admitted by the UN/CEFACT itemtype identification code list (UNCL7143) [27], but the item information that invoices carry is chosen mainly for accounting categories, such as whether the reduced tax rate applies. The entity that issues an invoice also need not be the establishment that produces the good [18, pp. 7, 18-19]. Any compilation from transaction records must supply the missing concepts from other information. Table 3 in Section 3.2 identifies the stage that supplies each missing concept in the estimation procedure applied to the TDB records.</p>
+<h3>2.2 Existing approaches</h3>
+<p>Three classes of existing work bear on the seven requirements: tables derived from benchmark tables, firm-network studies, and earlier studies on the TDB records. Non-survey regionalization methods, from location quotients to cross-hauling adjustments and machine-learning estimators [28] [29] [30], begin with benchmark tables and inherit their boundaries and benchmark years, so they do not meet the boundary-and-period requirements. Tables for all Japanese municipalities come closest on the spatial side [31, 32]: they allocate the national table to municipalities by establishment sales in Japan&#x27;s Economic Census, so municipalities can be regrouped across prefectural borders. Their benchmark years and input compositions remain those of the national table, however, and trade between regions is left unestimated, so the update-frequency and network requirements are again unmet.</p>
+<p>Firm-network studies work with counterparty-level observation and the network, observed or reconstructed, but their questions do not require commodity-by-commodity accounts. They use counterparty relationships to analyze production networks and shock propagation [14, 33] or to reconstruct firm-level networks from partial information [34, 35]. Diem et al. [21] find that aggregating a firm-level network from Hungarian VAT records into an industry network systematically underestimates the production losses from shocks; the aggregation assigns each firm to its principal industry and involves no conversion into commodities.</p>
+<p>Earlier studies on the TDB records share the present goal and supplied parts of the conversion separately, from the intermediate-demand block of a national table to the allocation of transactions to establishments [22] [23] [24] [25] [26]. None, however, supplied the full set of concepts missing from transaction records (Table 3), and their components were never estimated together. No class therefore combines the boundaryand-period requirements with the full conversion into accounts.</p>
+<h3>2.3 Sources of input information</h3>
+<p>Table 1 compares official surveys, the TDB records, and e-invoices against the seven data requirements in the Japanese setting, and Section 5.2 returns to e-invoices as a pathway to official use. The TDB records observe annual transaction totals between identified firms, with registered addresses and an establishment register, and so meet the requirements on counterparties, geography, and network. With an annual update frequency, they meet all four boundary-and-period requirements, which official surveys do not. Unlike official surveys and e-invoices, they also link each transacting firm to its financial statements.</p>
+<p>The TDB records differ from invoices in how they record transaction values and items. Their transaction values are modeled rather than measured, as in firm-network studies on Japanese credit-research records [14] and unlike those on VAT records [21]. TDB takes each firm&#x27;s share of transactions with each direct counterparty from its credit research where the share is known and otherwise estimates it with a proprietary model that uses machine learning and the Pareto principle [36]. The transaction values follow from applying these shares to firm sales. Items are described in free text, not by item codes.</p>
+<p>Unlike invoices, the TDB records are usable today under licensed research access. They can therefore serve as a working stand-in on which invoice-based compilation is implemented and evaluated. Section 3.2 identifies the stages that respond to features specific to the TDB records.</p>
+<h3>3 Methods</h3>
+<p>The estimation procedure converts the TDB records of one cross-section into comparable national and regional IO tables while retaining where each input comes from (inside the region, elsewhere in Japan, or abroad).</p>
+<h3>3.1 Data</h3>
+<p>The primary input is a cross-section of the TDB transaction records observed in January. Each row records a seller-written item description, seller and buyer identifiers, a modeled transaction value, and counterparty country codes, which are carried through the procedure so that each non-domestic buyer retains its country code. From a buyer-side data delivery, which lists the suppliers of each firm, the procedure appends only the purchases from foreign suppliers, converted as the accompanying technical manual [37] specifies. The records cover the large firms and the small and medium-sized enterprises that TDB&#x27;s credit research reaches and come with firm financial statements, registered addresses, and an establishment register. The financial statements, and hence the transaction values and every amount in the constructed tables, exclude consumption tax, which the official tables include. The records are used under a data-use agreement with TDB. The study involves no human participants; the records describe businesses, and only aggregates are reported. Under the authors&#x27; institutional policies, research of this kind does not require ethics review.</p>
+<p>Each estimate is identified by its cross-section month and the reference year it describes. Transactions observed in January report relationships of the preceding calendar year, so the January 2016, 2021, and 2026 cross-sections carry reference years 2015, 2020, and 2025. The procedure can be run on any January cross-section, and we construct these three as a sample whose roles are fixed by the benchmark years of the official tables. Table 2 lists them.</p>
+<p>Every cross-section passes through the same six stages, with the same Stage 1 classifier-a sentence encoder (a model that maps each item description to a numerical vector used for classification) trained once and not retrained for any cross-section-and the same address dictionary. For all three cross-sections, establishment weights are rebuilt from the establishment register of the same cross-section: each address of a firm keeps its share within the firm, and that share is split among the establishments at the address by recorded headcount, or uniformly when no headcount is recorded. We restrict financial statements to fiscal periods ending at or before the cross-section month, and we use consecutive period pairs in the inventory and expenditure estimates only when their settlement dates lie 6 to 18 months apart. Inventory differences are annualized.</p>
+<p>For a firm with a March fiscal year-end, the statement that covers most of the reference year has a period ending after the cross-section month, so the latest admitted statement has a period ending in March of the reference year and is centered in the year before it. March is the most common closing month among Japanese firms. Weighted by output, the median period is centered in October of the year before Table 2: The three January cross-sections constructed as a sample, with the roles fixed by the benchmark years of the official tables. The timing column describes each firm&#x27;s latest statement, whose period is taken as the 12 months ending in its closing month; a statement is centered in the reference year when the midpoint of its period falls in that calendar year, and shares of output use the firms&#x27; gross output in the constructed accounts as weights. Establishments are those of the establishment register delivered with each cross-section, dated March of the same year, with the number of firms holding them in parentheses; other firms enter with one residual establishment each. Gross output and gross value added are those of the assembled national table, in JPY trillion. Transaction rows include the appended foreign-supplier purchases.</p>
+<h3>Cross</h3>
+<p>section Ref. year Role Financial-statement timing Establishments (firms) Scale January 2016 2015 Start of the national change comparison Centered in 2015: 36.4 % of firms, 18.6 % of output; median center October 2014 (firms and output) 583 907 (36 114) 4 272 851 transaction rows; gross output 824.6; value added 196.7 January 2021 2020 Official comparisons in the same reference year; comparison with the 2021 Economic Census; all 47 prefectures; end of the change comparison Centered in 2020: 33.5 % of firms, 17.9 % of output; median center October 2019 (firms and output) 616 172 (37 347) 4 741 337 transaction rows; gross output 904.0; value added 234.0 January 2026 2025 No official table yet; nested regions of Chiba and Kanto macroregion Centered in 2025: 21.1 % of firms, 16.9 % of output; median center April 2024 (firms), October 2024 (output) 666 608 (39 546) 4 854 187 transaction rows; gross output 1063.5; value added 284.1 the reference year in all three cross-sections, and under one fifth of output comes from statements centered in the reference year (Table 2, financial-statement timing column).</p>
+<p>Quantities anchored to financial statements-gross output, value added, and inventory change-therefore describe mainly the year before the reference year. Counted by firms, the January 2026 statements are older still, because the records hold only statements two or more years old for many small firms. The procedure takes each firm&#x27;s latest statement, regardless of which items it reports, and imputes the missing items, and it does not replace that statement with an older, more complete one. The restriction on statement dates gives every cross-section only the statements available in its month, so that the comparisons on the past cross-sections evaluate the procedure under the conditions of the January 2026 tables. For a past cross-section, the current financial records also hold statements whose periods end after the cross-section month, and an estimate aimed at the reference year could use those centered in it; this version does not. Moving to a later cross-section to align the statements would not help, because the transaction records of that cross-section, which give the input compositions, describe a later year.</p>
+<h3>3.2 Overview of the estimation procedure</h3>
+<p>The procedure transforms the TDB records of a cross-section into a commodity-by-commodity IO table in the non-competitive-import layout, which Figure 1 shows block by block. The official Japanese tables use the competitive-import layout, which records combined domestic and imported inputs in the intermediatedemand block and deducts total imports in a separate column. We adopt the non-competitive layout because the transaction records observe, edge by edge, whether an input was sourced inside or outside the boundary, and this layout keeps that observed sourcing in the coefficients. A competitive table records only the total imports of each commodity, so a model that needs domestic coefficients from it must assume that the import share of each commodity is equal across the sectors that use it. For comparison with the official tables, we sum the domestic-input matrix and the imported-input block into the competitive-import layout so that both tables record combined domestic and imported intermediate inputs on the same basis. The imports in the imported-input block are the purchases from foreign suppliers appended from a buyer-side delivery (Section 3.1), which cover imports only in part.</p>
+<p>Applied to the TDB records, the six stages supply the concepts that invoice-based compilation lacks. Stage 6 also adds an operation of this study: it balances each column so that gross output equals intermediate input plus value added plus a signed statistical discrepancy. Table 3 maps each gap that Akagi [18] identified for invoice-based compilation (Section 2.1) to the stage that closes it. We judge that only Stage 1 and part of Stage 2 respond to features specific to the TDB records, namely free-text items and modeled values to be reconciled with financial statements, and that the other operations would be needed for invoice-based compilation as well. Stage 5 remains necessary because the entity that issues an invoice need not be the establishment that produces the good [18, p. 19]. Invoices could simplify only the buyer side of this stage: the Japanese e-invoice specification allows one optional delivery location per invoice and none per line [38], so the receiving establishment is recorded only when an invoice covers deliveries to a single location. The companion studies present the full methods and stage-specific evidence of Stages 1-5, and the accompanying technical manual [37] gives the complete reproducible specification.</p>
+<p>The cross-section and the spatial boundary are both chosen outside the six stages, so the stages and their rules stay the same for every table, national or regional, and for every cross-section. The stages operate on the transaction table (one row per edge with its value and attributes). An edge joins two firms until Stage 5 allocates it to their establishments. The cross-section is fixed by the records that enter Stage 1, and a region filter between Stages 5 and 6 assigns each edge a territorial class (Section 3.4). Differences between two tables therefore originate in the spatial boundary or in the records of the crosssection. Figure 2 shows the data flow, and Figure 3 traces the transformation on a schematic network, from edges between firms to the cells of a single-region table.</p>
+<p>demand (exogenous columns) Gross output 1 • • • j • • • n Household &amp; government Fixed-capital formation Inventory change Exports 1 . . . i . . . n 1 i n Value added Statistical discrepancy Gross output Domestic inputs i Imported i</p>
+<p>Accounts z ij : domestic input i used in producing commodity j (element of the target object) m ij : imported input i used in producing commodity j, booked in the using column row i: supplied input commodity identified from the seller&#x27;s item description column j: absorbing production activity identified from the buyer establishment&#x27;s industry Figure 1: Schematic of the IO table produced by the estimation procedure, in the non-competitive-import layout: the commodity-by-commodity matrix Z = [z ij ] of domestically (or intra-regionally) supplied inputs, z ij being input commodity i used to produce commodity j (heavy border); imported inputs m ij by commodity in the column of each using activity, including the final-demand columns (shaded; in a regional table, this block also holds inflows from other regions); and the exogenous final-demand columns, eight in the constructed table and grouped here, with the value-added, statistical-discrepancy, and gross-output rows. Sector counts and ordering are illustrative. firm, counterpart, value, item text (1) Firm-to-firm transactions A B C D E F (2) Establishment endpoints goods trade services (3) Region filter (Chiba Prefecture) intra-region inward → imports outward → exports outside, discarded intra-region inputs endogenous block (commodities) final demand exports imports and inflows (by commodity) value added (4) Single-region IO table</p>
+<h3>3.3 The six stages</h3>
+<p>The six stages interpret the records in the same way for every table. This subsection summarizes what later sections use from Stages 1-5 and then describes Stage 6. Every stage that reads a firm&#x27;s revenue uses the same rule: operating revenue when it is positive, and net sales otherwise. The rule prefers operating revenue because net sales can omit main-business revenue in industries such as construction and transport.</p>
+<p>Stage 1 classifies seller-written item descriptions into the 1170 fine classes of the TDB taxonomy with a fine-tuned multilingual sentence encoder and leaves the descriptions that it cannot classify without a class. Stage 2 assigns to virtual suppliers the sales of wholesale and retail firms that their recorded purchases cannot cover, passes margins billed by upstream distributors to the resellers&#x27; buyers, and limits a wholesaler&#x27;s own use of unmatched goods purchases. Each virtual supplier carries the identifiers of the selling firm. A wholesaler&#x27;s goods purchases that match none of its sales count as its own use only up to caps derived from its accounts; the rest goes to unobserved demand. 1Stage 3 divides the value of each business purchase among current intermediate consumption, gross fixed capital formation, and the change in raw-material inventories, with the buyer&#x27;s financial statements as constraints, and assigns sales to households to household demand. Only the current-consumption part enters the intermediate-demand block; the other parts enter the final-demand accounts. The input compositions of Stage 4 are shares of intermediate input, not of gross output, so they are not Leontief technical coefficients. Stage 5 allocates each firm-level relationship to establishments of both counterparties; because its buyer-side weights use the Stage 4 compositions, regional input compositions inherit them. Stage 5 also separates the head office of each firm with a production facility. The head office and the sales offices form one unit, whose output is the sum of the selling, general, and administrative costs in the firm&#x27;s statements and is supplied as head-office services to the firm&#x27;s other establishments. Firms absent from the establishment register receive one residual establishment at the registered firm address; the residual establishment of a foreign supplier has no address.</p>
+<p>Stage 6: accounting and aggregation. Stage 6 assigns each edge of the establishment-level transaction table to a row and a column among the endogenous industries and the explicit value-added, finaldemand, import, and unobserved-flow accounts. Table 4 lists these accounts, one row per item, with the record each is built from, the rule that builds it, and its treatment when that record is missing. In the January 2021 cross-section Stage 6 reads about 569 million establishment-level rows. About 118 million of them are recorded sales between establishments, to general consumers, or to buyers abroad, and about 3.1 million are purchases from foreign suppliers. About 397 million are the commerce-margin rows that the rewrite of Stage 2 creates, and the remaining roughly 51 million are the other constructed accounts of the table, namely unobserved supply and demand, inventory adjustments, final use, and head-office services. The finest-level table, which holds every cell at the level of the TDB fine classes, is the source of every coarser table, regional ones included (Section 3.4).</p>
+<p>Three rules keep output from being counted twice. The first is the approximate prime-contract basis, built from the records alone, on which construction forms one sector. Construction work that one construction firm sells to another is removed from the buyer&#x27;s intermediate input and from the seller&#x27;s gross output. A construction firm whose sales are not recorded has its output cut by the share that sales to other construction firms account for among comparable firms. The other two are the Stage 2 rules on upstream margins and on unmatched wholesale purchases. Together they lower gross output and intermediate input</p>
+<h3>3.4 Spatially resolved estimation</h3>
+<p>The region filter applies the spatial boundary after Stages 1-5 have interpreted the network economically and allocated it to establishments. It assigns each edge a territorial class by a membership test for establishments, and Stage 6, run for the region, then builds its table from the classified edges.</p>
+<h3>3.4.1 Boundary definition and territorial classes</h3>
+<p>A region is specified by regular expressions for an establishment&#x27;s seven-digit postal code, its ten-digit residential address code, and the municipality or town name that the postal directory gives for the postal code. The expressions are reproducible from the public Japanese postal-code and residential-address-code directories. A region uses at least one of the three conditions, and an establishment belongs to the region when it meets every condition that the region uses, so that overlapping postal areas can be restricted by address codes or town names. Let δ R (e) indicate whether establishment e meets the membership tests of the region. For an edge from seller establishment e from to buyer establishment e to , its territorial class is</p>
+<p>Only outside edges are discarded. The estimation manual calls the inward and outward classes region import and region export [37]. Edges are classified at the establishment level, so different establishments of one firm may fall into different territorial classes. The territorial class describes the endpoints assigned by Stage 5, including allocated establishments and imputed addresses.</p>
+<h3>3.4.2 Cross-boundary accounts</h3>
+<p>Stage 6, run for a region, adds two assignment rules to the national ones, and the legend of panel (3) of Figure 3 names the account that receives an edge in each territorial class. An inward edge, an inflow from another region or an import, enters the imported-input block under its input commodity, in the column of the buyer, and an outward edge, an outflow or an export, enters the export column. Intra-region edges retain their national treatment, and outside edges are discarded. Inventory change, commercial margins, value added, output, and statistical discrepancy retain their national definitions.</p>
+<p>Other domestic regions and foreign economies share the imported-input block and the export column. Each edge keeps the country codes recorded for its buyer and its seller, so the diagnostics separate identified foreign buyers and suppliers from flows to and from other domestic regions.</p>
+<p>Regional household demand is assigned to the point of sale rather than to the consumer&#x27;s residence. It is located first at the retail establishment, then at the retailer&#x27;s registered address, and otherwise in a separate unresolved-geography column.</p>
+<h3>3.4.3 Study regions</h3>
+<p>The empirical design has four parts, taken in this order in Section 4 and located on the maps of Figure 4. We evaluate the national table against the official national tables, build tables for all 47 prefectures from the same records under common definitions, and compare them, where their official tables allow, with the official prefectural tables (panel (a)). The Kanto application then takes a user-defined Kanto macroregion comprising the seven prefectures of the Kanto region-Ibaraki, Tochigi, Gunma, Saitama, Chiba, Tokyo, and Kanagawa-for which only the membership test changes (panel (b)). Finally, Chiba Prefecture, east</p>
+<h3>3.5 Evaluation design</h3>
+<p>The evaluation compares the constructed tables with independent references and describes how the number of intra-region edges on which a table rests changes with the boundary. Independently constructed statistical products provide the reference statistics; Table 5 lists them, and they enter only the comparisons named there. Because official and constructed tables differ in population, valuation, classification, and balancing, cell-by-cell reproduction is not the accuracy target of this paper. Comparisons with the official tables instead concern aggregate structure and change under aligned definitions. To keep the official tables an independent reference, we do not balance the tables to external control totals, do not use official values as inputs or parameters of the estimates, and do not train or fit the estimates to official values. Doing so would narrow the gap with the official tables, but the constructed tables would then carry official information rather than information from the TDB records. Beyond the comparisons, official sources supply only definitions, namely classifications, correspondences between them, region definitions, and accounting conventions. The gross output of the construction sector is brought close to the measurement basis of the official tables from the records alone (Section 3.3), as the accompanying technical manual [37] specifies. The agreement reported for a chosen specification of a stage is nevertheless not wholly independent of that choice, because agreement with the reference statistics was among the results we examined when comparing alternative specifications of a stage. Table 6 defines the measures in two groups. The first group measures agreement with a reference statistic, and the second describes the records on which a table rests.</p>
+<p>The prefectural comparisons compute the similarity of input compositions under two conventions for the constructed input composition. The total-sourcing convention adds the recorded inward purchases to the intra-region inputs, and the intra-region convention keeps the intra-region inputs only. The total-sourcing convention is primary because the official prefectural tables are competitive-import regional tables whose intermediate-demand block includes inflows and imports. At the prefectural level this convention aligns the treatment of domestic interregional inputs but matches international imports only in part (Section 3.2). The national comparison leaves the recorded imports out of the constructed compositions and compares them with the official table as published; as a check, it also compares them with the official table less its import content. The comparisons between conventions, like the correlations of the similarity with the number of edges, are descriptive diagnostics.</p>
+<p>The national, prefectural, and change comparisons all use the goods-producing sectors of a 56-sector input-survey scheme. The national and prefectural comparisons aggregate the finest-level table and the official 108-sector table to these sectors. The four official construction sectors are summed into the one construction sector of the prime-contract basis. The national comparison uses the 51 goods-producing sectors common to both tables, and the prefectural comparison the same scheme in the 21 prefectures whose official tables share the national classification. 2 The change comparison uses the scheme&#x27;s sectors that are positive in all four series, which also number 51, with nominal values in million yen and intermediate input including imports.</p>
+<p>The census and the TDB taxonomy follow different revisions of the Japan Standard Industrial Classification, so both are aggregated to ten industry groups, four of which merge non-corresponding divisions. The census counts persons engaged, whereas the establishment register records a narrower headcount, so employment is compared only as a composition.</p>
+<h3>4 Results</h3>
+<p>Every table in this section is built by the same estimation procedure. The national comparison comes first and shows how closely the constructed national table agrees with the official one. The regional analyses then apply the procedure to smaller regions, down to boundaries for which no official table exists. The results follow the sequence of scales of Figure 4, from Japan to the wards of Chiba City. The role column of Table 2 gives the cross-section behind each analysis: January 2021 for the official and census comparisons and January 2026 for the intra-region edges of the nested regions and the Kanto application.</p>
+<h3>4.1 Japan: the national table and all prefectures</h3>
+<p>We compare the national table of the January 2021 cross-section with the official 2020 table and follow its sector totals from the January 2016 cross-section against the official 2015 and 2020 tables. We then compare all 47 prefectures on intra-prefecture edges and establishment coverage and, for the 21 whose sector classification allows it, also compare them against their official tables.</p>
+<h3>4.1.1 Input compositions in the same reference year</h3>
+<p>Against the official 2020 competitive-import table, the input compositions of the January 2021 cross-section have a median cosine similarity of 0.726 across 51 common goods-producing sectors (Table 7). 3Similarity is higher in sectors with larger intermediate input and more edges. Weighting each sector&#x27;s similarity by its absolute intermediate input raises the mean from 0.663 to 0.747. Over the 51 sectors with mapped domestic intermediate transactions, the rank correlation of per-sector similarity is 0.38 with the logarithm of the number of edges and 0.39 with the logarithm of the number of seller establishments.</p>
+<p>The constructed compositions leave out the recorded imports (Section 3.2) and so describe domestic sourcing, whereas the official table includes imported inputs. Subtracting the published import content Table 7: Cosine similarity between the national input compositions of the January 2021 cross-section and those of the official 2020 table, by sector, under three treatments of the comparison. The weighted mean weights each sector by its absolute intermediate input.</p>
+<p>Comparison Sectors Median Mean Weighted mean Official table as published 51 0.726 0.663 0.747 Import content subtracted from the official table 51 0.749 0.689 0.782 Construction row and column left out 50 0.740 0.683 0.771 from the official table raises the median to 0.749 and the weighted mean to 0.782.</p>
+<p>The gains tend to be larger in import-intensive sectors (rank correlation 0.29 with official import intensity).</p>
+<p>The official table books most construction work as gross fixed capital formation. The construction row, one sector on the prime-contract basis, accounts on average for 9.2 % of the intermediate input of a constructed column against 1.2 % in the official table, and leaving out the construction row and column raises the unweighted mean from 0.663 to 0.683.</p>
+<h3>4.1.2 National change between reference years</h3>
+<p>Table 8 follows the constructed national table between two benchmark years, comparing the January 2016 and January 2021 cross-sections with the official 2015 and 2020 national tables over the 51 goods-producing sectors positive in all four series. In levels, the Spearman correlation of constructed with official sector gross output is 0.847 in 2015 and 0.860 in 2020, and that of total intermediate input is 0.845 and 0.849. Table 8: National change comparison between the reference years 2015 and 2020. Constructed values come from the tables built on the January 2016 and January 2021 cross-sections; official values come from the 2015 and 2020 national tables on the competitive-import basis. Statistics cover the 51 goods-producing sectors of the 56-sector scheme that are positive in all four series, with nominal values in million yen after unit harmonization; intermediate input includes imports, the recorded imports for the constructed tables. Aggregate log changes are taken over the 51 sectors. Sign agreement is the share of sectors whose constructed and official changes have the same sign; share change subtracts the aggregate log change. Parenthesized values are two-sided p-values against the null of no association for the correlations of sector changes and one-sided binomial p-values against a rate of 0.5 for the sign-agreement rates of share changes.</p>
+<h3>Statistic</h3>
+<h3>Gross output Intermediate input</h3>
+<h3>Levels</h3>
+<p>Spearman correlation, 2015 0.847 0.845 Spearman correlation, 2020 0.860 0.849 Aggregate log change, 2015-2020 Constructed +0.050 -0.032 Official -0.038 -0.072 Sector log change, 2015-2020 Spearman correlation 0.451 (0.001) 0.424 (0.002) Sign agreement, raw change 0.55 0.57 Sign agreement, share change 0.75 (&lt; 0.001) 0.63 (0.046)</p>
+<p>The aggregate change in gross output is not reproduced: constructed gross output rises (log change +0.050), whereas official gross output falls (-0.038). Intermediate input falls in both sources, but less in the constructed table (Table 8). Across sectors, the Spearman correlations of sector log changes are 0.451 for gross output and 0.424 for intermediate input, against 0.860 and 0.849 for the levels in 2020.</p>
+<p>Agreement on the direction of sector change is greater for changes in sector shares than for raw changes.</p>
+<p>The sign agreement rate of the raw sector change is 0.55 for gross output and 0.57 for intermediate input, which is not significantly above chance. Each raw change also carries its source&#x27;s aggregate change, and the two aggregate changes differ in sign for gross output. Computing changes in sector shares removes each source&#x27;s aggregate trend and, with it, any uniform shift in firm coverage across sectors in the TDB records. The sign agreement rate of the change in sector shares is 0.75 for gross output (p &lt; 0.001) and 0.63 for intermediate input (p ≈ 0.046). Agreement for changes between consecutive years remains untested. Continuing firms, which account for 93 % of the January 2016 total, have a log change of +0.065 in gross output, more than that of all firms together. Entering firms supply 5.1 % of the January 2021 total and exiting firms 6.6 % of the January 2016 total, so net entry and exit lower the aggregate change. Continuing firms whose output rests on financial statements in both cross-sections, with 83 % of the January 2016 total, have a log change of +0.029, still well above the official change. The other continuing firms, whose output is imputed in at least one cross-section, therefore grow faster than the total of continuing firms.</p>
+<p>Consumption tax enters only the official change, through two opposite effects. The October 2019 rate increase raises the official change and thus narrows the gap between the constructed and official changes. The 2020 table, unlike the 2015 table, excludes from goods output the tax on goods exported through trading companies [3, p. 51], which lowers the official change and widens the gap. This tax was JPY 1.6 trillion in the 2011 table [41], and it equals ordinary-trade exports times the share exported through trading companies times the tax rate [42, p. 5]. Applying the share implied by the 2011 amount to goods exports in the linked 2011-2015-2020 tables [43] puts the tax at about JPY 3 trillion in both 2015 and 2020. The two effects are therefore of similar size, each at most about 0.01 in log change, and consumption tax leaves the gap nearly unchanged.</p>
+<p>The two sides also differ in the period over which change is measured. Weighted by output in the compared sectors, 75 % of the latest statements in each of the January 2016 and January 2021 crosssections cover periods ending before the fiscal year of the reference year. The constructed change therefore runs approximately from fiscal year 2014 to 2019, whereas the official change runs from calendar year 2015 to 2020, a year of pandemic contraction. In manufacturing (constructed log change +0.027), the log change of corporate sales [39] is -0.086 over fiscal years 2015-2020 but -0.016 over 2014-2019, and that of national-accounts output [40] is -0.069 and +0.036, respectively. Measured over 2014-2019, these statistics lie closer to the constructed change in eight of nine manufacturing groups for corporate sales and six of nine for national-accounts output. The constructed manufacturing change nevertheless has the opposite sign to the change in corporate manufacturing sales.</p>
+<h3>4.1.3 Establishment coverage and intra-prefecture edges by prefecture</h3>
+<p>Four quantities describe the 47 prefectures on the January 2021 cross-section: establishment coverage, the employment-composition correlation with the census, intra-prefecture edges, and the within-prefecture sourcing share (Section 3.5). Table 9 gives their distribution across prefectures and the values for Chiba Prefecture, the detailed case of Section 4.2, and Figure 5 maps the first and the last of them. Establishment coverage ranges from 8.3 % to 16.0 %, and the number of intra-prefecture edges from 0.21 million to 16.2 million. Chiba ranks sixth in coverage, ninth in intra-prefecture edges, and 24th in the withinprefecture sourcing share; rank 1 is the highest value.</p>
+<p>The within-prefecture sourcing share ranges from 16.7 % to 64.1 % in Tokyo, with Chiba at the median of 28.7 %. Purchases from sellers without a recorded address, which include the purchases from foreign suppliers (Section 3.3), are left out of this share. They make up at most 8.42 % of a prefecture&#x27;s purchases, so counting them could move a prefecture&#x27;s within-prefecture share by no more than 8.42 percentage points, against a spread of 47.4 percentage points across prefectures. Their share has a rank correlation of -0.03 with the within-prefecture share. Table 9: Establishment coverage, employment composition, intra-prefecture edges, and within-prefecture sourcing across the 47 prefectures on the January 2021 cross-section (reference year 2020), with the values for Chiba Prefecture. The measures are defined in Table 6. Purchases from sellers without a recorded address are left out of the sourcing share and are given as a share of a prefecture&#x27;s purchases. The maxima of the last three rows are those of Tokyo.</p>
+<p>Quantity Median Minimum Maximum Chiba Establishment coverage (%) 12.0 8.3 16.0 13.4 Employment-composition correlation 0.927 0.786 0.976 0.927 Intra-prefecture edges (million) 0.56 0.21 16.2 2.09 Within-prefecture sourcing share (%) 28.7 16.7 64.1 28.7 Purchases from sellers without a recorded address (%) 4.22 2.69 8.42 4.13</p>
+<h3>4.1.4 Input compositions against official prefectural tables</h3>
+<p>For each of the 21 prefectures whose official 2020 tables share the national classification, four tables enter the comparison: the constructed prefectural and national tables of the January 2021 cross-section and the official prefectural and national 2020 tables, aggregated as in Section 3.5 and restricted to the sectors common to all four. Three similarity measures compare these tables pairwise for each buyer sector. Write T p and T N for the constructed prefectural and national compositions of a sector, and R p and R N for the official ones. TR, cos(T p , R p ), compares the constructed prefectural composition with the official one. NR, cos(T N , R p ), substitutes the constructed national composition for the prefectural one. RR, cos(R p , R N ), measures how far the official prefectural table departs from the official national one. Figure 6 shows the median of each similarity over the buyer sectors of each prefecture, and the summaries in this subsection are medians of these prefectural medians.</p>
+<p>0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 Median similarity across buyer sectors Osaka Gifu Ehime Yamanashi Wakayama Aichi Nagano Aomori Kanagawa Ishikawa Shiga Tottori Okayama Gunma Akita Yamaguchi Chiba Nagasaki Miyazaki Yamagata Saga TDB prefecture vs official prefecture TDB national vs official prefecture Official prefecture vs official national</p>
+<p>Figure 6: Similarity of the input compositions of goods-producing sectors in the 21 prefectures whose official 2020 tables share the national sector classification, on the January 2021 cross-section (reference year 2020). Markers give the median over buyer sectors of TR (constructed vs. official prefectural, total sourcing), NR (constructed national vs. official prefectural), and RR (official prefectural vs. official national); bars give the interquartile ranges of TR and NR. Prefectures are ordered by the median TR, and Chiba is shaded. Source of the official tables: 2020 prefectural and national input-output tables.</p>
+<p>Across the 21 prefectures, the median RR is 0.986, the median NR is 0.740, and the median TR is 0.642, or 0.460 under the intra-region convention (Table 10).</p>
+<p>Sector by sector, the constructed national composition tends to be more similar to the official prefectural composition than the constructed prefectural composition is. Within each prefecture, let d = cos(T p , R p ) -cos(T N , R p ) be the per-sector difference between TR and NR. The median of d is negative in all 21 prefectures, with a median across prefectures of -0.065.</p>
+<p>Decomposing d shows where the difference comes from. It splits into two parts, where d N is the same similarity difference measured against the official national table, and the remainder I = d -d N measures how that difference changes when the official prefectural composition replaces the official national composition as the reference.</p>
+<p>The median of d N is negative in all 21 prefectures, with a median of -0.078, whereas I is close to zero, with a median of 0.002 and a maximum of 0.020 in Chiba. The median d remains negative when the purchases of domestic buyers in unknown prefectures are added to the constructed national composition: the median NR becomes 0.742 and the median d -0.063.</p>
+<p>Table 10: Similarity of input compositions against the official prefectural tables on the January 2021 cross-section (reference year 2020): medians across the 21 compared prefectures, and Chiba Prefecture.</p>
+<p>T denotes a constructed and R an official input composition, with subscript p for the prefecture and N for the nation. The total-sourcing convention adds recorded purchases from outside the prefecture to the intra-region inputs in T p , and the intra-region convention keeps the intra-region inputs only. d is TR minus NR, d N is the same difference measured against R N , and I = d -d N . Each prefectural value is the median over buyer sectors; for d, d N , and I the median is taken after the per-sector difference, so d need not equal the difference between TR and NR, nor the sum of d N and I.</p>
+<p>Measure Median of 21 prefectures Chiba Prefecture RR, cos(R p , R N ) 0.986 0.825 NR, cos(T N , R p ) 0.740 0.584 TR, cos(T p , R p ), total-sourcing convention 0.642 0.599 TR, intra-region convention 0.460 0.460 d -0.065 -0.011 d N -0.078 -0.012 I 0.002 0.020</p>
+<h3>4.2 From Kanto to the wards of Chiba City</h3>
+<p>This subsection follows the sequence of scales from the user-defined Kanto macroregion to Chiba Prefecture and down to the six wards of Chiba City, the detailed case chosen in Section 3.4.3.</p>
+<h3>4.2.1 The Kanto macroregion</h3>
+<p>The Kanto application (Section 3.4.3) runs the procedure for an economic area that is not a current administrative unit, changing only the set of establishments inside the boundary. A transaction between two member prefectures, external to either prefectural table, becomes endogenous in the table of the macroregion, which therefore differs from the sum of the seven prefectural tables. On the January 2026 cross-section, transactions between different member prefectures carry 39.7 % of the value of the macroregion&#x27;s intra-region edges, JPY 62.1 trillion of JPY 156.2 trillion. Both amounts are sums of edge values in which negative entries offset positive ones.</p>
+<h3>4.2.2 Intra-region edges and sourcing in the nested regions</h3>
+<p>Within the macroregion, the nested regions of Chiba give eight boundaries, and running the procedure with each of them on the January 2026 cross-section yields eight regional tables, with their intra-region edges and within-region sourcing share listed in Table 11. The number of intra-region edges falls from 2.34 million for Chiba Prefecture to 0.37 million for Chiba City and ranges from 10 214 to 86 117 across the six wards. Of the 43 311 635 edges with at least one endpoint in Chiba Prefecture and the 11 497 711 with at least one in Chiba City, only the intra-region ones in the table enter the intermediate-demand block. The within-region sourcing share falls from the prefecture to the city and the wards. The last column of the table gives the share on the January 2021 cross-section, which the prefectural map of Figure 5 uses.</p>
+<p>Table 11: Intra-region edges and within-region sourcing from Chiba Prefecture through the six wards of Chiba City on the January 2026 TDB cross-section, whose establishment weights are rebuilt from the register (Section 3.1); the last column gives the sourcing share on the January 2021 cross-section. Intra-region edges have both establishment endpoints inside the region. The within-region sourcing share, computed over purchases from sellers with a recorded address, is defined in Table 6; it has the same definition as the within-prefecture sourcing share of Figure 5. The share is given here as a proportion and in Table 9 in percent, so that the 0.287 of Chiba Prefecture on January 2021 is the 28.7 % of that table.</p>
+<p>Within-region sourcing share Region Intra-region edges January 2026 January 2021 Chiba Prefecture 2 343 650 0.291 0.287 Chiba City 365 083 0.196 0.223 Chuo Ward 86 117 0.130 0.158 Mihama Ward 33 325 0.166 0.187 Inage Ward 20 500 0.029 0.036 Wakaba Ward 15 087 0.068 0.049 Hanamigawa Ward 14 311 0.047 0.059 Midori Ward 10 214 0.029 0.017</p>
+<h3>4.2.3 Comparison with the Economic Census</h3>
+<p>The Economic Census places the establishments in the TDB establishment register in the wider business population, and Table 12 collects the census diagnostics. Across ten industry groups, the rank correlation between the TDB and census compositions is 0.93 for employment and 0.85 for establishments in Chiba Prefecture, and in the six wards it is no lower than 0.75 and 0.71. The establishments in the register, which leave out the residual establishments of firms absent from it (Section 3.3), are 13 % of census establishments in Chiba Prefecture and 18 % in Chiba City. The rank correlation between the composition of census sales and that of constructed gross output is 0.64 for Chiba Prefecture and 0.84 for Chiba City. Sales and IO gross output differ in concept, especially for trade, where the census records gross sales but the constructed tables record margins.</p>
+<h3>4.2.4 Comparison with the official Chiba table</h3>
+<p>This section examines Chiba within the comparison of Section 4.1.4 (Table 10). Chiba&#x27;s RR of 0.825 and its NR of 0.584 are both the lowest of the 21 prefectures, and its TR is 0.599 under the total-sourcing convention. Unlike almost every other compared prefecture, Chiba has a median TR above its median NR (Figure 6). The median of its per-sector differences d, which need not share the sign of the difference between the two medians, is -0.011, against -0.065 across prefectures. Under the intra-region convention, Chiba&#x27;s TR is 0.460, as is the median of the 21 prefectures. With a within-prefecture sourcing share of 28.7 %, the convention drops the other 71.3 % of Chiba&#x27;s recorded purchases from sellers with a recorded address.</p>
+<p>Table 12: Comparison of the January 2021 cross-section (reference year 2020) with the 2021 Economic Census, whose establishment and employment counts refer to 1 June 2021 and whose sales refer to 2020. Rank correlations compare ten harmonized industry groups (seven to ten in the wards, where some groups are empty). TDB establishments are those in the establishment register. A dash denotes an unreported value.</p>
+<h3>Diagnostic</h3>
+<h3>Chiba</h3>
+<p>Prefecture Chiba City Six wards Employment-composition correlation 0.93 0.88 0.75-0.90 Establishment-composition correlation 0.85 0.87 0.71-0.85 Sales-composition correlation 0.64 0.84 -Register/census establishments (establishment coverage) 24,411/182,689 (13%) 5,035/27,826 (18%) -</p>
+<h3>5 Discussion and conclusion</h3>
+<p>The similarity of the national compositions to the official table of the same reference year is moderate. It is higher in the sectors with the largest intermediate input and the most edges, and it rises when the official import content, which the constructed compositions leave out, is removed, or when the construction sector is left out. The prefectural similarities need a different reading, because many official prefectural tables are themselves built from the national table. This section examines that reading (Section 5.1), considers three pathways through which official statistics could obtain such records (Section 5.2), states the limits of the evidence (Section 5.3), and concludes.</p>
+<h3>5.1 What agreement with official tables measures</h3>
+<p>To interpret the prefectural similarities, we examined how the official 2020 prefectural tables document the way their intermediate inputs are estimated. Of the 44 prefectures with a published or announced 2020 table, we were able to access the documentation of 43 (Ibaraki&#x27;s website was unavailable). Thirteen estimate intermediate inputs by multiplying prefectural output by national input coefficients and then adjusting the table, as the reports of Tokyo and Kanagawa state [44, 45]. Two update their 2015 prefectural coefficients with the national rates of change between 2015 and 2020 [46]. Three combine national coefficients with Economic Census data, for instance for the material inputs of manufacturing [47], and the remaining 25 do not document how their intermediate inputs are estimated. The documented methods rest on national input coefficients. Osaka&#x27;s report states the assumption for sectors outside manufacturing: production activities valued at producer prices do not differ greatly with the size or location of the region [47, p. 142]. None of the 43 prefectures documents an input survey as the basis of its intermediate inputs. In an earlier survey of prefectural practice, none of the 46 responding prefectures conducted an input survey either [6]. The closest case is Wakayama, whose commodity-flow survey also collects information on the input structures of establishments, although the report does not document which coefficients it changes [48]. The surveys that prefectures conduct themselves concentrate on interregional trade: commodity-flow surveys of manufacturers and, in some prefectures, surveys of services sold outside the prefecture.</p>
+<p>In the 21 compared prefectures, the official tables are equally similar to the national table whether or not their method is documented. The seven that document a national-based method have an RR between 0.973 and 0.996, with a median of 0.987. The 13 prefectures other than Chiba that do not document their method have an RR between 0.978 and 0.994, with a median of 0.986. Chiba, whose RR is the lowest of the 21, is the only exception, and its report has no chapter on estimation methods [12], so the documentation does not explain the difference. A high RR is consistent with a national-based method in the undocumented prefectures but does not establish it, because similarity alone cannot distinguish borrowed coefficients from similar input structures.</p>
+<p>The constructed prefectural compositions are less similar to the official prefectural tables than the constructed national compositions are, and the difference is of similar size when both are measured against the official national table instead (Section 4.1.4). The prefecture-specific departure of the official tables thus contributes almost nothing to the difference. Agreement with the official prefectural tables therefore measures mainly how close a composition is to the national table, not the accuracy of a regional input structure. An assessment of regional input structures would need regional input observations independent of the national table, which the official tables document only for some sectors in a few prefectures. Where official tables exist, the procedure provides a common basis instead: its tables are built from the same records under the same definitions, so all 47 prefectures, and any region that establishment locations can delimit, can be compared directly (Figure 5).</p>
+<h3>5.2 Pathways to official use</h3>
+<p>The constructed tables rest on records that official statistics do not hold, and even e-invoices would leave most of the operations in Table 3 in place (Section 3.2). We therefore consider three pathways, ordered by the new legal basis they require.</p>
+<p>The first pathway, our main proposal, adds partner lists to an existing full-count census. The official national table takes the input structure of mining and manufacturing from a purposive survey of large establishments that asks for the cost composition of materials by type but not for suppliers [49], whereas the TDB records rest on partner lists that TDB collects during credit research [19, 50]. A census could ask firms for their main partners, with corporate numbers and approximate shares. Such lists would replace estimated shares with reported ones, but without information on the items traded with each partner, a model would still have to allocate the input composition, as in Stage 4. The similarities of Section 4 describe what TDB partner lists (capped at 60 firms in the 2008-2012 data of Mizuno et al. [51]), a share-allocation model, and the six stages deliver together; they do not estimate what a census would deliver.</p>
+<p>The second pathway adds financial-statement items as recorded in firms&#x27; books. Collected in the same census as the partner lists, these items would reduce the share of statement-based accounts that must be imputed (Table 4).</p>
+<p>The third pathway combines e-invoices with these financial-statement items. The statistical use of invoices would require a collection mechanism, a common format such as the Japanese Peppol specification [27], and a legal basis that protects reporting firms [18].</p>
+<h3>5.3 Limitations</h3>
+<p>The claim of a higher compilation frequency has three limits. No official table yet covers reference year 2025, so the comparison evidence, which comes from earlier cross-sections, transfers to the January 2026 tables only if the procedure behaves as it did on those cross-sections. The comparison over 2015-2020 provides partial evidence of agreement in the direction of sector-share changes of gross output, but not in the change in aggregate gross output (Section 4.1.2). Quantities anchored to financial statements describe mainly the year before the reference year, because each firm&#x27;s latest statement ends at or before the cross-section month (Section 3.1); a table compiled in January thus combines the transactions of the reference year with accounts that lag them by about a year.</p>
+<p>The claim of finer regional granularity is limited by the references available. The tables for Chiba City and its wards show that tables can be constructed for these boundaries and how many intra-region edges they rest on (Section 4.2.2), but no current official table exists for these areas (Section 3.4.3), so their input compositions cannot be assessed against a reference. The Kanto table likewise shows how flows are reclassified when the boundary changes (Section 4.2.1), not whether the reclassified flows are accurate.</p>
+<p>Value added falls well short of its official level, although compensation is imputed where statements report none. It is 25.9 % of gross output in the January 2021 table, about half its share of 53.6 % in the official 2020 table, a gap that consumption tax, included only in the official values at no more than 10 %, cannot account for. The shortfall can arise from items that the financial statements do not record, among them labor costs and other components of value added, and from firms for which no statements are available at all.</p>
+<p>Intermediate input, the other component of gross output, exceeds its official share once the recorded imports are included (52.3 % against 46.4 % of gross output). The signed statistical discrepancy of 21.9 %, a residual, can reflect missing value added, imports that the records do not list, buyers&#x27; purchases that the seller-side records capture only in part, and other measurement differences. The procedure centers on the allocation side, the flows of commodities among firms, and does not estimate value added independently to reconcile the two sides as national accounts do, so the discrepancy is reported and not adjusted. Neither the value-added row nor the discrepancy row enters the compared input compositions.</p>
+<p>The input compositions leave out supplies within a firm, including own-account production, because neither is observed as a transaction. Transactions within a firm are recorded neither by invoices [18, p. 18] nor by the TDB records, so a firm&#x27;s supplies to its own establishments, other than the head-office services that Stage 5 imputes, are missing from the input compositions and from the flows between regions. Ownaccount production is likewise unmeasured: capital that a firm produces for its own use, such as software developed in-house, cannot be traced with the present method, because the records capture only inter-firm transactions and the financial statements do not report such production separately.</p>
+<p>The input compositions and sourcing shares also leave out purchases by domestic buyers without an industry code, whose value is kept but cannot be attributed to an activity. These purchases, which stay in the unclassified-buyer column outside the intermediate-demand block (Section 3.3), amount to JPY 84.8 trillion in the January 2026 national table, 13.3 % of the production-sector intermediate-input total; the records do not identify the activity absorbing them.</p>
+<p>The head offices that Stage 5 separates are simplified in three respects. The statements report selling, general, and administrative costs as one item, so the head office and the sales offices are separated together as one unit and cannot be distinguished. The only capital cost counted in the output of this unit is depreciation, so no operating surplus is attributed to the head office, although the System of National Accounts includes the cost of the capital used in the unit in the sum of costs [52, para. 5.42]. The output and value added of the head-office sector are therefore lower than that valuation would give. Firms without a production facility, and firms whose statements are missing or carry too few selling, general, and administrative items, have no separate head office, and these costs remain in their production sites.</p>
+<h3>5.4 Conclusion</h3>
+<p>Combining inter-firm transaction records with firms&#x27; financial statements, the six-stage estimation procedure raises the compilation frequency and regional granularity of IO tables. Because the procedure runs on any January cross-section, a table can be compiled every year rather than at the five-year interval of benchmark tables, and for any region that establishment locations can delimit rather than for administrative units alone. Such a region can be a prefecture, a city, a ward, or any other area drawn to suit the purpose of an analysis. This paper illustrates that range, from the same records under the same definitions, with tables comparable across all 47 prefectures, with nested tables from Chiba Prefecture to the wards of Chiba City as a detailed case, and with a table for the Kanto macroregion, which crosses administrative boundaries. The stages supply the IO concepts that inter-firm transaction records lack, and invoices and VAT records lack these concepts as well. The stages have been run only on records with modeled transaction values; whether they carry over to invoices with measured transaction values remains to be tested.</p>
+<p>Comparisons with the official tables give qualified evidence of agreement in input compositions and sector totals. For the same reference year, the constructed national input compositions align moderately with the official national table. In the 21 compared prefectures, the constructed prefectural input compositions align more weakly with the official prefectural tables than the national compositions do with the national table, but this agreement measures mainly closeness to the national table (Section 5.1). In 2015 and in 2020, the ranking of national sector gross output is consistent with the official tables (Spearman correlations of 0.847 and 0.860); between the two years, the comparison provides partial evidence of agreement in the direction of sector-share changes of gross output, but not in the change in aggregate gross output (Section 5.3).</p>
+<p>The tables reported here are those of the procedure as specified in the version of the accompanying technical manual [37] that this paper cites. Revisions of the stages, including those that the limitations of Section 5.3 call for, will be released as new versions of the manual, with their stage-specific evidence in the companion studies.</p>
+<p>Funding. This work was supported by JSPS KAKENHI Grant Number JP25K21356 (Grant-in-Aid for Early-Career Scientists) and by the Environment Research and Technology Development Fund (JP-MEERF20251003) of the Environmental Restoration and Conservation Agency, provided by the Ministry of the Environment of Japan.</p>
+<h3>Data availability.</h3>
+<p>The financial statements, the inter-firm transaction records, and the establishment register used in this study were provided by Teikoku Databank, Ltd. (TDB) under a license and cannot be redistributed by the authors. Researchers may obtain the data by applying to TDB and concluding a data-use agreement with the company. Aggregate tables reported in this paper may be provided as supplementary files, labeled with official classifications only, subject to the data provider&#x27;s terms; they contain no firm-level or transaction-level records. The source code and other aggregated indicators are held by the authors and may be shared on reasonable request.</p>
+<h3>Competing interests.</h3>
+<p>One of the authors serves as a visiting researcher at Teikoku Databank, Ltd., the provider of the data used in this study. The authors declare no other competing interests.</p>
+<h3>Declaration of generative AI use.</h3>
+<p>Generative AI tools were used in writing the manuscript and the estimation code: Claude models (Anthropic) via Claude Code, OpenAI models via Codex, and Google Gemini models via Cursor, across their major releases from 2025 to 2026. The authors checked and revised all outputs, confirmed the tools&#x27; terms of use, and take full responsibility for the content, including the references.</p>
+<p>Author contributions. K.A. designed and implemented the estimation procedure and the region filter, conducted the experiments, and wrote the manuscript. T.O. constructed and maintained the data and computing environment, and reviewed the manuscript.</p>
+<h3>Declarations</h3>
+<p>Ethics approval. Not required; the study uses firm-level transaction microdata and contains no humansubject research (Section 3.1).</p>
+<h3>References</h3>
+<p>Miller, R.E., Blair, P.D.: Input-Output Analysis: Foundations and Extensions, 2nd edn. Cambridge University Press, Cambridge (2009). https://doi.org/10.1017/CBO9780511626982</p>
+<p>European Commission, Eurostat: Eurostat Manual of Supply, Use and Input-Output Tables. Method- ologies and Working Papers. Office for Official Publications of the European Communities, Luxem- bourg (2008)</p>
+<p>Ministry of Internal Affairs and Communications, Japan: 2020 Input-Output Tables for Japan: Ex- planatory Report. Jointly edited by ten ministries and agencies of the Government of Japan. In Japanese. Published August 2025 (2025). https://www.soumu.go.jp/main_content/001026673.p df [4] Ministry of Internal Affairs and Communications, Japan: 2015 Input-Output Tables for Japan. Jointly compiled by ten ministries and agencies of the Government of Japan. In Japanese. Released 27 June 2019 (2019). https://www.soumu.go.jp/toukei_toukatsu/data/io/2015/io15_00001.html</p>
+<p>Economic and Social Research Institute, Cabinet Office, Government of Japan: Explanation of the estimation methodology for Japan&#x27;s System of National Accounts (annual estimates): 2020-base edi- tion. Technical report, Cabinet Office, Government of Japan (November 2026). In Japanese; updated 26 November 2026. https://www.esri.cao.go.jp/jp/sna/data/reference1/pdf/kaisetsu_202 61126.pdf</p>
+<p>Ishikawa, Y.: Current status and issues of the regional input-output tables in Japan. Input-Output Analysis 23(1-2), 3-17 (2016) https://doi.org/10.11107/papaios.23.1-2_3 . In Japanese</p>
+<p>Pangallo, M., Aleta, A., del Rio-Chanona, R.M., Pichler, A., Martín-Corral, D., Chinazzi, M., Lafond, F., Ajelli, M., Moro, E., Moreno, Y., Vespignani, A., Farmer, J.D.: The unequal effects of the health- economy trade-off during the COVID-19 pandemic. Nature Human Behaviour 8(2), 264-275 (2024) https://doi.org/10.1038/s41562-023-01747-x</p>
+<p>Lyons, M.S.: The economic impact of COVID-19 on the creative industries: A sub-regional input- output approach. Letters in Spatial and Resource Sciences 16, 4 (2023) https://doi.org/10.1007/s12076-023-00329-9</p>
+<p>Yamada, S.: Compiling and applying a municipal input-output table: The case of Mito City, Ibaraki Prefecture. Discussion Paper 2207, Graduate School of Economics, Kobe University (2022). In Japanese. https://hdl.handle.net/20.500.14094/81013355</p>
+<p>Hokkaido Regional Development Bureau: Manual for compiling small-area (municipal) input-output tables in Hokkaido, revised edition. Technical report, Hokkaido Regional Development Bureau, Min- istry of</p>
+<p>Land, Infrastructure, Transport and Tourism (2024). In Japanese. https://www.hkd.mlit.g o.jp/ky/ki/keikaku/splaat000001imb2-att/slo5pa00000047k1.pdf</p>
+<p>Chiba Prefecture: 2015 Chiba Prefecture Input-Output Table. In Japanese. Released 31 July 2020 (2020). https://www.pref.chiba.lg.jp/toukei/toukeidata/sangyou/h27/index.html</p>
+<p>Chiba Prefecture: 2020 Chiba Prefecture Input-Output Table. In Japanese. Released 19 November 2025 (2025). https://www.pref.chiba.lg.jp/toukei/press/2025/r2-sangyou-renkan.html</p>
+<p>City of Chiba: 2015 Chiba City Input-Output Table. In Japanese. Official producer-price tables published at 13, 37, 107, and 187 sector resolutions; reference year 2015 (2021). https://www.city .chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/27renkan.html</p>
+<p>Inoue, H., Todo, Y.: The propagation of economic impacts through supply chains: The case of a mega-city lockdown to prevent the spread of COVID-19. PLOS ONE 15(9) (2020) https://doi.or g/10.1371/journal.pone.0239251 . Article e0239251</p>
+<p>Bonadio, B., Huo, Z., Levchenko, A.A., Pandalai-Nayar, N.: Global supply chains in the pandemic. Journal of International Economics 133, 103534 (2021) https://doi.org/10.1016/j.jinteco.2021.103534</p>
+<p>Bernal, I., Sejersen, T.: Big data for economic statistics. Stats Brief 28, United Nations Economic and Social Commission for Asia and the Pacific (March 2021). https://www.unescap.org/sites/ default/d8files/knowledge-products/Stats_Brief_Issue28_Big_data_for_economic_statis tics_Mar2021.pdf</p>
+<p>Krimmer, R., Kadak, T., Alishani, A., Toots, M., Soe, R.-M., Schmidt, C.: Real-time economy: Definitions and implementation opportunities. Final research report, commissioned by the Estonian Ministry of Economic Affairs and Communications, Tallinn University of Technology, Tallinn (August 2019)</p>
+<p>Akagi, K.: What does e-invoice data bring to SNA and real-time economy? Journal of Economic Structures 13(1), 15 (2024) https://doi.org/10.1186/s40008-024-00335-0</p>
+<p>Bacilieri, A., Borsos, A., Astudillo-Estévez, P., Hoefer, M., Lafond, F.: Firm-level production net- works: What do we (really) know? Journal of Economic Dynamics and Control 187, 105313 (2026) https://doi.org/10.1016/j.jedc.2026.105313</p>
+<p>Dhyne, E., Magerman, G., Rubínová, S.: The Belgian production network 2002-2012. Working Paper Research 288, National Bank of Belgium (October 2015). https://www.nbb.be/doc/ts/publicatio ns/wp/wp288en.pdf</p>
+<p>Diem, C., Borsos, A., Reisch, T., Kertész, J., Thurner, S.: Estimating the loss of economic predictability from aggregating firm-level production networks. PNAS Nexus 3(3) (2024) https://doi.org/10.1093/pnasnexus/pgae064 . Article pgae064</p>
+<p>Akagi, K., Ohsato, T., Deguchi, H.: Input-output table constructed with private business data and its algebraic description. In: Proceedings of the 2015 IEEE/SICE International Symposium on System Integration (SII), pp. 339-344. IEEE, Piscataway, NJ (2015). https://doi.org/10.1109/SII.2015.7404943</p>
+<p>Ohsato, T., Akagi, K., Deguchi, H.: Input-output table constructed with private business estab- lishment on company information data. In: Proceedings of the 12th Meeting of the SICE Technical Committee on Social Systems, pp. 72-77. Society of Instrument and Control Engineers, Guam (2017). In Japanese; original title &quot;Kigyo no jigyosho joho wo kami shita minkan data ni yoru sangyo renkanhyo no kochiku to jissho bunseki&quot;. https://journals.socsys.org/symposium012/pdf/012-010.pdf</p>
+<p>Ohsato, T., Akagi, K., Deguchi, H.: Developing an input-output table generation algorithm using a Japanese trade database: Dealing with ambiguous export and import information. In: New Frontiers in Artificial Intelligence: JSAI-isAI 2017 Workshops. Lecture Notes in Artificial Intelligence, pp. 83-96.</p>
+<p>Springer, Cham (2018). https://doi.org/10.1007/978-3-319-93794-6_6</p>
+<p>Ohsato, T., Akagi, K., Deguchi, H.: Construction of an input-output table considering overseas import/export ratio by using private data. Input-Output Analysis 26(1), 66-79 (2018) https://do i.org/10.11107/papaios.26.1_66 . In Japanese; original title &quot;Minkan deta wo mochiita kaigai yushutsunyu hiritsu wo koryo shita sangyo renkan hyo no kochiku&quot;</p>
+<p>Akagi, K., Ohsato, T.: Estimation of input coefficients using inter-firm transaction data. In: 2025 Annual Conference of the Pan-Pacific Association of Input-Output Studies (PAPAIOS), Reitaku University (2025). Conference manuscript, in Japanese. Title translated by the authors; original title &quot;Kigyokan torihiki deta wo mochiita tonyu keisu no suitei&quot;</p>
+<p>openPEPPOL: Japanese PEPPOL BIS Documentation/Japan Standard Commercial Invoice pro- cess(BIS). openPEPPOL (2021). https://test-docs.peppol.eu/poacc/billing-japan/</p>
+<p>Flegg, A.T., Webber, C.D.: Regional size, regional specialization and the FLQ formula. Regional Studies 34(6), 563-569 (2000) https://doi.org/10.1080/00343400050085675</p>
+<p>Kronenberg, T.: Construction of regional input-output tables using nonsurvey methods: The role of cross-hauling. International Regional Science Review 32(1), 40-64 (2009) https://doi.org/10.1177/0160017608322555</p>
+<p>Fukui, S.: Estimating input coefficients for regional input-output tables using deep learning with mixup. Computational Economics 65(4), 2423-2448 (2025) https://doi.org/10.1007/s10614-024-10641-1</p>
+<p>Suga, M.: Estimation of input-output tables for all Japanese municipalities (year 2011). Bulletin of the Japan Statistics Research Institute (51), 1-24 (2019). In Japanese</p>
+<p>Suga, M., Ide, K., Ishiro, T., Watanabe, R., Inoda, N., Suhara, N.: The compilation of 2015 input output tables for all municipalities in Japan. Bulletin of the Japan Statistics Research Institute (57), 1-26 (2023). In Japanese</p>
+<p>Carvalho, V.M., Tahbaz-Salehi, A.: Production networks: A primer. Annual Review of Economics 11(1), 635-663 (2019) https://doi.org/10.1146/annurev-economics-080218-030212</p>
+<p>Ialongo, L.N., de Valk, C., Marchese, E., Jansen, F., Zmarrou, H., Squartini, T., Garlaschelli, D.: Re- constructing firm-level interactions in the Dutch input-output network from production constraints. Scientific Reports 12, 11847 (2022) https://doi.org/10.1038/s41598-022-13996-3</p>
+<p>Bacilieri, A., Astudillo-Estévez, P.: Reconstructing firm-level input-output networks from partial information. INET Oxford Working Paper 2023-05, Institute for New Economic Thinking, University of Oxford (2023). https://arxiv.org/abs/2304.00081</p>
+<p>Teikoku Databank, Ltd.: Launch of &quot;Sales dependency on top supply-chain firms&quot;. Press release. In Japanese; title translated by the authors (2022). https://www.tdb.co.jp/resource/files/asset s/d4b8e8ee91d1489c9a2abd23a4bb5219/d593df439d5a489fa07fabe2ba848f8b/k220702.pdf</p>
+<p>Akagi, K., Ohsato, T.: A Technical Manual for Constructing Input-Output Tables from Firm Transac- tion Networks. SocArXiv preprint, version 1 (2026). https://doi.org/10.31235/osf.io/6rzdv_v1</p>
+<p>OpenPeppol: JP PINT Invoice: Peppol International Invoice Model, Japan Specialization, Version 1.1.3. Accessed 1 December 2026 (2026). https://docs.peppol.eu/poac/jp/pint-jp/</p>
+<p>Ministry of Finance, Policy Research Institute: Financial Statements Statistics of Corporations by Industry, Annual Survey: press releases for fiscal years 2014, 2015, 2019, 2020 and 2021 (Table 1, net sales by industry, excluding finance and insurance). https://www.mof.go.jp/pri/reference/ssc/ results/index.htm. In Japanese. Accessed 2026-10-07</p>
+<p>Economic and Social Research Institute, Cabinet Office: National Accounts of Japan, annual estimates for fiscal year 2024 (2020 base, 2008 SNA), Supplementary Table 2: Gross domestic product and factor income by economic activity (nominal, calendar year). https://www.esri.cao.go.jp/jp/sna/data /data_list/kakuhou/files/2024/tables/2024s2n_jp.xlsx. In Japanese. Accessed 2026-10-07</p>
+<p>Ministry of Internal Affairs and Communications, Japan: Examples of Adjustments in the 2011- Benchmark National Accounts Arising from Conceptual Differences from the Input-Output Tables. Meeting material, Annex 1 to Document 1. In Japanese (2018). https://www.soumu.go.jp/main_c ontent/000575644.pdf</p>
+<p>Ministry of Internal Affairs and Communications, Japan: Review of the Treatment of Consumption Tax, Basic Prices and the Export Tax Adjustment. Meeting material, Document 3-1, 11 January 2022. In Japanese (2022). https://www.soumu.go.jp/main_content/000811645.pdf</p>
+<p>Ministry of Internal Affairs and Communications, Japan: 2011-2015-2020 Linked Input-Output Ta- bles: Notes for Users. In Japanese. Tables of gross output, exports and imports by basic sector are distributed through e-Stat (2025). https://www.soumu.go.jp/main_content/001019113.pdf</p>
+<p>Tokyo Metropolitan Government: 2020 Tokyo Input-Output Table, Chapter V: Outline of the Com- pilation. In Japanese. Published November 2025 (2025). https://www.toukei.metro.tokyo.lg.jp /sanren/2020/sr20tf0016.pdf</p>
+<p>Kanagawa Prefecture: 2020 Kanagawa Prefecture Input-Output Table. In Japanese. Released De- cember 2025 (2025). https://www.pref.kanagawa.jp/documents/63167/r2kanagawasanren.pdf</p>
+<p>Hokkaido Regional Development Bureau and others: 2020 Hokkaido Input-Output Table: Com- pilation Methods and Notes for Users. In Japanese. Compiled jointly by five government bodies. Publication date not stated; accessed 13 October 2026 (n.d.). https://www.hkd.mlit.go.jp/ky/ki /keikaku/jtfkjs0000004nkx-att/jtfkjs0000004noj.pdf</p>
+<p>Osaka Prefecture: 2020 Osaka Prefecture Input-Output Table, Part 3: Outline of the Compilation. In Japanese (2025). https://www.pref.osaka.lg.jp/documents/121665/r2io_03.pdf</p>
+<p>Wakayama Prefecture: 2020 Wakayama Prefecture Input-Output Table, Comprehensive Commen- tary, Chapter 2, Section 1. In Japanese. Publication date not stated; accessed 13 October 2026 (n.d.). https://www.pref.wakayama.lg.jp/prefg/020300/sangyo/R2/d00220997.html</p>
+<p>Ministry of Economy, Trade and Industry: Statistical Survey Plan: Input-Output Structure Survey (Mining and Manufacturing Input Survey), 2025 Survey. e-Stat survey plan. In Japanese (2025). https://www.e-stat.go.jp/surveyplan/p00550400001/download/sp002</p>
+<p>Aoki, K., Adachi, K., Ono, T., Kurachi, Y., Toyoda, A.: Mapping Japan&#x27;s manufacturing supply chains through firm-to-firm transaction data. Bank of Japan Working Paper Series 26-J-9, Bank of Japan (August 2026). In Japanese. https://www.boj.or.jp/research/wps_rev/wps_2026/data/w p26j09.pdf</p>
+<p>Mizuno, T., Souma, W., Watanabe, T.: The structure and evolution of buyer-supplier networks. PLOS ONE 9(7) (2014) https://doi.org/10.1371/journal.pone.0100712 . Article e100712</p>
+<p>European Commission, International Monetary Fund, Organisation for Economic Co-operation and Development, United Nations, World Bank: System of National Accounts 2008. United Nations, New York (2009). https://unstats.un.org/unsd/nationalaccount/docs/sna2008.pdf</p>
+<p>Figure2: Data flow of the six stages and the region filter. The dashed frame marks the part of the estimation procedure that this paper presents; Stages 1-5 each have a companion paper.</p>
+<p>Figure 3: Schematic of the transformation from firm-to-firm transactions to a single-region IO table, with Chiba Prefecture as the region: (1) transactions between firms; (2) the same relationships at establishment endpoints after Stages 1-5, marker shape indicating the commodity group; (3) the four territorial classes assigned by the region filter; and (4) the resulting table in the layout of Figure 1. Establishments, edges, and cell sizes are randomly generated and do not represent the TDB records. Boundaries: National Land Numerical Information N03, Ministry of Land, Infrastructure, Transport and Tourism, 1 January 2025 (CC BY 4.0).</p>
+<p>Figure4: Spatial design of the empirical application. Panels (a)-(d) zoom from Japan to the userdefined Kanto macroregion, Chiba Prefecture, and the six wards of Chiba City, each highlighting the region that the next panel enlarges; Kanto is the union of the seven displayed prefectures and is not a current administrative unit. Boundaries: National Land Numerical Information N03, Ministry of Land, Infrastructure, Transport and Tourism, 1 January 2025 (CC BY 4.0); Natural Earth (public domain) for the Japan locator.</p>
+<p>Figure5: Establishment coverage and within-prefecture sourcing for all 47 prefectures on the January 2021 cross-section (reference year 2020), under common definitions (Table6). (a) Establishment coverage against the 2021 Economic Census. (b) Within-prefecture sourcing share, among purchases from sellers with a recorded address. Chiba Prefecture is outlined; Okinawa is shown in the inset. Boundaries: National Land Numerical Information N03, Ministry of Land, Infrastructure, Transport and Tourism, 1 January 2021 (CC BY 4.0).</p>
+<p>Table 1: Sources of input information for compiling IO tables in Japan, compared on the seven data requirements of Section 2.1 (first seven rows) and on financial information (last row). Survey entries refer to the benchmark-table system, and e-invoice entries to the invoice regime introduced in October 2023.</p>
+<p>Table 3: Gaps in invoice-based IO compilation and the stages that close them on the TDB records. The gaps are those identified by Akagi[18], except the accounting identity of each column (gross output equals intermediate input plus value added plus a statistical discrepancy), which this study adds.</p>
+<p>Table 4: Accounts built in Stage 6. &quot;Statements&quot; denotes firm financial statements, and &quot;records&quot; the transaction records; a dash marks no separate treatment.</p>
+<p>Table 5: Independently constructed reference statistics, one row per statistic, with the cross-section and the comparison each enters. The measures are defined in Table6.Chiba City, its capital, and the six wards of Chiba City (panel (d)) form a detailed case of nested regions, whose tables share the cross-section, taxonomy, allocation logic, and accounting convention and differ only in the boundary rules.Chiba is the detailed case for two reasons. First, its official prefectural table departs further from the official national table than that of any other compared prefecture among the 21 (Section 4.1.4), which makes it an informative case for the official comparison. Second, Chiba City has no benchmark table after 2015, so the city and ward tables describe areas for which no current official table exists. The case is not a sample of regions; Section 4.1.3 places Chiba among all prefectures.</p>
+<p>Table 6: Evaluation measures. Measures of agreement compare the constructed tables with the reference statistics of Table5, and the remaining measures describe the records on which a table rests. Common sectors are the rows and columns present in both compared tables. Similarity summaries are unweighted medians over buyer sectors unless labeled as means.</p>
+<p>The commerce rewrite can remove all recorded purchases of a wholesale or retail firm, which then lacks gross output unless income-side items are observed. In the January</p>
+<p>table, 16 759 firms lose JPY 0.55 trillion of gross output on net this way, 0.061 % of the national total, and no prefecture loses more than 0.5 % of its own total. A sensitivity run adds the domestic purchases that the buyer-side delivery lists without a supplier identifier. It gives recorded purchases to 2558 wholesale and retail firms that have none in the baseline estimation, raising their gross output by JPY 0.24 trillion. Over all sectors, it raises national gross output by 1.05 % and leaves the median national similarity essentially unchanged. These purchases are thus a candidate remedy for part of the loss, although they may duplicate seller-side sales to unidentified buyers.</p>
+<p>Of the other 26 prefectures, five have no usable table: Nara, Tokushima, and Kochi had published no 2020 table when we retrieved the tables in October 2026, Okinawa publishes none under the national integrated middle classification, and Ibaraki&#x27;s website could not be accessed at that time. The other 21 usable tables differ from the national classification in their sector sets (the 42 usable tables have ten different sector counts, from 97 to 109), so each would need its own correspondence to the national sectors.</p>
+<p>Restricting each comparison to its common sectors has little influence: for the median sector, about 0.6 % of the intermediate input of the constructed column falls outside the common rows.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
