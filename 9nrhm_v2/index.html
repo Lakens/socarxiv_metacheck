@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: How Much Labelled Data Is Needed? A Simulation
+Study of Prompt Evaluation Workflows for LLM-Based Text
+Annotation</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: How Much Labelled Data Is Needed? A Simulation Study of Prompt Evaluation Workflows for LLM-Based Text Annotation">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/9nrhm_v2/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/9nrhm_v2/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: How Much Labelled Data Is Needed? A Simulation Study of Prompt Evaluation Workflows for LLM-Based Text Annotation">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+How Much Labelled Data Is Needed? A Simulation Study of Prompt
+Evaluation Workflows for LLM-Based Text Annotation
+</p>
+<p class="meta">
+2026-12-22 · Metacheck 0.6.1.16
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>3</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>14</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(3)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Repository Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We could not check 1 repository: <a href="https://github.com/fqixiang/prompt_simulation" class="uri">https://github.com/fqixiang/prompt_simulation</a> (invalid
+or inaccessible GitHub repository).</li>
+<li>We found 0 files in 1 repository.</li>
+<li>We found 0 README files and 0 repositories without READMEs.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<h4 id="repositories-that-could-not-be-checked">Repositories that could
+not be checked</h4>
+<p>These repositories are linked in the paper, but their contents could
+not be retrieved, so nothing below describes them. When the reason is
+that the platform did not answer, running the check again later may
+work.</p>
+<ul>
+<li><a href="https://github.com/fqixiang/prompt_simulation" class="uri">https://github.com/fqixiang/prompt_simulation</a>: invalid
+or inaccessible GitHub repository</li>
+</ul>
+<h4 id="whose-deposits">Whose Deposits</h4>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Repository</th><th>Cited in</th><th>Whose</th><th>Why</th></tr></thead><tbody><tr><td><a href="https://github.com/fqixiang/prompt_simulation" target="_blank">github.com/fqixiang/prompt_simulation</a></td><td>text</td><td>the authors&#39;, for this paper</td><td>the paper&#39;s title names the repository: a tool the paper presents</td></tr></tbody></table></div>
+<h4 id="repositories">Repositories</h4>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Repository</th><th>Platform</th><th>Error</th><th class="dt-right">All Files</th><th class="dt-right">Data Files</th><th class="dt-right">Code Files</th><th class="dt-right">READMEs</th><th class="dt-right">Archives</th></tr></thead><tbody><tr><td><a href="https://github.com/fqixiang/prompt_simulation" target="_blank">github.com/fqixiang/prompt_simulation</a></td><td>github</td><td>invalid or inaccessible GitHub repository</td><td class="dt-right">0</td><td class="dt-right">0</td><td class="dt-right">0</td><td class="dt-right">0</td><td class="dt-right">0</td></tr></tbody></table></div>
+<p>README files were found in all repositories.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Code Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://github.com/fqixiang/prompt_simulation" class="uri">https://github.com/fqixiang/prompt_simulation</a> (could not
+be listed: invalid or inaccessible GitHub repository).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://github.com/fqixiang/prompt_simulation" class="uri">https://github.com/fqixiang/prompt_simulation</a>: could not
+be listed (invalid or inaccessible GitHub repository), so none of its
+files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Data Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found no files to analyse.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://github.com/fqixiang/prompt_simulation" class="uri">https://github.com/fqixiang/prompt_simulation</a> (could not
+be listed: invalid or inaccessible GitHub repository).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full-1" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://github.com/fqixiang/prompt_simulation" class="uri">https://github.com/fqixiang/prompt_simulation</a>: could not
+be listed (invalid or inaccessible GitHub repository), so none of its
+files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(14)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a simulation study named in the title or abstract;
+simulations), so we do not expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>We present a simulation study comparing two data-reuse baselines with
+two approaches that separate prompt development from evaluation: a
+two-way development/evaluation split and a three-way
+Explore-Select-Evaluate (ESE) workflow, with strict and less strict
+variants of the latter.</p>
+</blockquote>
+<blockquote>
+<p>Let θ j denote the true performance of prompt p j in the target
+dataset population, and let θj (D) denote its estimated performance on a
+finite labelled dataset D. Even when two prompts have identical
+population-level performance, their estimated performance may differ due
+to sampling variability.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 10 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 10 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 10 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped. The notes below a table are read as well;
+the module tries to leave them out (see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Large language models (LLMs) are increasingly used in computational social science to annotate text at scale. Annotation workflows typically rely on a limited gold-labelled dataset to compare candidate prompts, inspect annotation errors, refine instructions, and evaluate annotation performance. When the same labelled examples are used for both prompt development and evaluation, reported performance can be optimistically biased. We present a simulation study comparing two data-reuse baselines with two approaches that separate prompt development from evaluation: a two-way development/evaluation split and a three-way Explore-Select-Evaluate (ESE) workflow, with strict and less strict variants of the latter. Candidate prompts are either fixed in advance, revised without inspecting individual annotation errors, or revised in response to errors observed in the development data. For error-driven revisions, a simulation parameter controls the extent to which improvements generalise beyond the inspected texts. Across 4,083 scenarios and 5.9 million workflow-level records, all workflows that kept their evaluation data untouched yielded unbiased performance estimates and close-to-nominal interval coverage, whereas data reuse inflated reported accuracy by up to 12 percentage points. Whether a separate Select stage led to the selection of a better-performing prompt depended on how prompts were revised. When candidate prompts were fixed or revised blindly, ESE selected slightly weaker prompts than the two-way split. When revisions primarily improved performance on the inspected texts, ESE selected better prompts, with accuracy gains of up to 2 percentage points, particularly when Select scores guided prompt development and selection. Conversely, when revisions largely generalised to unseen texts, ESE selected weaker prompts, with accuracy losses of up to 3 percentage points at small sample sizes. Finally, when 30-50% of the labelled data were held out for evaluation, achieving a mean half-width of at most 5 percentage points for the 95% interval required approximately 350-900 labelled items, depending on the underlying accuracy. Reducing the mean half-width to at most 3 percentage points required approximately 950-2,500 labelled items.</p>
+<h3>INTRODUCTION 1 Introduction</h3>
+<p>Text annotation is central to computational social science. Researchers routinely transform documents, survey responses, speeches, social media posts, and interview transcripts into variables that can be counted, compared, modelled, and interpreted. Large language models (LLMs) can make this process faster and less costly by allowing researchers to annotate texts according to a theoretically informed codebook rather than manually label every case. Recent studies have highlighted the potential of LLMs for social-scientific text annotation, while also cautioning that their outputs remain imperfect, context-dependent, and difficult to reproduce 5, 6, 10.</p>
+<p>Developing effective prompts for LLM-based text annotation typically requires a set of examples with reference labels, often referred to as gold labels and commonly obtained through human annotation. These examples allow researchers to inspect disagreements between modelgenerated and gold labels, refine prompts in response to observed errors, and compare candidate prompts to select the most suitable one. However, when the same gold-labelled examples are also used to evaluate the selected prompt, the resulting performance estimate can be overly optimistic.</p>
+<p>For social scientists, the central question is not simply whether an LLM can produce plausible labels, but whether those labels constitute high-quality measurements. A prompt can be understood as part of the measurement instrument: it translates a construct, such as topic, sentiment, stance, threat, blame, or specificity, into instructions that the model can apply to text 4 . Even small changes to task definitions, label descriptions, examples, or output formats can affect the resulting annotations. Prompt development is therefore not merely a technical exercise but a form of measurement instrument design.</p>
+<p>The statistical mechanisms underlying optimistic performance estimates are well established in the statistics and machine learning literature, particularly in the context of overfitting and selection bias. When multiple candidates are evaluated on a finite sample, the candidate with the highest observed performance is likely to have benefited, at least in part, from sampling variability. Reporting its performance on that same sample can therefore lead to an overly optimistic estimate, a phenomenon commonly known as the &quot;winner&#x27;s curse&quot; 2, 9 . In prompt-based annotation, overfitting can occur even when the LLM itself is not trained on the labelled data. It arises from the process of developing and selecting prompts rather than from updating the model parameters.</p>
+<p>In this paper, we investigate these issues in the context of LLM-based text annotation through a simulation study. We address three research questions. First, which workflows for using labelled data yield unbiased estimates of annotation performance? Second, under what conditions does a three-way Explore-Select-Evaluate (ESE) workflow, which uses separate subsets for prompt exploration, prompt selection, and performance evaluation, select better-performing prompts than a conventional two-way workflow, which combines prompt development and selection on one subset and evaluates the selected prompt on another? Third, how much labelled data is needed to both estimate annotation performance with sufficient precision and select a well-performing prompt?</p>
+<p>The relative benefits of the two-way and three-way workflows may depend on how researchers revise their prompts. Revisions can be blind, such as rephrasing instructions or changing the output format without inspecting individual annotation errors, or targeted, in which researchers revise prompts to address specific errors observed in the development data. Targeted revisions may improve annotation performance on unseen texts, but they may also produce improvements that are specific to the inspected texts. A separate Select set can help guard against selecting prompts whose improvements do not generalise. However, for a fixed amount of labelled data, separating prompt development and selection leaves fewer examples available for each stage. We therefore explicitly model the extent to which targeted revisions generalise to unseen texts and examine the conditions under which the benefits of a separate Select stage outweigh its costs.</p>
+<p>To address these questions, we compare two data-reuse baselines, a two-way workflow, and three variants of the ESE workflow across a range of sample sizes, split ratios, levels of prompt heterogeneity, and amounts of prompt search effort.</p>
+<h3>2 Related Work</h3>
+<p>LLMs have become increasingly popular for text annotation in the social sciences because they can substantially accelerate classification and information extraction tasks 5, 10 . This potential is particularly valuable in research settings where manual annotation is costly, time-consuming, or difficult to scale. However, the use of automated annotation in social science requires careful consideration of measurement validity, reliability, and error propagation 1, 3, 4, 8 . An LLM-generated label is not merely a computational output; it is a measurement of a construct, and errors in that measurement can affect descriptive estimates, subgroup comparisons, and downstream statistical analyses.</p>
+<p>The present study connects this measurement perspective with the literature on selection bias. When researchers compare multiple candidate prompts and report the performance of the best-performing candidate on the same data used to select it, the resulting estimate may be overly optimistic 2 . In machine learning, approaches such as nested cross-validation are commonly used to separate model selection from performance estimation 7, 9 . Although this distinction is equally relevant to prompt-based annotation, the underlying process differs from conventional model development. The parameters of the LLM typically remain fixed, while researchers modify task instructions, examples, output formats, and other components of the prompt. The primary concern is therefore not that the model parameters are fitted to the evaluation data, but that the prompt itself is developed or selected based on the labelled examples subsequently used to evaluate it.</p>
+<p>The ESE workflow was proposed by Fang et al. 4 as a practical approach to addressing this problem. It separates the annotation workflow into three stages: open-ended prompt exploration on an initial subset, selection among fixed candidate prompts on a second subset, and final performance evaluation on a held-out subset. While keeping evaluation data separate from prompt development and selection should prevent optimistic reporting bias arising from data reuse, it remains unclear whether introducing a separate Select stage also leads to the selection of better-performing prompts than a simpler two-way split. Our simulation study investigates this question systematically.</p>
+<h3>3 Conceptual Framework</h3>
+<h3>3.1 Prompts as Measurement Instruments</h3>
+<p>In a typical LLM-based annotation task, a researcher has a set of texts x i and corresponding human reference labels y i . A prompt p j instructs an LLM to produce an annotation ŷij for item i. Depending on the task, the annotation may take the form of a binary or multi-class label, an ordinal score, a probability, or a structured output. For simplicity, we focus on binary labels in this paper, although the underlying principles apply more broadly.</p>
+<p>From a social-scientific perspective, it is useful to view the prompt p j as part of the measurement instrument. The prompt specifies how the construct is defined, how categories are distinguished, which examples illustrate their meaning, and how the annotations should be expressed. While the LLM provides the mechanism for generating annotations, the prompt determines how the annotation task is operationalised. Prompt development is therefore analogous to revising a survey question, a coding manual, or a measurement scale. Such revisions can improve measurement quality, but they can also make the instrument overly tailored to the particular cases used during development.</p>
+<h3>3.2 Prompt Selection Bias</h3>
+<p>Let θ j denote the true performance of prompt p j in the target dataset population, and let θj (D) denote its estimated performance on a finite labelled dataset D. Even when two prompts have identical population-level performance, their estimated performance may differ due to sampling variability. Suppose a researcher evaluates K candidate prompts in a set P and selects the prompt with the highest estimated performance:</p>
+<p>The estimated performance of the selected prompt, θp * (D), is generally upwardly biased as an estimate of its true population performance. This is because prompt selection reflects not only differences in true performance but also sampling variability in the estimated performance. As the number of candidate prompts increases, there is greater opportunity for a prompt to be selected partly because it benefited from favourable sampling variation. This phenomenon is known as the winner&#x27;s curse in prompt selection. We define the reporting error for a given workflow as where θreport (p * ) is the reported performance of the selected prompt and θ(p * ) is its true population performance.</p>
+<p>The reporting bias is then given by the expected reporting error, E [B]. When the same data are used for prompt selection and performance reporting, E[B] is generally positive. In contrast, when performance is estimated on an independent evaluation set that played no role in prompt development or selection, E[B] is zero, provided that the performance estimator is unbiased. However, the resulting estimate may still be imprecise, particularly when the evaluation set is small.</p>
+<h3>3.3 Overfitting During Prompt Development</h3>
+<p>Prompt revision introduces a second source of bias, distinct from selection bias. Suppose a researcher inspects the texts that a prompt misclassified and revises the prompt to address the observed errors. Some revisions may capture generalisable rules that also improve annotation performance on unseen texts. Others may be specific to the inspected texts, for example, when a misclassified text is added as a few-shot example or a rule is introduced to accommodate its exact wording. Such revisions improve the prompt&#x27;s performance on the development data without necessarily improving its performance on unseen data. Consequently, development scores may reflect not only sampling variability but also systematic optimism arising from overfitting to the development data. This optimism may accumulate as prompts undergo further targeted revisions.</p>
+<p>The distinction between these two sources of bias is important for understanding the potential benefits of a separate Select set. Even when candidate prompts are fixed or revised blindly, selecting the highest-scoring candidate may favour a prompt that benefited from favourable sampling variation. In these settings, using a larger dataset for prompt selection can improve the accuracy of the candidate ranking. Targeted revisions introduce an additional problem: development scores may disproportionately favour prompts that have been tailored to the inspected texts. Evaluating fixed candidate prompts on an independent Select set can reduce the influence of these non-generalisable improvements on the ranking. This may lead to better prompt selection despite the smaller number of labelled items available at each stage.</p>
+<h3>Key Distinction: Unbiased Performance Estimation versus Prompt Selection</h3>
+<p>Prompt evaluation workflows serve two distinct goals: estimating the performance of the selected prompt without bias and selecting a prompt with high true performance. An independent, held-out evaluation set addresses the first goal but does not guarantee the second. A separate Select stage may help achieve the second goal by reducing the influence of overfitting during prompt development. However, for a fixed amount of labelled data, its benefits must outweigh the costs of allocating fewer examples to prompt development and selection.</p>
+<h3>4 Simulation Design</h3>
+<h3>4.1 Overview</h3>
+<p>We conducted a Monte Carlo simulation study to compare workflows for developing, selecting, and evaluating prompts for LLM-based text annotation. Rather than simulating actual prompt texts, we represent each prompt as a prompt-LLM behaviour profile that generates predicted labels for items in a synthetic population. This abstraction allows us to systematically vary the number of candidate prompts, differences in their underlying performance, item difficulty, the process of prompt revision, and the extent to which revisions generalise to unseen items.</p>
+<p>Each simulation replicate consists of four steps: 1. Generate a new pool of 20 candidate prompt behaviour profiles for a synthetic population of labelled items. 2. Draw a finite sample of labelled items from the population and partition it according to each workflow. 3. Within each workflow, revise candidate prompts using the designated development data, if applicable, and select a final prompt. 4. Estimate the performance of the selected prompt and compare it with its true population performance. We use a paired simulation design to facilitate comparisons between workflows. Within each replicate, the two-way and ESE workflows share the same held-out evaluation set. The Explore and Select subsets in the ESE workflows are obtained by partitioning the development set of the two-way workflow. All workflows also start with the same pool of candidate prompts and use the same random seed for prompt revision.</p>
+<p>When prompt searches use identical data for revision and scoring, they produce identical revisions. However, under targeted revision, workflows that revise the same parent prompt may encounter different annotation errors if they use different development subsets. This can lead to differences in both the resulting revisions and subsequent random draws.</p>
+<p>We also use a paired design for comparisons across simulation scenarios. For corresponding scenarios, the random seeds used to generate the initial prompt pool and draw the labelled sample are held constant across matching replicates. This allows for paired comparisons across development modes, transfer levels, search settings, and sensitivity analysis settings. In the shared-error condition, the initial prompt parameters are also held constant, but the process used to generate predictions differs.</p>
+<h3>4.2 Synthetic Population</h3>
+<p>For each level of heterogeneity in item difficulty, we generate a synthetic population of N pop = 100,000 items. The same population is used across all scenarios with that level of heterogeneity. Each item i is assigned a true binary label where π = 0.50, representing a balanced distribution of the two classes.</p>
+<p>Each item is also assigned a difficulty parameter D i ∼ N (0, σ 2 D ), where higher values of D i indicate items that are more difficult to classify correctly. We vary the standard deviation of item difficulty, σ D , over {0.5, 1.0, 1.5} to represent annotation domains with different degrees of variation in item difficulty.</p>
+<h3>4.3 Prompt Behaviour Model</h3>
+<p>Each candidate prompt p j is characterised by an underlying quality parameter where µ Q = 1.25.</p>
+<p>We vary the standard deviation of prompt quality, σ Q , over {0.15, 0.35, 0.60} to represent different degrees of heterogeneity in prompt quality. Smaller values correspond to settings in which candidate prompts are of similar quality, whereas larger values correspond to settings in which some prompts perform substantially better than others. In addition to overall prompt quality and item difficulty, we introduce a prompt-item compatibility parameter, U ij ∼ N (0, σ 2 U ), where σ U = 0.35. This parameter captures the fact that a particular prompt may be more effective for some texts than for others, beyond what can be explained by its overall quality or the difficulty of the items.</p>
+<p>The probability that prompt p j correctly classifies item i is given by</p>
+<p>Thus, the probability of a correct annotation increases with prompt quality and prompt-item compatibility, and decreases with item difficulty. For each prompt-item pair, we draw a binary indicator of annotation correctness according to this probability. The predicted label is equal to the true label when the annotation is correct and takes the opposite value otherwise.</p>
+<p>In the main simulation design, these draws are independent across prompts conditional on their probabilities of correct classification. In a sensitivity analysis, we introduce dependence between prompts through a shared item-level random draw. This allows different prompts to make errors on the same items more frequently than would be expected from shared item difficulty alone, while preserving each prompt&#x27;s marginal probability of correct classification.</p>
+<h3>4.4 Workflows</h3>
+<p>A workflow specifies how the available labelled data are allocated to prompt development, prompt selection, and performance evaluation (Table 1). We compare two data-reuse baselines that are susceptible to reporting bias and four workflows that reserve an independent evaluation set exclusively for performance estimation.</p>
+<p>All-data reuse. The entire labelled sample is used to develop and select prompts, as well as to estimate the performance of the selected prompt. This workflow serves as a negative control, representing the practice of reporting the best observed performance on the same data used throughout prompt development and selection.</p>
+<p>Validation only. Candidate prompts are developed on D dev and subsequently scored on a separate validation set. The prompt with the highest validation score is selected, and its score on the same set is reported as its performance estimate. The validation set consists of the same 0.30N items used for final evaluation in the two-way split. Although prompt development and selection use separate subsets, the reuse of validation data for performance estimation introduces selection bias. Two-way split. Candidate prompts are developed and selected on D dev , which contains 0.70N items by default. The selected prompt is then evaluated once on the held-out evaluation set, D eval , containing the remaining 0.30N items.</p>
+<h3>Strict ESE.</h3>
+<p>Candidate prompts are developed and scored on D explore . The five highest-scoring candidates are shortlisted and frozen, meaning that no further revisions are permitted. These candidates are then scored on D select , and the highest-scoring prompt is evaluated once on the held-out evaluation set, D eval . Explore/Select/Evaluate split ratios are expressed as percentages of the total labelled sample. For example, a 20/50/30 split allocates 20% of the labelled items to Explore, 50% to Select, and 30% to Evaluate. The main simulation design considers five split ratios: 10/60/30, 20/50/30, 30/40/30, 40/30/30, and 50/20/30.</p>
+<h3>ESE + start.</h3>
+<p>This variant of strict ESE ensures that the frozen shortlist always includes the starting prompt, defined as the highest-scoring initial candidate on Explore. If the starting prompt is not among the five highest-scoring candidates at the end of exploration, it replaces the fifthranked candidate in the shortlist. This allows the Select stage to favour the original, unrevised prompt if subsequent revisions do not generalise.</p>
+<h3>ESE feedback.</h3>
+<p>This variant uses Select scores to guide prompt development as well as final prompt selection. Under targeted revision, the annotation errors that inform each revision are still identified exclusively on D explore . However, every prompt version is scored on D select , and these scores determine which version is revised next, when prompt development stops, and which prompt is ultimately selected. The selected prompt is then evaluated on the held-out D eval . This workflow represents the practice of monitoring prompt improvements on a separate subset throughout development. Unlike strict ESE, in which Select is used only after prompt development is complete, ESE feedback allows Select scores to influence the development process itself.</p>
+<h3>4.5 Prompt Development Modes</h3>
+<p>A development mode specifies how candidate prompts are generated and revised. We consider three modes: fixed candidates, blind revision, and targeted revision.</p>
+<h3>Fixed candidates.</h3>
+<p>All workflows select a prompt from the pool of 20 initial candidates without making any revisions. This mode represents settings in which researchers choose among a set of pre-specified options, such as models, configurations, prompt templates, or pre-registered prompts. It also reflects the comparison of frozen candidates at the end of an iterative prompt development process. Under strict ESE, the initial candidates are first screened on Explore, and the five highest-scoring candidates are subsequently compared on Select. The two additional ESE variants, which are designed to address aspects of iterative prompt revision, are not considered in this mode.</p>
+<h3>Blind revision.</h3>
+<p>Prompts are revised without inspecting individual annotation errors. Examples include rephrasing instructions, changing prompt templates, or adjusting model settings without explicitly addressing particular misclassified texts. We simulate such revisions as random perturbations of the current best-performing prompt. A revised prompt p c , referred to as the child of a parent prompt p j , has a quality parameter</p>
+<p>The positive mean of ∆ c allows revisions to improve prompt quality on average, while its variance allows individual revisions to either improve or worsen performance. The prompt-item compatibility of the child is given by where ρ = 0.80 and ϵ ic ∼ N (0, σ 2 U ).</p>
+<p>This allows revised prompts to retain much of their parent&#x27;s item-specific behaviour while introducing some variation. Although blind revisions are not informed by individual annotation errors, the search procedure still uses observed performance scores to guide prompt development and selection. Consequently, prompts that benefit from favourable sampling variation may be preferred over prompts with higher true performance.</p>
+<h3>Targeted revision.</h3>
+<p>Unlike blind revision, targeted revision explicitly uses observed annotation errors to inform changes to a prompt. For each revision, we randomly sample up to 20 items that the parent prompt misclassified in the subset used for error inspection. A revision may correct errors in a way that generalises to unseen texts, or it may produce improvements that are specific to the inspected texts. Revisions may also introduce regressions, causing previously correct annotations to become incorrect. We refer to the proportion of a revision that generalises beyond the inspected texts as its transfer, denoted by τ c . The mean transfer across revisions is denoted by τ.</p>
+<p>Each error made by the parent prompt anywhere in the synthetic population is corrected with probability τ c ϕ h, h = m m + 20 , where ϕ controls the strength of the revision and m is the number of inspected errors. The factor h allows the generalisable component of a revision to become more effective as the number of inspected errors increases, while imposing diminishing returns.</p>
+<p>In addition to these generalisable improvements, each inspected error can be corrected with probability where ϕ mem = 0.6 controls the effectiveness of fixes that are specific to the inspected texts.</p>
+<p>This mechanism represents revisions that improve performance on the development data without producing corresponding improvements on unseen texts. To account for unintended consequences of prompt revision, each item that the parent prompt classified correctly becomes misclassified with probability ψ = 0.01. The strength of revisions and the probability of regressions vary across individual revisions through log-normal multipliers with a standard deviation of 0.5. For intermediate values of τ , the transfer of each revision, τ c , is drawn from a Beta distribution with mean τ and concentration parameter 2. At τ = 0, improvements are entirely specific to the inspected texts. At τ = 1, inspected and uninspected errors have the same probability of being corrected. We vary mean transfer over {0, 0.25, 0.5, 0.75, 1}, thereby representing a continuum from entirely non-generalisable to entirely generalisable fixes. We calibrate the revision strength to ϕ = 0.25 so that a prompt development session involving up to five revisions at τ = 1 yields an improvement of 3-6 percentage points in the true accuracy of the best prompt selected by the two-way workflow. This represents a plausible improvement for a successful prompt development session.</p>
+<p>Search procedure. In both revision modes, the search begins with the initial prompt that achieves the highest score on the subset used to guide revisions. In each round, one or four variants of the current best-performing prompt are generated and added to the pool of candidates. The highest-scoring candidate identified so far becomes the parent prompt for the next round. The search continues until a pre-specified maximum number of rounds (1, 3, or 5) is reached, or until two consecutive rounds fail to improve the best observed score, whichever occurs first.</p>
+<h3>4.6 Selection and Reporting</h3>
+<p>We use accuracy, defined as the proportion of predicted labels that agree with the reference labels, as the primary measure of annotation performance. For a prompt p j evaluated on a set of items indexed by A, the observed accuracy is given by</p>
+<p>Each workflow selects the candidate prompt with the highest observed accuracy on its designated selection subset and reports the accuracy of that prompt on its designated reporting subset (Table 1). Ties are resolved according to candidate order: initial prompts precede revised prompts, and shortlisted candidates in the ESE workflows are ordered by their performance on Explore. Because the entire synthetic population is available, we can also determine the true population accuracy θ(p * ) of the selected prompt.</p>
+<h3>4.7 Outcome Measures</h3>
+<p>We assess workflows along two dimensions: the quality of the reported performance estimates and the true performance of the selected prompts.</p>
+<p>To assess the quality of reported performance estimates, we calculate reporting bias, root mean squared error (RMSE), and confidence interval coverage. For each replicate, the reporting error is defined as</p>
+<p>Reporting bias is calculated as the mean of B across replicates, while RMSE is calculated as the square root of the mean squared reporting error. We also construct a 95% confidence interval for the reported accuracy using the normal approximation to the binomial distribution, based on the observed accuracy and the number of items in the reporting subset. Coverage is defined as the proportion of replicates in which this interval contains the true population accuracy of the selected prompt. These intervals are deliberately simple and are used to assess how the choice of workflow affects the statistical properties of reported performance estimates. To assess prompt selection, we use the true population accuracy θ(p * ) of the selected prompt. We compare ESE with the two-way workflow by calculating the difference in true accuracy between the prompts selected by the two workflows within each replicate. In the fixed-candidate mode, where all workflows select from the same initial pool, we additionally report regret, defined as the difference between the true accuracy of the best available prompt and that of the selected prompt. We do not use regret to compare workflows in the revision modes because the workflows generate different sets of candidate prompts and therefore do not share a common benchmark.</p>
+<p>Because simulation scenarios are paired by design, results from different scenarios are not necessarily statistically independent. When calculating standard errors for means pooled across scenarios, we account for this dependence by clustering observations that share the same replicate index and item-difficulty level. Observations belonging to different clusters are treated as independent. For comparisons within individual scenarios, we calculate standard errors based on the paired differences across replicates.</p>
+<h3>4.8 Experimental Design</h3>
+<p>The simulation study consists of four experiments, each with a distinct objective and parameter grid. All experiments use 250 Monte Carlo replicates per scenario, a common base configuration (Table 2), and a random seed of 20260827.</p>
+<p>• Main experiment (450 scenarios). This experiment compares workflows under fixed candidates and blind revision, with up to three rounds and one variant per round. We vary the total labelled sample size (N ∈ {150, 300, 600, 1200, 2400}), heterogeneity in prompt quality (σ Q ∈ {0.15, 0.35, 0.60}), heterogeneity in item difficulty (σ D ∈ {0.5, 1.0, 1.5}), and the five ESE split ratios.</p>
+<p>• Targeted revision experiment (2,700 scenarios). This experiment examines how the extent to which revisions generalise affects the relative performance of the workflows. We vary mean transfer (τ ∈ {0, 0.25, 0.5, 0.75, 1}), the maximum number of revision rounds ({1, 3, 5}), and the number of variants generated per round ({1, 4}). These factors are crossed with the five sample sizes, three levels of prompt quality heterogeneity, and five ESE split ratios used in the main experiment, while holding item difficulty heterogeneity constant at σ D = 1. Blind revision is also simulated on the corresponding parameter grid to enable paired comparisons with targeted revision.</p>
+<p>• Sensitivity analysis (405 scenarios). This experiment examines the robustness of the findings to alternative assumptions about prompt behaviour and revision. We consider weaker and stronger revisions (ϕ ∈ {0.15, 0.35}), less and more effective fixes specific to inspected texts (ϕ mem ∈ {0.25, 0.9}), lower and higher probabilities of regression (ψ ∈ {0.005, 0.02}), a larger maximum number of inspected errors per revision (50), stronger dependence between prompt errors (mixing weight of 0.7), and larger expected improvements from blind revisions (µ ∆ = 0.10). These alternative settings are examined on a reduced parameter grid with three sample sizes (N ∈ {150, 600, 2400}), fixed levels of prompt quality and item difficulty heterogeneity (σ Q = 0.35 and σ D = 1), and a maximum of three revision rounds with one variant per round.</p>
+<p>• Sample size experiment (528 scenarios). This experiment examines how the total amount of labelled data and its allocation across workflow stages affect performance estimation and prompt selection. We consider eleven sample sizes (100, 150, 200, 300, 400, 600, 800, 1,200, 1,600, 2,400, and 3,200) and allocate 20, 30, 40, or 50% of the labelled items to final evaluation. For the ESE workflows, either 40% or 60% of the remaining items are allocated to Explore, with the rest allocated to Select. We consider fixed candidates and targeted revision with low or high mean transfer (τ ∈ {0.25, 0.75}), under low or high prompt quality heterogeneity (σ Q ∈ {0.15, 0.60}), while holding item difficulty heterogeneity constant at σ D = 1.</p>
+<p>Across the four experiments, the study comprises 4,083 simulation scenarios and approximately 5.9 million workflow-level replicate records.</p>
+<h3>5 Results</h3>
+<h3>5.1 Reporting Bias and Interval Coverage</h3>
+<p>All workflows that reserved an independent evaluation set yielded essentially unbiased estimates of annotation performance. Across all three development modes, the two-way split and all three ESE variants exhibited mean reporting biases within 0.1 percentage points of zero. Their 95% confidence intervals achieved close-to-nominal coverage, ranging from 93.7% to 94.0%. Coverage was slightly lower at the smallest sample size (approximately 92% at N = 150), where the normal approximation to the binomial distribution is less accurate (Table 3, Figure 1).</p>
+<p>In contrast, both data-reuse baselines systematically overestimated annotation performance. All-data reuse overestimated accuracy by an average of 1.4 percentage points with fixed candidates, 1.9 percentage points under blind revision, and 5.4 percentage points under targeted revision. The substantially larger bias under targeted revision reflects the additional optimism introduced by revising prompts to address errors in the same texts subsequently used for performance evaluation. Reporting bias was particularly pronounced at smaller sample sizes. At N = 150, the corresponding biases increased to 3.3, 4.0, and 11.8 percentage points, respectively. Under targeted revision, reporting bias also increased as revisions became less generalisable, rising from 1.6 percentage points at τ = 1 to 8.9 percentage points at τ = 0. Consequently, confidence interval coverage under targeted revision fell to 44.5% overall and to just 20% at N = 150.</p>
+<p>The validation-only workflow overestimated accuracy by an average of 3.3-3.9 percentage points across the three development modes, with biases of approximately 8 percentage points at N = 150. Despite separating prompt development from selection, this workflow selects the bestperforming prompt on a relatively small validation set containing only 0.30N items and reports its performance on that same set. With fixed candidates or blind revision, the resulting selection bias was greater than the reporting bias observed under all-data reuse. This finding illustrates that introducing a separate validation set does not eliminate reporting bias if that set is also used to select the final prompt.</p>
+<h3>5.2 Prompt Selection with Fixed or Blindly Revised Candidates</h3>
+<p>With fixed candidates or blind revision, introducing a separate Select stage led to the selection of slightly weaker prompts. With fixed candidates, the prompts selected by strict ESE had, on average, a true accuracy 0.25 percentage points lower than those selected by the two-way workflow (SE = 0.01 percentage points). Strict ESE performed worse across all split ratios, although the difference decreased as the labelled sample size increased, from 0.36 percentage points at N = 150 to 0.14 percentage points at N = 2400 (Figure 2). This pattern is consistent with the more efficient use of labelled data under the two-way workflow: rather than screening candidates on Explore and subsequently ranking the shortlisted candidates on Select, it ranks Table 3: Comparison of workflows across prompt development modes, with equal weight given to each simulation scenario. Reported and true accuracy refer to the estimated and populationlevel accuracy of the selected prompt, respectively. Bias is the mean difference between reported and true accuracy, and RMSE is the root mean squared reporting error. Coverage is the percentage of nominal 95% confidence intervals containing the true accuracy of the selected prompt. Rounds is the mean number of revision rounds completed. Results for fixed candidates and blind revision are obtained from the main experiment, while results for targeted revision are obtained from the targeted revision experiment and averaged across transfer levels and search settings. Mode Workflow Reported True Bias RMSE Coverage (%) Rounds Fixed All-data reuse 0.833 0.819 0.014 0.022 87.8 -Fixed Validation only 0.847 0.811 0.036 0.046 78.3 -Fixed Two-way 0.818 0.817 0.000 0.032 93.9 -Fixed Strict ESE 0.815 0.815 0.000 0.032 94.0 -Blind All-data reuse 0.846 0.827 0.019 0.024 82.8 2.5 Blind Validation only 0.861 0.822 0.039 0.046 75.0 2.5 Blind Two-way 0.824 0.824 0.000 0.032 93.7 2.5 Blind Strict ESE 0.822 0.822 0.000 0.032 93.9 2.4 Blind ESE + start 0.822 0.822 0.000 0.032 93.9 2.4 Blind ESE feedback 0.817 0.817 0.000 0.032 93.8 2.4 Targeted All-data reuse 0.891 0.837 0.054 0.059 44.5 2.9 Targeted Validation only 0.865 0.831 0.033 0.044 78.9 2.9 Targeted Two-way 0.833 0.833 0.000 0.031 93.9 2.9 Targeted Strict ESE 0.824 0.824 0.000 0.032 94.0 2.8 Targeted ESE + start 0.826 0.826 0.000 0.032 94.0 2.8 Targeted ESE feedback 0.832 0.832 0.000 0.031 93.9 2.4 all candidates using the entire development set.</p>
+<p>Under blind revision, strict ESE selected prompts with a true accuracy that was, on average, 0.22 percentage points lower than that of the prompts selected by the two-way workflow. This difference decreased as the proportion of labelled data allocated to Explore increased, from 0.55 percentage points under the 10/60/30 split to 0.08 percentage points under the 50/20/30 split. Allocating more items to Explore appears to support more effective prompt development. ESE feedback performed worse than strict ESE, with an average accuracy loss of 0.65 percentage points relative to the two-way workflow, increasing to 1.37 percentage points under the 50/20/30 split. In contrast to strict ESE, ESE feedback relies on Select scores to guide both prompt development and final selection, making it more susceptible to sampling variability when the Select subset is small. Across the broader range of search settings examined in the targeted revision experiment, the average accuracy losses under blind revision were 0.39 percentage points for strict ESE and 0.79 percentage points for ESE feedback.</p>
+<h3>5.3 Prompt Selection under Targeted Revision</h3>
+<p>Under targeted revision, the relative performance of the ESE and two-way workflows depended on the extent to which revisions generalised beyond the inspected texts (Figure 3, Table 4). At τ = 0, when revisions corrected errors only in the inspected texts, all three ESE variants selected better prompts than the two-way workflow. Averaged across sample sizes, split ratios, and search settings, the improvements in true accuracy were 0.32 percentage points for strict ESE, 0.88 percentage points for ESE + start, and 1.23 percentage points for ESE feedback. ESE feedback continued to outperform the two-way workflow at τ = 0.25, with an average improvement of 0.34 percentage points. As mean transfer increased, however, the relative advantage of ESE diminished and eventually reversed. At τ = 1, when fixes generalised equally to inspected and uninspected errors, the two-way workflow outperformed the three ESE variants by 1.3-1.8 percentage points.</p>
+<p>The advantage of ESE under non-generalisable revisions was greatest at intermediate sample sizes, reaching 1.8 percentage points for ESE feedback at N = 600 and τ = 0. This pattern suggests a trade-off between the amount of data available for prompt development and the extent of overfitting during development. At N = 150, the limited number of items available in Explore appears to have constrained the ability of strict ESE to develop and screen candidates effectively, preventing it from outperforming the two-way workflow. At N = 2400, by contrast, the maximum of 20 inspected errors per revision represented only a small fraction of the development set. Consequently, fixes specific to these texts had relatively little influence on development scores, reducing the potential benefit of a separate Select stage.</p>
+<p>When revisions generalised well, the disadvantage of ESE was most pronounced at smaller sample sizes. At τ = 1, the accuracy loss relative to the two-way workflow reached 3.1 percentage points at N = 150, but decreased to 0.2-0.4 percentage points at N = 2400. As with fixed candidates and blind revision, these findings suggest that partitioning the development data comes at a cost when there is little risk of overfitting to the inspected texts. This cost becomes smaller as more labelled data become available.</p>
+<h3>Mechanism.</h3>
+<p>To examine the mechanism underlying these differences, Figure 4 shows the gap between the observed accuracy of the best-performing prompt on the subset used to guide prompt development and its true population accuracy. Under non-generalisable revisions (τ = 0), this gap increased over five revision rounds from 1.9 to 12.7 percentage points on the development set of the two-way workflow and from 4.3 to 17.5 percentage points on the smaller Explore subset of strict ESE. In contrast, the gap remained at approximately 3.2 percentage points on the Select subset of ESE feedback, whose errors were not inspected to inform revisions.</p>
+<p>These differences were also reflected in the workflows&#x27; selection of revised versus initial prompts. With up to five rounds and one variant per round, the two-way workflow selected an unrevised prompt in only 9% of replicates, compared with 31% for strict ESE, 83% for ESE + start, and 100% for ESE feedback. Under these conditions, ESE feedback stopped after two rounds because no revision improved performance on Select. These findings illustrate how separating error inspection from the scoring used to guide prompt development can prevent the retention of revisions that improve performance only on the inspected texts. At τ = 1, by contrast, the gap between observed and true accuracy remained close to its initial level for all workflows, and the larger development set of the two-way workflow allowed it to better identify revisions that improved true accuracy.</p>
+<h3>Search effort.</h3>
+<p>The relative performance of the workflows also depended on the amount of effort devoted to prompt development (Figure 5). At τ = 0, the advantage of ESE feedback over the two-way workflow increased from 0.2 percentage points with a single revision round to 2.0 percentage points with up to five rounds and one variant per round. Increasing the number of variants per round to four further increased this advantage to 2.2 percentage points. Strict ESE achieved gains of 0.3-1.2 percentage points with one variant per round but performed slightly worse than the two-way workflow with four variants per round. This pattern is consistent with the increasing likelihood that the Explore shortlist becomes dominated by revised prompts that perform well on Explore without improving true accuracy.</p>
+<p>At τ = 1, the opposite pattern emerged: increasing search effort widened the advantage of the two-way workflow. With up to five rounds and four variants per round, strict ESE selected prompts with a true accuracy 2.9 percentage points lower than those selected by the two-way workflow. Thus, increasing search effort amplified both the benefits of separating error inspection from development scoring when revisions did not generalise and the costs of partitioning development data when revisions generalised well.</p>
+<h3>Split ratio.</h3>
+<p>The relative performance of the ESE variants depended on how the available development data were allocated between Explore and Select. At τ = 1, the disadvantage of strict ESE relative to the two-way workflow decreased from 3.6 percentage points under the 10/60/30 split to 0.7 percentage points under the 50/20/30 split. In contrast, at τ = 0, the advantage of ESE feedback decreased from 1.6 percentage points under the 10/60/30 split to 0.7 percentage points under the 50/20/30 split. These patterns reflect the different roles of the two subsets across workflows: strict ESE relies on Explore to guide prompt development, whereas ESE feedback relies on Select to determine whether revisions improve performance beyond the inspected texts.</p>
+<h3>Prompt quality heterogeneity.</h3>
+<p>The disadvantage of strict ESE also decreased as heterogeneity in initial prompt quality increased. At τ = 1, the accuracy loss relative to the two-way workflow decreased from 2.2 percentage points at σ Q = 0.15 to 1.3 percentage points at σ Q = 0.60. Greater differences in underlying prompt quality may make it easier to distinguish stronger candidates from weaker ones despite the reduced number of items available for scoring.</p>
+<h3>5.4 Sensitivity Analyses</h3>
+<p>Table 5 presents the differences in true accuracy between the prompts selected by strict ESE and the two-way workflow under alternative simulation settings, alongside the corresponding results from the base configuration. The main qualitative findings remained consistent across all sensitivity settings: strict ESE outperformed the two-way workflow when revisions did not generalise (τ = 0) and performed worse when revisions generalised fully (τ = 1). The magnitude of these differences, however, was particularly sensitive to the probability of regression and the number of errors inspected per revision.</p>
+<p>Reducing the probability of regression (ψ = 0.005) decreased the cost of non-generalisable revisions in terms of true accuracy, reducing the advantage of strict ESE at τ = 0 to 0.47 percentage points. Increasing the probability of regression (ψ = 0.02) had the opposite effect, increasing the advantage of strict ESE to 1.73 percentage points at τ = 0. Under this setting, the two workflows also achieved nearly identical true accuracy at τ = 0.5. Increasing the maximum number of inspected errors per revision from 20 to 50 amplified the differences between the workflows in both directions: strict ESE performed better relative to the two-way workflow under non-generalisable revisions and worse under fully generalisable revisions.</p>
+<p>Varying the strength of generalisable fixes (ϕ) primarily affected the magnitude of the disadvantage of strict ESE at higher transfer levels. Increasing the strength of fixes specific to inspected texts (ϕ mem ), by contrast, increased the advantage of strict ESE at lower transfer levels. Introducing stronger dependence between prompt errors had relatively little effect on the results.</p>
+<p>Under blind revision, increasing the expected improvement in prompt quality (µ ∆ = 0.10) widened the disadvantage of strict ESE from 0.24 to 0.49 percentage points. Introducing shared errors between prompts had little effect on the relative performance of the workflows under fixed candidates or blind revision.</p>
+<p>Table 5: Sensitivity of the mean difference in the true accuracy of prompts selected by strict ESE and the two-way workflow (strict ESE minus two-way), expressed in percentage points, under targeted revision. All settings use up to three revision rounds with one variant per round, N ∈ {150, 600, 2400}, σ Q = 0.35, and σ D = 1. The base row presents results from the corresponding scenarios in the targeted revision experiment. Positive values favour strict ESE, while negative values favour the two-way workflow.</p>
+<p>Setting τ = 0 τ = 0.5 τ = 1 Base configuration +1.03 -0.67 -1.46 Weaker generalisable fixes (ϕ = 0.15) +1.03 -0.20 -0.84 Stronger generalisable fixes (ϕ = 0.35) +1.03 -1.02 -1.94 Weaker text-specific fixes (ϕ mem = ϕ) +0.57 -0.75 -1.46 Stronger text-specific fixes (ϕ mem = 0.9) +1.16 -0.60 -1.46 Fewer regressions (ψ = 0.005) +0.47 -1.05 -1.73 More regressions (ψ = 0.02) +1.73 +0.01 -1.00 50 inspected errors per revision +1.48 -0.95 -2.00 Shared prompt errors (mixing weight of 0.7) +1.11 -0.53 -1.34</p>
+<h3>5.5 How Much Labelled Data Is Enough?</h3>
+<p>Table 6 presents the estimated minimum labelled sample sizes required to achieve the specified performance criteria on average across replicates. These estimates were obtained using interpolation on the logarithmic sample size scale between simulated sample sizes. The 95% cluster-bootstrap confidence intervals for the estimated sample size requirements were generally narrower for the reporting precision criterion than for the prompt selection criterion. For example, with 30% of the labelled data reserved for evaluation and relatively similar candidate prompts, achieving a mean confidence interval half-width of at most 5 percentage points required an estimated 907 labelled items (95% CI: 897-915). Achieving a mean regret of at most 1 percentage point required an estimated 574 labelled items (95% CI: 503-645).</p>
+<p>Precision of performance estimates. As expected from the formula for a binomial confidence interval, the precision of reported accuracy depended primarily on the number of items reserved for evaluation and the accuracy of the selected prompt (Figure 6). With 30% of the labelled data reserved for evaluation, workflows operating with relatively similar candidate prompts (σ Q = 0.15, accuracy of approximately 0.77) required around 900 labelled items to achieve a mean confidence interval half-width of at most 5 percentage points and around 2,500 items to achieve a half-width of at most 3 percentage points. When candidate prompts differed more substantially in quality (σ Q = 0.60, accuracy of approximately 0.87), the corresponding sample size requirements decreased to approximately 570 and 1,560 labelled items, respectively.</p>
+<p>Increasing the proportion of labelled data reserved for evaluation substantially reduced the total sample size required to achieve a given level of precision. With an evaluation share of 50%, achieving mean half-widths of at most 5 and 3 percentage points required approximately 560 and 1,510 labelled items, respectively, when candidate prompts were relatively similar, and approximately 350 and 950 items when prompt quality was more heterogeneous. Conversely, with an evaluation share of 20%, the sample size required to achieve a mean half-width of at most 3 percentage points exceeded the largest simulated sample size of 3,200 items when candidate prompts were relatively similar.</p>
+<h3>Prompt selection.</h3>
+<p>With fixed candidates, achieving a mean regret of at most 1 percentage point under the two-way workflow required approximately 550-900 labelled items when candidate prompts were relatively similar and approximately 180-280 items when prompt quality was more heterogeneous (Figure 7). Strict ESE generally required more labelled data to achieve the same level of regret, ranging from approximately 10% more to more than twice as many items, depending on the simulation setting.</p>
+<p>Increasing the proportion of labelled data reserved for evaluation improved reporting precision but reduced the amount of data available for prompt development and selection. With fixed candidates, increasing the evaluation share from 20% to 50% resulted in a maximum reduction in mean true accuracy of approximately 0.5 percentage points for the two-way workflow and 0.7 percentage points for strict ESE across the simulated settings. Under targeted revision with τ = 0.75, these reductions were more pronounced, reaching 1.93 percentage points for the twoway workflow at N = 100 and 2.04 percentage points for strict ESE at N = 300. These findings illustrate the trade-off between obtaining precise performance estimates and retaining sufficient labelled data for effective prompt development and selection.</p>
+<p>Reporting bias under data reuse. Increasing the labelled sample size reduced, but did not eliminate, reporting bias in workflows that reused data for performance evaluation. With fixed candidates, the all-data reuse workflow required approximately 1,100 labelled items for mean reporting bias to fall below 1 percentage point when candidate prompts were relatively similar, compared with approximately 370 items when prompt quality was more heterogeneous. Under targeted revision with τ = 0.25, the corresponding sample size requirements increased to approximately 1,800-2,500 labelled items. For the validation-only workflow with relatively similar fixed candidates, mean reporting bias remained above this threshold even at the largest simulated sample size of 3,200 items.</p>
+<h3>6 Discussion</h3>
+<p>This simulation study addresses two practical design questions in LLM-based text annotation: how should a limited set of manually labelled data be allocated across prompt development, prompt selection, and final evaluation, and how much labelled data is needed? These questions are particularly important in social-scientific research, where LLM-generated annotations often serve as variables in subsequent statistical analyses. Overestimating annotation quality may lead researchers to overstate the quality of their measurements, underestimate measurement error, and draw inadequately supported conclusions from downstream analyses. The clearest finding is the importance of reserving an independent evaluation set. Across all simulated conditions, workflows that kept their evaluation data separate from prompt development and selection produced essentially unbiased estimates of annotation performance, regardless of how prompts were developed or selected. In contrast, reusing labelled data for performance evaluation resulted in systematic overestimation of annotation accuracy. This problem was particularly pronounced under conditions in which researchers might be most tempted to reuse data: when labelled samples were small and prompts underwent extensive, error-driven revision. Reserving a separate validation set for prompt selection did not resolve the problem when performance was subsequently reported on that same set. These findings highlight the distinction between data used to inform decisions about prompts and data used to evaluate the consequences of those decisions.</p>
+<p>The value of introducing a separate Select stage, however, depended on how prompts were developed. When candidates were fixed or revised without inspecting annotation errors, using a larger development set generally led to the selection of better prompts. When targeted revisions primarily improved performance on the inspected texts, separating prompt development from selection could instead improve the true accuracy of the selected prompt. Although a substantial discrepancy between Explore and Select scores may warrant further investigation, such a discrepancy is not necessarily evidence of overfitting during prompt revision, as it can also arise from selection based on noisy performance estimates. Figure 4 illustrates this distinction by comparing observed development scores with true population accuracy. Even before any revisions were made, the best initial prompt scored, on average, 4.3 percentage points higher on Explore than in the full simulated population. Under non-generalisable revisions, this initial selection-induced optimism was further amplified as successive revisions improved performance on the inspected texts without corresponding improvements in population accuracy.</p>
+<p>Both alternative ESE variants mitigated the limitations of strict ESE under non-generalisable revisions. Retaining the best initial prompt in the frozen shortlist provides an opportunity to select an unrevised prompt when subsequent revisions improve performance only on Explore. Using Select scores to guide iterative prompt development, as in ESE feedback, yielded the largest improvements under these conditions. Although this approach departs from the strict ESE principle of consulting Select only once, it prevented the adoption of revisions that failed to improve performance on Select and allowed unproductive searches to terminate early. Its disadvantage is that Select becomes part of the adaptive prompt development process rather than an independent selection stage. Under blind revision, where separating error inspection from development scoring offers no corresponding benefit, ESE feedback performed worse than the other ESE variants. Importantly, however, repeatedly consulting Select did not introduce bias into the final performance estimates, provided that Evaluate remained independent of both prompt development and selection.</p>
+<p>More broadly, these findings highlight the importance of distinguishing between different forms of access to labelled data during prompt development. Inspecting individual annotation errors provides information that can be used to tailor prompts to particular texts, whereas observing aggregate performance scores provides a more limited form of feedback. ESE feedback exploits this distinction by allowing Select scores to guide prompt development without exposing the underlying annotation errors. Although repeated consultation of Select may still induce selection-related optimism, it limits the direct influence of text-specific fixes on development decisions. The methodological role of a labelled subset therefore depends not only on when it is accessed, but also on what information is obtained from it and how that information is used.</p>
+<h3>6.1 Practical Implications</h3>
+<p>Based on our findings, we offer five recommendations for researchers conducting LLM-based text annotation.</p>
+<p>1. Reserve an independent evaluation set. Keep a subset of labelled data that is never used to develop or select prompts, and use it to evaluate the final prompt once all development and selection decisions have been made. Do not report the performance of the winning prompt on the data used to select it, even if those data were not used for prompt development. 2. Use a two-way split when candidates are specified in advance. When comparing predefined candidates, such as different LLMs, model configurations, or pre-registered prompts, use the entire development set to rank candidates and reserve the evaluation set for assessing the selected candidate. Introducing a separate Select stage under these conditions reduces the amount of data available for comparing candidates without providing a corresponding benefit. 3. Consider a separate Select stage for error-driven prompt development. When prompts are iteratively revised in response to observed annotation errors, particularly when many revisions are attempted, a separate Select subset can help mitigate overfitting to the inspected texts.</p>
+<p>Retain the best initial prompt among the shortlisted candidates so that revisions can be compared against their starting point. This allows researchers to assess whether improvements observed on Explore generalise to texts that did not inform the revisions. 4. Consider using Select to guide iterative revisions when overfitting is a concern. Evaluating each revision on a subset whose errors are not inspected can help identify unproductive revisions and prevent their retention. However, this approach may reduce the quality of the selected prompt when revisions generalise well, because fewer labelled items are available to guide prompt development. If Select is used repeatedly in this way, it should be treated as part of the development process rather than as an independent evaluation set. 5. Plan the evaluation sample size according to the required precision. For a 95% confidence interval with a half-width of approximately 5 percentage points, around 175 evaluation items are needed at an accuracy of 87%, and around 270 at an accuracy of 77%. Reducing the half-width to 3 percentage points requires approximately 2.8 times as many evaluation items. Researchers should balance these precision requirements against the amount of labelled data needed for prompt development and selection. In our simulations, allocating a larger proportion of labelled data to evaluation generally incurred only modest losses in the true accuracy of the selected prompt once sufficiently large development samples were available.</p>
+<h3>6.2 Limitations</h3>
+<p>The simulation deliberately simplifies several aspects of LLM-based annotation to isolate the consequences of different data-splitting strategies. In practice, annotation tasks may involve multiple classes, ordinal ratings, reasoning traces, stochastic decoding, failures to follow the required output format, refusals, and systematic differences in annotation performance across topics, languages, or social groups. We focused on binary labels and accuracy to make the underlying workflow mechanisms transparent. Future research could extend the simulation to settings with imbalanced classes, alternative performance metrics such as macro-F1 and ordinal agreement measures, multiple human annotators, and downstream statistical estimands based on LLM-generated annotations.</p>
+<p>Our model of prompt revision is also a deliberate simplification of human prompt engineering. Its parameters, including the strength of revisions, the effectiveness of fixes specific to inspected texts, the probability of regression, and the number of errors inspected per revision, were not estimated from empirical data. Instead, we calibrated the strength of generalisable fixes to produce plausible improvements in annotation accuracy and examined alternative parameter settings through sensitivity analyses. Although the main qualitative findings were robust across these settings, the magnitude of the observed differences between workflows depended on the underlying assumptions.</p>
+<p>In particular, when revisions do not generalise beyond the inspected texts (τ = 0), they cannot improve accuracy on uninspected items by construction. Under this extreme condition, ESE feedback has a structural advantage in detecting unproductive revisions, as reflected in its early termination of prompt development and retention of an unrevised prompt. The intermediate transfer levels are therefore particularly informative for understanding the trade-offs between workflows when revisions produce a mixture of generalisable improvements and fixes specific to inspected texts. The extent to which real prompt revisions generalise remains an open empirical question and is likely to vary across annotation tasks, LLMs, and researchers. Future empirical studies could examine how prompt revisions affect performance on inspected and uninspected texts, thereby providing a basis for more realistic parameterisations of the revision process.</p>
+<p>Finally, several potential benefits of ESE fall outside the scope of our simulation. Explicitly separating exploration, selection, and evaluation may encourage researchers to engage more extensively with exploratory texts, document candidate prompts more systematically, and adopt more structured approaches to prompt revision. Such changes in research practice could affect the relative performance of the workflows in ways that our simulation does not capture. Conversely, researchers using a two-way split may be tempted to resume prompt development after inspecting evaluation results, thereby compromising the independence of the evaluation set. Our simulation assumes that researchers adhere to the data-use restrictions of each workflow and does not account for such deviations.</p>
+<h3>7 Conclusion</h3>
+<p>LLM-based text annotation offers opportunities to expand the scale and efficiency of computational social science, but its value depends on researchers evaluating annotation quality with the same care applied to other measurement instruments. Our findings highlight two distinct considerations in designing annotation workflows: obtaining reliable estimates of annotation performance and selecting prompts that generalise well to unseen texts.</p>
+<p>An independent evaluation set is essential for avoiding reporting bias arising from prompt development and selection. Its size should be determined by the desired precision of the reported performance estimates, with a confidence interval half-width of 5 percentage points typically requiring a few hundred evaluation items. The benefits of introducing a separate Select stage, by contrast, depend on how prompts are developed. Separating prompt development from selection can improve the quality of the selected prompt when error-driven revisions overfit the inspected texts, but may be counterproductive when candidates are fixed or revisions generalise well.</p>
+<p>Rather than adopting a single data-splitting strategy for all annotation tasks, researchers should tailor their workflows to their prompt development practices, the available amount of labelled data, and the precision required for performance evaluation. Transparently documenting these decisions, including how labelled data were allocated and used at each stage, is an important step towards more rigorous and reproducible LLM-based text annotation.</p>
+<h3>Data and Code Availability</h3>
+<p>All simulation code, configuration files, and scripts used to generate the results are available in the accompanying project repository (https://github.com/fqixiang/prompt_simulation).</p>
+<h3>Declaration of Interests</h3>
+<p>The author declares no competing interests.</p>
+<h3>AI Use Disclosure</h3>
+<p>The author used AI-assisted tools, including ChatGPT, to support the organisation and preparation of the manuscript, language editing, formatting, LaTeX preparation, reference checking, and the interpretation and presentation of simulation results. The author takes full responsibility for the research design, simulation code, statistical analyses, interpretation of the findings, accuracy of the references, and all content presented in the manuscript.</p>
+<h3>References</h3>
+<p>Edward G. Carmines and Richard A. Zeller. Reliability and Validity Assessment. Quantita- tive Applications in the Social Sciences. SAGE Publications, 1979.</p>
+<p>Gavin C. Cawley and Nicola L. C. Talbot. On over-fitting in model selection and subsequent selection bias in performance evaluation. Journal of Machine Learning Research, 11:2079- 2107, 2010.</p>
+<p>Naoki Egami, Musashi Hinck, Brandon Stewart, and Hanying Wei. Using imperfect surro- gates for downstream inference: Design-based supervised learning for social science ap- plications of large language models. Advances in Neural Information Processing Systems, 36:68589-68601, 2023.</p>
+<p>Qixiang Fang, Erik-Jan van Kesteren, and Javier Garcia Bernardo. A methodological guide on using large language models for reproducible text annotation in the social sciences and humanities with Python and R. Patterns, 2027. URL https://arxiv.org/abs/2604.09638. Forthcoming.</p>
+<p>Fabrizio Gilardi, Meysam Alizadeh, and Maël Kubli. ChatGPT outperforms crowd work- ers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30): e2305016120, 2023. doi: 10.1073/pnas.2305016120.</p>
+<p>Justin Grimmer and Brandon M. Stewart. Text as data: The promise and pitfalls of automatic content analysis methods for political texts. Political Analysis, 21(3):267-297, 2013.</p>
+<p>Trevor Hastie, Robert Tibshirani, and Jerome Friedman. The Elements of Statistical Learn- ing. Springer, 2009.</p>
+<p>Klaus Krippendorff. Content Analysis: An Introduction to Its Methodology. SAGE Publica- tions, Thousand Oaks, CA, 4 edition, 2018.</p>
+<p>Sudhir Varma and Richard Simon. Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics, 7(1):91, 2006. doi: 10.1186/1471-2105-7-91.</p>
+<p>Caleb Ziems, William Held, Omar Shaikh, Jiaao Chen, Zhehao Zhang, and Diyi Yang. Can large language models transform computational social science? Computational Linguistics, 50(1):237-291, 2024. doi: 10.1162/coli_a_00502.</p>
+<p>Figure 1: Mean reporting bias by workflow, sample size, and prompt development mode. Reporting bias is the mean difference between the reported and true population accuracy of the selected prompt. Results for targeted revision are averaged across transfer levels and search settings. The two-way and ESE workflows exhibit negligible reporting bias across all sample sizes and development modes. ESE + start is omitted because its results are indistinguishable from those of strict ESE.</p>
+<p>Figure 2: Mean difference in the true accuracy of prompts selected by strict ESE and the twoway workflow (strict ESE minus two-way), by labelled sample size and ESE split ratio, under fixed candidates and blind revision. Negative values indicate that the two-way workflow selected prompts with higher true accuracy.</p>
+<p>Figure 3: Mean difference in the true accuracy of prompts selected by each ESE variant and the two-way workflow (ESE minus two-way), expressed in percentage points, under targeted revision. Results are shown by mean transfer τ and labelled sample size, and averaged across split ratios, levels of prompt quality heterogeneity, and search settings. Blue indicates higher true accuracy under ESE; red indicates higher true accuracy under the two-way workflow.</p>
+<p>Figure 4: Mean difference between the observed accuracy of the best-performing prompt on each workflow&#x27;s scoring subset and its true population accuracy during targeted revision, by revision round and mean transfer τ . Results are based on searches with up to five rounds and one variant per round. When a search terminates early, the best-performing prompt at termination is carried forward to subsequent rounds.</p>
+<p>Figure 5: Mean difference in the true accuracy of prompts selected by strict ESE and ESE feedback relative to the two-way workflow (ESE variant minus two-way), by the maximum number of revision rounds, number of variants generated per round, and mean transfer τ . Positive values indicate that the ESE variant selected prompts with higher true accuracy.</p>
+<p>Figure 6: Mean half-width of the 95% confidence interval for reported accuracy under the twoway workflow with fixed candidates, by labelled sample size and proportion of labelled data reserved for evaluation. Dotted lines indicate target half-widths of 5 and 3 percentage points.</p>
+<p>Figure 7: Mean regret of the selected prompt under fixed candidates, by labelled sample size and workflow. Results are shown for the two-way workflow with different proportions of labelled data reserved for evaluation and for strict ESE with 30% reserved for evaluation and 40% of the remaining data allocated to Explore. Regret is defined as the difference in true accuracy between the best candidate prompt and the selected prompt. Dotted lines indicate target regret values of 2 and 1 percentage points.</p>
+<p>Table 1: Allocation of labelled data across prompt development, selection, and performance evaluation. Error inspection applies only to targeted revision. Scores on the subset used to guide revisions determine which prompt version is revised next and when development stops.</p>
+<p>Table 2: Base simulation parameters and their interpretations.</p>
+<p>Table 4: Mean difference in the true accuracy of prompts selected by each ESE variant and the two-way workflow (ESE minus two-way), expressed in percentage points, with clustered standard errors in parentheses. Positive values favour ESE, while negative values favour the two-way workflow. Results for fixed candidates and blind revision are obtained from the main experiment, and results for targeted revision are obtained from the targeted revision experiment. Results are averaged across sample sizes, split ratios, levels of prompt quality heterogeneity, and other applicable simulation settings.</p>
+<p>Table 6: Estimated minimum labelled sample sizes required to achieve the specified criteria on average across replicates under the two-way workflow with fixed candidates. Estimates are obtained through interpolation on the logarithmic sample size scale, with 95% cluster-bootstrap confidence intervals in square brackets. The notation &quot;&gt;3,200&quot; indicates that the target was not reached within the range of simulated sample sizes.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
