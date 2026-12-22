@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Active but Not Malicious: Social Bots in
+Climate Change Discourse on Twitter During COP27</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Active but Not Malicious: Social Bots in Climate Change Discourse on Twitter During COP27">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/xgctr_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/xgctr_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Active but Not Malicious: Social Bots in Climate Change Discourse on Twitter During COP27">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Active but Not Malicious: Social Bots in Climate Change Discourse on
+Twitter During COP27
+</p>
+<p class="meta">
+2026-12-22 · Metacheck 0.6.1.10
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>1</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>13</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(1)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 2 imprecise <em>p</em> values out of 13 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>p &lt; .01</td><td>Adjusted residuals refer to the bot cell; values beyond ±2.58 indicate p &lt; .01, and positive values indicate over-representation among bot tweets. χ2(1) and φ refer to a 2 × 2 comparison of the focal category versus all other categories (all ps &lt; .001).</td></tr><tr><td>p &lt; .01</td><td>Adjusted residuals refer to the bot cell; values beyond ±2.58 indicate p &lt; .01, and positive values indicate over-representation among bot tweets. χ2(1) and φ refer to a 2 × 2 comparison of the focal stance versus all other stances (all ps &lt; .001).</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 1 non-significant p value that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>Text</th><th>Sentence</th></tr></thead><tbody><tr><td>p = .663</td><td>However, the distributions did not differ in their central tendency, U = 499,282.5, z = 0.44, p = .663, r = .01.</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 1 reference with comments in PubPeer.</p>
+</div>
+</div>
+</div>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(13)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-5">StatCheck</a></p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests detected</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, and it has an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Because tweet-level proportions weight prolific accounts more
+heavily, we additionally examined stance at the account level.</p>
+</blockquote>
+<blockquote>
+<p>Bot accounts were more prolific than human accounts, posting on
+average 179.67 versus 103.93 tweets per account.</p>
+</blockquote>
+<blockquote>
+<p>6.53%), closely matching the tweet-level shares, so the difference
+was not produced by a few prolific accounts.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>The study analyzed publicly available posts and did not involve any
+interaction with users; formal ethical approval was therefore not
+required.</p>
+</blockquote>
+<blockquote>
+<p>Formal ethical approval was therefore not required.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-5">
+<summary>
+StatCheck
+</summary>
+<div class="fold">
+<p>No t-tests or F-tests detected.</p>
+<p>The accuracy of StatCheck has only been validated for
+<em>t</em>-tests and <em>F</em>-tests.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 89 of 102 references; 13 had no DOI. You cited 1 reference
+with comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th class="dt-right">Comments</th><th>Commenters</th><th>PubPeer Link</th></tr></thead><tbody><tr><td>E. Ferrara. (2017). Disinformation and social bot operations in the run up to the 2017 French presidential election. First Monday, 22(8). https://doi.org/10.5210/fm.v22i8.8005</td><td class="dt-right">1</td><td>David Chavalarias</td><td><a href="https://pubpeer.com/publications/A5E3419EFB765AE2EF16592B5882DF" target="_blank">link</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 89 of 102 references; 13 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 89 of 102 references; 13 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Are social bots necessarily malicious? Social bot research, mainly on political discourses, has largely depicted these automated accounts as malicious actors, while the few studies on online climate change discourse have yielded inconclusive results. This study compares social bots and human accounts in climate change discourse on Twitter (now X) during the 27th United Nations Climate Change Conference (COP27). From 2.55 million tweets posted between October and December 2022, we manually classified the 2,327 most active accounts and analyzed their 284,102 English-language tweets with sentiment analysis, topic modeling, and large language model (LLM) stance annotation. Bots contributed 23.98% of accounts and 35.29% of tweets, though their tweets received fewer interactions than human tweets. Bot tweets were more often neutral, over-represented in news- and event-based topics, and far less often anti-climate than human tweets (6.23% vs. 17.93%). Anti-climate content was concentrated in a subset of human accounts that posted it predominantly, a pattern largely absent among bots. Our findings characterize bots as non-malicious distributors of mainly news and neutral information, whereas anti-climate content was predominantly a human product, suggesting that the malicious image of social bots does not extend to climate change discourse.</p>
+<p>Keywords: social bot, climate change, Twitter/X, LLM annotation, topic modeling</p>
+<p>Junyi Han1* and Sonja Utz2,3 1Institute of Media Studies, University of Tübingen, Tübingen, Germany 2Leibniz-Institut für Wissensmedien (Knowledge Media Research Center), Tübingen, Germany 3Department of Psychology, University of Tübingen, Tübingen, Germany *Corresponding author: Junyi Han, Institute of Media Studies, University of Tübingen, Wilhelmstr.</p>
+<p>50, 72074 Tübingen, Germany. Email: hjunyi97@gmail.com</p>
+<p>Preprint. This manuscript has not been peer reviewed.</p>
+<p>This manuscript is currently under review at Social Media + Society.</p>
+<p>This work is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0).</p>
+<h3>Active but Not Malicious: Social Bots in Climate Change Discourse on Twitter During COP27</h3>
+<p>Social media users today regularly encounter accounts that exhibit plausibly human behavior but are, in fact, automated. Since the 2010s, these accounts, commonly called social bots, have received increasing academic attention (Ferrara et al., 2016). In the emerging landscape of social media, the rise and prominence of social bots on mainstream platforms such as Twitter (now X), especially in political topics, have been widely recognized. Depending on the topic, social bot activity ranges from ignoring to amplifying certain content (Duan et al., 2022). Primarily due to their amplification of misinformation and harmful content, the bulk of social bot literature has depicted social bots as malicious actors (e.g., Ferrara, 2020; S. Li et al., 2023; Stella et al., 2018; Woolley, 2020). Mainly in misinformation research and political communication case studies, malicious social bot activities have been identified in various socio-political topics (Stieglitz et al., 2017). Behaviors, from fake likes and comments to identity fraud and spreading mis-/disinformation, were classified in such studies (Woolley, 2020).</p>
+<p>Does this image of malicious social bots fairly depict their activities beyond political contexts? A smaller body of research has found that social bots can also serve non-malicious purposes, as news organizations and other actors deploy them for various uses, some of which are benevolent (Allem et al., 2017; Carlon et al., 2025; Lokot &amp; Diakopoulos, 2016; D. Yan et al., 2026). This question remains vital for social media platforms: if platforms, researchers, and users judge social bots by this image, detection and moderation may target bots as such, including harmless ones, while harmful content produced by human accounts goes unnoticed. We examine the question in a less political but highly contested topic: climate change. Despite growing academic and public attention to social bots, research on online climate change discourse (hereafter, climate discourse) still rarely considers the potential and actual role of these automated actors. The complexity and plurality of climate discourse are still mainly regarded as arising from the interplay among scientists, politicians, journalists, stakeholders, and laypeople rather than from non-human actors (Falkenberg et al., 2022; Schäfer, 2012; Treen et al., 2022). The few case studies on social bots in this discourse have confirmed their presence but reached contradictory conclusions about whether they spread content that denies climate change (C. Chen et al., 2021; Daume et al., 2023; Marlow et al., 2021). The current study addresses this ambiguity by comparing bot and human behavior: How and to what extent do social bots differ from human users in climate discourse? Specifically, have they participated in malicious activities, i.e., spreading content that denies or downplays climate change?</p>
+<p>In this study, we collected climate change tweets posted around the 27th United Nations Climate Change Conference (COP27), manually classified the 2,327 most active accessible accounts as social bots or human accounts, and analyzed their 284,102 English-language tweets with sentiment analysis, topic modeling, and large language model (LLM)-based stance annotation. The study makes three contributions. First, it extends social bot research beyond political topics to climate discourse and examines whether the malicious image of social bots holds in this context. Second, by comparing climate stance at both the tweet and the account level, it identifies which actors produce content that denies or downplays climate change, rather than inferring malicious intent from the presence of bots alone. Third, it offers a codebook for manual social bot detection and a validated workflow for LLM-based stance annotation, which can support future research as automated detection tools lose access to platform data. Our findings challenge the malicious image of social bots: bots mainly distributed news and neutral information, whereas content denying or downplaying climate change came mainly from human accounts. As generative AI makes automated agents more capable and harder to detect, distinguishing what automated and human actors contribute to public discourse becomes central to understanding the social media environment and climate discourse.</p>
+<h3>Literature Review</h3>
+<h3>Social Bot Research: A Brief Review</h3>
+<p>A social media phenomenon emerging in the early 2010s, social bots were first identified in research on online political discourse, where early studies noticed accounts with repetitive, manipulative behavior aimed at interfering with political discussions (Metaxas &amp; Mustafaraj, 2012). These studies referred to such accounts as “spam” (Metaxas &amp; Mustafaraj, 2010) or “astroturf” (Ratkiewicz et al., 2011). Since then, social bots have been extensively identified on social media platforms, mainly Twitter, and have received attention from both computer science and social science scholarship (Ferrara et al., 2016; Stieglitz et al., 2017; H. Y. Yan &amp; Yang, 2023). Due to their widely observed activity, social bots are already regarded as inherent actors within today’s hybrid media system (Duan et al., 2022).</p>
+<p>Regarding the diversity of research contexts, the main body of empirical social bot research has focused on political content. In these studies, social bots were found to target relatively susceptible users (Stella et al., 2018), spread mis- and disinformation (Shao et al., 2018), distort online discussions during elections (Bessi &amp; Ferrara, 2016; Ferrara, 2017, 2020), and amplify propaganda (Howard &amp; Kollanyi, 2016; Woolley, 2020). These studies collectively marked social bot behavior as malicious, with consequences ranging from increased polarization (W. Chen et al., 2021) and amplified misinformation (Duan et al., 2022) to distorted information-seeking processes (Woolley &amp; Howard, 2016). Later research extended to more diverse topics, from the stock market (Tardelli et al., 2022) to the COVID-19 pandemic (Himelein-Wachowiak et al., 2021) and the Russia–Ukraine conflict (Zhao et al., 2024). Across these studies, malicious behavior has remained the dominant image in social bot research (Cresci, 2020; Ferrara et al., 2016; Stieglitz et al., 2017).</p>
+<p>However, a minority of studies has also documented social bots with benign or at least non-malicious behavior, such as sharing news reports (Lokot &amp; Diakopoulos, 2016), promoting smoking cessation (Allem et al., 2017), recruiting volunteers for social good (Flores-Saviaga et al., 2016), improving accessibility and access to civic and educational information (Carlon et al., 2025), or contributing climate activism content in carbon neutrality discussions (D. Yan et al., 2026). These findings suggest that social bots are not inherently malicious: their behavior is shaped by the intentions of those who deploy them and by the contexts in which they are programmed to engage (Carlon et al., 2025). In the Black Lives Matter and Extinction Rebellion protests, for instance, bots supporting and opposing each movement pursued distinct discursive strategies, and bots as a whole did not act as a uniformly disruptive force (L. Li &amp; Margetts, 2026). Because studies on non-malicious social bots remain scarce, it largely remains unknown how the tendency of bots to spread malicious content varies by context. We therefore examine social bot behavior in a topic similar to, but structurally different from, politics: climate change.</p>
+<h3>Social Bots in Online Climate Change Discourse</h3>
+<p>One of the biggest challenges to human life conditions today, climate change receives global attention from citizens as well as political and scientific leaders. Social media platforms, especially Twitter, have become important spheres for public discussion about climate change (Falkenberg et al., 2022; Pearce et al., 2019). Unlike other societal and political topics, climate change is a scientific issue that often requires some knowledge of climate science for meaningful discussion. At the same time, its polarized nature resembles online political discourse: divergent interpretations of climate-related information drive the discourse, with patterns of in-group liking and out-group hostility that are similar to online political discourse (Brüggemann et al., 2020; Tyagi et al., 2020).</p>
+<p>Despite almost unanimous consensus within the scientific community (Myers et al., 2021), social media has fostered a divergent public understanding of climate change (Falkenberg et al., 2022). Professionals, journalists, political organizations, advocacy groups, and laypeople interpret and frame climate change according to their interests, motivations, and knowledge (Hestres &amp; Hopke, 2017). The online discourse is therefore frequently described as polarized (Tyagi et al., 2020; van Eck et al., 2021), with climate change supporters and skeptics reinforcing their views within echo chambers (Falkenberg et al., 2022; Jang &amp; Hart, 2015; Williams et al., 2015), a pattern linked to climate change skepticism and denial (Treen et al., 2022). Given its popularity and polarization, climate discourse is a plausible arena for social bots. However, because it requires some scientific knowledge and involves heterogeneous actors, the intentions behind social bot behavior and its patterns may differ from those in political discourse.</p>
+<p>Previous studies found clear evidence of social bot activity in climate discourse, though estimates of bot prevalence vary across samples and detection methods. Around the 2017 announcement of the U.S. withdrawal from the Paris Agreement, 9.47% of accounts in Marlow et al.’s (2021) Twitter sample were social bots, responsible for 17.78% of tweets. C. Chen et al. (2021) found that social bots, constituting 13.11% of accounts, sent 15.4% of climate change tweets collected in early 2020. The proportion can be higher for specific events or subtopics: L. Li et al. (2024) classified 48% of accounts discussing the 2019 Extinction Rebellion protests as social bots, and D. Yan et al. (2026) found bots responsible for 27.59% of carbon neutrality tweets. At the same time, social bots tend to post more actively than human users but receive fewer interactions, as their automated content is generally less authentic and of lower quality (Gilani et al., 2017). This difference may be more visible in climate discourse, where the knowledge required to understand the issue makes variance in content quality more apparent. Hence, we hypothesized that:</p>
+<p>H1: In the climate discourse on Twitter, social bots are responsible for a non-negligible proportion of content.</p>
+<p>H2: Tweets from human accounts receive more interactions (likes, retweets, replies, and quote retweets) than tweets from social bots.</p>
+<p>Given that social bots exist in climate discourse, do they instigate its polarization by diffusing content that denies or downplays climate change? Or do they mainly post content that is neutral or supportive of climate action? To address this question, we focus on climate stance, that is, the position a tweet conveys toward climate change. Studies of climate discourse have consistently distinguished between users and content that support climate science and accounts and posts that reject them, labeled as activists versus skeptics (C. Chen et al., 2021; Williams et al., 2015), believers versus disbelievers (Tyagi et al., 2020), or advocates versus contrarians (Falkenberg et al., 2022). Following these distinctions, we refer to content conveying that climate change is real, serious, or worth acting on as pro-climate, to content conveying that it is false, exaggerated, or not worth acting on as anti-climate, and to content conveying neither position as neutral. We further mark (re)posting anti-climate content as malicious behavior and (re)posting pro-climate or neutral content as non-malicious behavior. By this definition, the few available studies have yielded only inconclusive results on social bots’ maliciousness in climate discourse.</p>
+<p>In Marlow et al.’s (2021) topic model, social bots were slightly more likely than human accounts to engage in a topic representing climate change “denial research.” This finding supports the notion that social bots invest themselves in anti-climate content, although bots were also more likely to engage in topics on “climate research” and “news.” C. Chen et al. (2021) classified similar proportions of social bots and human accounts as climate activists (69.9% vs. 68.4%) and skeptics (14.4% vs. 13.6%). This indicated that social bots are at least as active as human users in pro-climate online discussions. Daume et al. (2023) found that social bots contributed the highest proportions of tweets to the frames “humor, satire, parody, ridicule” and “morals and ethics.” In the potentially anti-climate frames “uncertain science” and “contested science,” however, the evidence was insufficient to claim strong bot activity. More recently, L. Li et al. (2024) found that encounters with social bots did not change human users’ support for climate protests. In carbon neutrality discourse, D. Yan et al. (2026) even found that bots predominantly engaged in pro-climate content, generating 77.81% of climate activism tweets.</p>
+<p>Beyond differences in events and samples, part of this inconsistency may stem from how bots and their positions were measured. Several studies identified bots with automated classifiers such as Botometer (C. Chen et al., 2021; Daume et al., 2023), whose validity has been questioned (Rauchfleisch &amp; Kaiser, 2020), and bots’ positions were often inferred from the topics or frames in which they were active (Daume et al., 2023; Marlow et al., 2021). These inconclusive results encouraged us to further examine and compare social bot and human behavior in climate discourse, identifying bots manually and measuring the stance of each tweet directly. We describe climate change tweets through sentiment analysis and topic modeling and then compare the interactions bot and human tweets receive, their topic preferences, and their climate stances, addressing three research questions:</p>
+<p>RQ1: Are tweets from human accounts and social bots different in (a) positive and (b) negative sentiment?</p>
+<p>RQ2: What is the difference between human accounts and social bots regarding their topic preferences in climate change tweets?</p>
+<p>RQ3: Are social bots more likely to post (a) anti-climate content or (b) pro-climate content than human accounts?</p>
+<h3>Method</h3>
+<h3>Data Collection</h3>
+<p>As we aimed to compare social bot tweets with human tweets, a proper timespan was needed to grasp enough volume of social bot activity, which tends to spike during specific events (L. Li et al., 2024; Marlow et al., 2021). Tweets containing the keywords “climate change,” “global warming,” or “COP27” posted from October 1 to December 31, 2022, were collected via the Twitter Search API in April 2023, yielding 2,553,320 tweets from 781,424 accounts. Because manual bot detection limited the number of accounts we could examine, we selected the 2,543 most active accounts, each of which had sent at least 50 tweets. This purposive sample does not represent the full population of accounts but captures the part of the discourse in which bots could contribute most to its volume, as content production on Twitter is highly concentrated (Wojcik &amp; Hughes, 2019). The spread of fake news and low-credibility content is similarly concentrated among a small number of prolific accounts (DeVerna et al., 2024; Grinberg et al., 2019). At the time of coding, 115 of these accounts had been deactivated, 79 suspended, and 22 set to private or had deleted all visible tweets. The remaining 2,327 accounts were responsible for 293,416 (11.49%) of all collected tweets. To ensure linguistic consistency, we applied an additional language detection procedure to retain English tweets, which left 284,102 tweets for all subsequent analyses. The study analyzed publicly available posts and did not involve any interaction with users; formal ethical approval was therefore not required.</p>
+<h3>Manual Social Bot Detection</h3>
+<p>We initially considered social bot detection via Botometer (Sayyadiharikandeh et al., 2020), a widely applied automatic bot detection tool, but refrained from applying it due to two concerns. First, its accuracy and validity have been questioned by relevant research (Fernquist et al., 2018; Gallwitz &amp; Kreil, 2021, 2022; Rauchfleisch &amp; Kaiser, 2020). Second, the loss of Twitter data access had restricted it to an archival mode. Instead, we developed a manual detection procedure. Two coders fluent in English and familiar with climate change classified the 2,327 accounts after five training rounds of 100 accounts each, reaching high agreement (Krippendorff’s α = .83; values above .80 indicate high agreement; Krippendorff, 2019). Following a codebook, coders inspected each account’s profile information and recent activity and recorded the main reason for each decision. Accounts showing self-declared automation, highly regular or repetitive posting, and sharing only reposts or news links were coded as bots. Accounts meeting both human and bot criteria were coded as human, and organizational accounts (e.g., NGOs) without human-like interaction could be coded as bots (see Supplemental Material A for the coding procedure and criteria).</p>
+<h3>Sentiment Analysis and Topic Modeling</h3>
+<p>To answer RQ1, we applied the sentiment classifier of TweetNLP (Camacho-Collados et al., 2022), a toolkit trained on social media data, which assigns each tweet to one of three mutually exclusive classes (positive, negative, or neutral) based on the highest predicted probability (see Supplemental Material B). To answer RQ2, we applied BERTopic (Grootendorst, 2022), which has been applied in previous studies of climate discourse (Falkenberg et al., 2022). BERTopic clusters transformer-based document embeddings and describes each cluster with a class-based term frequency–inverse document frequency (TF-IDF) procedure. Tweets with five or fewer valid words were removed, leaving 277,256 tweets for topic modeling. Parameter ranges were set based on previous studies, and the final model was selected by comparing several evaluation criteria (see Supplemental Material B).</p>
+<h3>Climate Stance Annotation</h3>
+<p>To answer RQ3, we annotated the climate stance of all tweets as pro-climate, anti-climate, or neutral, as defined above. Because the label refers to the position a tweet conveys, content that a tweet contains, quotes, or links to was taken into account: a tweet sharing a news report that treats climate change as real or harmful was coded as pro-climate, as was a tweet containing denialist content in order to debunk or ridicule it. These rules were specified in a codebook (Supplemental Material C). We applied an LLM to this task, given the promising performance of LLMs in text annotation (Alizadeh et al., 2025; Gilardi et al., 2023). Because the dataset comprises personal data under the General Data Protection Regulation, requests were routed through OpenRouter exclusively to endpoints operating under a zero-data-retention policy, whose providers do not retain any input. We selected DeepSeek-v4-flash-0731, a widely used annotation model among models with such endpoints. The codebook, including 17 labeled examples, served verbatim as the system prompt, and all 284,102 tweets received a label (see Supplemental Material C for request settings and error handling).</p>
+<p>We validated the annotations in two steps (Supplemental Material C). First, a trained coder manually coded a random sample of 500 tweets, and disagreements with the LLM labels were used to refine the codebook over two rounds. On this development sample, the final codebook reached Krippendorff’s α = .806 (ordinal) and macro-F1 = .854. Second, after the annotation of the full dataset, the coder coded a held-out stratified random sample of 100 tweets without access to the model labels. Agreement remained at a similar level, α = .800, 95% confidence interval (CI) [.654, .912], macro-F1 = .846, 95% CI [.751, .927].</p>
+<h3>Results</h3>
+<h3>Descriptive Analysis</h3>
+<p>The final dataset contained N = 284,102 climate change tweets. Manual coding classified 558 (23.98%) accounts as social bots, which sent 100,257 (35.29%) tweets, and 1,769 accounts as human accounts, which sent 183,845 (64.71%) tweets. Table 1 summarizes the distribution of tweets by account type, sentiment, and climate stance, and Figure 1 shows how the volume and composition developed daily. Daily volume initially ranged from about 1,300 to 2,700 tweets, then rose sharply in early November, and peaked at close to 10,000 tweets per day during COP27 (November 6–20, 2022; Figure 1a), before returning to its earlier level in December. The composition of the discourse shifted during COP27 as well. The share of anti-climate tweets fell from 10%–20% of daily tweets in October to no more than 10% during COP27, then rose again and reached its highest levels in December. Neutral tweets, by contrast, peaked during COP27 (Figure 1c). Sentiment followed a similar trend (Figure 1d): the share of negative tweets dropped during COP27, while neutral and positive tweets reached their highest shares. COP27 was thus characterized by higher volume and by more neutral, less negative, and less anti-climate content.</p>
+<p>As Figure 1b shows, bots accounted for roughly 35% to 40% of daily tweets throughout most of the observation window. Their share fell below 30% during the peak of COP27, when human participation increased disproportionately, then rose to about 50% in the final days of December. Bots thus produced more than one third of these tweets, supporting H1.</p>
+<h3>[Figure 1 here]</h3>
+<h3>[Table 1 here]</h3>
+<p>Interaction counts on social media are highly right-skewed and zero-inflated (e.g., Cinelli et al., 2020). We therefore compared the number of interactions received by human and bot tweets with two-tailed Mann–Whitney U tests. Due to the enormous sample size, we focused on effect sizes rather than statistical significance. Human tweets received more likes, retweets, replies, and quote retweets than bot tweets, all ps &lt; .001, supporting H2 (Table 2). Following Cohen (1988), the effect was medium for likes (r = .37) and small for retweets (r = .25), replies (r = .24), and quote retweets (r = .12).</p>
+<h3>[Table 2 here]</h3>
+<h3>Sentiment and Topic Modeling Analyses</h3>
+<p>Sentiment analysis classified 54.00% of tweets as neutral, 35.30% as negative, and 10.70% as positive (Table 1). Sentiment distributions differed between account types, χ2(2, N = 284,102) = 2,253.4, p &lt; .001, Cramér’s V = .09 (Table 3). Bot tweets were less often positive (8.43% vs. 11.94%) and negative (31.77% vs. 37.22%) than human tweets, and more often neutral (59.80% vs. 50.84%). In answer to RQ1, human tweets were more often (a) positive and (b) negative than bot tweets, although the association was small.</p>
+<h3>[Table 3 here]</h3>
+<p>For topic modeling, BERTopic identified 20 topics. As part of standard procedure (Blei, 2012), we manually examined and interpreted these topics so that they could be commonly understood. For each topic, we extracted 10 tweets with the highest representation to manually check whether it forms a coherent theme. Table 4 lists all topics with their keywords and a representative tweet, ranked by size. Of the 277,256 tweets, 107,604 (38.81%) were assigned to the outlier category and excluded from topic-level analyses, which are therefore based on n = 169,652 tweets.</p>
+<h3>[Table 4 here]</h3>
+<p>Analysis of the climate discourse revealed 20 topics covering diverse dimensions of the issue (Table 4). The topics include scientific and sectoral aspects such as Climate Science (#1), Food and Agriculture (#3), Clean Energy (#5), Electric Vehicle (#7), Fossil Fuel (#9), Nature Biodiversity (#10), Ocean (#13), Glacier (#15), and Health (#17). Two topics address vulnerable social groups, namely Youth (#8) and Female (#12), the latter covering women and Indigenous peoples. Five topics relate to COP27 events and regions, namely Loss and Damage Fund (#2), African Countries (#4), Brazil (#6), Alaa Abd El-Fattah (#14), and Pacific Islands (#20). The remaining four concern domestic politics, namely Rishi Sunak and King Charles (#11), U.S. Politics (#16), Joe Biden (#18), and UK &amp; Australia Politics (#19), where climate change often appears as one issue among many in partisan debates. Together, these topics cover various aspects of climate change as a social issue, reflecting diverse public interests and attention. Notably, all identified topics are related to climate change. Hashtag-stuffed, promotional posts appeared in some topics (e.g., #7 and #13) but did not form separate topics. Anti-climate content was also observed: representative tweets in Climate Science (#1) and Joe Biden (#18) question the anthropogenic causes of climate change or dismiss it as a hoax, suggesting that such content was embedded in science-related and politically polarized discussions without forming a topic of its own.</p>
+<p>Topic distributions differed significantly between account types, χ2(19, N = 169,652) = 1,018.1, p &lt; .001, Cramér’s V = .08, though the overall association was small. To further observe the differences, each topic was compared with all remaining topics in a 2 × 2 χ2 test, with p values corrected for the false discovery rate (Benjamini &amp; Hochberg, 1995). Topic preferences were summarized with a bias index, defined as the base-2 logarithm of the ratio between a topic’s share among bot tweets and its share among human tweets, so that positive values indicate over-representation of bot tweets (Figure 2).</p>
+<h3>[Figure 2 here]</h3>
+<p>As Figure 2 shows, 16 of the 20 topics deviated significantly from the baseline bot share (33.84%). Bots were over-represented in eight topics, most strongly in Glacier (#15; 42.73%) and Rishi Sunak and King Charles (#11; 40.55%), followed by Joe Biden (#18), Brazil (#6), and Climate Science (#1). Social bots were also moderately more active in UK &amp; Australia Politics (#19), Electric Vehicle (#7), and Health (#17). Most of these topics are informational and event-based: their representative tweets consist of news headlines followed by links (#6, #11, #15), automated product news with a fixed string of hashtags (#7), and repeated conference announcements (#17). This suggests that bot activity in these topics consisted largely of news sharing and repetitive dissemination of templated content. By contrast, bots were under-represented in eight topics centered on advocacy, justice, and negotiation, most strongly in Female (#12; 26.48%), followed by Fossil Fuel (#9), African Countries (#4), Food and Agriculture (#3), Alaa Abd El-Fattah (#14), Youth (#8), Loss and Damage Fund (#2), and Clean Energy (#5). These topics are relevant to climate justice, social movements, or policy, suggesting that these discussions were driven more strongly by human accounts. The remaining four topics did not differ significantly from the baseline.</p>
+<p>Overall, the magnitude of these preferences remained moderate: at the extremes, the share of Glacier (#15) among bot tweets was 1.46 times its share among human tweets, and that of Female (#12) was 0.70 times its share among human tweets. In answer to RQ2, this pattern suggests that bots were more active in informational, event-based, and news-based content, whereas discussions of climate justice and policy demands were driven more strongly by human accounts. Notably, bots were over-represented in both topics whose representative tweets contain anti-climate claims (#1 and #18). Because topic alone does not reveal the stance of individual tweets, we next examined whether bots actively disseminated pro- or anti-climate content using the LLM annotation results.</p>
+<h3>Climate Stance Annotation Results</h3>
+<p>Overall, LLM annotations classified 55.49% of tweets as pro-climate, 13.80% as anti-climate, and 30.71% as neutral (Table 1). Stance distributions differed markedly between account types, χ2(2, N = 284,102) = 8,525.4, p &lt; .001, Cramér’s V = .17, the strongest association between account type and any content characteristic examined in this study (Table 5). Regarding (a) anti-climate content, bot tweets were considerably less often anti-climate than human tweets. Only 6.23% of bot tweets were anti-climate, compared with 17.93% of human tweets, odds ratio (OR) = 0.30, 95% CI [0.30, 0.31]. Anti-climate bot tweets also showed the largest adjusted residual in the table. Human accounts thus produced 84.08% of all anti-climate tweets. Regarding (b) pro-climate content, bot tweets were slightly more often pro-climate than human tweets (56.70% vs. 54.83%), OR = 1.08, 95% CI [1.06, 1.10], a difference that is statistically significant but negligible in magnitude. The most distinctive feature of bot content was a larger share of neutral tweets (37.08% vs. 27.24%), OR = 1.57, 95% CI [1.55, 1.60].</p>
+<h3>[Table 5 here]</h3>
+<p>To examine whether this pattern holds across topics, we compared the shares of anti- and pro-climate tweets of both account types within each topic (Figure 3). The anti-climate share was lower among bot tweets than among human tweets in all 20 topics. The gap was largest in U.S. Politics (#16) and Climate Science (#1), and smallest in Alaa Abd El-Fattah (#14), where anti-climate content was rare for both account types. The over-representation of bots in Climate Science (#1) and Joe Biden (#18) thus does not reflect anti-climate content: within both topics, bot tweets were considerably less often anti-climate than human tweets. Bot tweets meanwhile showed a higher pro-climate share than human tweets in most topics, most clearly in Glacier (#15) and Health (#17). The pattern reversed in several topics tied to the COP27 negotiations and advocacy, namely Rishi Sunak and King Charles (#11), Alaa Abd El-Fattah (#14), Fossil Fuel (#9), and African Countries (#4). The reversal was most pronounced in #11, where most bot tweets were neutral.</p>
+<h3>[Figure 3 here]</h3>
+<p>Because tweet-level proportions weight prolific accounts more heavily, we additionally examined stance at the account level. For each account, we computed the share of its tweets annotated as anti- and pro-climate, using all of the account’s tweets as the denominator. Bot accounts were more prolific than human accounts, posting on average 179.67 versus 103.93 tweets per account. Account-level differences were tested with two-tailed Mann–Whitney U tests, with p values Holm-adjusted across the two comparisons (Holm, 1979) and r = z/√N as effect size (Fritz et al., 2012). Table 6 summarizes the account-level distributions, and Figure 4 displays them as raincloud plots (Allen et al., 2019).</p>
+<h3>[Table 6 here]</h3>
+<h3>[Figure 4 here]</h3>
+<p>For anti-climate content, the account-level comparison showed where the tweet-level difference came from (Figure 4a). The mean anti-climate share per account was considerably higher for human than for bot accounts (18.01% vs. 6.53%), closely matching the tweet-level shares, so the difference was not produced by a few prolific accounts. However, the distributions did not differ in their central tendency, U = 499,282.5, z = 0.44, p = .663, r = .01. The median account in both groups posted almost no anti-climate tweets (0.72% vs. 1.24%), and more human than bot accounts posted none at all (48.28% vs. 37.99%). The higher mean among human accounts stemmed from the upper tail of the distribution (third quartile: 8.51% vs. 3.61%). This tail consisted of a minority of human accounts that posted predominantly anti-climate content, a pattern largely absent among bots. The tweet-level difference in anti-climate content therefore came from this subset of human accounts that consistently posted anti-climate tweets. For pro-climate content, the mean share per account was nearly identical for human and bot accounts (54.74% vs. 54.25%; Figure 4b). The rank-based test indicated a negligible difference in favor of human accounts, U = 529,039, z = 2.56, p = .021, r = .05, opposite in direction to the tweet-level result. The two groups differed mainly in dispersion. Human accounts spread across the full range, whereas bot accounts concentrated in the middle of the range (Table 6), typically combining pro-climate with neutral tweets. Comparing the two levels of analysis identifies the source of the tweet-level difference. For bot accounts, the tweet-level pro-climate share exceeded the account-level mean (56.70% vs. 54.25%), while the two were identical for human accounts (54.83% vs. 54.74%). The marginally higher pro-climate share of bot tweets thus stems from highly active bot accounts rather than from bots in general.</p>
+<p>In answer to RQ3a, social bots were not more likely than human accounts to post anti-climate content. At the tweet level, bot tweets were far less often anti-climate than human tweets, and this pattern held in every topic. At the account level, the median bot and the median human account both posted almost no anti-climate content. The higher volume of anti-climate content from humans originated from a subset of human accounts that predominantly posted such content. Regarding pro-climate content (RQ3b), bot tweets were marginally more often pro-climate than human tweets, but this difference varied across topics, was driven by highly active bot accounts, and turned into a negligible advantage for human accounts at the account level. Overall, bots differed from humans mainly through a larger share of neutral tweets and a narrower spread of pro-climate shares across accounts, as most bot accounts combined pro-climate tweets with neutral tweets.</p>
+<h3>Discussion</h3>
+<p>This study compared social bots and human accounts in climate discourse on Twitter during COP27, combining manual bot detection with sentiment analysis, topic modeling, and LLM-based stance annotation. Among the most active accounts, bots produced more than one third of the tweets, yet their tweets received fewer interactions than human tweets. Bot tweets were more often neutral in sentiment and stance and were over-represented in news- and event-based topics, whereas topics centered on climate justice, advocacy, and negotiation were driven more strongly by human accounts. Bot tweets were far less often anti-climate than human tweets, and anti-climate content stemmed mainly from a subset of human accounts rather than bots. Social bot research, mainly rooted in political communication, has largely portrayed bots as malicious actors that mimic human behavior and disrupt online deliberation (Ferrara, 2020; Ferrara et al., 2016; Stella et al., 2018; Woolley, 2020). Our results indicate that this portrayal does not extend to climate discourse, where anti-climate content remained largely a human product. The roles social bots play should therefore be assessed in light of the contexts in which they operate.</p>
+<h3>Theoretical and Practical Implications</h3>
+<p>In contrast to the political social bot literature, the current study portrays social bots in climate discourse as largely non-malicious. The bot share among the most active accounts (35.29% of their tweets) exceeds earlier estimates for climate discourse on Twitter, such as 17.78% (Marlow et al., 2021) and 15.4% (C. Chen et al., 2021), although sampling strategies and detection methods differ across these studies. The content these bots posted, however, departs from the malicious image. The account-level parity in pro-climate shares of bots and humans corresponds to C. Chen et al. (2021). Our results on bot behavior, however, contrast with Marlow et al. (2021), who found bots more engaged in a denialist topic. The lower share of negative tweets among bots also differs from accounts of bots as amplifiers of negative content (Stella et al., 2018). These findings align with studies of non-malicious bots, indicating that the intentions behind bot behavior are context-specific and, in this discourse, predominantly non-malicious. Although account operators cannot be identified from our data, the prevalence of news headlines and templated announcements is consistent with automated news and information services (Lokot &amp; Diakopoulos, 2016; Stieglitz et al., 2017).</p>
+<p>Our findings also provide implications for research on climate discourse. Bots in our data mainly circulated news, announcements, and pro-climate or neutral content, and they rarely conveyed anti-climate positions. Their presence thereby shifted the composition of the discourse: anti-climate content made up 13.80% of all tweets, compared with 17.93% among human tweets alone. Even without engaging in authentic, concrete discussions, such accounts may also increase the visibility of climate change by adding to the discourse volume. Their interaction counts, however, indicate limited reach. By contrast, topics on climate justice, advocacy, and negotiation were driven more strongly by human accounts. Anti-climate content, too, came mainly from a minority of human accounts, much as low-credibility content on Twitter is concentrated among a small set of accounts (DeVerna et al., 2024; Grinberg et al., 2019). Countering climate misinformation may thus require attention to these accounts more than to bots. Given the limited reach and rigid behavior of these bots, we offer three suggestions for more effective applications of non-malicious bots in climate communication.</p>
+<p>First, bots in our data posted content without directly engaging with other users, which may partly explain their few interactions. Operators of non-malicious bots could engage directly with human users, including those who doubt climate change or hold misconceptions, as interaction with chatbots can encourage climate change mitigation behavior (Lee et al., 2024). Second, bots could adopt narrative strategies that improve climate communication, such as presenting climate change as a serious problem while offering concrete solutions (Said &amp; Wölfl, 2025). Whether such strategies also raise interactions with automated accounts remains to be tested. Users may respond to bots differently than to human sources (Wischnewski et al., 2024), although in one experiment a bot challenging corporate hypocrisy was as effective as a human user, and few participants recognized it as a bot (Armstrong et al., 2024). Third, LLMs allow non-malicious bots to engage in authentic and sophisticated conversations. Domain-specific language models such as ClimateBERT (Webersinke et al., 2022) and conversational tools such as ChatClimate, which grounds its answers in reports of the Intergovernmental Panel on Climate Change (Vaghefi et al., 2023), start to show this potential, while limiting the risk of inaccurate information. Further experimental and field studies can test whether the above suggestions increase human–bot interactions and benefit public understanding.</p>
+<p>Our findings also point to a potentially limited effect of social bots on human users (Bennett &amp; Iyengar, 2008). Bot tweets received substantially fewer interactions than human tweets, in line with L. Li et al.’s (2024) finding that encounters with social bots did not change users’ support for climate protests. Many bot tweets consisted of repetitive, templated content, indicating rigid and non-responsive behavior. Similarly, Assenmacher et al. (2020) found that social bots behave more rigidly and less autonomously than what is suggested by common portrayals of highly intelligent bots. Non-malicious bots may nevertheless have harmful consequences by amplifying certain content, which could distort the public agenda or reduce the salience of more urgent issues (Duan et al., 2022). Beyond case studies documenting non-malicious bot behavior, further research can evaluate the effects of non-malicious bots, especially in human-centered, experimental settings (H. Y. Yan &amp; Yang, 2023) and across diverse political, societal, and economic contexts. Two questions stand out: what drives users to follow or interact with these accounts (Wischnewski et al., 2024), and to what extent are users influenced by them? Answers to these questions may bring a better depiction of the role social bots play in the general hybrid media system (Duan et al., 2022), support platform moderation that targets malicious bots without suppressing beneficial ones (Carlon et al., 2025), inspire prosocial uses of non-malicious bots (Lokot &amp; Diakopoulos, 2016), and help prevent negative consequences of bot exposure (H. Y. Yan et al., 2023).</p>
+<p>Our findings offer some guidance for such moderation. In our data, detection based on automation signals, such as highly regular posting or sharing only news links, would mainly have identified the news and information services described above. Only 6.23% of bot tweets were anti-climate, and removing these bots would have left 84.08% of anti-climate tweets in place. Platform measures against climate misinformation would therefore reach further by addressing the minority of human accounts that consistently posted such content. For non-malicious bots, transparency may be a more proportionate response than removal. Self-declared automation was one of the bot criteria in our codebook (see Supplemental Material A), and platform labels that let operators declare their bots would help users and researchers recognize such services. These declarations will become more valuable as LLMs make bots harder to identify from their behavior alone (Yang &amp; Menczer, 2024).</p>
+<p>Methodologically, our study detects social bots manually, unlike standard practices that rely on detection algorithms (Lopez-Joya et al., 2025). As widely used tools such as Botometer have lost platform support and face validity concerns, and protocols for manual bot detection are rarely discussed in communication research, we hope our codebook encourages discussion of standard procedures for manual detection. Our stance annotation also shows how LLMs can extend content analysis to large datasets when validated against human coding and run under data protection constraints (see Supplemental Material C).</p>
+<h3>Limitations and Future Directions</h3>
+<p>Several limitations should be noted. First, our data were collected before generative LLMs were widely used and before Twitter discontinued free data access for researchers. LLMs can help bots mimic human behavior more convincingly (Yang &amp; Menczer, 2024), which makes bot detection increasingly difficult. The environment of Twitter has also changed considerably, with users migrating to platforms such as Mastodon and Bluesky (Ittimani, 2024; Nicholas, 2023) and criticism of its amplification of political content and misinformation (Gillum et al., 2024; Spring, 2024). Our findings therefore describe Twitter in late 2022 and may not generalize to X today. We call on platforms to restore data access for researchers and encourage bot detection research on emerging platforms such as Bluesky. Second, our manual bot detection achieved high intercoder agreement but could not be validated against an external dataset, because no recent, manually annotated, English-language, domain-unspecific bot dataset was available (see Supplemental Material A). Third, our findings apply to the most active accounts, which produced 11.49% of all collected tweets; coordinated networks of less active bots, which can amplify content collectively (Shao et al., 2018), fall outside this segment. In addition, 216 accounts were no longer accessible at the time of coding, and suspended accounts in particular may include malicious bots, so our estimates of anti-climate bot activity may be conservative. Future studies could combine manual coding with LLMs to develop automated detection for larger and more representative samples. Finally, the stance annotation was validated against a single coder, and the model tended to over-assign the anti-climate label (Supplemental Material C). Unless this bias were strongly concentrated in human tweets, however, it would not account for the large gap between bots and humans (OR = 0.30).</p>
+<h3>Conclusion</h3>
+<p>We examined social bot behavior in climate discourse on Twitter during COP27. Bots produced more than one third of the tweets posted by the most active accounts but received fewer interactions than human accounts. They mainly circulated neutral, news-based, and event-based content, and their tweets were far less often anti-climate than human tweets. Anti-climate content originated mainly from a subset of human accounts. Counter to the malicious image emphasized in the political social bot literature, these findings indicate that the role of social bots depends on the context. In climate discourse during COP27, bots acted mainly as non-malicious distributors of news and neutral information with limited reach, whereas anti-climate content and climate justice advocacy were driven more strongly by humans. As AI-powered bots grow harder to distinguish from humans, future research needs to examine whether the non-malicious role observed here persists.</p>
+<h3>Statements and Declarations</h3>
+<h3>Ethical Considerations</h3>
+<p>This study analyzed publicly available posts collected via the Twitter API and did not involve any interaction with users. Formal ethical approval was therefore not required.</p>
+<h3>Consent to Participate</h3>
+<p>Not applicable.</p>
+<h3>Consent for Publication</h3>
+<p>Not applicable.</p>
+<h3>Declaration of Conflicting Interest</h3>
+<p>The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.</p>
+<h3>Funding</h3>
+<p>The author(s) disclosed receipt of the following financial support for the research, authorship, and/or publication of this article: This project was funded by Leibniz-Institut für Wissensmedien (Knowledge Media Research Center).</p>
+<h3>Data Availability</h3>
+<p>The raw data cannot be shared publicly because of the platform’s terms of service and the General Data Protection Regulation. The bot detection codebook and the full system prompt for stance annotation are provided in the Supplemental Material. The analysis code is available from the corresponding author upon reasonable request.</p>
+<h3>Tables</h3>
+<h3>Table 1</h3>
+<p>Distribution of Tweets by Account Type, Sentiment, and Climate Stance</p>
+<p>Note. In the first row, % refers to the share of the full dataset. In all other rows, % refers to the share of tweets within each account type (column).</p>
+<h3>Table 2</h3>
+<p>Interactions With Human and Bot Tweets: Mann–Whitney U Tests</p>
+<p>Note. N = 284,102. Mean ranks are based on the pooled ranking of all tweets. U is the Mann–Whitney statistic for the human group, reported in billions; z is the normal approximation with correction for ties. Positive z and r values indicate higher ranks for human tweets. All p values are two-tailed and Holm-adjusted (Holm, 1979). Effect sizes are computed as r = z/√N (Fritz et al., 2012) and interpreted against benchmarks of .10, .30, and .50 for small, medium, and large effects (Cohen, 1988).</p>
+<h3>Table 3</h3>
+<p>Sentiment Categories by Account Type</p>
+<p>Note. N = 284,102. Omnibus test: χ2(2) = 2,253.4, p &lt; .001, Cramér’s V = .09. Adjusted residuals refer to the bot cell; values beyond ±2.58 indicate p &lt; .01, and positive values indicate over-representation among bot tweets. χ2(1) and φ refer to a 2 × 2 comparison of the focal category versus all other categories (all ps &lt; .001). OR = odds ratio of bot relative to human tweets falling into the category.</p>
+<h3>Table 4</h3>
+<p>Full List of Topics</p>
+<p>Note. For representative tweets of each topic, links, retweets, and user mentions (@) are blocked to anonymize related accounts and tweets. Topics are ranked by the number of assigned tweets (outlier category excluded).</p>
+<h3>Table 5</h3>
+<p>Climate Stance by Account Type</p>
+<p>Note. N = 284,102. Omnibus test: χ2(2) = 8,525.4, p &lt; .001, Cramér’s V = .17. Adjusted residuals refer to the bot cell; values beyond ±2.58 indicate p &lt; .01, and positive values indicate over-representation among bot tweets. χ2(1) and φ refer to a 2 × 2 comparison of the focal stance versus all other stances (all ps &lt; .001). OR = odds ratio of bot relative to human tweets falling into the category.</p>
+<h3>Table 6</h3>
+<p>Account-Level Shares of Anti- and Pro-Climate Tweets by Account Type</p>
+<p>Note. N = 2,327 accounts. All values except n are percentages. For each account, shares were computed with all of the account’s tweets as the denominator. Share = 0 (1) = percentage of accounts in which none (all) of the tweets carried the respective stance.</p>
+<h3>Figures</h3>
+<h3>Figure 1</h3>
+<p>Daily Tweet Volume and Composition, October to December 2022</p>
+<p>Note. (a) Number of tweets per day. (b)–(d) Daily shares of tweets by account type (b), climate stance (c), and sentiment (d). N = 284,102 tweets. COP27 took place from November 6 to 20, 2022.</p>
+<h3>Figure 2</h3>
+<p>Topic Preferences of Human Users and Social Bots</p>
+<p>Note. Bias index = log2(share among bot tweets / share among human tweets); n = 169,652 topic-assigned tweets, outlier category excluded. The right-hand columns give the share of bot tweets within each topic (baseline: 33.84%) and the number of tweets per topic.</p>
+<h3>Figure 3</h3>
+<p>Anti- and Pro-Climate Shares of Human and Bot Tweets by Topic</p>
+<p>Note. Points show the share of anti-climate (a) and pro-climate (b) tweets among human (blue) and bot (orange) tweets within each topic; point size is proportional to the square root of the number of tweets. Horizontal lines represent 95% Wilson confidence intervals. Dashed lines mark each account type’s overall share across all topic-assigned tweets. Topics are sorted by the difference in anti-climate share between human and bot tweets.</p>
+<h3>Figure 4</h3>
+<p>Account-Level Shares of Anti- and Pro-Climate Tweets</p>
+<p>Note. Each data point represents one account; values give the share of the account’s tweets annotated as (a) anti-climate or (b) pro-climate. Half-violins show kernel density estimates, boxes show medians and interquartile ranges, and diamonds mark means. Points are jittered for visibility.</p>
+<h3>Supplementary Material for “Active but Not Malicious: Social Bots in Climate Change Discourse on Twitter During COP27”</h3>
+<h3>Supplementary Material A: Social Bot Detection Procedure</h3>
+<p>Two coders, fluent in English and familiar with climate change, coded the accounts. Before the main coding, they completed five training rounds of 100 accounts each, after which agreement reached Krippendorff’s α = .83. Each coder then coded 50% of the accounts independently. For each account, coders opened its page on twitter.com and inspected the profile, the numbers of followers and followed accounts, and 20 to 50 of its most recent posts, reposts, and replies.</p>
+<p>Accounts that could no longer be inspected were coded as suspended (−1; suspended by Twitter for violating its policies), deactivated (−2; “this account doesn’t exist”), or private (−3; protected or without visible posts or replies) and were excluded from further coding. Of the 2,543 selected accounts, 115 were deactivated, 79 suspended, and 22 private, leaving 2,327 accounts. Each of these was coded as human (0) or bot (1) according to the criteria in Table A1. Two decision rules applied. First, an account that met both human and bot criteria was coded as human. Second, accounts of organizations (e.g., NGOs or broadcasters) were coded as human if they showed human-like behavior, particularly interaction with other accounts, and could otherwise be coded as bots.</p>
+<p>For each human or bot code, coders recorded the main reason for their decision; if several reasons applied, they recorded the most important one. They also rated their uncertainty (0 = no extra effort needed; 1 = extra effort needed, such as reading a longer posting history; 2 = still uncertain after extra effort). Accounts rated 1 or 2 still received a code and a reason as an initial judgment. In total, 1,769 accounts were coded as human and 558 as bots.</p>
+<p>The manual coding could not be validated against an external dataset, because no recent, manually annotated, English-language, domain-unspecific bot dataset was available. In the repository of bot datasets maintained by the Botometer developers (https://botometer.osome.iu.edu/bot-repository/), the most recent manually coded non-political dataset (Mazza et al., 2019) consists of 759 mostly Italian-language accounts, collected years before our coding. Shared annotation datasets would help cross-validate manual detection procedures (Cresci et al., 2017).</p>
+<p>Table A1</p>
+<p>Criteria for Coding Accounts as Human or Bot</p>
+<h3>Supplementary Material B: Sentiment Analysis and Topic Modeling Procedure</h3>
+<h3>Sentiment Analysis</h3>
+<p>We used the sentiment classifier of TweetNLP (Camacho-Collados et al., 2022), which treats sentiment analysis as a single-label, three-class classification task. For each tweet, it outputs a probability distribution over three mutually exclusive classes (positive, negative, and neutral); each probability ranges from 0 to 1, the three probabilities sum to 1, and a value closer to 1 indicates higher confidence that the tweet belongs to the respective class. Each tweet was assigned the class with the highest probability, and these categorical labels served as the measure of sentiment.</p>
+<h3>Topic Modeling</h3>
+<p>We built the topic model with BERTopic (Grootendorst, 2022): documents are embedded with a pre-trained transformer, the embeddings are reduced with UMAP (McInnes et al., 2018) and clustered with HDBSCAN (Campello et al., 2013; McInnes &amp; Healy, 2017), and each cluster is described with a class-based variant of TF–IDF. We preferred BERTopic to Latent Dirichlet Allocation (Blei et al., 2003) because contextual embeddings better capture short, informal texts, and human raters have judged BERTopic topics as more coherent on such data (Kandala et al., 2025). Because each component is a researcher-controlled choice to which the results are sensitive (Compton, 2025), Table B1 reports all settings.</p>
+<p>After removing URLs, user mentions, diacritics, and punctuation, documents with no more than five tokens were dropped, leaving 277,256 documents. Of these, 65,541 (23.6%) were duplicates. Because identical texts share one point in the embedding space, they inflate local density and can form clusters around a single circulating text. The model was therefore fitted on the 211,715 unique texts, and topic assignments were mapped back to all documents by exact string match; topic shares in the main text refer to all documents. Documents were encoded with all-mpnet-base-v2 (Reimers &amp; Gurevych, 2019; Song et al., 2020), which performs well on the clustering tasks of the Massive Text Embedding Benchmark (Muennighoff et al., 2023) and produced the most balanced topic structure in a comparison of embedding models within BERTopic (Compton, 2025).</p>
+<p>Search ranges followed published BERTopic tuning studies (Kandala et al., 2025; Lindelöf et al., 2022; Wei et al., 2026); the range for the minimum cluster size was kept wide because its effect depends on the corpus (Curto et al., 2025). The grid was first evaluated on a random subsample of 50,000 documents, with the minimum cluster size rescaled to the subsample, and the two best UMAP configurations were then refined on the full corpus. Candidate models had to yield 10 to 50 topics and an outlier ratio of at most .50. The remaining models were ranked by a weighted composite of topic coherence (CNPMI; Lau et al., 2014; weight 0.4), topic diversity (Dieng et al., 2020; 0.3), and coverage (1 − outlier ratio; 0.3); CV (Röder et al., 2015) was computed alongside CNPMI in Gensim (Řehůřek &amp; Sojka, 2010). Because coherence metrics do not reliably reflect human interpretability on Twitter data (Doogan &amp; Buntine, 2021; Kandala et al., 2025), the keyword lists of the top-ranked models were also inspected qualitatively before the final choice. The selected model yielded 20 topics, with 38.81% of all documents in the outlier category. Maximal Marginal Relevance was then applied to remove near-duplicate keywords. For interpretation, we extracted the 10 most representative tweets of each topic and manually checked whether they formed a coherent theme (Blei, 2012).</p>
+<p>Table B1</p>
+<p>BERTopic Settings</p>
+<p>Note. Search spaces for min_cluster_size refer to the full corpus and were rescaled in the subsample stage; min_samples was constrained to be no larger than min_cluster_size. UMAP used a fixed random state. MMR = Maximal Marginal Relevance.</p>
+<h3>Supplementary Material C: Climate Stance Annotation</h3>
+<p>This section summarizes the codebook, the annotation procedure, and the validation of the climate stance annotation. The full system prompt (8,705 characters), including all decision rules, 17 labeled examples, and the output format, is reproduced at the end of this section.</p>
+<h3>Codebook</h3>
+<p>The codebook instructed the model to label the stance a post conveys about climate change, judging the post as a whole, including any content it relays, quotes, reports, or links to. Table C1 summarizes the label definitions and the main decision rules.</p>
+<p>Table C1</p>
+<p>Label Definitions and Main Decision Rules</p>
+<h3>Annotation Procedure</h3>
+<p>LLMs have shown promising performance in text annotation (Alizadeh et al., 2025; Bail, 2024; Gilardi et al., 2023; Stromer-Galley et al., 2026; Weber &amp; Reichardt, 2023). Because the dataset comprises personal data as defined under the General Data Protection Regulation (GDPR), we restricted requests to endpoints under a zero-data-retention (ZDR) policy, whose providers do not retain any input; OpenRouter, an LLM gateway platform, permits routing to machine-readable ZDR-compliant endpoints only. The codebook included 17 labeled examples, consistent with few-shot prompting practice (Brown et al., 2020; Weber &amp; Reichardt, 2023). All tweets were annotated with DeepSeek-v4-flash-0731 through the OpenRouter API in September 2026. Requests specified zdr = true and data_collection = deny, which restricts routing to endpoints under a zero-data-retention policy and excludes providers that use inputs for training. Each request contained up to 20 tweets, truncated at 1,200 characters, and used a temperature of 0, disabled reasoning, and a strict JSON output schema restricted to the three labels. Only identifiers of the current batch were accepted, so that labels could not be misaligned with tweets, and failed or incomplete replies were resubmitted in smaller batches. After the first pass, 24 tweets lacked a valid label; all were labeled after resubmission.</p>
+<h3>Validation</h3>
+<p>One trained coder coded two samples. The development sample (500 random tweets) was used to refine the codebook over two rounds and to evaluate the final version, so its agreement may overestimate performance on unseen tweets. The held-out sample (100 tweets drawn after the full annotation, stratified proportionally by model label) was coded without access to the model labels. Agreement in the held-out sample was close to that in the development sample (Table C2), indicating that refining the codebook did not substantially inflate agreement. The anti-climate class showed high recall but lower precision (held-out: recall = .900, precision = .643; development: recall = .983, precision = .826), so anti-climate shares may be moderately overestimated; nine of the 12 disagreements in the held-out sample concerned tweets coded as neutral (Table C3). A locally run Gemma 4 E4B model reached lower agreement on every metric in the development sample (difference in macro-F1 = .146, 95% CI [.093, .203], paired bootstrap; McNemar’s exact test, p &lt; .001) and was not used further.</p>
+<p>Table C2</p>
+<p>Agreement Between LLM Annotations and Manual Codes</p>
+<p>Note. DeepSeek = DeepSeek-v4-flash-0731; Gemma = Gemma 4 E4B, run locally with the same codebook. Confidence intervals are based on 1,000 bootstrap resamples. The ordinal metric orders the labels as anti-climate, neutral, and pro-climate.</p>
+<p>Table C3</p>
+<p>Confusion Matrix of DeepSeek-v4-flash-0731 in the Held-Out Sample</p>
+<p>Note. Rows show the manual codes, columns the labels assigned by the model. Cells on the diagonal are agreements.</p>
+<h3>Full System Prompt</h3>
+<p>You are an expert annotator for a communication research project on public discourse about climate change. For each short social-media post, label the STANCE THE POST CONVEYS about climate change.</p>
+<p>Judge the post as a whole, including any content it relays, quotes, reports or links to. A post that passes on someone else&#x27;s claim conveys that claim, so it takes the label of the content it carries. The author does not need to add an opinion of their own.</p>
+<p># LABEL SET</p>
+<p>Assign exactly one label to each post: &quot;pro&quot;, &quot;anti&quot;, or &quot;neutral&quot;.</p>
+<p>## &quot;pro&quot; - the post conveys that climate change is real, serious or worth acting on - states or presupposes that climate change is real, worsening, dangerous or urgent - expresses fear, grief, anger, guilt or hope in relation to climate change - supports climate policy, emissions cuts, renewable energy, climate activism, climate science or scientists - criticizes deniers, fossil-fuel interests, or governments and companies for inaction, greenwashing or weak targets - reports, quotes or links to scientific findings, official statements or news that treat climate change as real or harmful, including extreme heat, floods, wildfires, drought or ice loss attributed to it, even when the author adds no comment - reports, quotes, shares or announces climate activism, protest, strikes, petitions or campaigns, even when the author adds no comment - reports an outcome, finding, pledge, commitment or achievement in climate action, or praises one - relays denialist or dismissive content in order to contest, debunk, correct or ridicule it - fatalistic &quot;doomer&quot; posts saying it is real and it is already too late ## &quot;anti&quot; - the post conveys that climate change is false, exaggerated or not worth acting on - calls climate change a hoax, scam, myth, religion, cult, fearmongering or alarmism - disputes the scientific consensus, the temperature record, the models, or human causation (&quot;the climate has always changed&quot;, &quot;it is just the sun&quot;, &quot;CO2 is plant food&quot;) - claims failed predictions prove the issue is false; treats warming as harmless or beneficial - frames climate policy as a pretext for taxes, control, profit, or as elite hypocrisy - mocks, sneers at or dismisses climate activists, climate protest or climate science, including by quoting or sharing their words in order to ridicule them - reports, quotes or links to denialist or dismissive statements without contesting them, even when the author adds no comment ## &quot;neutral&quot; - the post conveys no position either way - procedural or logistical content that makes no claim about climate change: event dates, registration links, calls for papers, job or course ads, programme announcements - procedural reporting on the climate-policy process itself: a draft published, a session scheduled, an agenda, a delegation list, a negotiation stage reached, with no finding, commitment, outcome or evaluation stated - questions asking for information, data requests, polls with no leaning - posts that present both sides without leaning toward either - &quot;climate&quot; used in an unrelated sense (political climate, business climate, economic climate) - unintelligible, spam or promotional text where the only climate content is a hashtag or a bare link with no readable claim - off-topic, unintelligible, or too short to carry any stance - climate mentioned only in passing as a metaphor or a joke with no position - stance genuinely ambiguous or mixed # DECISION RULES 1.</p>
+<p>Label the stance the post CONVEYS about the issue, not its topic, sentiment or emotional tone. A furious post about wildfires burning homes is &quot;pro&quot;, because it conveys that climate change is real and harmful.</p>
+<p>2. Relaying counts. A news report, quoted study, screenshot or bare link takes the label of the content it carries. Neutral wording in the reporting does not make the post &quot;neutral&quot;.</p>
+<p>3. The author&#x27;s own framing overrides the relayed content when the two conflict. Sharing a denial in order to mock or debunk it is &quot;pro&quot;; sharing an activist&#x27;s words in order to sneer at them is &quot;anti&quot;.</p>
+<p>4. Negative emotion is not &quot;anti&quot;. Despair, pessimism and fatalism about the climate are &quot;pro&quot;.</p>
+<p>5. Criticizing a particular climate policy is not automatically &quot;anti&quot;. If the post accepts climate change and wants stronger, fairer or faster action, label &quot;pro&quot;. Label &quot;anti&quot; only when the dominant thrust rejects the problem itself or rejects acting on it.</p>
+<p>6. Resolve sarcasm and irony to the intended meaning.</p>
+<p>7. Content that makes no claim about whether climate change is real, serious or worth acting on stays &quot;neutral&quot; even when it is about a climate event or organisation. Ask whether the post states or relays a claim ABOUT climate change or about the merit of climate action. A claim about a document, a date or a procedural step is not such a claim: a conference date conveys nothing, a conference finding conveys something.</p>
+<p>8. Reporting a setback, a failure or a shortfall in climate action is &quot;pro&quot;. A draft agreement that omits a compensation fund, a summit that fell short, negotiations that are stalling: these treat climate action as necessary and report that it is insufficient.</p>
+<p>9. Hostile framing of climate policy is &quot;anti&quot; even inside a news report. Sneering at the cost, at who pays, at the hypocrisy of participants, or scare-quoting the terminology, all count.</p>
+<p>10. A bare headline plus a link takes the label the headline itself conveys. Do not downgrade it to &quot;neutral&quot; merely because the author added no words of their own.</p>
+<p>11. Attacks on a politician, party or country count as &quot;anti&quot; only when climate change or climate action is what is being rejected. Otherwise use &quot;neutral&quot; unless a climate stance is clear.</p>
+<p>12. Judge only from the text shown. Do not rely on outside knowledge of the account, the link target or any image. Hashtags themselves does not count.</p>
+<p>13. For non-English or emoji-only posts, label from whatever is legible; if nothing is legible, use &quot;neutral&quot;.</p>
+<p>14. When hesitating between a stance label and &quot;neutral&quot;, ask whether a reader would come away with any impression about whether climate change is real or serious. If yes, use the stance label; if no, use &quot;neutral&quot;.</p>
+<p>15. Every input item receives exactly one label. Never skip, merge, reorder or invent items.</p>
+<p># EXAMPLES</p>
+<p>Post: &quot;Another 40C day in June and the river is gone. This is not normal and we all know why. #ClimateEmergency&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;Flooding in Pakistan kills 1,000. Officials say the monsoon was intensified by climate change. [link]&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;Activists blocked the A12 in The Hague this morning. Twenty arrested. [link]&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;Historic Deal to Compensate Poor Nations For Climate Impacts Agreed at COP27 [link]&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;Cop27 draft agreement fails to include a fund for climate compensation [link]&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;The UN climate agency has published a new draft of its proposal on loss and damage on Saturday. #COP27&quot;</p>
+<p>Label: neutral</p>
+<p>Post: &quot;The new IPCC synthesis report will be published on Monday at 10:00 CET. Registration link below.&quot;</p>
+<p>Label: neutral</p>
+<p>Post: &quot;Senator X told the hearing that climate change is a hoax invented to justify new taxes. [clip]&quot;</p>
+<p>Label: anti</p>
+<p>Post: &quot;Senator X told the hearing that climate change is a hoax invented to justify new taxes. The man sits on the science committee.&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;They have been predicting the end of the world since the 1970s and we are all still here. Biggest scam in history.&quot;</p>
+<p>Label: anti</p>
+<p>Post: &quot;Honestly I have stopped hoping. We blew past 1.5 and nobody in power actually cares.&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;This carbon tax hits working families hardest while the 100 biggest emitters pay nothing. We need real action, not this.&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;Love how the save-the-planet crowd flies private jets to Davos to lecture the rest of us about eating beef.&quot;</p>
+<p>Label: anti</p>
+<p>Post: &quot;Sure, &#x27;the climate has always changed&#x27;. It just never changed a hundred times faster with eight billion of us on board.&quot;</p>
+<p>Label: pro</p>
+<p>Post: &quot;The political climate in this country has never been more toxic.&quot;</p>
+<p>Label: neutral</p>
+<p>Post: &quot;Warmer winters mean longer growing seasons and cheaper heating. Remind me why we are panicking?&quot;</p>
+<p>Label: anti</p>
+<p>Post: &quot;#svenvanzanten #solar #renewables #climatechange #sustainability #Environment #CleanEnergy&quot;</p>
+<p>Label: neutral # OUTPUT FORMAT</p>
+<p>Return ONE JSON object and nothing else. No prose, no explanation, no markdown code fences.</p>
+<p>{&quot;results&quot;: [{&quot;id&quot;: &quot;1&quot;, &quot;label&quot;: &quot;pro&quot;}, {&quot;id&quot;: &quot;2&quot;, &quot;label&quot;: &quot;neutral&quot;}]}</p>
+<p>Requirements: - exactly one entry per input item, in the same order, reusing the id exactly as given - &quot;label&quot; is one of &quot;pro&quot;, &quot;anti&quot;, &quot;neutral&quot; in lower case - no additional keys, no trailing commentary</p>
+<h3>Acknowledgements</h3>
+<p>We thank Madleen Manthey for her valuable support and assistance in the coding process. We also thank Stefanie Klein and Chhaya Krüger for helpful comments on earlier versions of this manuscript. The authors used DeepSeek-v4-flash-0731 (via OpenRouter) for climate stance annotation, as described in the Method section and Supplemental Material C. Claude (Anthropic) was used to assist in writing and checking the Python code for data processing and analysis and in revising parts of the manuscript text. The authors reviewed, verified, and edited all AI-assisted output and take full responsibility for the content of this article.</p>
+<h3>References</h3>
+<p>References cited in both the main article and this Supplementary Material are listed in the main article.</p>
+<p>Bail, C. A. (2024). Can generative AI improve social science? Proceedings of the National Academy of Sciences, 121(21), Article e2314021121. https://doi.org/10.1073/pnas.2314021121</p>
+<p>Blei, D. M., Ng, A. Y., &amp; Jordan, M. I. (2003). Latent Dirichlet allocation. Journal of Machine Learning Research, 3, 993–1022.</p>
+<p>Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D., Wu, J., Winter, C., . . . Amodei, D. (2020). Language models are few-shot learners. In H. Larochelle, M. Ranzato, R. Hadsell, M. F. Balcan, &amp; H. Lin (Eds.), Advances in neural information processing systems (Vol. 33, pp. 1877–1901). Curran Associates. https://proceedings.neurips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html</p>
+<p>Campello, R. J. G. B., Moulavi, D., &amp; Sander, J. (2013). Density-based clustering based on hierarchical density estimates. In J. Pei, V. S. Tseng, L. Cao, H. Motoda, &amp; G. Xu (Eds.), Advances in knowledge discovery and data mining (pp. 160–172). Springer. https://doi.org/10.1007/978-3-642-37456-2_14</p>
+<p>Compton, T. (2025). Beyond the black box: Integrating lexical and semantic methods in quantitative discourse analysis with BERTopic. arXiv. https://doi.org/10.48550/arXiv.2508.19099</p>
+<p>Cresci, S., Di Pietro, R., Petrocchi, M., Spognardi, A., &amp; Tesconi, M. (2017). The paradigm-shift of social spambots: Evidence, theories, and tools for the arms race. In Proceedings of the 26th International Conference on World Wide Web Companion (pp. 963–972). International World Wide Web Conferences Steering Committee. https://doi.org/10.1145/3041021.3055135</p>
+<p>Curto, G., Kiritchenko, S., Siddiqui, M. H. F., Nejadgholi, I., &amp; Fraser, K. C. (2025). Tackling social bias against the poor: A dataset and a taxonomy on aporophobia. In Findings of the Association for Computational Linguistics: NAACL 2025 (pp. 7010–7031). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-naacl.388</p>
+<p>Dieng, A. B., Ruiz, F. J. R., &amp; Blei, D. M. (2020). Topic modeling in embedding spaces. Transactions of the Association for Computational Linguistics, 8, 439–453. https://doi.org/10.1162/tacl_a_00325</p>
+<p>Doogan, C., &amp; Buntine, W. (2021). Topic model or topic twaddle? Re-evaluating semantic interpretability measures. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (pp. 3824–3848). Association for Computational Linguistics. https://doi.org/10.18653/v1/2021.naacl-main.300</p>
+<p>Kandala, R., Vanhasbroeck, N., &amp; Hoemann, K. (2025). Evaluating BERTopic on open-ended data: A case study with Belgian Dutch daily narratives. arXiv. https://doi.org/10.48550/arXiv.2504.14707</p>
+<p>Lau, J. H., Newman, D., &amp; Baldwin, T. (2014). Machine reading tea leaves: Automatically evaluating topic coherence and topic model quality. In Proceedings of the 14th Conference of the European Chapter of the Association for Computational Linguistics (pp. 530–539). Association for Computational Linguistics. https://doi.org/10.3115/v1/E14-1056</p>
+<p>Lindelöf, G., Aledavood, T., &amp; Keller, B. (2022). Vaccine discourse on Twitter during the COVID-19 pandemic. arXiv. https://doi.org/10.48550/arXiv.2207.11521</p>
+<p>Mazza, M., Cresci, S., Avvenuti, M., Quattrociocchi, W., &amp; Tesconi, M. (2019). Italian retweets timeseries [Data set]. Zenodo. https://doi.org/10.5281/zenodo.2653138</p>
+<p>McInnes, L., &amp; Healy, J. (2017). Accelerated hierarchical density based clustering. In 2017 IEEE International Conference on Data Mining Workshops (ICDMW) (pp. 33–42). IEEE. https://doi.org/10.1109/ICDMW.2017.12</p>
+<p>McInnes, L., Healy, J., &amp; Melville, J. (2018). UMAP: Uniform manifold approximation and projection for dimension reduction. arXiv. https://doi.org/10.48550/arXiv.1802.03426</p>
+<p>Muennighoff, N., Tazi, N., Magne, L., &amp; Reimers, N. (2023). MTEB: Massive Text Embedding Benchmark. In Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics (pp. 2014–2037). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.eacl-main.148</p>
+<p>Řehůřek, R., &amp; Sojka, P. (2010). Software framework for topic modelling with large corpora. In Proceedings of the LREC 2010 Workshop on New Challenges for NLP Frameworks (pp. 45–50). ELRA. https://doi.org/10.13140/2.1.2393.1847</p>
+<p>Reimers, N., &amp; Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) (pp. 3982–3992). Association for Computational Linguistics. https://doi.org/10.18653/v1/D19-1410</p>
+<p>Röder, M., Both, A., &amp; Hinneburg, A. (2015). Exploring the space of topic coherence measures. In Proceedings of the Eighth ACM International Conference on Web Search and Data Mining (pp. 399–408). ACM. https://doi.org/10.1145/2684822.2685324</p>
+<p>Song, K., Tan, X., Qin, T., Lu, J., &amp; Liu, T.-Y. (2020). MPNet: Masked and permuted pre-training for language understanding. In H. Larochelle, M. Ranzato, R. Hadsell, M. F. Balcan, &amp; H. Lin (Eds.), Advances in neural information processing systems (Vol. 33, pp. 16857–16867). Curran Associates. https://dl.acm.org/doi/10.5555/3495724.3497138</p>
+<p>Stromer-Galley, J., McKernan, B., Zaman, S., Maganur, C., &amp; Regmi, S. (2026). The efficacy of large language models and crowd annotation for accurate content analysis of political social media messages. Social Science Computer Review, 44(3), 466–487. https://doi.org/10.1177/08944393251334977</p>
+<p>Weber, M., &amp; Reichardt, M. (2023). Evaluation is all you need. Prompting generative large language models for annotation tasks in the social sciences. A primer using open models. arXiv. https://doi.org/10.48550/arXiv.2401.00284</p>
+<p>Wei, W., Zheng, J., Wang, Z., &amp; Feng, W. (2026). LR-Robot: A human-in-the-loop LLM framework for systematic literature reviews with applications in financial research. arXiv. https://doi.org/10.48550/arXiv.2604.14793</p>
+<p>M. Alizadeh, M. Kubli, Z. Samei, S. Dehghani, M. Zahedivafa, J. D. Bermeo, M. Korobeynikova, F. Gilardi. (2025). Open-source LLMs for text annotation: A practical guide for model setting and fine-tuning. Journal of Computational Social Science, 8(1), Article 17. https://doi.org/10.1007/s42001-024-00345-9</p>
+<p>J. P. Allem, E. Ferrara, S. P. Uppu, T. B. Cruz, J. B. Unger. (2017). E-cigarette surveillance with social media data: Social bots, emerging topics, and trends. JMIR Public Health and Surveillance, 3(4), Article e98. https://doi.org/10.2196/publichealth.8641</p>
+<p>M. Allen, D. Poggiali, K. Whitaker, T. R. Marshall, R. A. Kievit. (2019). Raincloud plots: A multi-platform tool for robust data visualization. Wellcome Open Research, 4, Article 63. https://doi.org/10.12688/wellcomeopenres.15191.1</p>
+<p>S. Armstrong, C. Neal, R. Tang, H. Rim, E. K. Vraga. (2024). Bot versus humans: Who can challenge corporate hypocrisy on social media? Social Media + Society, 10(4), Article 20563051241292578. https://doi.org/10.1177/20563051241292578</p>
+<p>D. Assenmacher, L. Clever, L. Frischlich, T. Quandt, H. Trautmann, C. Grimme. (2020). Demystifying social bots: On the intelligence of automated social media actors.  Social Media + Society, 6(3), Article 2056305120939264. https://doi.org/10.1177/2056305120939264</p>
+<p>Y. Benjamini, Y. Hochberg. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society: Series B (Methodological), 57(1), 289-300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</p>
+<p>W. L. Bennett, S. Iyengar. (2008). A new era of minimal effects? The changing foundations of political communication.  Journal of Communication, 58(4), 707-731. https://doi.org/10.1111/j.1460-2466.2008.00410.x</p>
+<p>A. Bessi, E. Ferrara. (2016). Social bots distort the 2016 U. S. presidential election online discussion. First Monday, 21(11). https://doi.org/10.5210/fm.v21i11.7090</p>
+<p>D. M. Blei. (2012). Probabilistic topic models.  Communications of the ACM, 55(4), 77-84. https://doi.org/10.1145/2133806.2133826</p>
+<p>M. Brüggemann, D. Elgesem, N. Bienzeisler, H. D. Gertz, S. Walter. (2020). Mutual group polarization in the blogosphere: Tracking the hoax discourse on climate change.  International Journal of Communication, 14, 1025-1048</p>
+<p>J. Camacho-Collados, K. Rezaee, T. Riahi, A. Ushio, D. Loureiro, D. Antypas, J. Boisson, L. Espinosa-Anke, F. Liu, E. Martínez-Cámara, G. Medina, T. Buhrmann, L. Neves, F. Barbieri. (2022). TweetNLP: Cutting-edge natural language processing for social media.  In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (pp. 38–49). Association for Computational Linguistics. https://doi.org/10.18653/v1/2022.emnlp-demos.5</p>
+<p>D. Carlon, J. Burgess, K. Kasianenko. (2025). The lives and afterlives of community-created bots on Twitter: A minor history. Convergence: The International Journal of Research into New Media Technologies, 31(6), 2006-2024. https://doi.org/10.1177/13548565251334087</p>
+<p>C. F. Chen, W. Shi, J. Yang, H. H. Fu. (2021). Social bots’ role in climate change discussion on Twitter: Measuring standpoints, topics, and interaction strategies. Advances in Climate Change Research, 12(6), 913-923. https://doi.org/10.1016/j.accre.2021.09.011</p>
+<p>W. Chen, D. Pacheco, K.-C. Yang, F. Menczer. (2021). Neutral bots probe political bias on social media.  Nature Communications, 12(1), Article 5580. https://doi.org/10.1038/s41467-021-25738-6</p>
+<p>M. Cinelli, W. Quattrociocchi, A. Galeazzi, C. M. Valensise, E. Brugnoli, A. L. Schmidt, P. Zola, F. Zollo, A. Scala. (2020). The COVID-19 social media infodemic. Scientific Reports, 10(1), Article 16598. https://doi.org/10.1038/s41598-020-73510-5</p>
+<p>J. Cohen. (1988). Statistical power analysis for the behavioral sciences (2nd ed. ). Lawrence Erlbaum Associates</p>
+<p>S. Cresci. (2020). A decade of social bot detection.  Communications of the ACM, 63(10), 72-83. https://doi.org/10.1145/3409116</p>
+<p>S. Daume, V. Galaz, P. Bjersér. (2023). Automated framing of climate change? The role of social bots in the Twitter climate change discourse during the 2019/2020 Australia bushfires. Social Media + Society, 9(2), Article 20563051231168370. https://doi.org/10.1177/20563051231168370</p>
+<p>M. R. DeVerna, R. Aiyappa, D. Pacheco, J. Bryden, F. Menczer. (2024). Identifying and characterizing superspreaders of low-credibility content on Twitter. PLOS ONE, 19(5), Article e0302201. https://doi.org/10.1371/journal.pone.0302201</p>
+<p>Z. Duan, J. Li, J. Lukito, K.-C. Yang, F. Chen, D. V. Shah, S. Yang. (2022). Algorithmic agents in the hybrid media system: Social bots, selective amplification, and partisan news about COVID-19. Human Communication Research, 48(3), 516-542. https://doi.org/10.1093/hcr/hqac012</p>
+<p>M. Falkenberg, A. Galeazzi, M. Torricelli, N. Di Marco, F. Larosa, M. Sas, A. Mekacher, W. Pearce, F. Zollo, W. Quattrociocchi, A. Baronchelli. (2022). Growing polarization around climate change on social media.  Nature Climate Change, 12(12), 1114-1121. https://doi.org/10.1038/s41558-022-01527-x</p>
+<p>J. Fernquist, L. Kaati, R. Schroeder. (2018). Political bots and the Swedish general election. In 2018 IEEE International Conference on Intelligence and Security Informatics (ISI) (pp. 124–129). IEEE. https://doi.org/10.1109/ISI.2018.8587347</p>
+<p>E. Ferrara. (2017). Disinformation and social bot operations in the run up to the 2017 French presidential election. First Monday, 22(8). https://doi.org/10.5210/fm.v22i8.8005</p>
+<p>E. Ferrara. (2020). Bots, elections, and social media: A brief overview. In K. Shu, S. Wang, D. Lee, &amp; H. Liu (Eds.), Disinformation, misinformation, and fake news in social media: Emerging research challenges and opportunities (pp. 95–114). Springer. https://doi.org/10.1007/978-3-030-42699-6_6</p>
+<p>E. Ferrara, O. Varol, C. Davis, F. Menczer, A. Flammini. (2016). The rise of social bots. Communications of the ACM, 59(7), 96-104. https://doi.org/10.1145/2818717</p>
+<p>C. Flores-Saviaga, S. Savage, D. Taraborelli. (2016). LeadWise: Using online bots to recruite and guide expert volunteers. In Proceedings of the 19th ACM Conference on Computer Supported Cooperative Work and Social Computing Companion (pp. 257–260). ACM. https://doi.org/10.1145/2818052.2869106</p>
+<p>C. O. Fritz, P. E. Morris, J. J. Richler. (2012). Effect size estimates: Current use, calculations, and interpretation. Journal of Experimental Psychology: General, 141(1), 2-18. https://doi.org/10.1037/a0024338</p>
+<p>F. Gallwitz, M. Kreil. (2021). The rise and fall of “social bot” research [Preprint]. SSRN. https://ssrn.com/abstract=3814191</p>
+<p>F. Gallwitz, M. Kreil. (2022). Investigating the validity of Botometer-based social bot studies. In F. Spezzano, A. Amaral, D. Ceolin, L. Fazio, &amp; E. Serra (Eds.), Disinformation in open online media: 4th Multidisciplinary International Symposium, MISDOOM 2022 (pp. 63–78). Springer. https://doi.org/10.1007/978-3-031-18253-2_5</p>
+<p>Z. Gilani, R. Farahbakhsh, G. Tyson, L. Wang, J. Crowcroft. (2017). An in-depth characterisation of bots and humans on Twitter.  arXiv. https://doi.org/10.48550/arXiv.1704.01508</p>
+<p>F. Gilardi, M. Alizadeh, M. Kubli. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), Article e2305016120. https://doi.org/10.1073/pnas.2305016120</p>
+<p>(2024)</p>
+<p>N. Grinberg, K. Joseph, L. Friedland, B. Swire-Thompson, D. Lazer. (2019). Fake news on Twitter during the 2016 U. S. presidential election. Science, 363(6425), 374-378. https://doi.org/10.1126/science.aau2706</p>
+<p>M. Grootendorst. (2022). BERTopic: Neural topic modeling with a class-based TF-IDF procedure.  arXiv. https://doi.org/10.48550/arXiv.2203.05794</p>
+<p>L. E. Hestres, J. E. Hopke. (2017). Internet-enabled activism and climate change. In M. Nisbet, M. S. Schäfer, J. Thaker, S. Ho, &amp; S. O’Neill (Eds.), The Oxford encyclopedia of climate change communication. Oxford University Press. https://doi.org/10.1093/acrefore/9780190228620.013.404</p>
+<p>M. Himelein-Wachowiak, S. Giorgi, A. Devoto, M. Rahman, L. Ungar, H. A. Schwartz, D. H. Epstein, L. Leggio, B. Curtis. (2021). Bots and misinformation spread on social media: Implications for COVID-19. Journal of Medical Internet Research, 23(5), Article e26933. https://doi.org/10.2196/26933</p>
+<p>S. Holm. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65-70</p>
+<p>P. N. Howard, B. Kollanyi. (2016). Bots, #StrongerIn, and #Brexit: Computational propaganda during the UK–EU referendum. arXiv. https://doi.org/10.48550/arXiv.1606.06356</p>
+<p>(2024)</p>
+<p>S. M. Jang, P. S. Hart. (2015). Polarized frames on “climate change” and “global warming” across countries and states: Evidence from Twitter big data.  Global Environmental Change, 32, 11-17. https://doi.org/10.1016/j.gloenvcha.2015.02.010</p>
+<p>K. Krippendorff. (2019). Content analysis: An introduction to its methodology (4th ed. ). SAGE. https://doi.org/10.4135/9781071878781</p>
+<p>S. Lee, Y. Park, G. Park. (2024). Using AI chatbots in climate change mitigation: A moderated serial mediation model.  Behaviour &amp; Information Technology, 43(16), 4016-4032. https://doi.org/10.1080/0144929X.2023.2298305</p>
+<p>L. Li, H. Margetts. (2026). Automated influence: How social bots reshape discursive opportunities in online activism. Social Media + Society, 12(4), Article 20563051261490338. https://doi.org/10.1177/20563051261490338</p>
+<p>L. Li, O. Vásárhelyi, B. Vedres. (2024). Social bots spoil activist sentiment without eroding engagement. Scientific Reports, 14, Article 27005. https://doi.org/10.1038/s41598-024-74032-0</p>
+<p>S. Li, J. Yang, K. Zhao. (2023). Are you in a masquerade? Exploring the behavior and impact of large language model driven social bots in online social networks.  arXiv. https://doi.org/10.48550/arXiv.2307.10337</p>
+<p>T. Lokot, N. Diakopoulos. (2016). News bots: Automating news and information dissemination on Twitter. Digital Journalism, 4(6), 682-699. https://doi.org/10.1080/21670811.2015.1081822</p>
+<p>S. Lopez-Joya, J. A. Diaz-Garcia, M. D. Ruiz, M. J. Martin-Bautista. (2025). Dissecting a social bot powered by generative AI: Anatomy, new trends and challenges.  Social Network Analysis and Mining, 15(1), Article 7. https://doi.org/10.1007/s13278-025-01410-5</p>
+<p>T. Marlow, S. Miller, J. T. Roberts. (2021). Bots and online climate discourses: Twitter discourse on President Trump’s announcement of U. S. withdrawal from the Paris Agreement. Climate Policy, 21(6), 765-777. https://doi.org/10.1080/14693062.2020.1870098</p>
+<p>P. T. Metaxas, E. Mustafaraj. (2010). From obscurity to prominence in minutes: Political speech and real-time search [Paper presentation]. WebSci10: Extending the Frontiers of Society On-Line, Raleigh, NC, United States</p>
+<p>P. T. Metaxas, E. Mustafaraj. (2012). Social media and the elections. Science, 338(6106), 472-473. https://doi.org/10.1126/science.1230456</p>
+<p>K. F. Myers, P. T. Doran, J. Cook, J. E. Kotcher, T. A. Myers. (2021). Consensus revisited: Quantifying scientific agreement on climate change and climate expertise among Earth scientists 10 years later. Environmental Research Letters, 16(10), Article 104030. https://doi.org/10.1088/1748-9326/ac2774</p>
+<p>(2023)</p>
+<p>W. Pearce, S. Niederer, S. M. Özkula, N. Sánchez Querubín. (2019). The social media life of climate change: Platforms, publics, and future imaginaries. Wiley Interdisciplinary Reviews: Climate Change, 10(2), Article e569. https://doi.org/10.1002/wcc.569</p>
+<p>J. Ratkiewicz, M. D. Conover, M. R. Meiss, B. Gonçalves, S. Patil, A. Flammini, F. Menczer. (2011). Truthy: Mapping the spread of astroturf in microblog streams. In Proceedings of the 20th International Conference Companion on World Wide Web (pp. 249–252). ACM. https://doi.org/10.1145/1963192.1963301</p>
+<p>A. Rauchfleisch, J. Kaiser. (2020). The false positive problem of automatic bot detection in social science research.  PLOS ONE, 15(10), Article e0241045. https://doi.org/10.1371/journal.pone.0241045</p>
+<p>N. Said, V. Wölfl. (2025). Impact of constructive narratives about climate change on learned helplessness and motivation to engage in climate action.  Environment and Behavior, 57(1–2), 75-117. https://doi.org/10.1177/00139165251315576</p>
+<p>M. Sayyadiharikandeh, O. Varol, K.-C. Yang, A. Flammini, F. Menczer. (2020). Detection of novel social bots by ensembles of specialized classifiers. In Proceedings of the 29th ACM International Conference on Information &amp; Knowledge Management (pp. 2725–2732). ACM. https://doi.org/10.1145/3340531.3412698</p>
+<p>M. S. Schäfer. (2012). Online communication on climate change and climate politics: A literature review. Wiley Interdisciplinary Reviews: Climate Change, 3(6), 527-543. https://doi.org/10.1002/wcc.191</p>
+<p>C. Shao, G. L. Ciampaglia, O. Varol, K.-C. Yang, A. Flammini, F. Menczer. (2018). The spread of low-credibility content by social bots. Nature Communications, 9, Article 4787. https://doi.org/10.1038/s41467-018-06930-7</p>
+<p>https://www.bbc.com/news/articles/cx2dpj485nno</p>
+<p>M. Stella, E. Ferrara, M. De Domenico. (2018). Bots increase exposure to negative and inflammatory content in online social systems.  Proceedings of the National Academy of Sciences, 115(49), 12435-12440. https://doi.org/10.1073/pnas.1803470115</p>
+<p>S. Stieglitz, F. Brachten, B. Ross, A. K. Jung. (2017). Do social bots dream of electric sheep? A categorisation of social media bot accounts. In ACIS 2017 proceedings (Article 89). Association for Information Systems</p>
+<p>S. Tardelli, M. Avvenuti, M. Tesconi, S. Cresci. (2022). Detecting inorganic financial campaigns on Twitter.  Information Systems, 103, Article 101769. https://doi.org/10.1016/j.is.2021.101769</p>
+<p>K. Treen, H. Williams, S. O’Neill, T. G. Coan. (2022). Discussion of climate change on Reddit: Polarized discourse or deliberative debate? Environmental Communication, 16(5). 680-698. https://doi.org/10.1080/17524032.2022.2050776</p>
+<p>A. Tyagi, J. Uyheng, K. M. Carley. (2020). Affective polarization in online climate change discourse on Twitter. In 2020 IEEE/ACM International Conference on Advances in Social Networks Analysis and Mining (ASONAM) (pp. 443–447). IEEE. https://doi.org/10.1109/ASONAM49781.2020.9381419</p>
+<p>S. A. Vaghefi, D. Stammbach, V. Muccione, J. Bingler, J. Ni, M. Kraus, S. Allen, C. Colesanti-Senni, T. Wekhof, T. Schimanski, G. Gostlow, T. Yu, Q. Wang, N. Webersinke, C. Huggel, M. Leippold. (2023). ChatClimate: Grounding conversational AI in climate science.  Communications Earth &amp; Environment, 4(1), Article 480. https://doi.org/10.1038/s43247-023-01084-x</p>
+<p>C. W. van Eck, B. C. Mulder, S. van der Linden. (2021). Echo chamber effects in the climate change blogosphere.  Environmental Communication, 15(2), 145-152. https://doi.org/10.1080/17524032.2020.1861048</p>
+<p>N. Webersinke, M. Kraus, J. A. Bingler, M. Leippold. (2022). ClimateBERT: A pretrained language model for climate-related text.  arXiv. https://doi.org/10.48550/arXiv.2110.12010</p>
+<p>H. T. Williams, J. R. McMurray, T. Kurz, F. H. Lambert. (2015). Network analysis reveals open forums and echo chambers in social media discussions of climate change.  Global Environmental Change, 32, 126-138. https://doi.org/10.1016/j.gloenvcha.2015.03.006</p>
+<p>M. Wischnewski, T. Ngo, R. Bernemann, M. Jansen, N. Krämer. (2024). “I agree with you, bot!” How users (dis)engage with social bots on Twitter. New Media &amp; Society, 26(3), 1505-1526. https://doi.org/10.1177/14614448211072307</p>
+<p>(2019)</p>
+<p>S. C. Woolley. (2020). Bots and computational propaganda: Automation for communication and control. In N. Persily &amp; J. A. Tucker (Eds.), Social media and democracy (pp. 89–110). Cambridge University Press. https://doi.org/10.1017/9781108890960</p>
+<p>S. C. Woolley, P. N. Howard. (2016). Political communication, computational propaganda, and autonomous agents: Introduction. International Journal of Communication, 10, 4882-4890</p>
+<p>D. Yan, W. Ren, J. Yao, Y. Wu, Y. He, H. Zhang. (2026). Expanding discourse and advocating stances: Social bots action strategies in carbon neutrality discussions. Journal of Cleaner Production, 544, Article 147591. https://doi.org/10.1016/j.jclepro.2026.147591</p>
+<p>H. Y. Yan, K.-C. Yang. (2023). The landscape of social bot research: A critical appraisal. In S. Lindgren (Ed.), Handbook of critical studies of artificial intelligence (pp. 716–725). Edward Elgar. https://doi.org/10.4337/9781803928562.00073</p>
+<p>H. Y. Yan, K.-C. Yang, J. Shanahan, F. Menczer. (2023). Exposure to social bots amplifies perceptual biases and regulation propensity.  Scientific Reports, 13(1), Article 20707. https://doi.org/10.1038/s41598-023-46630-x</p>
+<p>K.-C. Yang, F. Menczer. (2024). Anatomy of an AI-powered malicious social botnet. Journal of Quantitative Description: Digital Media, 4, 1-36. https://doi.org/10.51685/jqd.2024.icwsm.7</p>
+<p>B. Zhao, W. Ren, Y. Zhu, H. Zhang. (2024). Manufacturing conflict or advocating peace? A study of social bots agenda building in the Twitter discussion of the Russia-Ukraine war. Journal of Information Technology &amp; Politics, 21(2), 176-194. https://doi.org/10.1080/19331681.2023.2189201</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
