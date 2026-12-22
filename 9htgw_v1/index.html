@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: When AI Sets the Price: How Consumers Interpret
+Price Formats and Intent</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: When AI Sets the Price: How Consumers Interpret Price Formats and Intent">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/9htgw_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/9htgw_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: When AI Sets the Price: How Consumers Interpret Price Formats and Intent">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+When AI Sets the Price: How Consumers Interpret Price Formats and Intent
+</p>
+<p class="meta">
+2026-12-22 · Metacheck 0.6.1.11
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>1</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>2</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>13</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(1)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 1 imprecise <em>p</em> value out of 36 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>ps &gt; .20</td><td>In contrast, alternative mechanisms-including processing fluency, transparency, and trust-did not yield significant indirect effects (all ps &gt; .20).</td></tr></tbody></table></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(2)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, but we found no ethics statement. Such data need one:
+approval by an ethics committee, or a reason why none was needed. We
+based this on the sentences below. A paper can describe someone else’s
+study in the same words; if these data are not the authors’ own, no
+statement is needed.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>The study recruited 631 U.S. participants through Prolific, who
+completed the survey in exchange for monetary compensation.</p>
+</blockquote>
+<blockquote>
+<p>The sample had a mean age of 42.2 years (SD = 11.5), and 54%
+identified as male.</p>
+</blockquote>
+<blockquote>
+<p>Using a 2 (pricing agent: AI vs. human) × 2 (price format: just-below
+vs. round) betweensubjects experimental design, participants were
+randomly assigned to one of four conditions.</p>
+</blockquote>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 18 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:28em;overflow:auto;"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>Text</th><th>Sentence</th></tr></thead><tbody><tr><td>p = .115</td><td>However, in a linear regression analysis where the pricing agent served as the sole independent variable (Model 1 in Table 2), no significant effect was observed on recommendation likelihood (b = -.409, p = .115).</td></tr><tr><td>p = .845</td><td>In contrast, the effect of PF under human pricing was virtually null (b = .071, p = .845).</td></tr><tr><td>p = .154</td><td>The Agent × PF interaction term was positive but did not reach statistical significance (b = .735, p = .154).</td></tr><tr><td>p = .084</td><td>Following the factorial model estimated with the complete sample and all four experimental cells (Model 2 in Table 3), the conditional effect of PF within the AI condition was positive but did not reach conventional levels of statistical significance (b = .528, SE = .305, p = .084).</td></tr><tr><td>p = .700</td><td>The effect of PF under human pricing was virtually null (b = -.119, p = .700), and the Agent × PF interaction term was positive but non-significant (b = .647, p = .136).</td></tr><tr><td>p = .136</td><td>The effect of PF under human pricing was virtually null (b = -.119, p = .700), and the Agent × PF interaction term was positive but non-significant (b = .647, p = .136).</td></tr><tr><td>p = .092</td><td>The findings for the two hypotheses were robust to the inclusion of age and gender as control variables (conditional effect of PF in the AI condition: b = .517, p = .092).</td></tr><tr><td>p = .456</td><td>The direct effect of PF was not significant (ADE = .220, p = .456), and the total effect was marginal (p = .090), consistent with an indirect-only mediation pattern.</td></tr><tr><td>p = .090</td><td>The direct effect of PF was not significant (ADE = .220, p = .456), and the total effect was marginal (p = .090), consistent with an indirect-only mediation pattern.</td></tr><tr><td>p = .706</td><td>Specifically, the indirect effect through processing fluency was not significant (ACME = .03, p = .706), nor were the indirect effects through transparency (ACME = .15, p = .298) or trust (ACME = .29, p = .236).</td></tr><tr><td>p = .298</td><td>Specifically, the indirect effect through processing fluency was not significant (ACME = .03, p = .706), nor were the indirect effects through transparency (ACME = .15, p = .298) or trust (ACME = .29, p = .236).</td></tr><tr><td>p = .236</td><td>Specifically, the indirect effect through processing fluency was not significant (ACME = .03, p = .706), nor were the indirect effects through transparency (ACME = .15, p = .298) or trust (ACME = .29, p = .236).</td></tr><tr><td>p = .070</td><td>While perceived fairness showed a marginal indirect effect (ACME = .45, p = .070), it did not reach conventional levels of statistical significance.</td></tr><tr><td>p = .174</td><td>The effect of PF on PI was positive but not statistically significant (conditional effect within the AI condition from the factorial model with the full sample: b = .241, SE = .177, p = .174; Agent × PF interaction: b = .278, p = .270).</td></tr><tr><td>p = .270</td><td>The effect of PF on PI was positive but not statistically significant (conditional effect within the AI condition from the factorial model with the full sample: b = .241, SE = .177, p = .174; Agent × PF interaction: b = .278, p = .270).</td></tr><tr><td>p = .778</td><td>Mediation analyses revealed a significant indirect effect of PF on PI through perceived manipulation (PM) (ACME = .196, 95% CI [.001, .400], p = .048), while the direct effect was not significant (p = .778), providing support for Hypothesis 3.</td></tr><tr><td>ps &gt; .20</td><td>In contrast, alternative mechanisms-including processing fluency, transparency, and trust-did not yield significant indirect effects (all ps &gt; .20).</td></tr><tr><td>p = .076</td><td>Perceived fairness showed a marginal indirect effect (ACME = .284, 95% CI [-.019, .563], p = .076).</td></tr></tbody></table></div></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>We found 1 replication for 1 original you cited.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(13)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 58 of 62 references; 4 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 58 of 62 references; 4 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 58 of 62 references; 4 had no DOI. We found 1 replication
+for 1 original you cited.</p>
+<p>Check if you are aware of the replication studies, and cite them
+where appropriate.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:50%" /><col style="width:50%" /></colgroup><thead><tr><th>Reference</th><th>Replication</th></tr></thead><tbody><tr><td>Wadhwa, M., &amp; Zhang, K. (2015). This Number Just Feels Right: The Impact of Roundedness of Price Numbers on Product Evaluations. Journal of Consumer Research, 41(5), 1172-1185. https://doi.org/10.1086/678484</td><td>Harms, C., Genau, H. A., Meschede, C., &amp; Beauducel, A. (2018). Does it actually feel right? A replication attempt of the rounded price effect. Royal Society Open Science, 5(4), 171127. <a href="https://doi.org/10.1098/rsos.171127" target="_blank">doi:10.1098/rsos.171127</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>As algorithmic pricing becomes increasingly prevalent, understanding consumer responses to AI-set prices is increasingly important. Across two experiments with Chilean students (N = 165) and U.S. consumers (N = 631), we examined how the price-setting agent (AI vs. human) and price format (round vs. just-below) influence consumer responses. Study 1 provides directional evidence that consumers respond less favorably to AI-set prices and supports a preference for round over just-below prices when pricing is attributed to AI. Study 2 supports the less favorable response to AI pricing and provides directional evidence for the predicted price-format effect.</p>
+<p>Importantly, Study 2 provides evidence consistent with perceived manipulation as an underlying mechanism: just-below prices heighten perceptions that AI pricing is intended to influence or exploit consumers, reducing recommendation likelihood and purchase intention. These findings extend research on algorithmic pricing, psychological pricing, and digital nudging.</p>
+<h3>1 Introduction</h3>
+<p>The rise of algorithmic decision-making in consumer markets has outpaced our understanding of how these technologies impact buyer perceptions and behavior. Pricing algorithms -from dynamic surge pricing to personalized offers -are becoming commonplace, prompting both excitement and concern. Regulators are now responding with unprecedented requirements for transparency. For example, New York State made headlines when it passed the first-of-its-kind Algorithmic Pricing Disclosure Act in May 2025. Under this law, retailers must clearly display-which may be considered deceptive if omitted-a notice reading &quot;This price was set by an algorithm using your personal data,&quot; whenever pricing is personalized using consumer data (Stempel, 2025). Similarly, the European Union&#x27;s comprehensive AI Act (adopted in 2024) will require that consumers be informed when they are interacting with an AI system, alongside stricter transparency obligations for high-risk AI applications (European Union, 2024). In Latin America, Chile has emerged as a regional pioneer: a new data protection law (Law 21.719, 2024) not only aligns with global standards but grants consumers the right &quot;to object and not be subject to decisions based on automated processing&quot; that significantly affect them, including rights to an explanation and human review of algorithmic decisions (Gobierno de Chile, 2024). These regulatory developments reflect growing recognition that algorithmic pricing affects not only market efficiency but also fundamental consumer rights and perceptions of fairness, transparency, and control (Moran, 2024; Norberg &amp; Horne, 2024). When algorithms can process vast amounts of personal data to optimize prices in real-time, traditional assumptions about informed consumer choice may no longer hold. Consumers may find themselves in transactions where information asymmetries are so pronounced that their decision-making autonomy is effectively compromised. This is particularly concerning for vulnerable populations-including elderly consumers, those with limited digital literacy, and individuals facing financial constraints-who may be disproportionately targeted by sophisticated algorithmic tactics designed to maximize willingness to pay (Viswanathan et al., 2024).</p>
+<p>Understanding how consumers interpret and respond to these pricing strategies is therefore critical for both theory and practice.</p>
+<p>Therefore, it is essential to understand how consumers respond when prices are set by artificial intelligence rather than human decision-makers, and how traditional pricing tactics are applied in this new context. From a consumer psychology perspective, there are reasons to predict that algorithm-driven pricing may elicit unique reactions compared to human pricing decisions. Research on algorithm aversion suggests that people often exhibit distrust or discomfort toward automated decisions, preferring human judgment even when algorithms outperform humans (Longoni et al., 2019; Mahmud et al., 2022). Consumers tend to react less favorably to outcomes determined by algorithms than to those determined by human agents, partly due to perceived opacity and lack of accountability in &quot;black-box&quot; AI systems (Castelo, 2024; Panigyraki &amp; Polyportis, 2024; Yang et al., 2024). However, emerging research also shows that these reactions are not uniform and depend on how consumers interpret the intent and appropriateness of the algorithmic decision.</p>
+<p>These sentiments relate to concerns about autonomy and fairness: if an AI quietly personalizes a price or nudge, consumers may feel their freedom of choice is being undermined without their knowledge. Indeed, scholars have warned that AI-powered &quot;hypernudging&quot; -the pervasive, yet subtle, steering of choices through personalized algorithms -can erode personal autonomy and trust in the long run (Yeung, 2017). On the other hand, emerging findings complicate the narrative by indicating instances of algorithm appreciation (Logg et al., 2019). In certain contexts, consumers may be more lenient in judging algorithmic decisions than they are in judging human decisions. For example, recent studies on price discrimination have found that while people generally dislike differential pricing, they feel &quot;less judged&quot; and even somewhat more accepting when an impersonal algorithm (rather than a human manager) sets different prices across consumer groups (Duani et al., 2024). These mixed reactions suggest that consumer responses are shaped not only by the pricing outcome but also by the inferences consumers draw about the intent behind the pricing strategy.</p>
+<p>Compounding these issues is the role of digital nudging in pricing -subtle design tactics that influence consumer decision-making online (Duane et al., 2024; Hettler et al., 2024). A classic example is &#x27;just-below pricing,&#x27; where a price is set at $9.99 instead of $10.00 to make it appear significantly lower. Decades of research show that such &quot;charm prices&quot; exploit a left-digit bias, as consumers subconsciously perceive $9.99 as closer to $9 than to $10 (Thomas &amp; Morwitz, 2005). This pricing format can create an illusion of a better deal and nudge consumers toward purchase without overt coercion. While effective, these tactics raise questions of fairness and transparency (Kuyer &amp; Gordijn, 2023)-questions that become even more pointed when an AI deploys the tactic. Importantly, however, no price format is inherently perceived as fair or manipulative; rather, different formats may trigger different interpretations about the seller&#x27;s intent.</p>
+<p>An algorithm could theoretically tailor price endings to individual buying patterns or continually A/B test psychological price points at a scale no human could, potentially amplifying the influence on consumers. Thus, the key issue is not only whether a pricing tactic is used, but how consumers interpret the intent behind its use, particularly when attributed to AI.</p>
+<p>Perceived manipulation offers a theoretically meaningful mechanism through which price format may shape consumer responses. According to the Persuasion Knowledge Model, consumers draw on their knowledge of persuasive tactics to infer whether a seller is attempting to influence their decisions in a strategic or potentially inappropriate manner (Friestad &amp; Wright, 1994). When such persuasive intent becomes salient, consumers may attribute manipulative motives to the influence agent and respond by resisting the tactic, evaluating the offer less favorably, or avoiding the proposed behavior (Campbell, 1995; Campbell &amp; Kirmani, 2000). In the pricing context, just-below prices may be interpreted not merely as numerical representations of value, but as deliberate attempts to exploit consumers&#x27; tendency to focus disproportionately on the leftmost digit. These inferences may become especially salient when the price is attributed to an AI system capable of systematically testing and optimizing price formats at scale.</p>
+<p>Consequently, just-below prices may increase perceived manipulation, which can undermine consumers&#x27; sense of autonomy and trust and, in turn, reduce their willingness to recommend or purchase the product. Thus, the effect of price format on consumer preference may operate indirectly through the extent to which consumers perceive the pricing strategy as manipulative.</p>
+<p>Against this background, our research examines how consumers respond to prices established by AI rather than human decision-makers, whether their preferences differ between round and just-below price formats, and whether perceived manipulation explains the relationship between price format and consumer preference. We address these questions through two complementary scenario-based experiments. Study 1 examines the effects of the pricesetting agent and price format on consumers&#x27; likelihood of recommending the product, providing initial evidence regarding the proposed relationships. Study 2 extends this investigation by directly measuring perceived manipulation and examining its mediating role. It also considers both recommendation likelihood and purchase intention, thereby capturing consumers&#x27; evaluations of the product as well as a more direct indication of their willingness to purchase it.</p>
+<p>Together, the two studies allow us to examine not only whether AI-based pricing and price formats influence consumer responses, but also the psychological process through which these effects emerge.</p>
+<p>In summary, this research contributes to consumer research by demonstrating that responses to AI-driven pricing depend not only on the identity of the price-setting agent or the numerical format of the price, but also on the inferences consumers draw about the intent underlying the pricing strategy. By integrating research on algorithm aversion and appreciation, digital nudging, psychological pricing, and persuasion knowledge, we offer a more nuanced account of consumer behavior in AI-mediated marketplaces. In particular, we identify perceived manipulation as an important psychological mechanism explaining why just-below prices may reduce consumer preference when they are interpreted as deliberate attempts to steer consumer judgment. Our findings also have implications for public policy and managerial practice as transparency requirements concerning algorithmic pricing continue to develop. As regulators require firms to disclose the use of algorithms and firms decide how to communicate AI involvement in pricing, understanding how consumers interpret both the pricing agent and the price format becomes increasingly important. We next develop our hypotheses, present the results of the two studies, and discuss their implications for consumer theory and the responsible design of AI-mediated pricing strategies.</p>
+<h3>2 Theory and Hypotheses Development</h3>
+<p>The development of our hypotheses is built upon research at the intersection of digital nudging, psychological pricing, and consumer responses to algorithmic decision-making. Prior studies highlight how subtle features of the decision environment influence consumer behavior, particularly when prices are presented in formats that exploit cognitive biases or align with perceptions of fairness and transparency (Hettler et al., 2024; Thomas &amp; Morwitz, 2005). With the growing role of artificial intelligence (AI) in pricing, these dynamics become increasingly complex: consumers may not only react to the price format itself, but also to the entity-human or AI-implementing the pricing strategy. In what follows, we develop our theoretical arguments and derive hypotheses concerning the influence of AI versus human agents in price setting, consumers&#x27; preferences for round versus just-below prices, and the mediating role of perceived manipulation in the relationship between price format and consumer preference.</p>
+<h3>2.1 Artificial Intelligence Setting Prices</h3>
+<p>Consumers are increasingly encountering prices determined by artificial intelligence (AI) algorithms rather than human managers. While AI-driven pricing promises efficiency and profit optimization for firms, it also triggers distinct psychological responses among consumers. Prior research shows that these responses are not uniformly negative, but depend on how algorithmic decisions are interpreted (Castelo et al., 2019; Chacon &amp; Larrain, 2026). Emerging evidence suggests that consumers often react less favorably to algorithmic pricing, perceiving AI as a substitute rather than a facilitator of human judgment (Longoni et al., 2019; Wang et al., 2023). This lower preference for AI-priced products arises from several related factors. First, a perceived lack of emotional connection with AI may diminish consumer acceptance (Castelo et al., 2019). Even in inherently calculative domains such as pricing, consumers may value the possibility of human discretion and contextual judgment. Human decision-makers can signal flexibility or responsiveness, whereas AI systems are often perceived as rigid and impersonal (Chacon &amp; Martinez-Troncoso, 2026). Consumers tend to view AI systems as inanimate rather than intentional agents, limiting attributions of empathy or understanding (Borau et al., 2021; Seo &amp; Yoon, 2025). As a result, the absence of perceived human agency may reduce perceived responsiveness and accountability, which can negatively affect acceptance.</p>
+<p>Second, AI-driven pricing raises ethical concerns related to transparency and autonomy. Gonçalves et al., (2023) show that concerns about data use and algorithmic opacity can increase resistance. With AI, pricing often becomes difficult to interpret, as complex models adjust prices without clear explanation (Vomberg et al., 2024). Research further suggests that algorithmic decision-making can undermine perceived autonomy, leading consumers to feel that choices are constrained or externally imposed rather than self-determined (André et al., 2018; Lu, 2024; Wertenbroch et al., 2020). This opacity can heighten concerns about manipulation and reduce perceived control, thereby lowering acceptance. Rather than treating fairness as a distinct mechanism, we conceptualize it as a consequence of these concerns about opacity and reduced agency. Fairness in pricing reflects whether consumers feel overcharged or exploited (Mahmud et al., 2022), and AI-driven pricing-particularly when personalized-can violate these expectations (Alderighi et al., 2022).</p>
+<p>Taken together, these arguments suggest that AI pricing may reduce consumer preference not simply because it is algorithmic, but because it can trigger inferences of impersonal, opaque, or potentially manipulative intent. Therefore, we propose: Hypothesis 1: Consumers will show a lower preference for products priced by AI compared to those priced by humans.</p>
+<h3>2.2 Preference for Round Numbers</h3>
+<p>In digital environments, subtle nudges can influence decision-making by framing choices or presenting information in ways that align with consumer heuristics (Thaler &amp; Sunstein, 2021).</p>
+<p>Importantly, such nudges are not unique to digital contexts; rather, digital environments make these strategies more visible, scalable, and, in some cases, explicitly attributable to algorithmic decision-makers. When pricing is attributed to AI systems, consumers may become more attentive to the cues embedded in prices and the potential intent behind them.</p>
+<p>A large body of research has examined how price endings-such as round (e.g., $10.00), just-below (e.g., $9.99), and precise prices (e.g., $9.87)-influence consumer judgments and decisions (Troll et al., 2024). Just-below pricing has traditionally been associated with left-digit effects, whereby consumers focus disproportionately on the first digit of a price, leading to lower perceived price levels (Thomas &amp; Morwitz, 2005). However, recent evidence suggests that the effects of price endings are heterogeneous and context-dependent, with no universally dominant preference for either round or just-below prices (Manning &amp; Sprott, 2009). In some contexts, just-below prices increase purchase likelihood, while in others, round prices or even precise prices are preferred.</p>
+<p>These mixed findings suggest that consumer responses to price formats are not inherent to the numerical structure of the price itself, but instead depend on the inferences consumers draw about the seller&#x27;s intent. For instance, just-below prices may be interpreted as persuasive tactics designed to influence perception, whereas round prices may be interpreted as simplified or potentially inflated approximations. Similarly, precise prices may signal careful calculation or cost-based justification. Thus, multiple price formats can plausibly trigger both positive and negative interpretations, depending on context and attribution.</p>
+<p>When prices are set by an AI agent, these interpretive processes may become particularly salient. Consumers may evaluate not only the price itself but also the rationale behind how it was generated. Prior research suggests that algorithmic decision-making can heighten concerns about fairness, transparency, and control (Castelo et al., 2019; Dietvorst et al., 2015). In this context, price formats may act as cues that shape consumers&#x27; inferences about whether the pricing strategy reflects neutral optimization or strategic intent to influence behavior. As a result, the same price format may be interpreted differently depending on whether it is attributed to a human or an AI system.</p>
+<p>Rather than assuming that any specific price format is inherently perceived as manipulative or fair, we propose that price endings influence consumer responses through the inferences they trigger about seller intent. Just-below prices, when presented as the output of an AI system, may be more likely to be interpreted as deliberate attempts to influence consumer judgment, thereby increasing perceptions of manipulation and reducing preference. Accordingly, we propose: Hypothesis 2: When an AI agent is setting the price, consumers will show a lower preference for products priced just-below, compared to those with round prices.</p>
+<h3>2.3 Mediating Effect of Perceived Manipulation</h3>
+<p>The effect of price format on consumer preference is unlikely to operate only through price perception in a narrow economic sense. Rather, consumers may use price endings as cues to infer the seller&#x27;s underlying intent. According to the Persuasion Knowledge Model, consumers develop knowledge about common marketplace tactics and use that knowledge to recognize when they are the target of a persuasion attempt (Friestad &amp; Wright, 1994). When a cue activates such persuasion knowledge, consumers become more likely to infer that a marketer is acting strategically in pursuit of self-interested goals, and these motive inferences affect evaluations of both the agent and the offer (Campbell &amp; Kirmani, 2000; Eisend &amp; Tarrahi, 2022). This perspective is especially relevant in digital environments, where consumers increasingly encounter AI-mediated decisions and may interpret system outputs through the same lens of persuasion and resistance (Isaac &amp; Calder, 2025; Watson et al., 2024).</p>
+<p>Applied to pricing, prior research suggests that consumers respond not only to the level of a price but also to what the price communicates about the seller&#x27;s motive. Work on price fairness shows that inferred motive is central to whether a pricing action is perceived as legitimate or problematic (Campbell, 1999; Xia et al., 2004). In the context of price endings, this is particularly important because just-below and round prices can carry different symbolic meanings. Recent research indicate that just-below prices may invite &quot;image effects,&quot; such as signaling a low-price appeal or a deliberate selling tactic, whereas round prices can evoke different associations, including convenience and straightforwardness (Escher et al., 2026; Troll et al., 2024). Related evidence further suggests that just-below endings may create the impression of being less honest or less straightforward than round prices (Schindler et al., 2011).</p>
+<p>Accordingly, consumers may interpret just-below prices as more deliberately designed to influence their judgment, whereas round prices may appear more neutral and less strategic.</p>
+<p>These inferences should be particularly consequential when prices are attributed to AI.</p>
+<p>Because algorithmic pricing is often perceived as opaque and highly optimization-driven, consumers may be especially attentive to cues embedded in the price itself. Recent research shows that algorithmic pricing can reduce consumer trust, and that specific AI-generated price formats can heighten perceptions of price discrimination and lower recommendation acceptance (Lee et al., 2026; Vomberg et al., 2024). At the same time, work on algorithmic cues and explainable AI suggests that consumers respond more favorably when the pricing process appears more interpretable and less suggestive of hidden intent (Chen et al., 2023; Choi et al., 2023). Building on this reasoning, we propose that price format influences preference because it shapes the extent to which the pricing strategy is perceived as manipulative. When an AI agent uses a just-below price, consumers may be more likely to infer that the format was intentionally chosen to steer them, increasing perceived manipulation and reducing preference relative to a round price. This mediation logic is consistent with prior research showing that inferences of manipulative intent reduce favorable consumer responses, including attitudes and purchaserelated outcomes (Campbell, 1995). More recent digital-marketing research similarly finds that perceived manipulation is associated with less favorable attitudes and lower purchase intention (Witte et al., 2025). Therefore, perceived manipulation represents a theoretically grounded mechanism linking price format to consumer preference. We therefore hypothesize: Hypothesis 3: Perceived manipulation mediates the relationship between price format and consumer preference, such that, when an AI agent sets the price, just-below prices increase perceived manipulation and thereby reduce consumer preference relative to round prices.</p>
+<h3>3 Studies Overview</h3>
+<p>To investigate consumer preferences, we conducted two complementary studies examining the roles of the price-setting agent, price format, and perceived manipulation. Study 1 employed a scenario-based experimental design with 165 participants to assess product recommendation likelihood across conditions that varied the price-setting agent and price format.</p>
+<p>This study provided initial evidence regarding consumers&#x27; responses to prices set by AI rather than human agents and to round versus just-below prices. However, although Study 1 established the direction of the proposed relationships, it did not directly examine the psychological mechanism underlying consumers&#x27; responses.</p>
+<p>Study 2 therefore extended Study 1 by directly measuring perceived manipulation and examining its mediating role in the relationship between price format and consumer preference.</p>
+<p>In addition to recommendation likelihood, Study 2 included purchase intention as an outcome, providing a more direct indication of participants&#x27; willingness to purchase the product. By assessing whether just-below prices heighten perceptions that the pricing strategy is intended to influence or exploit consumers, Study 2 allowed us to test not only whether price format affects consumer preferences, but also why this effect occurs. Taken together, the two studies provide complementary evidence: Study 1 establishes the basic effects of the price-setting agent and price format, whereas Study 2 offers a more detailed examination of the psychological process through which price format shapes consumer responses. A summary of the key details for each study is provided in Table 1.</p>
+<h3>4 Study 1</h3>
+<p>In Study 1, we aimed to investigate potential consumers&#x27; product preferences in Chile by varying both the price-setting agent and the price format.</p>
+<h3>4.1 Sample and Procedure</h3>
+<p>The study involved 165 participants, who were students from a medium-sized university, who rated their preferences for purchasing a toolbox. The average age of the participants was 20.9 years (SD = 1.4), with 69% identifying as male. Participants were randomly assigned to four groups in a 2×2 between-subjects design. The price-setting agent was either an expert AI or an expert human. Additionally, the price format ranged from just below the next whole number to a round number.</p>
+<p>1 Participants were presented with the following messages (further details are available in the supplementary materials): &quot;Imagine you need to buy a toolbox. When you log into an online shopping platform, you see the following notice: &#x27;Toolbox for $99,800 [100,000] CLP (approximately $109.8 [110] USD). This price has been set by an EXPERT ARTIFICIAL INTELLIGENCE [EXPERT HUMAN] in Marketing.&#x27;&quot; 4.2 Variables Price format (PF). PF, a categorical variable, specified whether the price was presented as a just-below amount (i.e., USD 109.8) or a round figure (i.e., USD 110) (Wieseke et al., 2016). It functions as an independent variable in our analytical model.</p>
+<p>Agent. Agent, a categorical variable, indicates who determined the price, with two possible values: AI Expert or Human Expert (Chacon &amp; Langer, 2026; Longoni et al., 2023).</p>
+<p>This variable functions as an independent variable in our analytical model.</p>
+<h3>Recommendation likelihood (RL).</h3>
+<p>RL reflects participants&#x27; intention to recommend a product to others (Agag et al., 2024; Reichheld, 2003). Participants evaluated their likelihood of recommending the product using a 7-point Likert scale, ranging from &quot;Not likely at all&quot; to &quot;Totally likely.&quot; RL is considered a continuous dependent variable.</p>
+<h3>4.3 Analytical Strategy</h3>
+<p>To test Hypothesis 1, we regressed RL on Agent using the full sample (Model 1). To test Hypothesis 2, we estimated a factorial model including Agent, PF, and their interaction, using the full sample and all four experimental cells (Model 2). Because Hypothesis 2 concerns price format under AI-set pricing, its test is the conditional effect of PF within the AI condition, derived from the full factorial model (i.e., the sum of the PF and Agent × PF coefficients, with its standard error derived from the model&#x27;s covariance matrix).</p>
+<h3>4.4 Results</h3>
+<p>The results of the linear regression models are presented to examine the effects of Agent and PF on RL (Table 2). According to Hypothesis 1, products priced by AI were expected to be less preferred than those priced by humans. However, in a linear regression analysis where the pricing agent served as the sole independent variable (Model 1 in Table 2), no significant effect was observed on recommendation likelihood (b = -.409, p = .115). Although not statistically significant, the negative coefficient is directionally consistent with the hypothesis, suggesting lower recommendation likelihood when prices are set by an AI compared to a human agent.</p>
+<p>Hypothesis 2 proposed that consumers would have a lower preference for products with prices just-below compared to round numbers when an AI agent sets the price. Following the factorial model estimated with the complete sample and all four experimental cells (Model 2 in Table 2), the conditional effect of PF within the AI condition was significant and positive (b = .806, p = .027), indicating that round prices led to higher recommendation likelihood than justbelow prices when the price was set by an AI. In contrast, the effect of PF under human pricing was virtually null (b = .071, p = .845). The Agent × PF interaction term was positive but did not reach statistical significance (b = .735, p = .154). Therefore, the results support Hypothesis 2, tested with all the data as a conditional effect within AI-set pricing. The results remained consistent after controlling for age and gender (conditional effect of PF in the AI condition: b = .743, p = .043). The human agent and the just-below price format were used as the reference groups. Model 1 regresses the outcome on Agent (Hypothesis 1). Model 2 is the factorial model including Agent, PF, and their interaction, estimated with the full sample and all four experimental cells. The conditional effect of PF in the AI condition equals the sum of the PF and Agent × PF coefficients, with its standard error derived from the model&#x27;s covariance matrix; it constitutes the test of Hypothesis 2. † p &lt; .1; *p &lt; .05; **p &lt; .01; ***p &lt; .001. Standard errors are in parentheses.</p>
+<p>The results of Study 1 provide directional evidence in support of Hypothesis 1 and offer support for Hypothesis 2. Importantly, Study 1 does not directly test the psychological processes underlying consumer responses, leaving open alternative explanations such as processing fluency or fairness perceptions. To address these limitations and strengthen the theoretical contribution, Study 2 was designed to provide a controlled test of the proposed relationships and to directly examine perceived manipulation as the key underlying mechanism.</p>
+<h3>5 Study 2</h3>
+<p>In Study 2, we provide a higher-powered and mechanism-focused test of consumer responses to pricing agent and price format, while directly examining the role of perceived manipulation as an underlying mechanism.</p>
+<h3>5.1 Sample and Procedure</h3>
+<p>The study recruited 631 U.S. participants through Prolific, who completed the survey in exchange for monetary compensation. Participants evaluated their preferences for purchasing a pair of headphones. The sample had a mean age of 42.2 years (SD = 11.5), and 54% identified as male. Using a 2 (pricing agent: AI vs. human) × 2 (price format: just-below vs. round) betweensubjects experimental design, participants were randomly assigned to one of four conditions. The pricing agent was described as either an AI pricing system or a human pricing manager, and the price format was manipulated as either a just-below value (i.e., $99.99 USD) or a round number (i.e., $100 USD).</p>
+<p>Participants were asked to imagine purchasing headphones in an online shopping context and were presented with the following information (see supplementary materials for full stimuli): &quot;Headphones priced at $100 [99.99] USD.</p>
+<p>This price was set by a human pricing manager [an AI pricing system].&quot;</p>
+<p>After viewing the scenario, participants reported their recommendation likelihood and purchase intention. The study also included measures of perceived manipulation, processing fluency, perceived fairness, transparency, and trust to examine the psychological mechanisms underlying consumer responses.</p>
+<h3>5.2 Variables</h3>
+<p>In Study 2, we retained the independent variables from Study 1-Agent and PF.</p>
+<p>Regarding the dependent variables, we considered recommendation likelihood as in Study 1, and purchase intention. In addition, we incorporated several variables to examine the underlying psychological mechanisms of the observed effects.</p>
+<h3>Recommendation likelihood (RL). Recommendation likelihood reflects participants&#x27;</h3>
+<p>intention to recommend the product to others. In this study, it was measured using a single item on a 0-10 scale, ranging from &quot;Not at all likely&quot; to &quot;Extremely likely,&quot; consistent with standard industry practice. In Study 1, recommendation likelihood was measured on a 7-point scale, whereas in Study 2 it was measured on a 0-10 scale to align with industry-standard practice.</p>
+<p>Recommendation likelihood was treated as a continuous dependent variable.</p>
+<h3>Purchase intention (PI).</h3>
+<p>Purchase intention reflects participants&#x27; willingness to purchase the product and was measured using a three-item scale adapted from Dodds et al. (1991).</p>
+<p>Participants indicated their agreement with the following statements: &quot;I would consider buying this product,&quot; &quot;I would be likely to purchase this product,&quot; and &quot;I would be willing to choose this product over alternatives.&quot; Responses were recorded on a 7-point Likert scale ranging from 1 (strongly disagree) to 7 (strongly agree). The three items were averaged to create a continuous composite measure, with higher scores indicating stronger purchase intention.</p>
+<h3>Perceived manipulation (PM).</h3>
+<p>Perceived manipulation captures the extent to which participants viewed the pricing strategy as manipulative, unfair, or exploitative. It was measured using a three-item scale adapted from Kirmani and Zhu (2007). Participants indicated their agreement with the following statements: &quot;This pricing strategy feels manipulative,&quot; &quot;This price seems designed to steer consumers unfairly,&quot; and &quot;I feel the seller is trying to take advantage of consumers.&quot; Responses were recorded on a 7-point Likert scale ranging from 1 (strongly disagree) to 7 (strongly agree). The items were averaged to form a continuous composite measure, with higher scores indicating greater perceived manipulation.</p>
+<h3>Additional mechanisms.</h3>
+<p>The study also included measures of processing fluency, perceived fairness, transparency, and trust, each assessed using three-item scales on 7-point Likert scales. These variables were included to explore alternative explanations for the observed effects. All multi-item constructs were averaged to form composite indices.</p>
+<h3>5.3 Analytical Strategy</h3>
+<p>As in Study 1, Hypothesis 1 was tested by regressing each outcome on Agent with the full sample (Model 1), and Hypothesis 2 was tested through a factorial model including Agent, PF, and their interaction, estimated with the full sample and all four experimental cells (Model 2); the test of Hypothesis 2 is the conditional effect of PF within the AI condition, derived from this model. To examine the proposed underlying mechanism, we conducted mediation analyses using a bootstrapping approach (Hayes, 2017), testing whether perceived manipulation mediates the relationship between PF and consumer responses within the AI condition, which constitutes the theoretical proposition of Hypothesis 3. As a robustness check, we re-estimated the mediation within a moderated-mediation framework using the full sample and all four cells, allowing the PF → PM path to vary by Agent (see Appendix A). In addition, we explored alternative mechanisms-including processing fluency, perceived fairness, transparency, and trust-through analogous analyses. As a robustness check, all analyses were replicated using PI as the dependent variable.</p>
+<h3>5.4 Results</h3>
+<p>All multi-item scales exhibited good internal consistency (Cronbach&#x27;s α &gt; .90). Perceived manipulation demonstrated high reliability (α = .96), as did processing fluency (α = .96), perceived fairness (α = .94), transparency (α = .94), trust (α = .98), and purchase intention (α = .96). The results of the linear regression models are presented to examine the effects of Agent and PF on RL (Table 3).</p>
+<p>Hypothesis 1 proposed that products priced by an AI agent would be less preferred than those priced by a human. A linear regression analysis (Model 1 in Table 3) revealed a significant negative effect of the pricing agent on recommendation likelihood (b = -1.572, p &lt; .001), indicating a substantial decrease in recommendation likelihood when prices are set by an AI compared to a human agent. These findings support Hypothesis 1.</p>
+<p>Hypothesis 2 proposed that consumers would have a lower preference for products with just-below prices compared to round prices when an AI agent sets the price. Following the factorial model estimated with the complete sample and all four experimental cells (Model 2 in Table 3), the conditional effect of PF within the AI condition was positive but did not reach conventional levels of statistical significance (b = .528, SE = .305, p = .084). The effect of PF under human pricing was virtually null (b = -.119, p = .700), and the Agent × PF interaction term was positive but non-significant (b = .647, p = .136). Although the conditional effect did not reach statistical significance, its direction and pattern were consistent with the hypothesis and with the results of Study 1. The findings for the two hypotheses were robust to the inclusion of age and gender as control variables (conditional effect of PF in the AI condition: b = .517, p = .092). The human agent and the just-below price format were used as the reference groups. Model 1 regresses the outcome on Agent (Hypothesis 1). Model 2 is the factorial model including Agent, PF, and their interaction, estimated with the full sample and all four experimental cells. The conditional effect of PF in the AI condition equals the sum of the PF and Agent × PF coefficients, with its standard error derived from the model&#x27;s covariance matrix; it constitutes the test of Hypothesis 2. † p &lt; .1; *p &lt; .05; **p &lt; .01; ***p &lt; .001. Standard errors are in parentheses.</p>
+<p>To examine the underlying mechanism, we conducted a bootstrapped mediation analysis testing whether PM mediates the relationship between PF and RL. The results revealed a significant indirect effect (ACME = .308, 95% CI [.013, .649], p = .036), indicating that PF influences RL through PM. Specifically, just-below prices increased perceptions of manipulation, which in turn reduced RL. The direct effect of PF was not significant (ADE = .220, p = .456), and the total effect was marginal (p = .090), consistent with an indirect-only mediation pattern.</p>
+<p>These findings provide support for our mediation Hypothesis 3. As a robustness check, we reestimated this mediation within a moderated-mediation framework using the full sample and all four experimental cells (10,000 bootstrap resamples; see Appendix A). The conditional indirect effect in the AI condition was virtually identical in magnitude (a×b = .256, 95% CI [-.005, .528]), with a confidence interval that marginally included zero, whereas no indirect effect emerged in the human condition (a×b = .080, 95% CI [-.154, .318]).</p>
+<p>We also explored alternative mechanisms, including processing fluency, perceived fairness, transparency, and trust. However, these variables did not consistently mediate the relationship between Price format and recommendation likelihood. Specifically, the indirect effect through processing fluency was not significant (ACME = .03, p = .706), nor were the indirect effects through transparency (ACME = .15, p = .298) or trust (ACME = .29, p = .236).</p>
+<p>While perceived fairness showed a marginal indirect effect (ACME = .45, p = .070), it did not reach conventional levels of statistical significance. Overall, these results suggest that, among the mechanisms examined, perceived manipulation provides the most consistent explanation for the effect of price format on consumer responses.</p>
+<p>All analyses were replicated using Purchase Intention (PI) as the dependent variable (see Table 4). The results yielded a broadly similar pattern. Specifically, Agent had a significant effect, such that participants reported lower PI when the price was set by an AI agent compared to a human (b = -.868, p &lt; .001). The effect of PF on PI was positive but not statistically significant (conditional effect within the AI condition from the factorial model with the full sample: b = .241, SE = .177, p = .174; Agent × PF interaction: b = .278, p = .270). The human agent and the just-below price format were used as the reference groups. Model 1 regresses the outcome on Agent (Hypothesis 1). Model 2 is the factorial model including Agent, PF, and their interaction, estimated with the full sample and all four experimental cells. The conditional effect of PF in the AI condition equals the sum of the PF and Agent × PF coefficients, with its standard error derived from the model&#x27;s covariance matrix; it constitutes the test of Hypothesis 2. † p &lt; .1; *p &lt; .05; **p &lt; .01; ***p &lt; .001. Standard errors are in parentheses.</p>
+<p>Mediation analyses revealed a significant indirect effect of PF on PI through perceived manipulation (PM) (ACME = .196, 95% CI [.001, .400], p = .048), while the direct effect was not significant (p = .778), providing support for Hypothesis 3. In contrast, alternative mechanisms-including processing fluency, transparency, and trust-did not yield significant indirect effects (all ps &gt; .20). Perceived fairness showed a marginal indirect effect (ACME = .284, 95% CI [-.019, .563], p = .076). Overall, these findings provide partial support for the proposed mechanism and suggest that the mediating role of PM generalizes to PI, although the total effect of PF on PI was not significant. In the full-sample moderated-mediation framework (Appendix A), the conditional indirect effect of PF on PI through PM in the AI condition was likewise virtually identical in magnitude (a×b = .158, 95% CI [-.003, .323]), with a confidence interval that marginally included zero.</p>
+<h3>6 General Discussion</h3>
+<p>Beyond documenting consumer preferences, our research focuses on understanding the conditions under which pricing agents and pricing formats influence consumer responses, as well as the psychological mechanisms underlying these effects. As AI-driven pricing becomes increasingly prevalent, it is important to move beyond the question of whether consumers prefer one format over another and instead examine how consumers interpret pricing strategies and what drives these interpretations.</p>
+<p>Across two complementary studies, our findings reveal a nuanced pattern of effects.</p>
+<p>Study 1 provides directional evidence that consumers respond less favorably to prices set by AI than to those set by a human and supports the prediction that, when prices are attributed to AI, round prices are preferred over just-below prices. However, these findings also indicate that consumer responses cannot be fully understood by considering the price-setting agent or price format in isolation. Rather, they appear to depend on the meanings consumers attach to the pricing strategy and, particularly, on whether the strategy is interpreted as an attempt to influence their judgment.</p>
+<p>Study 2 extends these findings by directly examining perceived manipulation as an underlying psychological mechanism. The results indicate that just-below prices can heighten perceptions that the AI pricing strategy is designed to steer or take advantage of consumers. These perceptions, in turn, reduce both recommendation likelihood and purchase intention. Thus, the influence of price format on consumer responses appears to operate, at least partly, through consumers&#x27; inferences about the intent underlying the pricing decision. This finding helps explain why just-below pricing may not consistently produce favorable outcomes despite its established capacity to lower perceived price magnitude.</p>
+<p>Taken together, the two studies highlight the importance of moving beyond comparisons of whether consumers generally prefer AI or human pricing, or round versus just-below prices.</p>
+<p>Consumer reactions depend on how these features combine to signal the motives and intentions behind a pricing strategy. By identifying perceived manipulation as a mechanism linking price format to consumer preference, our research contributes to the literature on algorithm aversion and appreciation, psychological pricing, digital nudging, and persuasion knowledge. More broadly, the findings emphasize that the effectiveness of AI-mediated pricing strategies depends not only on their economic or computational sophistication but also on whether consumers perceive them as transparent, legitimate, and respectful of their autonomy.</p>
+<h3>6.1 Theoretical Contribution</h3>
+<p>This research contributes to the growing literature on AI-enabled pricing by integrating perspectives from consumer psychology, psychological pricing, and digital nudging. Prior research has primarily emphasized the ability of AI systems to improve pricing efficiency, responsiveness, and profitability (Aparicio &amp; Misra, 2023; Mehta et al., 2022; Verma et al., 2021). Comparatively less attention has been devoted to how consumers interpret prices established by AI and how these interpretations shape their responses. Our findings extend this literature by showing that the identity of the price-setting agent can influence consumer evaluations. Specifically, Study 1 provides directional evidence that consumers respond less favorably to prices established by AI than to those established by a human, while Study 2 provides support for this effect. Taken together, these findings suggest that the benefits of algorithmic pricing optimization may be accompanied by psychological costs, as consumers may react less favorably when they perceive that a price has been determined by an AI system rather than by a human decision-maker.</p>
+<p>A second contribution concerns how consumers interpret the numerical format of prices in AI-mediated settings. Research on price endings has traditionally examined how round and just-below prices affect perceived price magnitude and purchase decisions (Manning &amp; Sprott, 2009; Thomas &amp; Morwitz, 2005; Troll et al., 2024). Our findings extend this work by suggesting that these formats may also shape consumers&#x27; inferences about the pricing strategy. In Study 1, consumers expressed a lower preference for just-below than for round prices when the price was attributed to AI, while Study 2 showed a directional effect consistent with this prediction. Taken together, these results indicate that price formats are not evaluated solely as numerical representations of value. They can also serve as cues from which consumers infer the purpose and intent underlying the pricing strategy.</p>
+<p>Our primary theoretical contribution is the identification of perceived manipulation as a psychological mechanism linking AI-mediated price format to consumer responses. Study 2 shows that just-below prices increase perceived manipulation, which subsequently reduces both recommendation likelihood and purchase intention. This finding shifts attention away from the assumption that a particular price format is inherently effective or ineffective. Rather, its consequences depend on whether consumers interpret the format as a legitimate way of communicating value or as a deliberate attempt to influence their judgment. By incorporating perceived manipulation, our research therefore provides a mechanism-based account of why justbelow AI pricing may sometimes generate unfavorable responses despite its established ability to reduce perceived price magnitude.</p>
+<p>This mechanism also connects research on digital nudging with the Persuasion Knowledge Model (Friestad &amp; Wright, 1994; Hettler et al., 2024). Consumers are not merely passive recipients of pricing cues; they may recognize a price format as an influence tactic, infer persuasive intent, and resist when that intent is perceived as inappropriate. AI may make these inferences particularly salient because consumers can view algorithmic systems as capable of systematically testing, personalizing, and optimizing persuasive tactics at scale. Accordingly, the effectiveness of an AI-mediated pricing strategy depends not only on its technical sophistication but also on whether consumers perceive its influence attempts as acceptable and respectful of their autonomy.</p>
+<p>Finally, our findings help explain variability in prior research on price endings. Mixed responses to round and just-below prices may arise because consumers do not assign fixed meanings to these formats. Instead, their evaluations depend on the inferences triggered by the pricing context, including assumptions about the agent responsible for the decision and the intent underlying the chosen format. Taken together, these contributions reposition research on AIdriven pricing toward a context-sensitive and mechanism-based framework in which pricesetting agents, numerical formats, and perceived persuasive intent jointly shape consumer responses.</p>
+<h3>6.2 Practical Contributions</h3>
+<p>This research provides practical insights for businesses and marketers seeking to integrate AI into pricing strategies. First, our findings suggest that consumer responses to algorithmic pricing depend not only on whether prices are set by AI, but also on how these prices are presented and interpreted. Pricing formats can shape consumers&#x27; perceptions of intent, with justbelow prices more likely to be interpreted as strategically manipulative in AI contexts. This implies that firms should consider not only the economic effectiveness of pricing strategies but also how consumers perceive them.</p>
+<p>Second, our results have implications considering emerging transparency regulations, such as the European Union&#x27;s AI Act and Chile&#x27;s Law 21.719, which increasingly require firms to disclose the use of algorithmic decision-making. Our findings suggest that disclosure alone may not fully address consumer concerns, as reactions depend on how pricing strategies are interpreted. Firms may therefore benefit from complementing disclosure with clear communication about the rationale behind pricing decisions, thereby reducing perceptions of manipulative intent and fostering greater acceptance of AI-driven pricing.</p>
+<p>Finally, our findings offer guidance for the design of AI-driven pricing systems. Rather than focusing exclusively on optimizing prices for short-term performance, firms should consider how pricing decisions are framed and communicated to consumers. Pricing strategies that are perceived as overly strategic or manipulative may undermine consumer acceptance, even when economically optimal. Accordingly, integrating insights from consumer psychology into algorithmic pricing design may help firms balance performance objectives with long-term trust and consumer relationships.</p>
+<h3>6.3 Limitations</h3>
+<p>While this research offers valuable insights into AI-driven pricing strategies and consumer behavior, it is not without limitations. First, the research focuses on specific pricing formats (round and just-below) and their interactions with AI and human pricing agents. While these formats are commonly used in practice (Thomas &amp; Morwitz, 2005; Wadhwa &amp; Zhang, 2015), they do not encompass the full range of pricing strategies used in digital markets. Future research could extend these findings by examining additional formats, such as precise pricing (Loschelder et al., 2016) or personalized pricing (Richards et al., 2016).</p>
+<p>Second, while Study 2 provides evidence consistent with perceived manipulation as an underlying mechanism, other potential mechanisms-such as processing fluency, transparency, and trust-did not show consistent effects. Future research should continue exploring alternative explanations and test these mechanisms in different contexts.</p>
+<p>Relatedly, although the conditional effect of price format under AI pricing was significant in Study 1 and directionally consistent in Study 2, the formal Agent × PF interaction did not reach statistical significance in either study, and the mediation estimates, while stable in magnitude across analytical frameworks, yielded confidence intervals at the boundary of significance in the full-sample specification. The studies were powered to detect simple effects rather than interactions, which typically require substantially larger samples. The evidence for the conditional nature of the price-format effect should therefore be interpreted as convergent but modest, and future research with larger samples is needed to establish the interaction directly. A third limitation concerns the wording used to describe the pricing agent in Study 1 (e.g., &quot;Expert Human in Marketing&quot;), which, while intended to maintain symmetry with the AI condition, may sound somewhat unnatural. Although Study 2 adopts more naturalistic labels (e.g., &quot;human pricing manager&quot;), future research should examine how different agent descriptions influence consumer perceptions (Chacon et al., 2026).</p>
+<p>A final limitation concerns our focus on pricing preferences rather than actual consumer welfare outcomes. While we studied differential responses to AI-driven pricing formats, we did not directly measure the welfare consequences of these preferences-such as whether vulnerable consumers pay higher prices or make purchasing decisions that they later regret. Future research should investigate the material welfare implications of algorithmic pricing on various consumer segments, including its long-term effects on consumer financial well-being and satisfaction.</p>
+<p>Additionally, our studies did not specifically examine responses among particularly vulnerable populations such as elderly consumers or those with cognitive impairments, who may face heightened risks in AI-mediated marketplaces.</p>
+<h3>7 Conclusion</h3>
+<p>This research advances understanding of AI-mediated pricing by integrating insights from consumer psychology, psychological pricing, digital nudging, and persuasion knowledge. Across two complementary scenario-based studies, we examined how the identity of the price-setting agent and the numerical format of the price shape consumer responses. The findings indicate that consumers tend to respond less favorably when prices are attributed to AI rather than to a human decision-maker. They also suggest that, in AI-mediated settings, just-below prices may be evaluated less favorably than round prices.</p>
+<p>Importantly, the results show that consumer responses cannot be explained solely by the numerical characteristics of the price. Study 2 provides evidence consistent with perceived manipulation as a psychological mechanism through which AI-mediated price format influences consumer evaluations. Just-below AI-mediated prices increased perceptions that the pricing strategy was intended to steer or take advantage of consumers, and these perceptions subsequently reduced recommendation likelihood and purchase intention. Thus, the effectiveness of a price format depends not only on its ability to influence perceived price magnitude, but also on the inferences consumers draw about the intent underlying its use. These findings have particular relevance as firms increasingly adopt algorithmic pricing systems and regulators introduce greater transparency requirements, including the European Union&#x27;s AI Act and Chile&#x27;s Law 21.719. Although our studies do not directly evaluate the effects of these regulations, they suggest that disclosing the use of AI may influence how consumers interpret both the price and the pricing strategy. Transparency practices should therefore consider not only whether algorithmic involvement is disclosed, but also whether the resulting pricing practices are perceived as legitimate, understandable, and respectful of consumer autonomy.</p>
+<p>Overall, this research contributes to a more mechanism-based understanding of consumer behavior in algorithmic pricing contexts. By identifying perceived manipulation as an explanatory mechanism and demonstrating that consumers evaluate price formats partly through inferred persuasive intent, the study moves beyond assumptions that particular price endings are inherently effective or ineffective. This perspective provides a foundation for future research on how consumers interpret AI-driven pricing and for the development of pricing strategies that balance commercial objectives with transparency, trust, and consumer acceptance.</p>
+<h3>Declaration of generative AI and AI-assisted technologies in the writing process</h3>
+<p>During the preparation of this work, the authors utilized ChatGPT to enhance grammar and ensure active voice in certain sentences. After using this tool/service, the authors reviewed and edited the content as needed and take full responsibility for the publication&#x27;s content.</p>
+<h3>Conflict of interest statement</h3>
+<p>On behalf of all authors, the corresponding author states that there is no conflict of interest.</p>
+<h3>9 Appendix A</h3>
+<p>Table A1 reports the moderated-mediation robustness analyses described in Study 2. Consistent with the primary analyses, the PF → PM → outcome indirect effect is concentrated in the AI condition, with point estimates virtually identical to those obtained in the primary specification and confidence intervals at the boundary of significance.</p>
+<p>Table A1 Moderated-mediation analyses via perceived manipulation (PM), estimated with the full sample and all four experimental cells, Study 2 (N = 631). Effect RL: estimate [95% CI] PI: estimate [95% CI] Conditional indirect effect, AI condition .256 [-.005, .528] .158 [-.003, .323] Conditional indirect effect, human condition .080 [-.154, .318] .050 [-.095, .196] Index of moderated mediation .176 [-.172, .529] .108 [-.106, .325] Notes: Estimates from 10,000 bootstrap resamples.</p>
+<p>The mediator model regresses PM on PF, Agent, and their interaction; the outcome model regresses each dependent variable on PF, Agent, their interaction, and PM. Conditional indirect effects are the product of the condition-specific PF → PM path and the PM → outcome path. RL = recommendation likelihood; PI = purchase intention.</p>
+<h3>References</h3>
+<p>Agag, G., Durrani, B., Abdelmoety, Z., Daher, M., &amp; R, Eid. (2024). Understanding the link between net promoter score and e-WOM behaviour on social media: The role of national culture. Journal of Business Research, 170, 114303. https://doi.org/https://doi.org/10.1016/j.jbusres.2023.114303</p>
+<p>Alderighi, M., Nava, C. R., Calabrese, M., Christille, J. M., &amp; Salvemini, C. B. (2022). Consumer perception of price fairness and dynamic pricing: Evidence from Booking.com. Journal of Business Research, 145, 769-783. https://doi.org/10.1016/j.jbusres.2022.03.017</p>
+<p>André, Q., Carmon, Z., Wertenbroch, K., Crum, A., Frank, D., Goldstein, W., Huber, J., van Boven, L., Weber, B., &amp; Yang, H. (2018). Consumer Choice and Autonomy in the Age of Artificial Intelligence and Big Data. Customer Needs and Solutions, 5(1-2), 28-37. https://doi.org/10.1007/s40547-017-0085-8</p>
+<p>Aparicio, D., &amp; Misra, K. (2023). Artificial Intelligence and Pricing. Review of Marketing Research, 20, 103-124. https://doi.org/10.1108/S1548-643520230000020005</p>
+<p>Borau, S., Otterbring, T., Laporte, S., &amp; Fosso Wamba, S. (2021). The most human bot: Female gendering increases humanness perceptions of bots and acceptance of AI. Psychology &amp; Marketing, 38(7), 1052-1068. https://doi.org/10.1002/MAR.21480</p>
+<p>Campbell, M. C. (1995). When Attention-Getting Advertising Tactics Elicit Consumer Inferences of Manipulative Intent: The Importance of Balancing Benefits and Investments. Journal of Consumer Psychology, 4(3), 225-254. https://doi.org/10.1207/s15327663jcp0403_02</p>
+<p>Campbell, M. C. (1999). Perceptions of Price Unfairness: Antecedents and Consequences. Journal of Marketing Research, 36(2), 187-199. https://doi.org/10.1177/002224379903600204</p>
+<p>Campbell, M. C., &amp; Kirmani, A. (2000). Consumers&#x27; Use of Persuasion Knowledge: The Effects of Accessibility and Cognitive Capacity on Perceptions of an Influence Agent. Journal of Consumer Research, 27(1), 69-83. https://doi.org/10.1086/314309</p>
+<p>Castelo, N. (2024). Perceived corruption reduces algorithm aversion. Journal of Consumer Psychology, 34(2), 326-333. https://doi.org/10.1002/JCPY.1373</p>
+<p>Castelo, N., Bos, M. W., &amp; Lehmann, D. R. (2019). Task-dependent algorithm aversion. Journal of Marketing Research, 56(5), 809-825. https://doi.org/https://doi.org/10.1177/0022243719851788</p>
+<p>Chacon, A., &amp; Langer, M. (2026). Persuasion in human-artificial intelligence systems: How confidence and precision influence acceptance of recommendations in a consumer context. Technology, Mind, and Behavior. https://doi.org/10.1037/tmb0000195</p>
+<p>Chacon, A., &amp; Larrain, M. (2026). AI Term Aversion in Career Decision-Making: Contextual Reactions to Algorithmic Labels. Journal of Decision Systems, 35(1). https://doi.org/10.1080/12460125.2025.2599916</p>
+<p>Chacon, A., &amp; Martinez-Troncoso, C. (2026). Chatbot or Human? Rethinking Complaint Handling in Customer Service. Journal of Consumer Behaviour, 1-21. https://doi.org/10.1002/cb.70185</p>
+<p>Chacon, A., Montecino, R., Reyes, T., &amp; Kausel, E. E. (2026). The influence of terminology on use and preference in algorithmic systems: Beyond the hype for chatbots. Big Data &amp; Society, 1-15. https://doi.org/10.1177/20539517261431514</p>
+<p>Chen, S., Li, X., Liu, K., &amp; Wang, X. (2023). Chatbot or human? The impact of online customer service on consumers&#x27; purchase intentions. Psychology &amp; Marketing, 40(11), 2186-2200. https://doi.org/10.1002/MAR.21862</p>
+<p>Choi, S., Song, M., &amp; Jing, L. (2023). Let your algorithm shine: The impact of algorithmic cues on consumer perceptions of price discrimination. Tourism Management, 99, 104792. https://doi.org/10.1016/j.tourman.2023.104792</p>
+<p>Dietvorst, B. J., Simmons, J. P., &amp; Massey, C. (2015). Algorithm aversion: People erroneously avoid algorithms after seeing them err. Journal of Experimental Psychology: General, 144(1), 114-126. https://doi.org/10.1037/xge0000033</p>
+<p>Dodds, W. B., Monroe, K. B., &amp; Grewal, D. (1991). Effects of Price, Brand, and Store Information on Buyers&#x27; Product Evaluations. Journal of Marketing Research, 28(3), 307- 319. https://doi.org/https://doi.org/10.1177/002224379102800305</p>
+<p>Duane, J.-N., Ericson, J., &amp; McHugh, P. (2024). Digital nudges: a systematic narrative review and taxonomy. Behaviour &amp; Information Technology, 1-21. https://doi.org/10.1080/0144929X.2024.2440116</p>
+<p>Duani, N., Barasch, A., &amp; Morwitz, V. (2024). Demographic pricing in the digital age: Assessing fairness perceptions in algorithmic versus human-based price discrimination. Journal of the Association for Consumer Research, 9(3), 257-268. https://doi.org/10.1086/729440</p>
+<p>Eisend, M., &amp; Tarrahi, F. (2022). Persuasion Knowledge in the Marketplace: A Meta-Analysis. Journal of Consumer Psychology, 32(1), 3-22. https://doi.org/10.1002/jcpy.1258</p>
+<p>Escher, Y. A., Troll, E. S., Henjes, M.-L., &amp; Loschelder, D. D. (2026). How consumers evaluated precise, just-below, and round prices: evidence from two high-powered, preregistered experiments. Frontiers in Behavioral Economics, 5. https://doi.org/10.3389/frbhe.2026.1828446</p>
+<p>European Union. (2024). Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act) and amending certain Union legislative acts. Official Journal of the European Union, L1689.</p>
+<p>Friestad, M., &amp; Wright, P. (1994). The Persuasion Knowledge Model: How People Cope with Persuasion Attempts. Journal of Consumer Research, 21(1), 1-31. https://doi.org/10.1086/209380</p>
+<p>Gobierno de Chile. (2024). Ley N. o 21.719, que modifica la Ley N. o 19.628 sobre Protección de la Vida Privada. Diario Oficial de La República de Chile. https://www.bcn.cl/leychile/navegar?idNorma=1209272</p>
+<p>Gonçalves, A. R., Pinto, D. C., Rita, P., &amp; Pires, T. (2023). Artificial Intelligence and Its Ethical Implications for Marketing. Emerging Science Journal, 7(2), 313-327. https://doi.org/10.28991/ESJ-2023-07-02-01</p>
+<p>Hettler, F. M., Schumacher, J. P., Anton, E., Eybey, B., &amp; Teuteberg, F. (2024). Understanding the user perception of digital nudging in platform interface design. Electronic Commerce Research, 1-38. https://doi.org/10.1007/s10660-024-09825-6</p>
+<p>Isaac, M. S., &amp; Calder, B. J. (2025). Thirty years of persuasion knowledge research: From demonstrating effects to building theory to increasing applicability. Consumer Psychology Review, 8(1), 3-14. https://doi.org/10.1002/arcp.1107</p>
+<p>Kirmani, A., &amp; Zhu, R. (2007). Vigilant against Manipulation: The Effect of Regulatory Focus on the Use of Persuasion Knowledge. Journal of Marketing Research, 44(4), 688-701. https://doi.org/https://doi.org/10.1509/jmkr.44.4.688</p>
+<p>Kuyer, P., &amp; Gordijn, B. (2023). Nudge in perspective: A systematic literature review on the ethical issues with nudging. Rationality and Society, 35(2), 191-230. https://doi.org/10.1177/10434631231155005</p>
+<p>Lee, E., Kim, J., &amp; Koo, C. (2026). When Precision Backfires: How AI Price Presentation Shapes Perceived Price Discrimination. Journal of Travel Research. https://doi.org/10.1177/00472875261441564</p>
+<p>Logg, J. M., Minson, J. A., &amp; Moore, D. A. (2019). Algorithm appreciation: People prefer algorithmic to human judgment. Organizational Behavior and Human Decision Processes, 151, 90-103. https://doi.org/10.1016/j.obhdp.2018.12.005</p>
+<p>Longoni, C., Bonezzi, A., &amp; Morewedge, C. (2019). Resistance to medical artificial intelligence. Journal of Consumer Research, 46(4), 629-650. https://doi.org/https://doi.org/10.1093/jcr/ucz013</p>
+<p>Longoni, C., Cian, L., &amp; Kyung, E. J. (2023). Algorithmic Transference: People Overgeneralize Failures of AI in the Government. Journal of Marketing Research, 60(1), 170-188. https://doi.org/10.1177/00222437221110139</p>
+<p>Loschelder, D. D., Friese, M., Schaerer, M., &amp; Galinsky, A. D. (2016). The Too-Much-Precision Effect: When and Why Precise Anchors Backfire With Experts. Psychological Science, 27(12), 1573-1587. https://doi.org/10.1177/0956797616666074</p>
+<p>Lu, W. (2024). Inevitable challenges of autonomy: ethical concerns in personalized algorithmic decision-making. Humanities and Social Sciences Communications, 11(1), 1321. https://doi.org/10.1057/s41599-024-03864-y</p>
+<p>Mahmud, H., Islam, A., Ahmed, S., &amp; Smolander, K. (2022). What influences algorithmic decision-making? A systematic literature review on algorithm aversion. Technological Forecasting and Social Change, 175. https://doi.org/https://doi.org/10.1016/j.techfore.2021.121390</p>
+<p>Manning, K. C., &amp; Sprott, D. E. (2009). Price endings, left-digit effects, and choice. Journal of Consumer Research, 36(2), 328-335. https://doi.org/10.1086/597215</p>
+<p>Mehta, P., Jebarajakirthy, C., Maseeh, H. I., Anubha, A., Saha, R., &amp; Dhanda, K. (2022). Artificial intelligence in marketing: A meta-analytic review. Psychology &amp; Marketing, 39(11), 2013-2038. https://doi.org/10.1002/MAR.21716</p>
+<p>Moran, N. (2024). Losing privacy versus losing choice: How consumers react to different costs of personalization. Journal of Consumer Affairs, 58(2), 587-605. https://doi.org/10.1111/JOCA.12584</p>
+<p>Norberg, P. A., &amp; Horne, D. R. (2024). When the bridge is not human: Algorithmic interference in forming social relationships through the manipulation of weak ties. Journal of Consumer Affairs, 58(2), 606-629. https://doi.org/10.1111/JOCA.12586</p>
+<p>Panigyraki, A., &amp; Polyportis, A. (2024). Effects of consumer suspicion: a review and agenda for future research. Journal of Consumer Marketing, 41(6), 610-623. https://doi.org/10.1108/JCM-10-2023-6376</p>
+<p>Reichheld, F. F. (2003). The One Number You Need to Grow. Harvard Business Review, 81(12), 46-55.</p>
+<p>Richards, T. J., Liaukonyte, J., &amp; Streletskaya, N. A. (2016). Personalized pricing and price fairness. International Journal of Industrial Organization, 44, 138-153. https://doi.org/10.1016/J.IJINDORG.2015.11.004</p>
+<p>Schindler, R. M., Parsa, H. G., &amp; Naipaul, S. (2011). Hospitality Managers&#x27; Price-Ending Beliefs. Cornell Hospitality Quarterly, 52(4), 421-428. https://doi.org/10.1177/1938965511421168</p>
+<p>Seo, J. K., &amp; Yoon, H. J. (2025). Promoting mindful consumption through a chatbot with an experiential mind. Journal of Consumer Marketing, ahead-of-print(ahead-of-print). https://doi.org/10.1108/JCM-05-2024-6844/FULL/XML</p>
+<p>Stempel, J. (2025, July 3). New York sued by National Retail Federation over surveillance pricing law | Reuters. Reuters. https://www.reuters.com/legal/litigation/new-york-sued-by- national-retail-federation-over-surveillance-pricing-law-2025-07-02</p>
+<p>Thaler, R., &amp; Sunstein, C. (2021). Nudge: The final edition. Yale University Press.</p>
+<p>Thomas, M., &amp; Morwitz, V. (2005). Penny wise and pound foolish: The left-digit effect in price cognition. Journal of Consumer Research, 32(1), 54-64. https://doi.org/10.1086/429600</p>
+<p>Troll, E. S., Frankenbach, J., Friese, M., &amp; Loschelder, D. D. (2024). A meta-analysis on the effects of just-below versus round prices. Journal of Consumer Psychology, 34(2), 299- 325. https://doi.org/10.1002/jcpy.1353</p>
+<p>Verma, S., Sharma, R., Deb, S., &amp; Maitra, D. (2021). Artificial intelligence in marketing: Systematic review and future research direction. International Journal of Information Management Data Insights, 1(1), 100002. https://doi.org/10.1016/j.jjimei.2020.100002</p>
+<p>Viswanathan, M., Jaikumar, S., Sreekumar, A., Dutta, S., &amp; Duhachek, A. (2024). Addressing difficulties with abstract thinking for low-literate, low-income consumers through marketplace literacy: A bottom-up approach to consumer and marketing education. Journal of Consumer Affairs, 58(3), 794-813. https://doi.org/10.1111/JOCA.12595</p>
+<p>Vomberg, A., Homburg, C., &amp; Sarantopoulos, P. (2024). Algorithmic pricing: Effects on consumer trust and price search. International Journal of Research in Marketing. https://doi.org/10.1016/j.ijresmar.2024.10.006</p>
+<p>Wadhwa, M., &amp; Zhang, K. (2015). This Number Just Feels Right: The Impact of Roundedness of Price Numbers on Product Evaluations. Journal of Consumer Research, 41(5), 1172-1185. https://doi.org/10.1086/678484</p>
+<p>Wang, X., Zhu, H., Jiang, D., Xia, S., &amp; Xiao, C. (2023). &quot;Facilitators&quot; vs &quot;substitutes&quot;: the influence of artificial intelligence products&#x27; image on consumer evaluation. Nankai Business Review International, 14(1), 177-193. https://doi.org/10.1108/NBRI-05-2022-0051/FULL/XML</p>
+<p>Watson, J., Valsesia, F., &amp; Segal, S. (2024). Assessing AI receptivity through a persuasion knowledge lens. Current Opinion in Psychology, 58, 101834. https://doi.org/10.1016/j.copsyc.2024.101834</p>
+<p>Wertenbroch, K., Schrift, R. Y., Alba, J. W., Barasch, A., Bhattacharjee, A., Giesler, M., Knobe, J., Lehmann, D. R., Matz, S., Nave, G., Parker, J. R., Puntoni, S., Zheng, Y., &amp; Zwebner, Y. (2020). Autonomy in consumer choice. Marketing Letters, 31(4), 429-439. https://doi.org/10.1007/s11002-020-09521-z</p>
+<p>Wieseke, J., Kolberg, A., &amp; Schons, L. M. (2016). Life could be so easy: the convenience effect of round price endings. Journal of the Academy of Marketing Science, 44(4), 474-494. https://doi.org/10.1007/s11747-015-0428-7</p>
+<p>Witte, J., Kenning, P., &amp; Brock, C. (2025). Dark patterns in online retailing: an analysis based on information manipulation theory. European Journal of Marketing, 59(13), 596-624. https://doi.org/10.1108/EJM-04-2023-0302</p>
+<p>Xia, L., Monroe, K. B., &amp; Cox, J. L. (2004). The Price is Unfair! A Conceptual Framework of Price Fairness Perceptions. Journal of Marketing, 68(4), 1-15. https://doi.org/10.1509/jmkg.68.4.1.42733</p>
+<p>Yang, M., Guo, J., Zhu, L., Zhu, H., Song, X., Zhang, H., &amp; Xu, T. (2024). Fairness evaluation of marketing algorithms: a framework for equity distribution. Journal of Electronic Business &amp; Digital Economics. https://doi.org/10.1108/jebde-10-2023-0024</p>
+<p>Yeung, K. (2017). &#x27;Hypernudge&#x27;: Big Data as a mode of regulation by design. Information, Communication &amp; Society, 20(1), 118-136. https://doi.org/10.1080/1369118X.2016.1186713</p>
+<p>Table 1 Summary of studies</p>
+<p>Table 2 Linear regressions estimating the effects of Agent and PF on RL with the full factorial design, Study 1 (N = 165).</p>
+<p>Table 3 Linear regressions estimating the effects of Agent and PF on RL with the full factorial design, Study 2 (N = 631).</p>
+<p>Table 4 Linear regressions estimating the effects of Agent and PF on PI with the full factorial design, Study 2 (N = 631).</p>
+<p>Prices in Study 1 were displayed to participants in Chilean pesos (CLP), the local currency. The values were selected such that, after conversion from their USD equivalents, they preserved the intended price format (i.e., round vs. just-below) in CLP. For ease of presentation and comparability across studies, prices are reported in their approximate USD equivalents throughout the manuscript.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
