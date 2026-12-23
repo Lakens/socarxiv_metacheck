@@ -451,6 +451,7 @@
   "yntfu_v2",
   "yt3vx_v2",
   "yu3ws_v1",
+  "yvjf6_v1",
   "ywftu_v1",
   "yx83s_v1",
   "yz2x5_v1",
@@ -194308,6 +194309,2717 @@
    "light": "yellow",
    "summary": "-  We found no files to analyse.\n-  We could not list every file of 1 repository, so the checks did not see all its files: https://doi.org/10.5281/zenodo.24298369 (could not be listed: unfound).",
    "findings": []
+  },
+  {
+   "id": "yvjf6_v1",
+   "title": "Estimating the Size and Selectivity of Emigration from Russia in 2022–2023",
+   "url": "https://osf.io/preprints/socarxiv/yvjf6_v1/",
+   "published": "2026-11-28T17:38:55.914149",
+   "report_page": true,
+   "light": "red",
+   "summary": "-  We classified 107 files: 52 data, 27 code, 10 documentation, 14 materials, 4 output.\n-  We found 52 tabular data files and extracted 1336 columns from 52 of them.\n-  We grouped the files into 1 study group (ex1), plus 4 collection-level files (README/ro-crate metadata). We ran automated data-quality checks on 1336 columns; 411 columns have at least one potential issue (390 columns with numeric values stored as text; 16 columns whose name contains file-illegal characters or is excessively long; 13 columns with inconsistent category casing; 1 column of free text that may contain personal detail; 1 column whose name suggests personal information). We detected demographic column for Age. 1 of 1 spreadsheet file has at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header). 1 R file holds an R object, not a table, so metacheck read a table it found inside it; share the data as CSV: emigrants_report_results.rds.",
+   "findings": [
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "Всё\r\nнаселение",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"моложе трудоспо-собного возраста\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"в трудоспо-собном возрасте1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"старше трудоспо-собного возраста2\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"до 1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г+С]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"моложе трудоспо-собного возраста\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"в трудоспо-собном возрасте1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"старше трудоспо-собного возраста2\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"до 1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...98",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...101",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г+С]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 91% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"моложе трудоспо-собного возраста\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"в трудоспо-собном возрасте1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"старше трудоспо-собного возраста2\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"до 1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г+С]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "Городское население – \r\nмужчины и женщины",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"моложе трудоспо-собного возраста\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"в трудоспо-собном возрасте1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"старше трудоспо-собного возраста2\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"до 1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_Г]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "Городское население – \r\nмужчины",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"моложе трудоспо-собного возраста\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"в трудоспо-собном возрасте1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"старше трудоспо-собного возраста2\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"до 1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...92",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...98",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...101",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 93% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 90% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 93% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_Г]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 82% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "Городское население – \r\nженщины",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"моложе трудоспо-собного возраста\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"в трудоспо-собном возрасте1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"старше трудоспо-собного возраста2\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"до 1\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_Г]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 90% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "Сельское население – \r\nмужчины и женщины",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "Всего",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"моложе трудоспо-собного возраста\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"в трудоспо-собном возрасте1\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"старше трудоспо-собного возраста2\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"до 1\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...31",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...32",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...33",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...34",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...35",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...36",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...37",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...38",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...39",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...40",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...41",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...42",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...43",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...44",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...45",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...46",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...47",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...48",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...49",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...50",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...51",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...52",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...53",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...54",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...55",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...56",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...57",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...58",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...59",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...60",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...61",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...62",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...63",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...64",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...65",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...66",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...67",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...68",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...69",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...70",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...71",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...72",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...73",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...74",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...75",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...76",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...77",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...78",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...79",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...80",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...81",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...82",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...83",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...84",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...85",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...86",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...87",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...88",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...89",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...90",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...91",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...92",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...93",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...95",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...96",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...98",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...101",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М+Ж_С]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 86% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "Сельское население – \r\nмужчины",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "Всего",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"моложе трудоспо-собного возраста\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"в трудоспо-собном возрасте1\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"старше трудоспо-собного возраста2\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"до 1\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...31",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...32",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...33",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...34",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...35",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...36",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...37",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...38",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...39",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...40",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...41",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...42",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...43",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...44",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...45",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...46",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...47",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...48",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...49",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...50",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...51",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...52",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...53",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...54",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...55",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...56",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...57",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...58",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...59",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...60",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...61",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...62",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...63",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...64",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...65",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...66",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...67",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...68",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...69",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...70",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...71",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...72",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...73",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...74",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...75",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...76",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...77",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...78",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...79",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...80",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...81",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...82",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...83",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...84",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...85",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...86",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...87",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...88",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...89",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...90",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...91",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...92",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...93",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...95",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...96",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...98",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 91% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...101",
+     "label": "Numeric as text",
+     "detail": "Column is 88% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 91% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [М_С]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 80% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "Сельское население – \r\nженщины",
+     "label": "Problematic column name",
+     "detail": "Column name has 2 control characters (tab/newline). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "Всего",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "в том числе в возрастах:",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"моложе трудоспо-собного возраста\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "в том числе в возрастах:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...4",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"в трудоспо-собном возрасте1\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...5",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"старше трудоспо-собного возраста2\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "в том числе в возрасте, лет",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 2 values cannot be parsed: \"до 1\", \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...7",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...8",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...9",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...10",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...11",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...12",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...13",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...14",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...15",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...16",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...17",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...18",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...19",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...20",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...22",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...23",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...24",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...25",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...26",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...27",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...28",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...29",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...30",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...31",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...32",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...33",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...34",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...35",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...36",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...37",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...38",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...39",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...40",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...41",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...42",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...43",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...44",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...45",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...46",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...47",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...48",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...49",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...50",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...51",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...52",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...53",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...54",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...55",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...56",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...57",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...58",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...59",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...60",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...61",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...62",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...63",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...64",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...65",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...66",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...67",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...68",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...69",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...70",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...71",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...72",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...73",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...74",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...75",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...76",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...77",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...78",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...79",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...80",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...81",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...82",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...83",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...84",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...85",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...86",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...87",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...88",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...89",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...90",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...91",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...92",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...93",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...94",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...95",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...96",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...97",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...98",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...99",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...100",
+     "label": "Numeric as text",
+     "detail": "Column is 96% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...101",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...102",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...103",
+     "label": "Numeric as text",
+     "detail": "Column is 94% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...104",
+     "label": "Numeric as text",
+     "detail": "Column is 92% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...105",
+     "label": "Numeric as text",
+     "detail": "Column is 90% numeric but 1 value cannot be parsed: \"–\""
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx [Ж_С]",
+     "column": "...106",
+     "label": "Numeric as text",
+     "detail": "Column is 82% numeric but 2 values cannot be parsed: \"100 и более\", \"–\""
+    },
+    {
+     "file": "interfax_top100_2020.csv",
+     "column": "full_name",
+     "label": "Personal info (column name)",
+     "detail": "Column name suggests personal information (matched: fullname). Review before sharing."
+    },
+    {
+     "file": "isco_codes_wave10_hashed.csv",
+     "column": "isco08_title",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Cashiers and Ticket Clerks/Cashiers and ticket clerks; General office clerks/General Office Clerks; Stock Clerks/Stock clerks; Commissioned Armed Forces Officers/Commissioned armed forces officers; Filing and copying clerks/Filing and Copying Clerks; Painters and …"
+    },
+    {
+     "file": "isco_codes_wave11_hashed.csv",
+     "column": "isco08_title",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Primary school teachers/Primary School Teachers; Mechanical engineers/Mechanical Engineers; Retail and wholesale trade managers/Retail and Wholesale Trade Managers; Civil engineers/Civil Engineers; Engineering professionals not elsewhere classified/Engineering Pro…"
+    },
+    {
+     "file": "isco_codes_wave12_hashed.csv",
+     "column": "isco08_title",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: University and Higher Education Teachers/University and higher education teachers; Cashiers and ticket clerks/Cashiers and Ticket Clerks; Insurance representatives/Insurance Representatives; Commercial sales representatives/Commercial Sales Representatives; Nursin…"
+    },
+    {
+     "file": "ml_curation_ledger.csv",
+     "column": "column",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: BSBG06A/bsbg06a; BSBG06B/bsbg06b"
+    },
+    {
+     "file": "university_names_recoded_hashed.csv",
+     "column": "recoded_name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Институт мировых цивилизаций/Институт Мировых Цивилизаций; Санкт-Петербургский университет Государственной противопожарной службы МЧС России/Санкт-Петербургский университет государственной противопожарной службы МЧС России; Петербургский государственный университе…"
+    },
+    {
+     "file": "variable_classification.csv",
+     "column": "variable",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: FAKECNT/FakeCNT; StIDStd/STIDSTD; Bookid/BOOKID; TestLANG/TESTLANG; IDSTUD/idstud; IDSCHOOL/idschool; IDCLASS/idclass; HOUWGT/houwgt; ITSEX/itsex; BSBG06A/bsbg06a; BSBG06B/bsbg06b"
+    },
+    {
+     "file": "variable_classification.csv",
+     "column": "label",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: TIMSS student id/TIMSS student ID; TIMSS school id/TIMSS school ID; Region code/Region Code; Faculty / 40. Medical, pediatrics/Faculty / 40. Medical, Pediatrics; Faculty / 90. Civil Engineering/Faculty / 90. Civil engineering; Faculty / 270. Roads and Transport/Fa…"
+    },
+    {
+     "file": "variable_classification_overrides.csv",
+     "column": "label",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Where is your educational institution located? / another country (write which one)/Where is your educational institution located? / Another country (write which one)"
+    },
+    {
+     "file": "variable_classification_overrides.csv",
+     "column": "label",
+     "label": "Free-text (may hold PII)",
+     "detail": "Free-text column (median 46 characters, 92% distinct, 14% written in the first person) may contain names or other personal detail. Review before sharing."
+    },
+    {
+     "file": "variable_groups_joined.csv",
+     "column": "variable",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: idstud/IDSTUD; FAKECNT/FakeCNT; StIDStd/STIDSTD; Bookid/BOOKID; TestLANG/TESTLANG; IDSCHOOL/idschool; IDCLASS/idclass; HOUWGT/houwgt; ITSEX/itsex; BSBG06A/bsbg06a; BSBG06B/bsbg06b"
+    },
+    {
+     "file": "variable_groups_joined.csv",
+     "column": "label",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: TIMSS student id/TIMSS student ID; TIMSS school id/TIMSS school ID; Region code/Region Code; Faculty / 40. Medical, pediatrics/Faculty / 40. Medical, Pediatrics; Faculty / 90. Civil Engineering/Faculty / 90. Civil engineering; Faculty / 270. Roads and Transport/Fa…"
+    },
+    {
+     "file": "variable_groups_joined.csv",
+     "column": "column_name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: BSBG06A/bsbg06a; BSBG06B/bsbg06b"
+    },
+    {
+     "file": "composition_shares.csv",
+     "column": "category",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: other/Other"
+    },
+    {
+     "file": "ml_construct_examples.csv",
+     "column": "group",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: yes/Yes"
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Header not on first row",
+     "detail": "The column header is on row 5; above it is a partial label row (Численность населения по полу и возрасту по субъектам Российской Федерации на 1 января 2022 года); then an empty row; then a partial label row ((с учётом итогов Всероссийской переписи населения 2020 г., человек)); then an empty row. Re…"
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_Г+С",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_Г+С",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_Г+С",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_Г+С",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_Г+С",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_Г+С",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_Г+С",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_Г+С",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_Г+С",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_Г",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_Г",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_Г",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_Г",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_Г",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_Г",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_Г",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_Г",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_Г",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_С",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_С",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М+Ж_С",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_С",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_С",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "М_С",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_С",
+     "detail": "6 merged ranges (B6:B7, A6:A7, F6:DB6, C6:E6, A2:G2) break the rectangular grid."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_С",
+     "detail": "5 fully empty rows inside the data range."
+    },
+    {
+     "file": "Chisl_polvozr_01-01-2022_VPN-2020.xlsx",
+     "column": null,
+     "label": "Ж_С",
+     "detail": "105 columns are empty or have a blank header."
+    },
+    {
+     "file": "emigrants_report_results.rds",
+     "column": null,
+     "label": "Table inside an R object",
+     "detail": "This file holds an R object, not a table that can be read without R. It is an R list. metacheck read the table at `population` (one of 19 tables found in the file); nothing else in the file was checked. Share the data in an open format such as CSV."
+    }
+   ]
   }
  ]
 }
