@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Reading TFR projections through parity
+progression ratios: Twelve European countries, 2024-2050</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Reading TFR projections through parity progression ratios: Twelve European countries, 2024–2050">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/t3mbh_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/t3mbh_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Reading TFR projections through parity progression ratios: Twelve European countries, 2024–2050">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Reading TFR projections through parity progression ratios: Twelve
+European countries, 2024-2050
+</p>
+<p class="meta">
+2026-12-25 · Metacheck 0.6.1.36
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>17</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(17)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found no method part, no sample description and no
+statistical results, and at most one sign that the authors collected
+data), so we do not expect an ethics statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 12 of 19 references; 7 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 12 of 19 references; 7 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 12 of 19 references; 7 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped. The notes below a table are read as well;
+the module tries to leave them out (see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module finds sentences that report a nonsignificant p value.
+With a language model, it checks whether they misinterpret the result,
+for example by concluding that there is no effect. Without one, it lists
+the sentences to check.</p>
+<p>The module searches the manuscript for p-values with regular
+expressions, and selects the sentences with a p-value that is not
+reported to be smaller than or equal to 0.05.</p>
+<p>When a large language model is used (<code>llm_use(TRUE)</code>, or
+<code>llm = TRUE</code> for this module), it is asked about each
+sentence with a nonsignificant p value, together with the next sentence.
+The model quotes the words that describe the result and any conclusion,
+and classifies the claim; fixed rules turn these answers into a verdict.
+Three kinds of misinterpretation are reported (column
+<code>misinterpretation_type</code>):</p>
+<ul>
+<li><strong>nonsig_absence</strong>: the result is read as showing that
+there is no effect or no difference, or that groups or conditions are
+the same (“the groups did not differ, p = .41”). Claims that a model
+fits or that an assumption holds, and claims that there is no large
+difference, are included.</li>
+<li><strong>p_no_evidence</strong>: the result is read as no evidence or
+no support for a hypothesis (Lakens, 2022).</li>
+<li><strong>nonsig_not_found</strong>: the study is said not to have
+found an effect, without the word ‘significant’ (“no difference was
+found”). This is a milder misinterpretation.</li>
+</ul>
+<p>A flagged sentence is not always a misinterpretation. The flag is
+“red” when the sentence has no word related to significance (such as
+‘significant’, ‘statistical’ or ‘reliable’), and “yellow” when it has
+such a word (column <code>flag</code>): the model then had to decide
+which result the word belongs to, and it makes more mistakes there. The
+traffic light is red when there is a red flag, yellow when there are
+only yellow flags or when a sentence got no usable answer, and green
+otherwise. The column <code>feedback</code> gives advice on how to write
+down the result. P values in the cells of tables are listed, but not
+judged. When there are more sentences than <code>llm_max_calls()</code>
+allows, the module lists the sentences without judging them.</p>
+<p>If you want to help to improve the module, reach out to the Metacheck
+development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48). The check with a language model was
+compared with 924 sentences that we coded, many of them chosen because
+they are difficult, using gpt-oss:120b: 89.5% were judged correctly (98%
+of 627 clear and 71% of 297 ambiguous sentences). With two rules that
+were added later, 89.9% were judged correctly, and 94% of the red flags
+(339 of 359) and 80% of the yellow flags (74 of 93) were right. About
+93% of ordinary sentences are expected to be judged correctly. Other
+models have not been validated. See Lakens/llm_p_ci_interpretation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>BACKGROUND Fertility projections usually take the form of trajectories of the total fertility rate (TFR) and say little about the behaviour needed to follow them.</p>
+<p>We propose a framework that reads a TFR projection through period parity progression ratios (PPPRs) and asks what change in childbearing behaviour the projection implies, and whether that change is unusual compared with past experience.</p>
+<p>Using Human Fertility Database data for 12 countries, we assess the PPPR changes needed to match the projected TFR in the Eurostat EUROPOP2025 baseline and the United Nations World Population Prospects (WPP) 2024 medium variant, under three assumptions about how the change in total fertility is shared across parities, and compare them with past changes.</p>
+<p>Compared with past changes in the same region, the WPP2024 medium variant stays within the usual range throughout in 7 of 12 countries, and the EUROPOP2025 baseline in 5. Matching the baseline requires childlessness, which rose over the past decade in all 12 countries, to fall, and the progression to a second child, which fell, to rise. Shared across parities, the speed needed exceeds the 90th percentile of past regional changes for the second child in 3 to 5 countries; if childlessness alone carried the change, in 7.</p>
+<p>CONCLUSIONS Projections whose TFR trajectories stay within the range of past changes can still require reversals in parity-specific behaviours, at speeds near the upper end of past experience.</p>
+<p>The framework offers a transparent, replicable diagnostic of the behavioural plausibility of projections.</p>
+<h3>1. Introduction</h3>
+<p>A fertility projection tells us where the total fertility rate (TFR) is expected to go, but not what women and men would have to do differently to get there. The same TFR trajectory can come from fewer women remaining childless, from more second births, from more third births, or from all three, and these routes are not equally plausible. This paper proposes a framework to read a TFR projection through period parity progression ratios (PPPRs) and asks a simple question: what change in childbearing behaviour does the projection imply, and is that change unusual compared with past experience?</p>
+<p>The framework (Section 2) works in five steps: it adds the PPPRs up to a measure of total fertility (TF); lines up the projected TFR trajectory with it, comparing changes and not levels; works backwards from the trajectory to the changes in the PPPRs that it requires, under three assumptions about which parities carry the change; builds a reference of usual changes from the record of European countries in the Human Fertility Database (HFD); and flags a projection as unusual by simple rules. The same PPPRs can also be projected forward (Section 2.6). We illustrate the framework for 12 European countries with enough recent HFD data, using the Eurostat EUROPOP2025 projections and the United Nations World Population Prospects (WPP) 2024.</p>
+<p>Parity progression ratios have a long record in fertility analysis. They have been used to describe period fertility (Feeney and Yu 1987; McDonald et al. 2015; Lerch and Spoorenberg 2020), to formulate population dynamics (Feeney 1983) and to project fertility. Feeney (1985) disaggregated women by parity and duration in parity and projected them forward with period parity progression ratios instead of age-specific birth rates, a method later implemented in the EASWESPOP software (East-West Center 1989).</p>
+<p>The framework proposed here uses the parity structure of fertility to ask what a projection requires of childbearing behaviour. Evaluations after the fact show that errors in fertility projections are large and have not become smaller over time (Keilman 1998; Keilman and Pham 2004; Keilman 2008), but they can only be made once the outcome is known. Parity is little used when projections are made: in a survey of 32 European statistical agencies, eight used parityspecific data to inform their fertility projections and only two (Slovakia and Sweden) produced parity-specific projections (Gleditsch et al. 2021). Parity-based methods for producing projections exist (Feeney 1985; Ellison et al. 2024). The only comparison with a national projection that we found is a model comparison: Ellison et al. (2024) set the completed family size (cohort fertility) from their parity-specific model for England and Wales beside the completed family size assumed in the variants of the national projections and find that the model projects a steeper decline. We found no earlier study that uses parity progression ratios to ask what published fertility projections require of childbearing behaviour. Judging whether a projection is plausible has therefore mostly meant looking at the trajectory of the TFR, which shows how much the TFR is projected to change but not which part of childbearing has to change, so projections have remained largely abstract from behaviour.</p>
+<p>Using the PPPRs adds three things. First, they show which step of family building process has to carry the change and how fast. This matters because similar levels of fertility can result from different combinations of parity-specific rates (Zeman et al. 2018). In Europe, cohort fertility fell to low levels mainly due to fewer transitions from the first to the second birth in the Central and Eastern region, while rising levels of childlessness were a more important factor in Germanspeaking and Southern regions. Second, PPPRs allow the required change to be compared with changes in family building behaviours observed over the same number of years in the past in countries of the same region, instead of with a judgement of what seems reasonable. Third, they can be used in both directions: from a TFR projection to the behaviour it requires, and from behaviour to the total fertility it implies. The paper is mainly a diagnostic of projections. It also uses the same PPPRs to project fertility under explicit behavioural scenarios, so that the implied total fertility (TF) can be set against the TFR projections of Eurostat, the United Nations, and/or any national projections.</p>
+<p>In all countries analysed here, the observed TFR in 2024 was below 1.5 children per woman (below 1.3 in Switzerland, Spain, Estonia and Finland), after a long period of low fertility with intermittent recoveries. All projections anticipate recovery through 2050 (Figure 1). The framework rests on a simple idea: past experience is informative about what is plausible in the future. A projection that requires changes in childbearing much larger than those observed before is unusual relative to that experience, and the framework flags it as such. A flag is a prompt to look more closely, not a verdict, because unprecedented changes can and do happen.</p>
+<h3>2. Framework</h3>
+<p>The framework turns a projected TFR trajectory into the PPPR changes it needs, then asks whether those changes are unusual.</p>
+<h3>2.1 Forward map: from PPPRs to total fertility</h3>
+<p>Let a0 be the share of women progressing from no child to a first birth (childlessness is 1 -a0), and a1 to a4 the PPPRs from parity 1 to 2, 2 to 3, 3 to 4 and 4 to 5+. Each PPPR is a proportion and therefore lies between 0 and 1: it is the share of women at a given step of the family building process who go on to the next one. A progression to a second child of 0.70, for example, means that 70 percent of mothers with one child go on to have a second; a value of 1 would mean that all of them do, and a value of 0 that none does. The parity-based total fertility (TF) is the sum of the shares of women who reach at least each parity, a0 for the first child, a0a1 for the second and so on, with births of order 5 and above counted as order 5. It equals the average number of children per woman, because a woman with n children is counted once at each parity from 1 to n:</p>
+<p>TF is a synthetic measure built from the PPPRs. It is not a TFR, which is built from age-specific fertility rates, and the two differ somewhat (Section 2.2). How much TF moves when one PPPR changes depends on which PPPR it is. A one-percent change in the share of women who have a first child (a0) moves TF by one percent, because every birth depends on a first birth. The same relative change in a later PPPR, such as a3, moves TF by much less, because it affects only births of higher order. This is why the allocation of a TFR change across parities matters for plausibility.</p>
+<h3>2.2 Calibration: compare changes, not levels</h3>
+<p>The parity-based TF generally differs somewhat from the official TFR (Appendix). To avoid mixing levels, the official trajectory is rescaled so that it starts from the PPPR-based level at the base year, the last year for which the PPPRs are known (2024 in the results below). Let E(t) be the official TFR in year t and E(B) its value in the base year B, let TFB be the parity-based TF of the base year and let T * (t) be the target TF for year t, that is, the TF the PPPRs would have to reach for the PPPR-based measure to follow the official trajectory:</p>
+<p>Equation ( 2) transfers the relative change of the official trajectory to the parity-based TF. The examination thus concerns the change that the official trajectory implies between the base year and later years, and not the difference in level between the two measures (an example is given in the Appendix).</p>
+<p>The results are not capped: a target that would require more than 100 percent of women to progress to the next child, or a negative share to remain childless, is reported as impossible. In our results this arises only for the WPP 95% upper bound under the single-lever allocation; in all other cases the required PPPRs lie between 0 and 1.</p>
+<h3>2.3 From TFR to PPPRs: three ways of allocating the change</h3>
+<p>The same target can be reached through many combinations of the PPPRs: fewer women could remain childless, more mothers could have a second child, or both could happen. The framework therefore does not look for the one true combination. It shows what each of three simple assumptions would require. We call each assumption an allocation of the change to different parities, because it says how the required change is shared among the PPPRs: • Proportional.</p>
+<p>All PPPRs change by the same percentage, so that every progression towards a larger family moves by the same relative amount. The changes are synchronic: they occur at the same time and over the same period, and are not applied one after the other. A sequential process, in which the progression to a first birth changes first and the progression to a second birth follows one or two years later, and so on, is conceivable, but it is not what we model. The same holds for the two other allocations.</p>
+<p>• Single lever. Only one PPPR changes and all the others stay at their base-year values. We do this for the share of women who have a first child (that is, childlessness) and for the progression from a first to a second child. This is an extreme case. Its value is to show how large the change in a single behaviour would have to be, and whether the level it would reach has ever been observed.</p>
+<p>• Observed co-movement. The PPPRs change together as they have done in the past. Each PPPR changes in proportion to the way it has moved with the others in the past, as measured on the 10-year changes of the empirical reference (Section 2.4). For each PPPR, the proportional change (or weight) is the slope of its 10-year log change on the 10-year log change of the TF, estimated by ordinary least squares on all the 10-year windows of the empirical reference pooled together, taken from 1990 onwards in the Nordic and the Western and Southern countries and from 2000 onwards in the Eastern and Baltic countries (the countries and start years are given in Section 3.1). The weights are 0.41 for the share of women having a first child and 0.75, 1.25, 0.71 and 0.59 for the progressions to the second, third, fourth and fifth child; a weight of 1 would mean that the PPPR changes by the same percentage as the TF. The overall size of the change is set so that the TF reaches the target.</p>
+<p>For each allocation we report the level that each PPPR would reach, the average yearly change this requires, and how that yearly change ranks among the yearly changes of the same PPPR observed in the past (Section 2.4). A rank at the 90th percentile, for example, means that the required change is faster than nine in ten of the changes observed before.</p>
+<h3>2.4 Empirical reference</h3>
+<p>The empirical reference is a collection of past changes, taken from countries with parity data. For each country, each starting year and each length h from 1 to 20 calendar years, we measure how much the TF and each PPPR changed between the start and the end of that period, in relative terms. We call each such change a window. For example, the change in the TF of Denmark between 1995 and 2005 is one window with h = 10; the change between 1996 and 2006 is another. Windows from the same country overlap because they share years.</p>
+<p>The windows are pooled by region, because the length of the available history differs across regions. At each horizon h, the pooled windows give three values: the 10th percentile, the median and the 90th percentile. The band between the 10th and the 90th percentile is what we call the usual range: eight in ten of the changes observed in the region over h years fell inside it. Applied to a starting value, it gives the values that past experience would make usual after h years. The changes are signed, so the two ends of the range are not mirror images. At 20 years, the TF change ranges from -20 to +5 percent in the Nordic countries and from -12 to +7 percent in the Western and Southern countries, because falls have been larger than rises; the Eastern and Baltic countries are the exception (-5 to +26 percent), because of recoveries after the political transition. A projected rise is thus compared with the rises that countries have actually recorded, and not with the size of past falls.</p>
+<p>Each region has its own start year, the first year from which windows are counted. Where the recent history has no major break, we go back further. Where an earlier period was marked by a one-off upheaval, such as a sharp fall in fertility after a political transition, we start later, so that this episode does not set the benchmark for present behaviour. A later start leaves fewer windows. Because the number of countries is small, a single usual range pooling all countries is kept as a sensitivity check (Section 4.5). The regions and start years used in the illustration are given in Section 3.1.</p>
+<p>The windows overlap and are not independent, the regional samples are small, and the countries are not a random draw, so the reference describes past experience and does not give the probability that a given change will occur. We stop at 20 years, the longest horizon with enough windows. The division into regions and the start years are judgements, and their effect is shown in Section 4.5.</p>
+<h3>2.5 Flags</h3>
+<p>A flag marks a projection, or part of one, that requires something unusual relative to past experience. Five flags are used, each a simple rule applied to the quantities described above (Box 1). The rules and their thresholds are assumptions, and other thresholds could be chosen. The results in Section 4 are reported flag by flag.</p>
+<p>Box 1. The five flags: what each asks and the rule applied. Flag What it asks Proposed rule F1 TF usual range Does the official trajectory leave the usual range (10th-90th percentile)? Report the number of years outside it, within 20 years F2 Parity speed Is the required change in a parity unusual in speed?</p>
+<p>Rank in the regional distribution of annualised changes above the 90th percentile (or below the 10th) F3 Level feasibility Does a single lever need a level never observed?</p>
+<p>Required level outside the range observed in the reference period in the country or in the region since 1990 (Section 3.1), or outside 0-1 F4 Trend rupture Does the projection reverse the recent trend?</p>
+<p>Sign of the required change opposite to the change over the last 10 observed years F5 Baseline sensitivity Does the verdict depend on the base? Verdict changes under the additive calibration or the bridge error band Definitions: TF = parity-based total fertility, built from the five PPPRs (Section 2.1); F1-F5 = the five flags of this box; usual range = 10th to 90th percentile of past changes.</p>
+<p>A flag is a statement about &quot;unusualness&quot;. It is not a forecast error, and it does not say which of the official trajectory or the past is wrong.</p>
+<h3>2.6 Scenarios for the PPPRs and the implied total fertility</h3>
+<p>So far the framework starts from an official TFR trajectory and works out what it would require of the PPPRs. It can also be run the other way. We first set out how the PPPRs could behave, compute the total fertility that results, and compare it with the official projections of the United Nations, Eurostat or National Statistical Offices. This does not replace the official projections. It gives them a benchmark based on behaviour: a scenario is defined by the PPPRs alone, without looking at the official TFR, and the comparison is made afterwards. Using PPPR scenarios in this way allows us to check whether the official TFR projections are behaviourally consistent, that is, whether the TFR they project can be reached through realistic changes in the PPPRs (i.e. changes observed in the past). Such scenarios are a step towards behaviourally plausible projections.</p>
+<p>We define three kinds of scenario. All start from the PPPRs of the base year. The TF they produce is anchored at the observed TFR of that year, so that scenarios and projections start from the same point and only their changes are compared (Section 2.2): • Damped recent trend.</p>
+<p>Each PPPR keeps changing in the direction and at the average yearly pace of the last 10 observed years, but the pace halves every 10 years in the main case, so the trend fades gradually. As a check, we also use halving times of 5 and 20 years and no halving at all, a very naive scenario in which the trends of the last 10 observed years continue at their full pace (Table 5). The trend could also be measured over a different number of past years; we use 10 and do not vary it.</p>
+<p>• Recuperation. The PPPRs move steadily back, over 20 years, to the values they had in a reference year (2010), and then stay there. This is applied either to all the PPPRs, or to childlessness and the progression to a second child alone.</p>
+<p>• Observed-range scenarios. The PPPRs change at a low, a central or a high pace taken from the past: the 10th percentile, the median or the 90th percentile of the yearly changes of each PPPR observed in the country&#x27;s region over 20 years. These changes are signed, so the direction of past changes is kept: the 10th percentile is usually a fall and the 90th a rise, and the high pace is the pace of the rises actually recorded, which are smaller than the falls. No recovery as fast as a past decline is assumed. In each scenario all the PPPRs take the same percentile. A PPPR stays within the range of levels observed in the region over the reference period, and one that is already beyond that range is not pulled back. This gives a low, a central and a high behavioural trajectory.</p>
+<p>The total fertility produced by each scenario is drawn against the official TFR trajectory. The question is then whether the official projection lies inside, above or below the range spanned by the scenarios, and for how many years. Their parameters (the halving time of 10 years in the main case, the reference year 2010 and the 20 years of recuperation) are assumptions and not estimates, so the scenarios are illustrations and not forecasts. They are implemented in Section 4.6.</p>
+<h3>3. Data</h3>
+<p>Three sources are used: HFD parity tables, Eurostat (observed TFR and EUROPOP projections) and the United Nations WPP.</p>
+<h3>3.1 Human Fertility Database</h3>
+<p>Period parity progression ratios are built from the HFD table of parity-and age-adjusted total fertility rates (PATFR; file modified 2 July 2026). Let PATFRk be the rate for births of order k.</p>
+<p>The first PPPR is a0 = PATFR1; the PPPRs for the second to fourth birth are ai = PATFRi+1 / PATFRi for i = 1, 2 and 3; and the last PPPR is a4 = PATFR5+ / PATFR4, where PATFR5+ is the rate for births of order 5 and above. The parity-based TF is the total PATFR, that is, the sum of the rates over all orders. PATFR is published with three decimals, so the PPPRs for third and higher parities are noisy, and fourth-and fifth-order results are not interpreted.</p>
+<p>Coverage is uneven, which is why the paper uses two sets of countries. The illustration uses 12 countries whose HFD series end in 2022 or later and agree well enough with the official TFR (Section 3.6): Austria, Belgium, Switzerland, Denmark, Spain, Estonia, Finland, Croatia, Ireland, the Netherlands, Norway and Sweden. For these countries the PPPRs can be brought to 2024, the base year of the official projections, with a short bridge (Section 3.5). Seven further countries (Bulgaria, Czechia, Hungary, Lithuania, Slovenia, Poland and Slovakia) have series that end between 2014 and 2021, too early to bridge to 2024, and Portugal is not illustrated because its HFD series and the official TFR differ by an amount that we could not explain (Section 3.6). The past changes of these eight countries are, however, used with those of the 12 to build the empirical reference of Section 2.4, which therefore rests on 20 countries. Other countries in the HFD have no period fertility tables, or too few or too early years of data, and are not used.</p>
+<p>The empirical reference of Section 2.4 is estimated for three regions: Nordic (Denmark, Finland, Norway, Sweden), Western and Southern (Austria, Belgium, Switzerland, Ireland, the Netherlands, Portugal, Spain) and Eastern and Baltic (Bulgaria, Czechia, Estonia, Croatia, Hungary, Lithuania, Poland, Slovakia, Slovenia). Base years start in 1990 for the Nordic and the Western and Southern regions, which gives 61 windows of 20 years in the Nordic region and 64 in the Western and Southern region. They start in 2000 for the Eastern and Baltic region (15 windows), where the fall of the 1990s that followed the political transition is not a reference for present behaviour. The range of levels of each PPPR is the range observed since 1990.</p>
+<h3>3.2 Eurostat</h3>
+<p>Observed TFRs come from Eurostat table tps00199, and projections from EUROPOP2025 (reference year 2024, population base 1 January 2025, horizon 2100). We use the baseline scenario.</p>
+<h3>3.3 United Nations World Population Prospects</h3>
+<p>WPP2024 provides annual TFR for the medium variant and its 95 percent prediction interval.</p>
+<h3>3.4 The official projections in brief</h3>
+<p>Before the results, we describe what the two official projections foresee in the 12 countries. The TFR observed in 2024 ranges from 1.10 in Spain to 1.47 in Denmark and Ireland. Both projections have the TFR higher than this in 2050 in all 12 countries, ranging from 1.22 in Spain to 1.59 in Denmark in the EUROPOP2025 baseline, and from 1.36 in Spain to 1.60 in Ireland in the WPP2024 medium variant. By 2100 the two projections come closer, with TFRs between 1.43 and 1.62 in EUROPOP2025 and between 1.48 and 1.61 in WPP2024, and Spain remains the lowest in both.</p>
+<p>In the EUROPOP2025 baseline most of the increase comes early: in eight countries at least three quarters of the rise between 2024 and 2050 is reached by 2034, and the TFR is nearly flat afterwards. In Spain it rises slowly and steadily, and in Austria and Finland more slowly than in the others. Estonia first falls, to 1.06 in 2026 (a Eurostat nowcast), and then rises to 1.42 by 2034.</p>
+<p>The WPP2024 medium variant rises gradually in every country, except Ireland where it stays at about 1.60 throughout. It was published in 2024, before the observed 2024 TFRs were available, and its starting levels differ from them. In 10 of the 12 countries its 2025 value is above the observed 2024 TFR, by 0.13 to 0.20 in Estonia, Spain, Ireland and Switzerland; Belgium and Norway are the two exceptions, where it is lower. Because of this difference, every change in Section 4 is measured from the observed 2024 TFR and not from the first year of the projection: the gap between the observed 2024 value and the projection&#x27;s starting value is counted as part of the change that the projection requires.</p>
+<h3>3.5 A common base year: extending the PPPRs to 2024</h3>
+<p>The HFD series end in different years: in 2023 for Austria, Spain and the Netherlands, and in 2022 for Belgium and Ireland. The PPPRs of these countries are extended to 2024 by a bridge, in which the PPPRs of the last HFD year are scaled by a common factor so that the parity-based TF moves in line with the observed official TFR. Tested on past data, the bridge is much more accurate than carrying the last observed PPPRs forward (Appendix), and Section 4.5 shows that its errors do not affect the results.</p>
+<h3>3.6 Known data limitations</h3>
+<p>For the 12 countries of the illustration, the HFD parity-based TF and the official TFR typically differ by 0 to 0.08 children per woman. Portugal is the one country in which they disagree by an amount that we could not explain. The HFD TF stays 0.13 to 0.18 above the observed TFR in 2022-2024, against about 0.06 in 2020-2021 (Appendix). Because of this large gap, and the resulting uncertainty about the level of the Portuguese PPPRs, Portugal is not included in the results presented. Its past changes in the PPPRs remain in the Western and Southern reference, where it is the changes and not the levels that count.</p>
+<h3>4. Results</h3>
+<p>This section shows what the two projections (EUROPOP2025 and WPP2024) would require of childbearing behaviour and how unusual that is compared with past changes in European countries. The results are descriptive and no statistical test is applied. A requirement is flagged as unusual when it falls outside the 10th to 90th percentile range of past changes (Section 2.5); the 10th and 90th percentiles are our choice, so a flag is a signal to look more closely and not a verdict. Sections 4.1 to 4.5 start from the PPPRs of 2024 and examine what the projections require; Section 4.6 turns the approach around, with scenarios in which the PPPRs are projected first and the total fertility follows.</p>
+<h3>4.1 Starting point: period parity progression ratios in 2024</h3>
+<p>The starting values are the period parity progression ratios (PPPRs) of 2024, the last year to which all 12 countries can be brought (Section 3.5). Childlessness is one minus the first PPPR (Section 2.1). The PPPRs are period ratios: they describe the behaviour observed in one calendar year, not that of a birth cohort. Countries differ most in the early steps of the family building process. Childlessness ranges from 0.230 in Denmark to 0.362 in Finland, and is above 0.33 in Estonia, Finland and Spain and below 0.25 in Croatia, Denmark, Ireland, the Netherlands and Norway. The progression from a first to a second child ranges from 0.543 in Spain to 0.749 in Denmark, and is highest in Denmark, Sweden and Norway (0.749, 0.732 and 0.716) and lowest in Spain (0.543) and Estonia (0.552). The progression from a second to a third child ranges from 0.218 in Spain to 0.363 in Ireland. The PPPRs for fourth and later births rest on few women and are less precise (Section 5). For Austria, Belgium, Spain, Ireland and the Netherlands, the 2024 values are estimates obtained with the bridge of Section 3.5.</p>
+<h3>4.2 Official TFR trajectories against the usual range of past changes</h3>
+<p>This section compares the projected trajectories of the total fertility rate (TFR) in the two official projections, the EUROPOP2025 baseline of Eurostat and the WPP2024 medium variant of the United Nations, with the usual range of past changes (flag F1; shown as the grey-shaded area in Figure 1). The usual ranges of Section 2.4 are regional, and the verdict differs by region (Table 1, 1), as expected for a statistical interval. Note: The shaded band is the usual range of Section 2.4, the 10th to 90th percentile of observed changes among countries of the same region. The changes are signed, so the band is wider below than above the starting value in the Nordic and the Western and Southern countries. All trajectories are anchored at the observed 2024 TFR. The usual range is defined over 20 years (2025-2044), the longest horizon of the observed windows, and is not shown beyond 2044. Source: HFD (2026), Eurostat (2025), United Nations (2024) and own calculations.</p>
+<p>Table 1. Official TFR trajectories against the usual range of observed changes, 12 European countries. Country EUROPOP2025 baseline: change (%) Years outside WPP2024 medium: change (%) Years outside WPP2024 95% upper bound: change (%) WPP2024 95% upper bound: years outside WPP2024 95% lower bound: years outside Austria (W) +8.7 2 +8.3 1 +43.2 20 20 Belgium (W) +6.7 0 +7.9 0 +39.3 20 20 Switzerland (W) +10.9 11 +5.9 0 +36.9 20 20 Denmark (N) +8.2 10 +3.8 0 +32.0 20 16 Spain (W) +10.5 2 +11.5 5 +49.5 20 20 Estonia (E) +22.7 4 +10.7 0 +41.0 20 20 Finland (N) +9.9 9 +9.5 3 +43.6 20 20 Croatia (E) +5.9 0 +3.0 0 +35.3 19 20 Ireland (W) +7.0 0 +0.2 0 +31.5 20 20 Netherlands (W) +6.4 0 +5.7 0 +36.2 20 20 Norway (N) +2.3 0 +6.3 1 +36.3 20 20 Sweden (N) +9.3 11 +6.1 1 +36.2 20 17 Definitions: TFR = total fertility rate; EUROPOP2025 baseline = baseline scenario of the Eurostat population projections;</p>
+<h3>4.3 What the TFR trajectory requires of each parity</h3>
+<p>A trajectory that stays inside the usual range can still ask for an unusual change in one step of family building (i.e. PPPRs). To check this, we take the EUROPOP2025 baseline and work out what it requires of each PPPR under the allocations of changes by parity introduced in Section 2.3. For each PPPR we compute the average yearly change needed between 2024 and 2050 and compare it with the average yearly changes of the same PPPR observed over 20-year periods in the country&#x27;s region. Table 2 gives the result (flag F2) as a percentile: a value of 90, for example, means that the required change is faster than nine in ten of the past changes. Consider first the progression from a first to a second child. If the change is shared in proportion across all the PPPRs, this progression has to change faster than 77 (Norway) to 95 percent (Denmark, Finland and Sweden) of past changes in the Nordic and the Western and Southern countries, but only faster than 33 to 40 percent in Estonia and Croatia; if the PPPRs move together as in the past, the ranges are 79 to 95 and 33 to 40 (above 90 in Switzerland, Denmark, Spain, Finland and Sweden). Under the WPP2024 medium variant the proportional percentiles are 64 (Ireland) to 95 (Finland) in those countries and 33 in Estonia and Croatia. For childlessness, the percentiles are lower when the change is shared among parities than when childlessness alone carries it (next paragraph): 69 to 93 under the proportional allocation (above 90 only in Denmark, Estonia, Finland and Sweden) and 61 to 87 when the PPPRs move together.</p>
+<p>Table 2. Percentile of the annualised change required in each parity, EUROPOP2025 baseline, 2024-2050. Country TF change (%) Proportional Single lever Co-movement Childless PPPR1-2 Childless PPPR1-2 Childless PPPR1-2 Austria (W) +8.7 83 88 92 100 73 89 Belgium (W) +6.7 75 78 86 100 67 84 Switzerland (W) +10.9 86 89 100 100 81 95 Denmark (N) +8.2 93 95 100 100 85 95 Spain (W) +10.5 86 89 100 100 81 95 Estonia (E) +22.7 93 40 100 100 87 40 Finland (N) +9.9 93 95 100 100 87 95 Croatia (E) +5.9 80 33 87 40 80 33 Ireland (W) +7.0 75 78 86 100 67 88 Netherlands (W) +6.4 75 78 86 100 67 88 Norway (N) +2.3 69 77 79 93 61 79 Sweden (N) +9.3 93 95 100 100 87 95 Definitions: TF = parity-based total fertility; PPPR1-2 = period parity progression ratio from the first to the second child (the share of mothers with one child who go on to have a second); childlessness = 1 minus PPPR0-1 (the share of women who remain without a first birth); proportional, single lever and co-movement = the three allocations of Section 2.3, each with the percentile for childlessness and for the progression to a second child; W, N, E = regions as in Table 1.</p>
+<p>Note: Percentile within the regional distribution of annualised 20-year changes (Section 2.4); the horizon is 26 years. A value of 100 means beyond every regional window. Regions as in Table 1.</p>
+<p>The picture changes when the whole change is placed on a single step, as in the single-lever columns of Table 2. If childlessness alone had to produce the required change, the percentile would be above 90 in 7 of the 12 countries (Austria, Switzerland, Denmark, Spain, Estonia, Finland and Sweden), reaching 100, that is, faster than any change observed in the region, in all of them except Austria (92); in the other five it lies between 79 (Norway) and 87. Childlessness has moved slowly in the past, so a rise in the TFR cannot plausibly come from fewer childless women alone. The progression to a second child alone fares no better: its percentile is above 90 in 11 of the 12 countries (Croatia, 40, is the exception) and reaches 100 in 10. On levels (flag F3), if the progression to a second child alone had to produce the change, it would have to rise above the highest value the country itself has recorded since 1990 in 7 of the 12 countries (Austria, Switzerland, Denmark, Spain, Estonia, Croatia and Sweden; Table A-1 in the Appendix). Conversely, in Austria and Switzerland, childlessness alone would have to fall below the lowest level the country has recorded since 1990. For the upper bound of the WPP2024 95 percent interval the single-lever allocation is impossible: the progression to a second child would have to exceed 1 in all 12 countries and childlessness would be negative in 9. When the PPPRs change together, as they have done in the past, the levels required stay within each country&#x27;s own past range in all 12 countries (for Belgium, because the estimated 2024 value is counted; Figure 2 and Figure 3). Note: Required trajectories under the three allocations of Section 2.3 (proportional, single lever and observed co-movement). Source: HFD (2026), Eurostat (2025) and own calculations. Note: Required trajectories under the three allocations of Section 2.3 (proportional, single lever and observed co-movement). Source: HFD (2026), Eurostat (2025) and own calculations.</p>
+<h3>4.4 Ruptures in recent trends</h3>
+<p>Figures 2 and 3 show one result at once: in almost all countries the changes needed to match the official TFR reverse the recent trajectory of the PPPRs (flag F4). Over the last ten observed years the TFR fell in all 12 countries, whereas the EUROPOP2025 baseline has it rising. Childlessness rose in all 12 countries and the progression to a second child fell in all 12. Matching the EUROPOP2025 baseline requires the opposite in all 12: under the co-movement allocation of Table 3, childlessness has to fall and the progression to a second child has to rise. The reversal is sizeable in several countries: in Finland the TFR fell by 27 percent over the last ten observed years and the baseline projects a rise of 10 percent between 2024 and 2050, and in Estonia the figures are -23 and +23 percent. Part of the shape of the required trajectories comes from the scenario itself and not from behaviour: Eurostat&#x27;s nowcast for 2025-2026, which lies below the observed 2024 TFR in several countries, and the linear interpolation to 2034.</p>
+<p>Table 3. Recent change in the TFR and in the PPPRs, and the PPPR change required to match the projected TFR (EUROPOP2025 baseline, co-movement allocation). Country TFR change 2014-2024 (%) TFR change 2024-2050 (%) Childlessness recent change (2014-2024) Childlessness required change (2024-2050) PPPR1-2 recent change (2014-2024) PPPR1-2 required change (2024-2050) Austria -10.3 +8.7 +0.034 -0.026 -0.061 +0.042 Belgium -17.2 +6.7 +0.060 -0.019 -0.087 +0.032 Switzerland -16.2 +10.9 +0.069 -0.035 -0.064 +0.056 Denmark -13.0 +8.2 +0.057 -0.026 -0.044 +0.047 Spain -16.7 +10.5 +0.096 -0.031 -0.069 +0.048 Estonia -23.4 +22.7 +0.107 -0.060 -0.125 +0.092 Finland -26.9 +9.9 +0.116 -0.024 -0.108 +0.047 Croatia -0.7 +5.9 +0.026 -0.018 -0.010 +0.027 Ireland -22.2 +7.0 +0.056 -0.020 -0.106 +0.033 Netherlands -16.4 +6.4 +0.071 -0.020 -0.074 +0.033 Norway -17.1 +2.3 +0.092 -0.007 -0.068 +0.012 Sweden -23.9 +9.3 +0.098 -0.028 -0.078 +0.051 Definitions: PPPR1-2 = period parity progression ratio from the first to the second child; childlessness = 1 minus PPPR0-1; TFR = total fertility rate; co-movement = allocation in which the PPPRs change together as they have in the past (Section 2.3).</p>
+<p>Note: Recent change is the change from 2014 to 2024: for the TFR, in the observed Eurostat data (%); for the PPPRs, in levels, with the 2024 value estimated for Austria, Belgium, Spain, Ireland and the Netherlands (Section 3.5). Projected TFR is the change from 2024 to 2050 in the EUROPOP2025 baseline. Required change is the change in the PPPR from 2024 to 2050 needed to match the projected TFR.</p>
+<h3>4.5 Do the results depend on our choices?</h3>
+<p>The results rest on several choices that could have been made differently, and flag F5 asks whether they change the verdict. We repeated the analysis with an alternative for six of them. The main conclusions about the PPPRs hold in every case, except for which step asks for most of the behavioural change. One choice matters more than the others: whether the usual range is built from the country&#x27;s own region or from all European countries together. For several countries, whether a TFR trajectory counts as unusual depends on it.</p>
+<p>Another way of starting from the parity-based level. Section 2.2 scales the TFR trajectory of each projection so that it starts from the parity-based TF. We tried a simpler adjustment that adds the same fixed amount in every year. For the EUROPOP2025 baseline, the required change in TF moves by less than half a percentage point in every country, and no percentile moves by more than 1 point. For the WPP2024 medium variant, the required change differs by up to 1.5 points, and the percentiles by at most 3 points. These percentiles are measured against the single range for all of Europe (next paragraph). The way the TFR trajectory is adjusted does not matter for the conclusions.</p>
+<p>One usual range for all of Europe instead of one per region. We replaced the regional usual ranges by a single range built from the 20 countries of the three regions, with all the windows available in the HFD tables. Under this single range the WPP2024 medium variant stays inside in every year in all 12 countries, and the EUROPOP2025 baseline in 9: only Estonia (14 years outside), Finland (1 year) and Croatia (1 year) leave it. Austria, Switzerland, Denmark, Spain and Sweden, which leave their regional usual range for several years, no longer do so. The percentiles of the required changes in the progression to a second child are lower and less spread out: from 62 to 88 when the change is shared in proportion, and from 64 to 90 when the PPPRs move together. The order of the steps then reverses: childlessness asks more than the progression to a second child, whether one step carries the whole change or the change is shared. The regional ranges are therefore stricter for the Nordic and the Western and Southern countries and more lenient for the Eastern and Baltic countries. Starting the windows in 2000 instead changes the single-range picture little. The flags on the TFR trajectories should thus be read as relative to the reference group chosen.</p>
+<h3>Width of the usual range.</h3>
+<p>With the 5th-95th percentiles, the WPP2024 medium variant stays inside throughout in 11 countries and the EUROPOP2025 baseline in 8. With the 25th-75th, which by construction leaves half of past changes outside, the WPP2024 medium variant stays inside in only 2 countries and the baseline in none. The flag on the TFR trajectory thus depends on the width chosen; the percentiles of the required PPPR changes do not.</p>
+<p>Errors in the 2024 values that had to be estimated. For Austria, Belgium, Spain, Ireland and the Netherlands, the 2024 PPPRs are estimates (Section 3.5). To see whether their errors matter, we repeated the analysis 1,000 times, each time adding errors of the size found in the backtest in the Appendix. No percentile moved by more than one point across these repetitions (5th to 95th range), so the estimation of the 2024 values does not affect the conclusions.</p>
+<h3>Length of the recent period.</h3>
+<p>In Section 4.4 the required change is compared with the change observed over the last ten years. We repeated the comparison with 5 and 15 years. With 5, 10 and 15 years alike, the baseline reverses the recent trend in all 12 countries for the TF, for childlessness and for the progression to a second child. These comparisons use the parity-based TF.</p>
+<p>Halving time of the damped trend. Halving times of 5 and 20 years, or no damping, do not change the conclusion (Table 5, Section 4.6).</p>
+<h3>4.6 PPPR scenarios</h3>
+<p>This section works in the opposite direction to the previous ones. Instead of asking what a projection requires of the PPPRs, we first set how the PPPRs could behave (Section 2.6) and then see what total fertility (TF) results. Figure 4 and Table 4 present the resulting TF in 2050 against the EUROPOP2025 baseline and the WPP2024 medium variant. The observed-range scenarios apply to all 26 years, from 2025 to 2050, the yearly pace observed over 20-year periods.</p>
+<p>Consider first what happens if recent behaviour simply continues, at a pace that fades over time (damped recent trend). The TF then keeps falling in all 12 countries, to between 0.89 (Estonia) and 1.42 (Croatia) in 2050. Both the EUROPOP2025 baseline and the WPP2024 medium variant are above this in all 12 countries, which says again that they assume that the recent decline stops and turns. Now consider the opposite case, in which the PPPRs return to the values of 2010 within 20 years (recuperation). If all the PPPRs return, the TF in 2050 would be between 1.36 (Spain) and 1.97 (Ireland), which is above the EUROPOP2025 baseline in all 12 countries. If only childlessness and the progression to a second child return, the TF would be between 1.36 and 1.80, above the baseline in 11 countries; Austria (1.40 against 1.42) is the exception. The EUROPOP2025 value for 2050 therefore lies between the continuation of recent behaviour and the return to 2010 in all 12 countries: the baseline assumes a partial recovery. Measured from the damped trend to the full return, the baseline lies between 42 percent (Norway) and 95 percent (Austria) of the way, 58 percent at the median. Reducing childlessness and raising the progression to a second child alone delivers between two thirds (Ireland) and all (Spain, Croatia) of the rise in the TF obtained when all the PPPRs return. However, a return to the 2010 values within 20 years would require a rise in the TF faster than the usual range of the region in 11 of the 12 countries (all but Croatia), especially in the Nordic countries. Note: The scenarios of Section 2.6 start from each country&#x27;s 2024 base, and all trajectories are anchored at the observed 2024 TFR. Source: HFD (2026), Eurostat (2025), United Nations (2024) and own calculations.</p>
+<p>The pace at which the damped trend fades is an assumption, so Table 5 repeats the scenario with halving times of 5 and 20 years and with no damping at all, a very naive scenario that continues the trends of the last 10 observed years at their full pace. The result does not depend on this choice: in all 12 countries the TF in 2050 is below both projections for every halving time, including no damping. The gap to the EUROPOP2025 baseline averages 0.35 children with the 10-year halving time used here, between 0.26 (5 years) and 0.56 (no damping), and is smallest in Croatia in every case.</p>
+<p>The observed-range scenarios let the PPPRs change at a low, a central or a high pace taken from past changes in the country&#x27;s region. Together they give a band of values for the TF in 2050: the lowest and the highest of the three outcomes (column &quot;Observed-range envelope&quot; of Table 4). The band is narrow in Finland (1.20 to 1.36) and wide in Croatia (1.27 to 2.02). The last column of Table 4 counts, for each projection, how many of the 26 years from 2025 to 2050 its TF lies below and above this band; &quot;0/26&quot; means no year below and all 26 years above. A trajectory above the band lies above even the high-pace scenario, and would require larger rises in the PPPRs than the past usually shows. The EUROPOP2025 baseline is inside the band in every year only in Belgium. It is above it for all 26 years in Denmark and Finland and for 22 in Sweden, and for a few years in six other countries; it is below it for 2 to 4 years in four countries, mostly early on, when the Eurostat nowcast lies under the observed 2024 TFR. The WPP2024 medium variant is inside the band in every year in 8 countries, and above it for all 26 years in Finland, 10 in Sweden, 9 in Norway and 4 in Spain. The envelope need not agree with the usual range of Section 4.2, since it combines changes of all the PPPRs in the same direction.</p>
+<p>Table 4. Total fertility (TF) (children per woman) in 2050 under scenarios defined on the PPPRs, and the two projections. Country TFR 2024 (observed) Damped trend Recuperation, all PPPRs Recuperation, childlessness and PPPR1-2 Observed -range envelope EUROPOP2025 baseline WPP202 4 medium Years outside envelope: EUROPOP; WPP Austria (W) 1.31 1.17 1.44 1.40 1.07-1.61 1.42 1.42 2/0; 0/0 Belgium (W) 1.44 1.19 1.82 1.71 1.15-1.80 1.54 1.55 0/0; 0/0 Switzerland (W) 1.29 1.09 1.50 1.47 1.06-1.54 1.43 1.37 3/6; 0/0 Denmark (N) 1.47 1.28 1.82 1.72 1.18-1.58 1.59 1.52 0/26; 0/0 Spain (W) 1.10 0.90 1.36 1.36 0.99-1.31 1.22 1.23 0/2; 0/4 Estonia (E) 1.18 0.89 1.71 1.63 1.17-1.67 1.45 1.31 4/5; 0/0 Finland (N) 1.25 0.91 1.88 1.70 1.20-1.36 1.37 1.37 0/26; 0/26 Croatia (E) 1.46 1.42 1.56 1.59 1.27-2.02 1.55 1.50 0/2; 0/0 Ireland (W) 1.47 1.19 1.97 1.80 1.17-1.87 1.57 1.47 0/3; 0/0 Netherlands (W) 1.43 1.20 1.75 1.68 1.16-1.77 1.52 1.51 2/0; 0/0 Norway (N) 1.45 1.18 1.90 1.79 1.17-1.57 1.48 1.54 0/1; 0/9 Sweden (N) 1.43 1.12 1.90 1.79 1.15-1.54 1.56 1.52 0/22; 0/10 Definitions: TF = parity-based total fertility; TFR = total fertility rate; PPPR1-2 = period parity progression ratio from the first to the second child; damped trend, recuperation and observed-range = the scenarios of Section 2.6; W, N, E = regions as in Table 1.</p>
+<p>Note: All values anchored at the observed 2024 TFR. Observed-range: lowest and highest of the 10th, 50th and 90th percentile scenarios. Years outside the observed-range envelope (2025-2050), below/above, for the EUROPOP2025 baseline and for WPP2024 medium. Regions as in Table 1. 4 and Figure 4) and 20 years. No damping continues the trends of the last 10 observed years at their full pace, a very naive scenario. All values anchored at the observed 2024 TFR. Regions as in Table 1.</p>
+<h3>5. Discussion</h3>
+<p>Read through the TFR alone, the two projections often ask for changes that are not unusual, that is, of a size that countries of the same region have recorded over the same number of years: the WPP2024 medium variant stays inside the usual range in every year in 7 of the 12 countries, and the EUROPOP2025 baseline in 5 (a narrower usual range, the 25th-75th percentile, flags almost every trajectory; Section 4.5). However, the WPP2024 95 percent prediction interval is much wider than the range of the observed-range scenarios, about 1.7 times at the median (more than double in five countries).</p>
+<p>Read through the PPPRs, the picture depends on which step carries the change. Over the last ten observed years, the TFR fell in all 12 countries, childlessness rose in all 12 and the progression to a second child fell in all 12 (Table 3). A projected recovery requires all three to turn around. That a recovery needs these turns is largely implied by the TFR trajectory itself. What the parity reading adds is the size and speed of each turn, and which step of family building would have to carry it. If childlessness alone carried the recovery, the required speed would be above the 90th percentile of past regional changes in 7 of the 12 countries; if the progression to a second child alone carried it, the required level would exceed the highest the country has recorded since 1990 in 7. If the change is shared as the PPPRs have moved together in the past, the required fall in childlessness stays within the usual range in all 12 countries and the required rise in the progression to a second child in 7, and the levels stay within each country&#x27;s own record (Table A-1).</p>
+<p>The verdict also depends on which past record the projection is compared with, and on the starting value. Estonia&#x27;s baseline is outside the usual range for 14 of the 20 years against the single range for all of Europe, but for only 4 against the Eastern and Baltic range (Section 4.2). Against their own regions, the clearest cases are Denmark, Finland, Sweden and Switzerland, where the baseline is outside the usual range for 9 to 11 years. Three cautions apply. First, the period ratios are affected by the timing of births. A fall that is partly due to women postponing births would be followed by catch-up, with no change in the number of children women eventually have, and period data alone cannot tell the two apart. The room for such catch-up is, however, shrinking. In most of the countries studied, first births now occur at ever later ages (Beaujouan and Sobotka 2019; Beaujouan and Toulemon 2021), which leaves less time to catch up postponed second and third births, and a later start of childbearing has not always been followed by catch-up at older ages (Sobotka 2017; Beaujouan and Toulemon 2021). A fall in the first-birth PPPR is therefore less likely to be made up later. This does not remove the caution, but it weakens the argument that a fall in the period ratios will be fully reversed. Postponement can also work in the other direction. The upturn in period fertility seen in many European countries in the 2000s was largely explained by a slowing of postponement (Bongaarts and Sobotka 2012). A projected rise in the TFR may rest on a similar fading of postponement, which the period ratios cannot separate from a real change in family size. A check with cohort ratios, which follow women born in the same year, would help where the HFD provides them. Second, a flag shows that a requirement is unusual compared with a short record that is not a random sample: 20 countries, divided into three regions with 4 to 7 countries each at the longest horizon, and with overlapping windows. It does not give the probability that a projection is wrong. Third, we make no claim about prediction. We have not tested whether projections with more unusual requirements turned out to be further from what happened. Such a test, a natural extension of this analysis, would apply the framework to earlier rounds of the Eurostat and United Nations projections and compare the requirements with what was observed afterwards. The diagnostic can also be repeated for any country and year with HFD tables, and for national projections.</p>
+<p>The framework has other limits. The HFD tables are rounded to three decimals, which makes the PPPRs for third and higher births imprecise. Births of order five and above are counted as fifth births. For five countries the HFD series ends before 2024, so their last values are estimated with the bridge of Section 3.5. Eurostat and the United Nations use their own methods, some of them probabilistic, and define their variants differently, so we compare only like with like: the medium variant of the United Nations and the baseline of Eurostat. Finally, the scenarios of Sections 2.6 and 4.6 set behaviour first and let total fertility follow. They can be used where no projection of fertility exists, but their parameters, such as the halving time, the number of past years over which the recent trend is measured and the benchmark year of the recuperation scenario, are assumptions and not estimates.</p>
+<h3>6. Conclusions</h3>
+<p>This paper asked whether official fertility projections are plausible from a childbearing perspective, that is, whether the trajectories they set can be reached through changes in childbearing observed in the past. The framework proposed here answers it by reading a projected TFR trajectory through period parity progression ratios: it works out the changes in the PPPRs that the trajectory requires and compares them with the changes recorded in countries of the same region. A projection of the total fertility rate can look moderate and still ask for changes in childbearing behaviours that have rarely been seen. When the projected rates are compared with past changes in the same region, the United Nations medium variant stays within the usual range in more countries than the Eurostat baseline. The scenarios of Section 4.6 place the EUROPOP2025 baseline about 60 percent of the way from a continued decline to a full return to 2010, so that it assumes a partial recovery (from 42 percent in Norway to 95 percent in Austria). Looking at each step of family building gives a different picture: in almost every country the projections need childlessness to fall and the share of women with one child who go on to have a second to rise, which reverses past decennial trends. Neither change alone would be enough without being unusual: carried by childlessness alone, the speed would exceed the 90th percentile of past regional changes in 7 countries, and by the progression to a second child alone, in 11. Together, the two changes deliver about two thirds or more of the effect of a full return to 2010 values in all 12 countries. Shared as the PPPRs have moved together in the past, the required fall in childlessness stays below the 90th percentile in all 12 countries, while the required rise in the progression to a second child is above it in 5; the percentiles for the second child are lower under a single usual range for all of Europe. Which step asks for most of the behavioural change depends on the reference: against the regional ranges it is the second birth, against one range for all of Europe it is childlessness.</p>
+<p>Plausibility here means consistency with past behaviour and not a forecast: a change that has been seen before may still not occur, and an unusual one is not impossible. The framework also points to a way of building projections that are behaviourally plausible from the start. Scenarios set directly for the PPPRs, within the changes and speeds observed in the past, give total fertility as an outcome of childbearing behaviours. The framework is simple and transparent, and it can be easily applied to national projections.</p>
+<h3>Data availability</h3>
+<p>The parity-specific fertility data come from the Human Fertility Database (HFD, http://www.humanfertility.org/), which is password-restricted and whose terms do not allow redistribution; they are therefore not included. Registered users can download the file of period parity-and age-specific fertility rates (patfr.txt) and rebuild the PPPRs used here. The EUROPOP2025 projections (Eurostat), the observed Eurostat total fertility rates and the UN World Population Prospects 2024 are public. The programs that reproduce Tables 1 to 5, Figures 1 to 4 and the sensitivity checks and backtest reported in the text are not posted with this preprint; they are available from the corresponding author on request.</p>
+<h3>Disclosure about the AI use</h3>
+<p>Generative AI (Claude, Sonnet 5.5, Anthropic) was used during the preparation of this paper. The authors conceived the research design and the methods, assembled the data (Human Fertility Database, Eurostat, United Nations), computed the period parity progression ratios, carried out exploratory tests and case studies, and provided an earlier worked example on which the programs for this paper were modelled. Claude was used to help with the literature search, to generalise the case-study analyses by writing and running Python programs for the projections, comparisons and figures, to restructure sections and to edit the wording. The authors reviewed all text, checked the numbers against the program output and the sources, verified every reference and take full responsibility for the content of the paper. The AI tool is not an author. The prompts and outputs are kept as documentation.</p>
+<h3>Appendix Rescaling the official trajectory</h3>
+<p>The parity-based TF generally differs somewhat from the official TFR, because of how the highest parities are counted (births of order 5 and above are counted as order 5), rounding in the source tables and differences in the populations used. The base-year value TFB is computed from the observed PPPRs with equation (1). Equation (2) then transfers the relative change of the official trajectory to this parity-based TF. Suppose that the official TFR is 1.40 in the base year and 1.26 in year t, a fall of 10 percent, and that the parity-based TF in the base year is 1.50. The target TF for year t is then 1.35, which is also 10 percent below its own starting level.</p>
+<h3>Extending the PPPRs to 2024</h3>
+<p>The HFD series end in different years. For Austria, Spain and the Netherlands the last year is 2023, and for Belgium and Ireland it is 2022. The PPPRs for these countries are extended to 2024 by a bridge: the PPPRs in the last HFD year are scaled by a common factor so that the paritybased TF moves in line with the observed official TFR. To test the bridge, we applied it to past data: for each of 20 countries and each year from 2013 onwards, we treated the HFD series as if it ended one or two years earlier, extended it with the bridge and compared the result with the HFD values actually observed (177 one-year and 157 two-year cases). The parity-based TF was off by 0.013 on average after one year and by 0.018 after two years, against 0.039 and 0.061 if the last observed PPPRs were simply carried forward. For the first four PPPRs the mean absolute error is between 0.005 and 0.012, with nine in ten errors below 0.025; the PPPR from fourth to fifth births is much less precise (mean absolute error about 0.04). Section 4.5 shows the effect of these errors on the results for the five countries concerned: they move no percentile by more than one point.</p>
+<h3>Portugal</h3>
+<p>The HFD parity-based TF of Portugal stays 0.13 to 0.18 above the observed TFR in 2022-2024, against about 0.06 in 2020-2021, while the series of Statistics Portugal (1.34 in 2022, 1.32 in 2023, 1.27 in 2024) matches Eurostat. The gap is not due to a difference between the population estimates used by the HFD and those of Statistics Portugal in their current versions, but the Portuguese HFD tables pre-date the latest revision of those estimates and should be rechecked.</p>
+<h3>Level feasibility (flag F3)</h3>
+<p>Flag F3 asks whether the level that a PPPR would have to reach is feasible. Table A-1 compares the levels required to match the EUROPOP2025 baseline in 2050, when the whole change falls on one step (single lever) and when the PPPRs move together (co-movement), with the highest value of the progression to a second child and the lowest level of childlessness that the country itself has recorded since 1990. Values beyond the country&#x27;s own record are in bold.</p>
+<p>Table A-1. Levels of childlessness and of the progression to a second child required by the EUROPOP2025 baseline in 2050, compared with the country&#x27;s own record since 1990. Country Childlessness Progression to a second child (PPPR1-2) Single lever Comovement Lowest since 1990 2024 Single lever Comovement Highest since 1990 Austria 0.277 0.214 0.251 0.225 0.621 0.739 0.663 0.690 Belgium 0.265 0.216 0.246 0.186 0.671 0.761 0.703 0.771 Switzerland 0.264 0.183 0.229 0.190 0.630 0.784 0.686 0.753 Denmark 0.230 0.167 0.204 0.141 0.749 0.874 0.797 0.832 Spain 0.349 0.281 0.318 0.202 0.543 0.681 0.591 0.661 Estonia 0.331 0.179 0.271 0.032 0.552 0.837 0.644 0.729 Finland 0.362 0.299 0.338 0.210 0.663 0.797 0.710 0.799 Croatia 0.243 0.198 0.225 0.195 0.649 0.727 0.676 0.697 Ireland 0.236 0.183 0.216 0.157 0.678 0.772 0.711 0.836 Netherlands 0.245 0.197 0.225 0.165 0.690 0.781 0.723 0.786 Norway 0.240 0.223 0.233 0.121 0.716 0.748 0.728 0.824 Sweden 0.250 0.180 0.222 0.124 0.732 0.869 0.783 0.</p>
+<p>836 Definitions: PPPR1-2 = period parity progression ratio from the first to the second child; childlessness = 1 minus the share of women who have a first child (PPPR0-1); single lever = the whole change is carried by one step; co-movement = the PPPRs move together as they have in the past (Section 2.3). Note: Required levels are those that match the EUROPOP2025 baseline in 2050 from the 2024 values (estimated for Austria, Belgium, Spain, Ireland and the Netherlands, Section 3.5). The lowest level of childlessness and the highest PPPR1-2 are the most extreme values in the HFD tables of the country from 1990 to its last available year (Estonia&#x27;s lowest childlessness, 0.032, is the 1990 value). The highest PPPR1-2 recorded in any of the 20 reference countries since 1990 is 0.854. Values beyond the country&#x27;s own record are in bold. Source: HFD (2026), Eurostat (2025) and own calculations.</p>
+<h3>References</h3>
+<p>Beaujouan, E. and Sobotka, T. (2019) Late childbearing continues to increase in developed countries. Population &amp; Societies 562.</p>
+<p>Beaujouan, E. and Toulemon, L. (2021) European countries with delayed childbearing are not those with lower fertility. Genus 77: 2. doi:10.1186/s41118-020-00108-0</p>
+<p>Bongaarts, J. and Sobotka, T. (2012) A demographic explanation for the recent rise in European fertility. Population and Development Review 38(1): 83-120.</p>
+<p>East-West Center (1989) EASWESPOP: Parity Progression Projection. User&#x27;s Manual, version 2.0. Honolulu: East-West Center.</p>
+<p>Ellison, J., Berrington, A., Dodd, E. and Forster, J.J. (2024) Combining individual-and population-level data to develop a Bayesian parity-specific fertility projection model. Journal of the Royal Statistical Society Series C: Applied Statistics 73(2): 275-297. doi:10.1093/jrsssc/qlad095</p>
+<p>Eurostat (2025) EUROPOP2025 population projections: fertility rates by age (proj_25naasfr) and total fertility rate (tps00199). Luxembourg: Eurostat. https://ec.europa.eu/eurostat/cache/metadata/en/proj_25n_esms.htm (accessed 27 November 2026).</p>
+<p>Feeney, G. (1983) Population dynamics based on birth intervals and parity progression. Population Studies 37(1): 75-89. doi:10.1080/00324728.1983.10405925</p>
+<p>Feeney, G. (1985) Parity progression projection. In International Population Conference, Florence 1985, vol. 4. Liège: International Union for the Scientific Study of Population, pp. 125-136.</p>
+<p>Feeney, G. and Yu, J. (1987) Period parity progression measures of fertility in China. Population Studies 41(1): 77-102. doi:10.1080/0032472031000142546</p>
+<p>Gleditsch, R.F., Syse, A. and Thomas, M.J. (2021) Fertility projections in a European context: a survey of current practices among statistical agencies. Journal of Official Statistics 37(3): 547-568. doi:10.2478/jos-2021-0025</p>
+<p>Human Fertility Database (2026) Parity-and age-adjusted total fertility rates (PATFR), file of 2 July 2026. Max Planck Institute for Demographic Research and Vienna Institute of Demography. www.humanfertility.org (accessed 27 November 2026).</p>
+<p>Keilman, N. (1998) How accurate are the United Nations world population projections? Population and Development Review 24 (Supplement): 15-41.</p>
+<p>Keilman, N. (2008) European demographic forecasts have not become more accurate over the past 25 years. Population and Development Review 34(1): 137-153. doi:10.1111/j.1728-4457.2008.00209.x</p>
+<p>Keilman, N. and Pham, D.Q. (2004) Empirical errors and predicted errors in fertility, mortality and migration forecasts in the European Economic Area. Discussion Papers 386. Oslo: Statistics Norway, Research Department.</p>
+<p>Lerch, M. and Spoorenberg, T. (2020) The emergence of birth limitation as a new stage in the fertility transition in sub-Saharan Africa. Demographic Research 42(30): 827-858. doi:10.4054/DemRes.2020.42.30</p>
+<p>McDonald, P., Hosseini-Chavoshi, M., Abbasi-Shavazi, M.J. and Rashidian, A. (2015) An assessment of recent Iranian fertility trends using parity progression ratios. Demographic Research 32(58): 1581-1602. doi:10.4054/DemRes.2015.32.58</p>
+<p>Sobotka, T. (2017) Post-transitional fertility: the role of childbearing postponement in fuelling the shift to low and unstable fertility levels. Journal of Biosocial Science 49(S1): S20-S45. doi:10.1017/S0021932017000323</p>
+<p>United Nations, Department of Economic and Social Affairs, Population Division (2024) World Population Prospects 2024. New York: United Nations. https://population.un.org/wpp/ (accessed 27 November 2026).</p>
+<p>Zeman, K., Beaujouan, E., Brzozowska, Z. and Sobotka, T. (2018) Cohort fertility decline in low fertility countries: decomposition using parity progression ratios. Demographic Research 38(25): 651-690. doi:10.4054/DemRes.2018.38.25</p>
+<p>Figure1). The WPP2024 medium variant stays inside the usual range in every year in 7 of the 12 countries and leaves it for at most 5 years in the others (Spain 5, Finland 3, Austria, Norway and Sweden 1). The EUROPOP2025 baseline stays inside in every year in 5 countries (Belgium, Croatia, Ireland, the Netherlands and Norway), leaves it for 2 to 4 years in Austria, Spain and Estonia, and for 9 to 11 years in Finland, Denmark, Switzerland and Sweden, whose baselines rise from a base reached after a sharp fall. Estonia&#x27;s verdict depends on the reference: it is outside for 14 of the 20 years against a single all-European range, but for only 4 against the Eastern and Baltic range, which is wide because of large recoveries in the region (the 90th percentile of the 20-year change is +26 percent) and rests on only 15 windows. The 95 percent interval of WPP2024 lies mostly outside the usual range (Table1), as expected for a statistical interval.</p>
+<p>Figure 1. Official TFR trajectories (EUROPOP2025 baseline, WPP2024 medium variant and its 95 percent interval) against the regional usual range of past changes, 12 countries.</p>
+<p>WPP2024 medium = medium variant of the United Nations World Population Prospects 2024; years outside = number of years, out of 20, in which the trajectory lies outside the usual range; W, N, E = Western and Southern, Nordic, Eastern and Baltic regions. Note: Change in the TFR between 2024 and 2050, and number of years, out of 20 (2025-2044), outside the regional usual range (10th-90th percentile) of Section 2.4, anchored at the observed 2024 TFR. Region: N Nordic, W Western and Southern, E Eastern and Baltic.</p>
+<p>Figure 2. Childlessness: observed and required trajectories to 2050 under the three allocations, EUROPOP2025 baseline.</p>
+<p>Figure 3. Progression to a second child: observed and required trajectories to 2050 under the three allocations, EUROPOP2025 baseline.</p>
+<p>Figure 4. Total fertility (TF) (children per woman) under scenarios defined on the PPPRs, against the EUROPOP2025 baseline and the WPP2024 medium variant.</p>
+<p>Table 5 . Total fertility (TF) (children per woman) in 2050 under the damped recent trend, by halving time of the pace of change, and the two projections. TF = parity-based total fertility; TFR = total fertility rate; halving time = number of years in which the yearly pace of change of each PPPR is divided by two; W, N, E = regions as in Table1. Note: Halving time of 5, 10 (used in Table</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
