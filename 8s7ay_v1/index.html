@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: The Market for Discards: The Settlement
+Threshold and the Realized Worth of Physical Assets</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: The Market for Discards: The Settlement Threshold and the Realized Worth of Physical Assets">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/8s7ay_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/8s7ay_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: The Market for Discards: The Settlement Threshold and the Realized Worth of Physical Assets">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+The Market for Discards: The Settlement Threshold and the Realized Worth
+of Physical Assets
+</p>
+<p class="meta">
+2026-12-25 · Metacheck 0.6.1.36 · DOI 10.5281/zenodo.21232622
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>17</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(17)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a statement that there are no data), so we do not
+expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>This paper is theoretical; no data were generated or analyzed.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 21 of 39 references; 18 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 21 of 39 references; 18 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 21 of 39 references; 18 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped. The notes below a table are read as well;
+the module tries to leave them out (see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module finds sentences that report a nonsignificant p value.
+With a language model, it checks whether they misinterpret the result,
+for example by concluding that there is no effect. Without one, it lists
+the sentences to check.</p>
+<p>The module searches the manuscript for p-values with regular
+expressions, and selects the sentences with a p-value that is not
+reported to be smaller than or equal to 0.05.</p>
+<p>When a large language model is used (<code>llm_use(TRUE)</code>, or
+<code>llm = TRUE</code> for this module), it is asked about each
+sentence with a nonsignificant p value, together with the next sentence.
+The model quotes the words that describe the result and any conclusion,
+and classifies the claim; fixed rules turn these answers into a verdict.
+Three kinds of misinterpretation are reported (column
+<code>misinterpretation_type</code>):</p>
+<ul>
+<li><strong>nonsig_absence</strong>: the result is read as showing that
+there is no effect or no difference, or that groups or conditions are
+the same (“the groups did not differ, p = .41”). Claims that a model
+fits or that an assumption holds, and claims that there is no large
+difference, are included.</li>
+<li><strong>p_no_evidence</strong>: the result is read as no evidence or
+no support for a hypothesis (Lakens, 2022).</li>
+<li><strong>nonsig_not_found</strong>: the study is said not to have
+found an effect, without the word ‘significant’ (“no difference was
+found”). This is a milder misinterpretation.</li>
+</ul>
+<p>A flagged sentence is not always a misinterpretation. The flag is
+“red” when the sentence has no word related to significance (such as
+‘significant’, ‘statistical’ or ‘reliable’), and “yellow” when it has
+such a word (column <code>flag</code>): the model then had to decide
+which result the word belongs to, and it makes more mistakes there. The
+traffic light is red when there is a red flag, yellow when there are
+only yellow flags or when a sentence got no usable answer, and green
+otherwise. The column <code>feedback</code> gives advice on how to write
+down the result. P values in the cells of tables are listed, but not
+judged. When there are more sentences than <code>llm_max_calls()</code>
+allows, the module lists the sentences without judging them.</p>
+<p>If you want to help to improve the module, reach out to the Metacheck
+development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48). The check with a language model was
+compared with 924 sentences that we coded, many of them chosen because
+they are difficult, using gpt-oss:120b: 89.5% were judged correctly (98%
+of 627 clear and 71% of 297 ambiguous sentences). With two rules that
+were added later, 89.9% were judged correctly, and 94% of the red flags
+(339 of 359) and 80% of the yellow flags (74 of 93) were right. About
+93% of ordinary sentences are expected to be judged correctly. Other
+models have not been validated. See Lakens/llm_p_ci_interpretation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Circular economy policy has outpaced the information needed to know what physical goods are worth at end of use. This paper introduces the Principle of Material Legibility: the realized value of a physical good, and whether it is kept, recovered, or discarded, is gated by credible, quanti ed knowledge of the recoverable material it holds, namely which materials, in what quantity, at what purity, and in what condition.</p>
+<p>Where that knowledge is absent, recoverable value goes unpriced and defaults toward zero, sound material is discarded, and its worth reaches nality, the irreversible loss that follows dispersal, contamination, or land ll. Where content and condition are made legible, the same good is repriced as inventory and recovery becomes the rational choice. The principle posits no new economic force; it isolates one that the information-economics and measurement-cost literatures already imply, that unmeasured quality is undervalued, and identi es its binding form for physical goods. Two failure modes follow from one cause: recoverable value that is never measured, such as the copper in a discarded drill or the gold on a scrapped circuit board, and value that is known but cannot be con rmed fast enough at a handoff, the veri cationlatency tax. The settlement threshold is the lane-speci c time budget within which a claim must close to be priced at quality rather than at risk. Though motivated by circular materials, the principle applies to physical assets generally, including</p>
+<p>The Market for Discards: The Settlement Threshold and the Realized Worth of Physical Assets 1 electronics, batteries, vehicles, and buildings. The treatment is theoretical and offered for empirical calibration; no pilot data are reported.</p>
+<h3>1. Introduction</h3>
+<p>Kenneth Boulding (1966) drew the de ning image of resource economics: the move from a &quot;cowboy economy&quot; of limitless frontiers to a &quot;spaceman economy&quot; in which the earth is a closed vessel whose material stock must be maintained and continually reused. The circular economy is the modern name for that project, and its policy architecture has matured rapidly. Extended producer responsibility (EPR) schemes, digital product passports, green-claims directives, and disclosure standards now impose substantive obligations on producers and recyclers across many jurisdictions. Yet the headline indicator has not moved. The Circularity Gap Report 2025 records that only 6.9% of the materials entering the global economy are secondary, down from 7.2% in the prior measurement period (Circle Economy and Deloitte, 2025). The standard explanations, which cite insuf cient ambition, immature recycling technology, or weak demand, sit awkwardly against a period of record policy activity and rising secondarymaterial demand. This paper proposes a different binding constraint. We do not know what our discarded goods contain, so we price their recoverable value at zero and throw them away. The value is not absent; it is illegible. A cordless drill contains recoverable copper, a chip on a discarded motherboard carries gold, and even a single smartphone holds close to a dollar of recoverable metal, most of that value in gold (Bookhagen et al., 2020). Their owners discard them not because the value is gone but because no party to the decision, whether owner, recycler, or receiving buyer, can see that value at the moment the decision is made. What is unmeasured is unpriced, and what is unpriced is thrown away.</p>
+<p>The stakes of this measurement vacuum are large, because society has already extracted an enormous quantity of material that now sits in products, buildings, and infrastructure. This is the anthropogenic stock, sometimes called the above-ground mine (United Nations Environment Programme, 2010). Studies of these in-use and end-of-use stocks nd them substantial relative to annual demand. A single tonne of waste printed circuit boards, for instance, carries on the order of two thousand three hundred dollars of recoverable precious metal, roughly forty grams of gold per tonne (Huang et al., 2022). The raw materials embodied in global electronic waste were valued at close to ninety billion dollars in 2022; by mass, only about a fth of that e-waste was formally collected and recycled, and by value, only about a third of the embodied metals, some twenty-eight billion dollars, was recovered (United Nations Institute for Training and Research, 2024). The binding constraint on this stock is not geology but knowledge, because an economy cannot manage, price, or recover what it has not measured. Where measurement is introduced, the value can be acted on: electronics recyclers who assay incoming scrap with portable X-ray uorescence analyzers can price physically identical material on its measured content rather than trade it blind, because they can nally see and prove what it contains. This informational failure is decisive because recovered material often begins at a cost disadvantage. For many streams it is cheaper to extract and re ne virgin material than to collect, sort, and reprocess the same material from discarded goods, and public subsidies to primary extraction can widen that gap. The disadvantage is not universal. Recycled aluminum, for example, is far cheaper to produce than primary aluminum, requiring on the order of 5% of the energy of primary production from bauxite (International Aluminium Institute, 2024). But where the disadvantage exists, secondary material must earn its place on price, and an illegible value signal removes the one offset available to it. A good whose recoverable content is unknown cannot command the documented, competitive value that would let it compete with virgin supply, so it is discarded by default. This is why the paper emphasizes legibility rather than the cost and subsidy asymmetry itself. The asymmetry matters, but legibility is the margin a market participant can actually move. An individual owner or rm cannot unilaterally repeal a subsidy or reprice virgin extraction, yet it can make recoverable value visible, and in doing so change which choice is rational.</p>
+<p>When recoverable content and condition are made legible, meaning quanti ed, documented, and credible over time, the ceiling on what the good can command is raised. Legibility acts on one term in a four-part account of realized worth and only that term. Realized worth equals the content-justi ed ceiling, net of reprocessing cost, net of collection and reverse-logistics cost, scaled by the share of surplus the holder can appropriate at the handoff. Making content legible collapses the information wedge inside the ceiling; it leaves reprocessing cost, collection cost, and bargaining power untouched. Where those three permit, the same good returns to use: a cordless drill whose recoverable copper is legible is carried to recovery rather than the bin, its owner paid rather than charged, and the item stays in circulation and out of the land ll. Where collection cost exceeds the ceiling, or a concentrated buy side captures the revealed surplus, legibility changes the price a party can prove without changing the price the market will pay. Legibility raises the attainable ceiling; recovery economics, logistics, and market structure decide how much of it is realized, and by whom.</p>
+<p>Legibility also collapses a second, downstream friction. At each handoff, whether the receiving dock, the contested invoice, or the retrospective audit, a counterparty must decide whether a claim about a good is suf cient to act on inside a real window of time and cost. Even when recoverable value is known in principle, a claim that cannot be made decision-grade fast enough is discounted, held, or refused. This is the veri cation-latency tax, and it is a special case of the same illegibility, in which the value cannot be seen at the point and moment where the decision is made.</p>
+<p>A contrast with the classical lemons problem xes the idea. A used car with no service history sells for less than one with a complete record. That is a fact about the presence of information, and it follows directly from Akerlof&#x27;s (1970) analysis of quality uncertainty. The Principle of Material Legibility concerns what that analysis leaves untouched, in two directions. First, the recoverable value of most physical goods is never measured at all. There is no history, no assay, and no composition record to be present or absent, so the value defaults to zero. Second, even where the information exists and is true, it may not be renderable decision-grade inside the operative window.</p>
+<p>Both are failures of legibility of recoverable value, and both depress realized value below what the good&#x27;s material content would justify.</p>
+<p>We state this as the proposition at the center of the Principle of Material Legibility: the realized value of a physical good, relative to the value its recoverable material content would justify, is increasing in the legibility of that content, meaning the credible, quanti ed knowledge of which materials it holds, how much, at what purity, and in what condition. In the limit where that content is unmeasured, its recoverable value goes unpriced and the good is discarded. We call it a principle deliberately, and Section 3 gives the reason: the proposition is general across physical-asset domains and foundational to each, and it generates a narrower, falsi able market theory rather than being one. The underlying economic force is not new. That unmeasured quality is undervalued is implicit in Barzel&#x27;s (1982) account of measurement cost, and that standardized measurement is a precondition for markets is a theme of Scott&#x27;s (1998) analysis of legibility. The contribution is to isolate legibility of recoverable value as the binding and designable margin for physical goods, to identify veri cation latency as its acute, time-bounded special case, and to state the result so that it can be tested.</p>
+<p>The paper proceeds as follows. Section 2 locates the argument in the informationasymmetry, measurement-cost, legibility, urban-mining, and applied-veri cation literatures. Section 3 states the principle with its scope, boundary, and generality conditions, distinguishes principle from nested theory, and derives the market mechanism from a stylized model. Section 4 de nes the settlement threshold. Section 5 speci es the mechanism through measurement and three temporal windows. Section 6 gives expository illustrations across domains. Section 7 states falsi able predictions. Sections 8 and 9 set out limitations and implications, and Section 10 concludes. The treatment is deliberately theoretical and non-normative; empirical calibration is identi ed throughout as future work.</p>
+<h3>2. Related work</h3>
+<p>The argument draws on several literatures, each of which supplies part of the mechanism while none states the principle. Information economics explains why unmeasured quality is undervalued; industrial ecology measures the stock of material at stake; institutional economics explains why the infrastructure that would make value legible is underbuilt; the applied veri cation eld builds the machinery of disclosure; and the circular-economy tradition itself supplies the closest precursor, the idea that material without a documented identity is discarded. We take these in turn and close, in Section 2.6, with the gap they jointly leave.</p>
+<h3>2.1 Information asymmetry, measurement cost, and legibility</h3>
+<p>The foundational result is Akerlof&#x27;s (1970) analysis of markets with hidden quality: when buyers cannot distinguish high-from low-quality goods, prices converge toward the low-quality expectation and high-quality goods are driven out. Spence (1973) and Stiglitz (1975) developed the complementary mechanisms of signaling and screening. Many circular attributes are not merely costly to observe. Attributes such as recycled content, responsible end-market, and remaining useful life are credence attributes in the sense of Darby and Karni (1973), which a buyer cannot con rm even after taking possession (Dulleck and Kerschbamer, 2006). Dynamic treatments of adverse selection also show that delay is itself costly, because valuable trades are postponed while the market waits for information to arrive (Daley and Green, 2012), a dynamic that foreshadows the time-bounded mechanism developed below. In principle, voluntary disclosure should undo the pooling: when quality claims are costless to make and to verify, sellers of above-average goods disclose and silence itself becomes informative (Grossman, 1981; Milgrom, 1981). The persistence of pooled pricing for recovered goods therefore points directly at the cost of measurement and veri cation, which is where the present argument begins. Barzel (1982) sharpens the point for physical goods: because the attributes of a good are costly to measure, the allocation of measurement cost determines how markets organize, whether through warranties, brand names, or vertical integration. The Principle of Material Legibility extends this logic directly. For a recovered good, the attribute that most needs measuring is its recoverable material content, that is, composition, quantity, purity, and condition, and when that measurement is not made, the attribute is treated as worthless rather than merely uncertain. A complementary tradition runs through Scott (1998): standardized measurement and record are preconditions for a functioning market, because value cannot be exchanged at scale over quantities that no party can see or compare. Recent work formalizes legibility as an economic variable governing which exchanges institutions can support (Coyne et al., 2025). Recoverable value is a paradigm case of the illegible, in that it is real but unseen, and therefore unpriced.</p>
+<h3>2.2 The above-ground stock and the measurement gap</h3>
+<p>A large materials-science and industrial-ecology literature documents the anthropogenic stock of metals and minerals accumulated in society&#x27;s products and infrastructure (United Nations Environment Programme, 2010), together with the urban-mining research program that seeks to recover it. Two ndings from this literature motivate the present paper. First, the stock is large relative to demand: national studies estimate in-use metal stocks on the order of hundreds of kilograms per capita (United Nations Environment Programme, 2010), and forecasts of end-of-use electronics nd that their recovered content could satisfy a meaningful share of demand for several critical metals for years (United Nations Institute for Training and Research, 2024). Second, and decisively for the argument here, the constraint on realizing this stock is informational as much as technical. The quantity, grade, and condition of material embedded in the many goods that make up the stock are largely undocumented at the level of the individual item, which is where recovery decisions are actually made. The urban mine is real, but it is uncharted. This paper supplies the economic proposition that connects the two observations, namely that an uncharted stock is priced at zero and discarded, and it identi es item-level legibility as the lever that converts stock into supply. Coase (1960) and Williamson (1985) establish that the cost of transacting shapes which exchanges occur and how they are governed. When measurement and veri cation costs are high, parties substitute toward vertical integration, relational contracts, or simple avoidance of arm&#x27;s-length trade. Circular markets show exactly these substitutions, as buyers prefer known suppliers, impose holdbacks, or decline secondary inputs. The preference for known suppliers is the private, reputational enforcement mechanism analyzed by Klein and Lef er (1981). It reaches only as far as durable relationships extend, and it is weakest precisely where circular markets most need it: at arm&#x27;s-length spot trades, with new entrants, and across fragmented custody chains.</p>
+<h3>2.3 Transaction costs and the verification commons</h3>
+<p>This raises an immediate objection. If legibility is so valuable, why has the market not already built the infrastructure that would supply it? The answer is that such infrastructure, which includes shared measurement conventions, an agreed evidence minimum, and a recognized point of nality, has the character of a club or impure public good. Its value to any one participant rises with the number of counterparties who recognize the same standard, a network externality (Buchanan, 1965; Katz and Shapiro, 1985), so adoption faces a chicken-and-egg problem. The built environment illustrates the failure directly. Material passports for buildings remained voluntary gestures for years because, absent a mandate, there was no moment in a project&#x27;s lifecycle at which the absence of a passport cost anyone anything. Under these conditions a valuable institution is systematically underprovided by uncoordinated private action, and the collective-action literature shows that such commons are best sustained by neutral, openly governed institutions rather than a single proprietary owner (Ostrom, 1990), a point developed in Section 9.</p>
+<h3>2.4 Verification, chain of custody, disclosure, and material passports</h3>
+<p>A substantial applied literature addresses how claims about physical goods are substantiated: chain-of-custody models such as segregation, mass balance, and book-and-claim formalized in ISO 22095 (International Organization for Standardization, 2020); digital-product-passport and material-passport requirements now advancing under the EU Ecodesign for Sustainable Products Regulation and the EU Battery Regulation; environmental-claim substantiation guidance published by the Australian Competition and Consumer Commission (ACCC, Making environmental claims: A guide for business, December 2023, grounded in Australian Consumer Law § § 18, 29, 33, 34, Schedule 2 of the Competition and Consumer Act 2010 (Cth)); veri able-credential data models (World Wide Web Consortium, 2025); and sustainability-assurance standards. Dranove and Jin (2010) survey the economics of these mechanisms. Lizzeri (1999) studies the behavior of certi ers and shows that a monopoly certi cation intermediary optimally reveals only whether quality clears a minimal standard, a pass/fail disclosure that anticipates the evidence minimum and nality constructs developed below, while competition pushes toward fuller revelation. These efforts largely standardize what is recorded and disclosed. They do less to establish two things this paper places at the center: the measurement of recoverable content that gives a good a value to disclose in the rst place, and the point of nality at which a claim becomes settled, that is, acted upon, contestable within bounds, and auditable without reconstruction. The notion of a settled claim used throughout this paper is borrowed from the economics of payment and settlement systems, where settlement nality denotes the moment a transfer becomes irrevocable (Committee on Payment and Settlement Systems, 2003) and where the speed of settlement has been linked to stability and welfare (Capponi and Chang, 2025). We treat this as an analogy rather than an identity: settlement nality in payment systems is the legal irrevocability of a transfer, whereas here it names the weaker property that a claim about a good has become decision-grade in the three respects just named.</p>
+<h3>2.5 The circular-economy tradition and material identity</h3>
+<p>The circular economy has an intellectual lineage on which this argument builds. Boulding (1966) reframed the economy as a closed system in which material stock must be conserved rather than consumed. Stahel (2016) developed the performance and loop economy, in which value is preserved by keeping goods and materials in use through repair, reuse, and remanufacture. McDonough and Braungart (2002) codi ed cradle-tocradle design, separating biological from technical nutrients so that materials recirculate as pure inputs rather than being downcycled into low-grade uses. Bocken et al. (2016), building on Stahel, organized these strategies into the now-standard vocabulary of narrowing, slowing, and closing resource loops and mapped them to product-design and business-model choices. The Ellen MacArthur Foundation (2013) carried the synthesis into mainstream business and policy. Each loop strategy presupposes legibility: narrowing, using less material per unit of service, requires knowing what a good contains; slowing, extending use through repair and reuse, requires legible condition; and closing, recovering material at end of use, requires legible composition. Legibility is the informational precondition on which all three depend.</p>
+<p>Closest to the present argument is the material-identity tradition. Rau and Oberhuber (2022), whose work underlies the Madaster material-passport cadastre, put it in a single line: waste is material without an identity. A good is discarded not because its material is worthless but because that material has no documented identity to carry its value forward. That is the intuition this paper formalizes.</p>
+<p>The contribution here is to supply what this tradition asserts but does not model. The design and systems literatures established that identity, loops, and closed-cycle design matter; they did not specify the economic mechanism by which the absence of identity destroys value, nor a measurable object with which to test it. This paper adds three things: a mechanism, in which illegible recoverable value is priced through adverse selection toward zero and the good is then discarded (Section 3); a measurable construct, the settlement threshold, at which realized value steps down (Section 4); and dated, falsi able predictions (Section 7). Legibility is complementary to design, not a substitute for it. Cradle-to-cradle design lowers the cost of legibility by avoiding fused, unmeasurable material combinations, while legibility supplies the price signal that makes design for recovery pay: a good designed for disassembly whose content is never measured is still discarded, and a good whose content is legible but physically inseparable still cannot be recovered economically.</p>
+<h3>2.6 The gap</h3>
+<p>The information-economics literature explains why unmeasured or unveri able quality is undervalued but does not treat recoverable material content as the speci c attribute whose illegibility discards value in physical-goods markets. The urban-mining literature documents a large, uncharted above-ground stock but does not supply the economic proposition that explains why an uncharted stock is discarded. The applied veri cation literature builds disclosure machinery but presupposes that there is measured value to disclose and carries no native construct for the moment a claim settles. The circular-economy and design traditions supply the closest precursor, that material without identity is discarded, but stop at assertion, modeling neither the mechanism by which lost identity destroys value nor a measurable threshold at which it does. This paper connects these strands: it makes legibility of recoverable value the organizing variable, nests the adverse-selection and veri cation-latency mechanisms beneath it, and grounds the notion of settlement in the economics that has de ned it rigorously. Section 3 states the principle that these strands jointly imply.</p>
+<h3>3. The Principle of Material Legibility</h3>
+<p>This section states the principle, distinguishes it from the narrower market theory it generates, sets out the scope and boundary conditions under which it is expected to hold, and derives its market mechanism from a stylized model of a single handoff.</p>
+<p>Statement. The realized value of a physical good, relative to the value its recoverable material content would justify, is increasing in the legibility of that content: the credible, quanti ed knowledge of which materials it holds, how much, at what purity, and in what condition. In the limit where that content is unmeasured, its recoverable value is unpriced and defaults toward zero, and the good is discarded rather than recovered.</p>
+<p>Principle and nested theory. We present this as a principle rather than a theory, and the distinction bears directly on the question of novelty. A theory explains one mechanism and is advanced to be tested; a principle is a more general proposition that organizes a domain and generates such theories. Two prior programs might seem to contain this one, and the difference from each is worth stating. The traceability and material-passport literatures treat information as a stock that is present or absent, and Scott&#x27;s account of legibility treats visibility as an instrument of administrative control.</p>
+<p>Neither carries a deadline. The distinct move here treats decision-grade information as a ow with a settlement threshold: a claim earns its content-justi ed price only when it closes inside the operative window at a handoff, and past that threshold added delity has no marginal value. Traceability can be complete and fail this test; a digital twin can be exact and fail it; administrative legibility can be total and fail it. That temporal boundary, drawn from the economics of settlement rather than the economics of disclosure, is what makes the proposition general across electronics, batteries, vehicles, buildings, graded commodities, and minerals (Section 6). Beneath the principle sits a narrower, testable market theory that speci es how illegible value depresses price at a handoff, through adverse selection and a time-bounded veri cation-latency tax, formalized in the stylized model below and calibrated through the settlement threshold of Section 4. Naming it a principle is a claim about generality, not a claim to an established empirical law; that standing must be earned through the predictions of Section 7.</p>
+<p>Two layers. The proposition rests on a physical premise and makes an epistemic claim. The premise is physical irreversibility: once matter is dispersed, downcycled, contaminated, or land lled, that fate is xed and its recoverable value is lost. This is the physical nality that makes legibility decisive. The claim is epistemic, and it is what the principle is named for: whether a good reaches that nality or is instead recovered is decided by whether its recoverable material content is legible at the moment of decision. Value that cannot be seen is value that will be thrown away.</p>
+<p>Two failure modes from one cause. Realized value falls below content-justi ed value through two channels, both of them failures of legibility. In the unmeasured mode, the recoverable content is never characterized. There is no assay, composition record, or condition history, so no claim can be made and the good is priced as waste. Bulk streams of such goods do trade, but only at pooled statistical expectations over the mix, the shredder-feed price, so an above-average item earns nothing for its excess content, and the individual holder, facing transaction costs that exceed a single unmeasured item&#x27;s pooled value, discards it. This is the root failure and the more common one. In the uncon rmable mode, the content is known in principle but the claim cannot be rendered decision-grade inside the operative window at a handoff, so it is discounted, held, or refused. This is the veri cation-latency tax. The rst mode is the limiting case of the second, because an unmeasured good is one whose veri cation latency is effectively in nite: there is no evidence to close on at all.</p>
+<h3>Scope conditions.</h3>
+<p>The proposition is expected to hold where (i) a good contains recoverable material value that is not directly observable at the point of decision, (ii) that value is variable across goods and costly to measure, (iii) custody is fragmented across parties over the good&#x27;s life, (iv) a downstream recovery or resale market exists to reward realized value, and (v) the cost of measurement is low relative to the recoverable value at stake.</p>
+<h3>Boundary conditions.</h3>
+<p>The proposition is not expected to bind where recoverable value is negligible or homogeneous across goods (so nothing is gained by measuring it), where content is cheaply observable at the point of decision, where no recovery market exists to reward legibility, or where a single integrated party controls the good end to end and so internalizes both measurement and recovery.</p>
+<h3>Domain generality.</h3>
+<p>Although developed here for circular materials, the scope conditions are not speci c to recycling or to extended producer responsibility. The same logic governs any market in which the recoverable or residual value of a physical asset must be established under real constraints of measurement and time. Examples include end-of-life electronics, retired batteries and their state of health, used vehicles and their history, buildings and their reclaimable components, graded commodities such as gemstones and metals, and critical-minerals sourcing. Circular materials are the primary application domain for two reasons: the scope conditions are unusually acute there, and circularity is precisely what the principle produces when it holds. Where recoverable value is made legible and can be realized at the point of handoff, reuse and recovery become the rational choice, and the good returns to circulation rather than being discarded.</p>
+<p>A stylized model of the handoff. The uncon rmable mode can be derived from a minimal receiving problem rather than asserted, and the unmeasured mode falls out of it as a limit. A buyer must accept or reject a good within an operative decision window of length . A fraction of goods are genuinely sound and worth ; the rest are misrepresented and worth . Quality is not directly observable, but a claim about the good&#x27;s recoverable content can be veri ed, a process that completes at latency , the time needed to assemble and check the evidence minimum. If , the claim closes inside the window: a misrepresented good is caught and rejected, and a sound good trades at its content-justi ed value . If , the claim cannot be settled in time; unable to separate sound from misrepresented goods, the buyer prices at the pooled expectation , less a handling penalty for the holdback, exception, or downgraded channel. Normalizing by , the realized-value ratio equals while and falls to once exceeds . The shortfall is the latency tax. The unmeasured mode is the boundary at which no evidence minimum exists, so and the good is priced as waste for want of any separating claim.</p>
+<p>Two features carry the argument. First, the discount is not smooth in latency: it has a discontinuity at , because the decision window is a hard operational deadline and missing it routes the good to a discretely worse channel. This sharp step is an idealization adopted for transparency; where windows are soft or vary within a lane it</p>
+<p>The Market for Discards: The Settlement Threshold and the Realized Worth of Physical Assets becomes a steep but continuous decline (Section 8), leaving the qualitative result unchanged. Second, the critical latency is precisely the lane-speci c budget that Section 4 names the settlement threshold. Aggregating heterogeneous window lengths across a real lane yields a realized-value curve that is at at low latency and falls steeply as approaches the modal window (Figure 1). The comparative statics follow: the latency tax rises with the misrepresented share , the quality spread , and the handling penalty.</p>
+<p>Value capture versus value revelation. The model prices the good at its contentjusti ed value once the claim closes, which assumes the holder appropriates the revealed surplus. That assumption is strong. Where the buy side is concentrated, as it often is for secondary streams routed to a small number of smelters or re ners, revelation moves the division of surplus set by bilateral bargaining rather than the size of the surplus, so a legible good can be bought cheaply, with the revealed surplus accruing to the concentrated buyer rather than the holder. A second quali cation is general-equilibrium: the assay premium observed today is a partial-equilibrium rent earned by an informed minority, and an outward shift in veri ed secondary supply compresses it. Legibility raises the content-justi ed ceiling; it does not by itself guarantee that the holder captures that ceiling or that the premium survives at scale.</p>
+<h3>Endogenous misrepresentation.</h3>
+<p>When veri cation reliably closes inside the window, a seller who misrepresents a good is caught and the good is rejected, so misrepresentation does not pay and the sound share stays high. When veri cation cannot close in time, misrepresentation is disciplined only through the pooled discount that every seller bears in common, so the private return to passing off a low-quality good rises with latency. Letting fall as rises introduces the standard adverseselection feedback, so the decline past can be steeper than the xed-expression implies, up to full unraveling in the limit. Legibility is thus the control variable on adverse selection itself.</p>
+<p>The ef cient evidence minimum. Veri cation speed is a choice. Suppose a lane can attain latency by incurring an evidence-provisioning cost that rises as the target latency falls. Because realized value is at once , there is no return to verifying faster than the window: the ef cient target is the minimum evidence suf cient to close the claim inside , not maximal proof. A lane invests at all only if the avoidable latency tax exceeds the cost of reaching the threshold. Where recoverable value is small, or measurement is expensive relative to it, rational lanes leave value illegible and the discount persists.</p>
+<p>This is the model&#x27;s account of why the above-ground stock stays uncharted precisely where per-item value is thin and dispersed, which is the bootstrap-feasibility limitation of Section 8. De nitions. For reference, the terms used throughout are collected here. Material legibility: credible, quanti ed knowledge of a good&#x27;s recoverable material content, namely which materials, in what quantity, at what purity, and in what condition. Veri cation latency ( ): the time needed to assemble and check the evidence that renders a claim decision-grade at a handoff. Settlement threshold ( ): the lanespeci c time budget within which a claim must become decision-grade for a good to be priced at its recoverable value rather than at risk (Section 4). Lane: a speci c claim type within a speci c operational context (Section 4). Evidence minimum: the smallest τ τ * suf cient evidence set that allows a claim to close at a given window (Section 5).</p>
+<p>Finality: used in two registers here, namely the physical nality of dispersal, contamination, or land ll, at which recoverable value is irreversibly lost, and the settlement nality at which a claim becomes decision-grade, that is, acted upon, contestable within bounds, and auditable by replay rather than reconstruction.</p>
+<h3>4. The settlement threshold</h3>
+<p>We de ne the settlement threshold, denoted , as the lane-speci c time budget within which a claim must become decision-grade for a good to be priced at its recoverable value rather than at risk. It is the critical latency at which realized value steps down in the stylized model of Section 3. A lane is a speci c claim type within a speci c operational context, such as recycled-content steel at automotive receiving or refurbished electronics at resale, because the same claim type behaves differently across contexts.</p>
+<p>The threshold is a design parameter, not a universal constant. It is calibrated to the receiving practice of a given lane and is expected to differ across lanes, while remaining stable enough within a lane, over the horizon relevant to pricing, to serve as a target for estimation. Informal observation of high-throughput receiving operations suggests working values on the order of minutes rather than hours, but this is a conjecture to be tested, not a measured result.</p>
+<p>What sets the threshold in a given lane is the economics of waiting at its handoff, and four determinants recur. The rst is the operational cadence of receiving: where docks are queue-managed and throughput is priced, the window is xed by the cost of occupying the next slot rather than by the value of the good in hand. The second is the carrying cost of the good itself while a claim is open, including immobilized capital, storage, degradation, and, for goods such as batteries, safety exposure. The third is the downstream cost of an unresolved claim, since a dispute carried as a contingent liability shortens the window a receiver will tolerate. The fourth is the thickness of the market: where a questioned lot can be rerouted cheaply to another buyer or channel, receivers reject rather than wait, and the deadline sharpens. These determinants imply testable variation, with shorter thresholds in high-throughput, thin-margin lanes and longer ones where goods are idiosyncratic and buyers few.</p>
+<p>When veri cation time exceeds , the good is increasingly priced as risk: holds, haircuts, and exceptions accumulate, adverse selection intensi es, and realized value τ * τ * diverges downward from recoverable value. The empirical program implied by the construct is to estimate across candidate lanes and to test whether realized discounts rise as veri cation time crosses these lane-speci c thresholds. There is established precedent for estimating frictions of this kind. Gavazza et al. (2014) structurally calibrate the U.S. and French used-car markets and nd that transaction costs have a large effect on the volume and allocation of trade, with the heaviest welfare burden falling on lower-valuation households. We cite their work as a methodological template, with one quali cation: the frictions they estimate are search, matching, and resale costs rather than veri cation latency as such.</p>
+<p>The construct is observable in ordinary operating exhaust. Time-stamped receiving records give the distribution of decision windows in a lane; exception and holdback logs give the frequency with which claims fail to close inside them; invoices and settlement records give the price consequences. The estimation strategy is then direct: recover the latency at which acceptance rates fall and discounts widen, using the kink or discontinuity in realized price as a function of veri cation time to locate . Three signatures distinguish a genuine threshold from a smooth discount: a at price-latency relation below the candidate value, a discrete step or steep decline at it, and bunching of veri cation effort just inside it, since the ef cient evidence minimum of Section 3 implies that rational participants target the window rather than maximal speed.</p>
+<h3>5. Mechanism: from measurement to settlement</h3>
+<p>Legibility operates in two stages. The rst is measurement: characterizing the recoverable content of a good, that is, which materials, how much, at what purity, and in what condition, so that it has a stated value at all. Where this step is skipped, the good enters the market as undifferentiated waste and the principle&#x27;s unmeasured mode obtains. The mechanism by which measurement creates value is straightforward: electronics recyclers who assay incoming material with portable X-ray uorescence, instead of trading it blind, can sort, price, and sell physically identical scrap on its measured content rather than on a blind pooled estimate. Measurement does not change the matter; it changes what the matter is worth to the market.</p>
+<p>The second stage is settlement: rendering the measured claim decision-grade at each point where value changes hands. Veri cation latency destroys value here through two reinforcing channels. The rst is adverse selection: a claim that cannot be con rmed inside the decision window leaves the buyer unable to separate a sound good from a τ * τ * misrepresented one, so both are priced toward the worse case. The second is the time value of the good itself: while a claim is unsettled the good is withheld from use and its capital is immobilized, so holding, storage, and opportunity costs accrue per unit of time. Both increase with the time to veri cation.</p>
+<p>Settlement is tested at three temporal windows, each with a distinct closure question: 1.</p>
+<p>Receiving (minutes). Is the claim suf cient to accept now, inside the operative receiving window? Closure is accept, accept-with-holdback, or reject. For recoverable content, the receiving-window evidence is often a rapid measurement, such as a portable assay or a passport scan, rather than a document trail.</p>
+<h3>2. Dispute (days).</h3>
+<p>If contested, can the disagreement resolve within bounded time and cost? Closure requires a de ned pathway and a neutral decision-maker.</p>
+<h3>3. Audit (months to years).</h3>
+<p>Can the le be reproduced later without re-litigating the claim from scratch? Closure means replay rather than reconstruction. The common requirement across the windows is an evidence minimum: the smallest suf cient evidence set that allows a claim to close at that window. Where the evidence minimum can be captured with low-cost means, such as a portable assay reading, a photograph, a signed ticket, or a passport lookup, and checked quickly, claims close inside . Where it requires bespoke reconstruction, they do not. This mechanism, rather than the good&#x27;s physical quality, is what the principle predicts will dominate realized value in qualifying lanes.</p>
+<h3>6. Illustrations</h3>
+<p>The following illustrations are expository, not evidence. They show how the principle applies across domains and across both failure modes: the rst depicts the unmeasured mode, and those that follow depict the uncon rmable mode at rising scale, from a single receiving dock to an entire regulatory program.</p>
+<h3>6.1 The unmeasured good: recoverable content priced at zero</h3>
+<p>A discarded smartphone contains, on a conservative peer-reviewed estimate, on the order of a dollar of recoverable metal per device, about 70% of that value in gold, even though gold is a minute fraction of the device&#x27;s mass (Bookhagen et al., 2020). Its owner discards or hoards it because that value is invisible at the moment of disposal: there is no reading of what the device contains and no channel that will pay for it on sight. The same illegibility scales across the stock. A cordless drill&#x27;s motor is a concentrated mass of recoverable copper, and the printed circuit boards inside discarded electronics carry gold at concentrations ten to a hundred times richer than mined ore, so that recycling a single tonne of end-of-life mobile phones can recover on the order of 0.34 kg of gold, 3.5 kg of silver, and 130 kg of copper (Rao et al., 2020). Once these contents are made legible, with a known recoverable value and a receiver who will pay for it, the same good is carried to recovery rather than the bin, and its owner is paid rather than charged a disposal fee. The material is present and valuable; only its legibility, and with it its price, is missing.</p>
+<h3>6.2 A receiving decision under latency</h3>
+<p>Consider a shipment of steel carrying a claim of at least 30% post-consumer recycled content, arriving at an automotive receiving dock with a veri cation window under fteen minutes. If the supporting evidence is dispersed across emails, portals, and PDFs, the receiver cannot con rm the claim inside the window and rationally applies a hold or a discount. Suppose instead that a compact evidence minimum is present: a signed mill test certi cate referencing the lot, a recycled-content declaration tied to a τ * stated mass-balance period, a chain-of-custody summary, and a weight ticket linking the lot to the certi cate. The receiver then checks four references in minutes and accepts. The physical steel is identical; only the veri cation latency, and with it the realized value, differs.</p>
+<h3>6.3 Condition as recoverable value: batteries and buildings</h3>
+<p>A retired electric-vehicle battery retains substantial value for second-life use, but only if its condition, meaning its state of health, chemistry, and cycle history, is legible. Where that record is absent, the pack is routed to shredding at a fraction of its secondlife worth, because a buyer who cannot verify state of health cannot underwrite reuse. A building is an analogous stock of reclaimable steel, aluminum, and xtures whose recovery at demolition depends on a material passport documenting what is present and where; without it, the components are demolished as mixed waste. In both cases, legible condition and composition are what convert a physical stock into realizable value.</p>
+<h3>6.4 Regulatory scale: two verification designs</h3>
+<p>The same structure appears at regulatory scale, where two current programs give opposite answers to the same design question. California&#x27;s SB 54 packaging-EPR program, administered by a single producer responsibility organization, rests at the veri cation layer on self-attestation plus periodic data review and spot audits, with a national responsible-end-market veri cation standard not scheduled to nalize until the latter half of 2027. Read through the three windows, the gaps are structural: eligibility is pre-approved on attestation before a veri cation standard exists (receiving), and retained-records-plus-spot-audit models are not readily replayable (audit). The principle predicts that, absent infrastructure that closes these windows, contested determinations will be slow and costly regardless of documentary completeness.</p>
+<p>The European Union&#x27;s Battery Regulation takes the opposite approach (European Union, 2023). From February 2027, every electric-vehicle battery, light-means-oftransport battery, and industrial battery above two kilowatt-hours placed on the EU market must carry a digital battery passport documenting composition, state of health, and custody at the level of the individual item. Where SB 54 documents compliance at the program level and reconstructs it on audit, the battery passport makes the item itself legible at each handoff. In the principle&#x27;s terms the two programs are a natural experiment: recovery and second-life rates should rise faster where the item-level record travels with the good than where veri cation rests on attestation, the comparison that Prediction 4 of Section 7 operationalizes.</p>
+<h3>7. Predictions</h3>
+<p>The principle implies dated, falsi able claims. Each is stated with the outcome that would count against it, so that a null result is interpretable. If these predictions fail by their stated dates, the principle should be publicly revised or retired. 1. By December 2027 (measurement-to-value). Within a recovery stream, introducing item-or lot-level measurement of recoverable content (for example, rapid assay of incoming scrap, or a populated material or battery passport) will raise the realized price of physically comparable material relative to unmeasured comparators, by a margin exceeding the cost of the measurement. Counter-evidence: if measured lots command no reliable price premium over unmeasured but physically comparable lots, the claim that legibility, not physical content alone, drives realized value is unsupported.</p>
+<h3>2. By December 2027 (institutional).</h3>
+<p>Across green-claims and EPR enforcement, the share of adverse actions resting on a respondent&#x27;s inability to produce decisiongrade evidence within a de ned window, rather than on the falsity of the claim alone, will rise materially relative to the 2024-2025 baseline, and explicit substantiation-readiness or evidentiary-timeliness requirements will appear in the text of new enforcement guidance or rules. Counter-evidence: if enforcement continues to turn predominantly on whether a claim was false, with no growth in timeliness-based actions, the distinct role of veri cation latency is unsupported.</p>
+<h3>3. By December 2028 (market).</h3>
+<p>In lanes that adopt a de ned evidence minimum, the spread between contracted and spot prices for a benchmark secondary material compresses by at least 30% relative to comparable non-adopting lanes in the same geography and period. Because adoption is not random, a credible test must address selection through staggered-adoption difference-in-differences or an instrument; absent such identi cation the result is suggestive rather than con rmatory. Counter-evidence: if adopting lanes show no spread compression relative to comparable non-adopting lanes under such a design, the pricing mechanism is unsupported.</p>
+<h3>4. By June 2029 (stock-to-supply).</h3>
+<p>In product categories that acquire standardized, item-level content documentation (such as the EU battery passport), measured end-of-use recovery and reuse rates will rise faster than in comparable categories without such documentation, after accounting for policy stringency and material mix. Counter-evidence: comparable recovery gains in undocumented categories would weaken the claim that item-level legibility, not disposal policy alone, converts stock into supply.</p>
+<h3>5. By December 2029 (macro).</h3>
+<p>Improvements in measured circularity rate will concentrate in jurisdictions where legibility and veri cation infrastructure that closes the three windows is operational, rather than in jurisdictions relying on disclosure-only frameworks, after accounting for differences in policy stringency and material mix. Counter-evidence: comparable gains in disclosure-only jurisdictions would weaken the claim that legibility and nality, not disclosure, are the active ingredients.</p>
+<p>A concrete test design. Prediction 3 is operationalizable with data that current programs already generate. The staggered adoption of a de ned evidence minimum across comparable lanes provides a natural experiment; candidate lanes include recycled-content PET bales or post-consumer steel passing through receiving operations in different facilities or jurisdictions. Using transaction-level prices from recyclers&#x27; invoices, exchange quotations, or a producer responsibility organization&#x27;s required reporting, the estimand is the change in the contracted-versus-spot price spread for a benchmark material in adopting lanes relative to not-yet-adopting lanes, estimated with a staggered-adoption difference-in-differences design robust to heterogeneous treatment timing (Callaway and Sant&#x27; Anna, 2021). Where the timing of adoption is driven by an external regulatory phase-in date plausibly unrelated to a lane&#x27;s intrinsic quality, that date can serve as an instrument for adoption.</p>
+<h3>8. Limitations and scope conditions</h3>
+<p>The argument is theoretical and carries several open questions that bound its claims and de ne its empirical agenda. First, cost of measurement: making recoverable content legible is not free, and where per-item value is small and dispersed the measurement may not pay. This is the same bootstrap problem that leaves the aboveground stock uncharted. Second, calibration: the settlement threshold is presented with a conjectured working range and no measured estimates. Third, measurement of the dependent variable: because realized value is de ned against a counterfactual content-justi ed value that is not directly observed, testing requires a defensible proxy, such as the price of otherwise-identical goods under near-costless measurement, and the validity of any such proxy is itself an empirical question. Fourth, identi cation: the central market prediction concerns lanes that choose to adopt an evidence minimum, so credible estimation must separate the effect of legibility from the characteristics that make a lane likely to adopt. Fifth, not all content is economically recoverable: legibility raises realized value only where a recovery technology and market exist to act on it, and documenting content that cannot yet be economically recovered moves value little. Sixth, adversarial ceiling: legibility infrastructure designed against known fraud vectors may require substantial revision once low-cost synthetic evidence or spoofed measurements become feasible. Seventh, model abstraction: the stylized model makes deliberately strong simpli cations, including binary quality, a single hard window, riskneutral pricing, and an exogenous misrepresentation share, all chosen for transparency; richer speci cations would smooth the step into a continuous decline while leaving the comparative statics intact.</p>
+<h3>9. Discussion: implications for standards and policy</h3>
+<p>If legibility of recoverable value, rather than disclosure completeness, is the binding constraint, several design implications follow. For standards bodies, the priorities are twofold. The rst is standardized measurement of recoverable content, through the assay, the passport eld, and the condition record, that gives a good a stated value. The second is an interoperable evidence minimum and a de ned point of nality at which a claim is settled. Harmonizing what circular means is necessary but not suf cient if a good&#x27;s value is never measured or its claim never closes. For policy, disclosure instruments that specify what to report should be complemented by mechanisms that make recoverable content cheap to measure and claims cheap to verify at the transaction boundary and replayable on audit.</p>
+<p>Two consequences of legibility are worth naming because they change incentives directly. First, it reprices the goods people already own as inventory: an owner who can see that a broken appliance holds recoverable value has reason to route it to recovery τ * rather than disposal, and to be paid for doing so. Second, it can shift public cost, because material recovered on the strength of a legible value is material that a jurisdiction does not pay to land ll, so legibility bears on waste-management budgets as well as on private prices. Consistent with the collective-action analysis of Section 2.3, the legibility and veri cation commons is most credibly provided by a neutral, openly governed body rather than a proprietary owner, a design developed in companion work on the veri cation commons, now in preparation. The reframing also suggests a measurement agenda: track the share of recovered material entering the market with characterized content, along with time-to-accept, dispute-resolution time, and audit-reconstruction cost, as rst-class indicators of circular-market health alongside volumetric circularity rates.</p>
+<h3>Composition legibility beyond recoverable value.</h3>
+<p>The same legibility argument extends to composition attributes that are not primarily about recoverable value but about permissibility and safety. The 2026 Texas Attorney General investigation into perand poly uoroalkyl substance (PFAS) content in Lululemon activewear (Of ce of the Attorney General of Texas, 2026) illustrates the market consequence when material composition is asserted rather than measured: a &quot;wellness&quot; or &quot;PFAS-free&quot; claim that cannot be veri ed at the transaction boundary becomes an enforcement and litigation exposure for the seller and an information failure for the buyer, on the same mechanism developed here. The infrastructure this paper motivates (measurement at source, an evidence minimum, and a de ned point of nality) is what lets prohibitedsubstance and safety-of-composition claims settle rather than remain contested.</p>
+<p>A byproduct at city scale. Applied across a jurisdiction, item-level legibility aggregates into a live material cadastre, a spatially resolved account of which materials a city holds, in what quantity and condition, and on what schedule they will become available. The spatial and temporal dynamics of that aggregate, and the recovery planning it supports, are the subject of companion work on the above-ground stock as urban metabolism and are developed there rather than repeated here. This paper supplies only the item-level value primitive on which that aggregation depends: a city can inventory its material stock only once the recoverable value of the individual asset is legible.</p>
+<h3>10. Conclusion</h3>
+<p>Circular markets underperform the physical worth of their assets because the recoverable value of those assets is illegible: most often unmeasured and therefore unpriced, and even when measured, frequently uncon rmable inside the window where value changes hands. The Principle of Material Legibility names this regularity.</p>
+<p>Realized value is increasing in the legibility of recoverable content, and value that cannot be seen is value that reaches nality in a land ll. Beneath the principle sits a testable market theory in which veri cation latency, once it overruns a lane-speci c settlement threshold, is the acute time-bounded form of the same illegibility. The paper&#x27;s contribution is not the discovery of a new economic force. It is the isolation of legibility of recoverable value as the binding and designable margin for physical goods, the connection of the uncharted above-ground stock to the economics that explains why it is discarded, and the statement of the result with explicit scope conditions, a speci ed mechanism, and predictions that can fail. The practical stake is circularity itself: a physical asset is kept in use only when its recoverable value can be seen and realized at the point of decision, so making that value legible is a direct lever on whether the asset returns to circulation rather than being thrown away. At scale, the same legibility aggregates into the live urban material cadastre described in Section 9.</p>
+<p>The natural next step is empirical calibration: estimating the settlement threshold and testing whether measurement raises realized value across lanes. A companion registered report, now in preparation, sets out a multi-setting, open-data program designed to test these predictions across independent markets.</p>
+<h3>Funding and competing interests</h3>
+<p>This work received no external funding. The author is the founder and Director of Applied Research at The CIR Institute (Circular Infrastructure Research Institute), a non-commercial research institute, and holds an interest in a related for-pro t company intended to provide commercial services consistent with the frameworks studied here. At the time of writing, neither entity had external funding, clients, or revenue, so the interest is prospective rather than realized. The author discloses these as potential competing interests.</p>
+<h3>Data availability</h3>
+<p>This paper is theoretical; no data were generated or analyzed.</p>
+<h3>References</h3>
+<p>Akerlof, G. A. (1970). The market for &#x27;lemons&#x27;: Quality uncertainty and the market mechanism. Quarterly Journal of Economics, 84(3), 488-500.</p>
+<p>Australian Competition and Consumer Commission. (2023). Making environmental claims: A guide for business.</p>
+<p>Barzel, Y. (1982). Measurement cost and the organization of markets. Journal of Law and Economics, 25(1), 27-48.</p>
+<p>Bocken, N. M. P., de Pauw, I., Bakker, C., &amp; van der Grinten, B. (2016). Product design and business model strategies for a circular economy. Journal of Industrial and Production Engineering, 33(5), 308-320.</p>
+<p>Bookhagen, B., Bastian, D., Buchholz, P., Faulstich, M., Opper, C., Irrgeher, J., Prohaska, T., &amp; Koeberl, C. (2020). Metallic resources in smartphones. Resources Policy, 68, 101750.</p>
+<p>Boulding, K. E. (1966). The economics of the coming spaceship Earth. In H. Jarrett (Ed.), Environmental Quality in a Growing Economy (pp. 3-14). Johns Hopkins University Press.</p>
+<p>Buchanan, J. M. (1965). An economic theory of clubs. Economica, 32(125), 1-14.</p>
+<p>Callaway, B., &amp; Sant&#x27; Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. Journal of Econometrics, 225(2), 200-230.</p>
+<p>Capponi, A., &amp; Chang, J.-W. (2025). Settlement speed and nancial stability. Finance and Economics Discussion Series 2025-101. Board of Governors of the Federal Reserve System. Circle Economy and Deloitte. (2025). Circularity Gap Report 2025.</p>
+<p>Coase, R. H. (1960). The problem of social cost. Journal of Law and Economics, 3, 1-44.</p>
+<p>Committee on Payment and Settlement Systems. (2003). A glossary of terms used in payments and settlement systems. Bank for International Settlements.</p>
+<p>Coyne, C. J., Goodman, N., &amp; Quintas, A. (2025). Ways of seeing the world: Legibility in alternative institutional settings. European Economic Review, 178, 105116.</p>
+<p>Daley, B., &amp; Green, B. (2012). Waiting for news in the market for lemons. Econometrica, 80(4), 1433-1504.</p>
+<p>Darby, M. R., &amp; Karni, E. (1973). Free competition and the optimal amount of fraud. Journal of Law and Economics, 16(1), 67-88.</p>
+<p>Dranove, D., &amp; Jin, G. Z. (2010). Quality disclosure and certi cation: Theory and practice. Journal of Economic Literature, 48(4), 935-963.</p>
+<p>Dulleck, U., &amp; Kerschbamer, R. (2006). On doctors, mechanics, and computer specialists: The economics of credence goods. Journal of Economic Literature, 44(1), 5-42.</p>
+<p>Ellen MacArthur Foundation. (2013). Towards the Circular Economy: Economic and Business Rationale for an Accelerated Transition (Vol. 1).</p>
+<p>European Union. (2023). Regulation (EU) 2023/1542 of the European Parliament and of the Council of 12 July 2023 concerning batteries and waste batteries. Of cial Journal of the European Union, L 191, 1-117.</p>
+<p>Gavazza, A., Lizzeri, A., &amp; Roketskiy, N. (2014). A quantitative analysis of the used-car market. American Economic Review, 104(11), 3668-3700.</p>
+<p>Grossman, S. J. (1981). The informational role of warranties and private disclosure about product quality. Journal of Law and Economics, 24(3), 461-483.</p>
+<p>Huang, T., Zhu, J., Huang, X., Ruan, J., &amp; Xu, Z. (2022). Assessment of precious metals positioning in waste printed circuit boards and the economic bene ts of recycling. Waste Management, 139, 105-115.</p>
+<p>International Aluminium Institute. (2024). Aluminium recycling saves 95% of the energy needed for primary aluminium production. https://international- aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for- primary-aluminium-production/ International Organization for Standardization. (2020). ISO 22095: Chain of custody. General terminology and models.</p>
+<p>Katz, M. L., &amp; Shapiro, C. (1985). Network externalities, competition, and compatibility. American Economic Review, 75(3), 424-440.</p>
+<p>Klein, B., &amp; Lef er, K. B. (1981). The role of market forces in assuring contractual performance. Journal of Political Economy, 89(4), 615-641.</p>
+<p>Lizzeri, A. (1999). Information revelation and certi cation intermediaries. RAND Journal of Economics, 30(2), 214-231.</p>
+<p>McDonough, W., &amp; Braungart, M. (2002). Cradle to Cradle: Remaking the Way We Make Things. North Point Press.</p>
+<p>Milgrom, P. R. (1981). Good news and bad news: Representation theorems and applications. Bell Journal of Economics, 12(2), 380-391.</p>
+<p>Of ce of the Attorney General of Texas. (2026, April 13). Attorney General Ken Paxton launches investigation into Lululemon over potential presence of toxic &quot;forever chemicals&quot; in activewear [Press release].</p>
+<p>Ostrom, E. (1990). Governing the commons: The evolution of institutions for collective action. Cambridge University Press.</p>
+<p>Rao, M. D., Singh, K. K., Morrison, C. A., &amp; Love, J. B. (2020). Challenges and opportunities in the recovery of gold from electronic waste. RSC Advances, 10(8), 4300- 4309.</p>
+<p>Rau, T., &amp; Oberhuber, S. (2022). Material Matters: Developing Business for a Circular Economy. Routledge.</p>
+<p>Scott, J. C. (1998). Seeing like a state: How certain schemes to improve the human condition have failed. Yale University Press.</p>
+<p>Spence, M. (1973). Job market signaling. Quarterly Journal of Economics, 87(3), 355-374.</p>
+<p>Stahel, W. R. (2016). The circular economy. Nature, 531(7595), 435-438.</p>
+<p>Stiglitz, J. E. (1975). The theory of screening, education, and the distribution of income. American Economic Review, 65(3), 283-300.</p>
+<p>United Nations Environment Programme. (2010). Metal stocks in society: Scienti c synthesis. International Resource Panel.</p>
+<p>United Nations Institute for Training and Research. (2024). The Global E-waste Monitor 2024. UNITAR and International Telecommunication Union.</p>
+<p>Williamson, O. E. (1985). The economic institutions of capitalism. Free Press.</p>
+<p>World Wide Web Consortium. (2025). Veri able Credentials Data Model 2.0. W3C Recommendation. Suggested citation</p>
+<p>Figure 1. Realized value as a function of veri cation latency. While latency stays below the lane&#x27;s window the claim closes and the good trades at its content-justi ed value; once latency crosses the settlement threshold the good misses the window and is priced at risk, producing the discontinuity the model derives. The realized level past the threshold sits below the pooled expectation by the handling penalty. The unmeasured mode is the right-hand limit, where no claim can be formed at all.</p>
+<p>Figure 2. The three veri cation windows drawn to their timescales on a logarithmic axis, with measurement shown as the precondition that creates the claim rather than as a fourth window. A claim must close within each window; the evidence minimum is what allows closure by replay rather than reconstruction.</p>
+<p>, Q. (2026). The Market for Discards: The Settlement Threshold and the Realized Worth of Physical Assets (Working Paper v1.0). The CIR Institute (Circular Infrastructure Research Institute). https://doi.org/10.5281/zenodo.21232622 License Released under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
+<p>The Market for Discards: The Settlement Threshold and the Realized Worth of Physical Assets</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
