@@ -2,6 +2,8 @@
 
 These are the working notes for the people who maintain this project. The description for readers is in `README.md`.
 
+**Paced since 25 December 2026 (Daniel).** The OSF refused (403) every request whose User-Agent contained "metacheck" from about 18:50 UTC on 24 December 2026, a block that the OSF says starts by itself after many downloads, so the checks' OSF requests, and the reports, failed (metacheck reported public OSF projects as private); this site's own lists of preprints, read from the OSF, were refused too, so it checked nothing from then on. Its OSF requests now carry no name of our own (`agent()`, Python's own name), and going back is switched off (`BACKFILL_LIMIT = 0`; older preprints already in `queue` wait there until it is raised again). The notes below describe how it was before where they say otherwise.
+
 This repository is a copy of [psyarxiv_metacheck](https://github.com/Lakens/psyarxiv_metacheck), made on 6 December 2026 (Daniel), without its reports and data. Its `NOTES.md` describes the pages, the scripts, the SURF server and the decisions; everything there holds here too, except what is listed below.
 
 ## How this copy differs from psyarxiv_metacheck
