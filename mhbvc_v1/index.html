@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Black Queen and the future of discovery</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Black Queen and the future of discovery">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/mhbvc_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/mhbvc_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Black Queen and the future of discovery">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Black Queen and the future of discovery
+</p>
+<p class="meta">
+2026-12-25 · Metacheck 0.6.1.36
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(2)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 2 references with comments in PubPeer.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>We found 1 replication for 1 original you cited.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a commentary), so we do not expect an ethics
+statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Generative artificial intelligence (AI) now seemingly offers
+researchers the products of discovery at almost no cost, and we argue
+that science faces a similar process.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 31 of 37 references; 6 had no DOI. You cited 2 references
+with comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th class="dt-right">Comments</th><th>Commenters</th><th>PubPeer Link</th></tr></thead><tbody><tr><td>Park, M., Leahey, E., Funk, R.J., 2023. Papers and patents are becoming less disruptive over time. Nature 613, 138-144. doi:10.1038/s41586-022-05543-x.</td><td class="dt-right">4</td><td>Odontofroggatia galili, Saussurea muliensis, Paepalanthus cordatus</td><td><a href="https://pubpeer.com/publications/E728CA80B5E267FA3F6C6B318BEEDA" target="_blank">link</a></td></tr><tr><td>Smaldino, P.E., McElreath, R., 2016. The natural selection of bad science. Royal Society Open Science 3, 160384.</td><td class="dt-right">8</td><td>Anolis jacare, Lydia M. Maniatis, Jose D. Perezgonzalez, Celmisia mackaui, Exobasidium ferrugineae, Spilogona novemmaculata, Digitivalva pappella</td><td><a href="https://pubpeer.com/publications/75CF8A1B2CE4E6B4BE2C97436CFD44" target="_blank">link</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 31 of 37 references; 6 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 31 of 37 references; 6 had no DOI. We found 1 replication
+for 1 original you cited.</p>
+<p>Check if you are aware of the replication studies, and cite them
+where appropriate.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:50%" /><col style="width:50%" /></colgroup><thead><tr><th>Reference</th><th>Replication</th></tr></thead><tbody><tr><td>Smaldino, P.E., McElreath, R., 2016. The natural selection of bad science. Royal Society Open Science 3, 160384.</td><td>Kohrt, F., Smaldino, P. E., McElreath, R., &amp; Schönbrodt, F. (2023). Replication of the natural selection of bad science. Royal Society Open Science, 10(2). <a href="https://doi.org/10.1098/rsos.221306" target="_blank">doi:10.1098/rsos.221306</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped. The notes below a table are read as well;
+the module tries to leave them out (see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module finds sentences that report a nonsignificant p value.
+With a language model, it checks whether they misinterpret the result,
+for example by concluding that there is no effect. Without one, it lists
+the sentences to check.</p>
+<p>The module searches the manuscript for p-values with regular
+expressions, and selects the sentences with a p-value that is not
+reported to be smaller than or equal to 0.05.</p>
+<p>When a large language model is used (<code>llm_use(TRUE)</code>, or
+<code>llm = TRUE</code> for this module), it is asked about each
+sentence with a nonsignificant p value, together with the next sentence.
+The model quotes the words that describe the result and any conclusion,
+and classifies the claim; fixed rules turn these answers into a verdict.
+Three kinds of misinterpretation are reported (column
+<code>misinterpretation_type</code>):</p>
+<ul>
+<li><strong>nonsig_absence</strong>: the result is read as showing that
+there is no effect or no difference, or that groups or conditions are
+the same (“the groups did not differ, p = .41”). Claims that a model
+fits or that an assumption holds, and claims that there is no large
+difference, are included.</li>
+<li><strong>p_no_evidence</strong>: the result is read as no evidence or
+no support for a hypothesis (Lakens, 2022).</li>
+<li><strong>nonsig_not_found</strong>: the study is said not to have
+found an effect, without the word ‘significant’ (“no difference was
+found”). This is a milder misinterpretation.</li>
+</ul>
+<p>A flagged sentence is not always a misinterpretation. The flag is
+“red” when the sentence has no word related to significance (such as
+‘significant’, ‘statistical’ or ‘reliable’), and “yellow” when it has
+such a word (column <code>flag</code>): the model then had to decide
+which result the word belongs to, and it makes more mistakes there. The
+traffic light is red when there is a red flag, yellow when there are
+only yellow flags or when a sentence got no usable answer, and green
+otherwise. The column <code>feedback</code> gives advice on how to write
+down the result. P values in the cells of tables are listed, but not
+judged. When there are more sentences than <code>llm_max_calls()</code>
+allows, the module lists the sentences without judging them.</p>
+<p>If you want to help to improve the module, reach out to the Metacheck
+development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48). The check with a language model was
+compared with 924 sentences that we coded, many of them chosen because
+they are difficult, using gpt-oss:120b: 89.5% were judged correctly (98%
+of 627 clear and 71% of 297 ambiguous sentences). With two rules that
+were added later, 89.9% were judged correctly, and 94% of the red flags
+(339 of 359) and 80% of the yellow flags (74 of 93) were right. About
+93% of ordinary sentences are expected to be judged correctly. Other
+models have not been validated. See Lakens/llm_p_ci_interpretation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Cheap access to a public good can remove the costly function that produces it. Microbes lose essential genes when their neighbours provide the products of those genes, a process described by the Black Queen hypothesis. Generative artificial intelligence (AI) now seemingly offers researchers the products of discovery at almost no cost, and we argue that science faces a similar process. The printing press shows that cheap copying can also expand discovery by opening new problems to work on. Using a minimal evolutionary model, we show that researchers who make discoveries persist only while the reward for discovery exceeds the cost of discovery plus what AI offers to those who rely on it. Below the threshold, AI adoption is ubiquitous whereas above this threshold, the use of and abstention from AI can coexist, and the share of each varies across fields depending on how much a field rewards discovery and how far AI in that field learns directly from the world. An AI that learns more directly from the world can leave an accurate record that only a few people can verify. Because researchers who make discoveries also train the next generation, a community that gives up independent discovery cannot easily resume discovery. If access to AI ends, the community suffers a termination shock, losing the products of discovery and the people who could produce them. The direction AI takes in science will be determined by what scientific institutions reward.</p>
+<h3>1. Introduction</h3>
+<p>Prochlorococcus is the most abundant photosynthetic organism in the ocean, but it cannot protect itself from hydrogen peroxide. In the course of its evolution, the cyanobacterium lost the gene encoding catalase-peroxidase, the enzyme that breaks down peroxide, and now depends on neighbouring bacteria to remove peroxide (Morris, Lenski and Zinser, 2012). The enzyme is a leaky public good, and a cell that stops making catalase-peroxidase saves the cost while keeping the protection, as long as other cells continue to make the enzyme. The Black Queen hypothesis explains such gene loss as the expected fate of costly functions that produce leaky public goods (Morris et al., 2012).</p>
+<p>Something similar is happening to human knowledge. Since 2008, programmers have posted questions on Stack Overflow and answered each other&#x27;s questions. Within six months of ChatGPT&#x27;s release, activity on the forum fell by a quarter (del Rio-Chanona, Laurentsyeva and Wachs, 2024). Stack Overflow was part of the training data for the language models of the time, and programmers can now ask these models instead of searching the forum. Fewer answers are therefore written on the forum, and the corpus from which future models learn grows more slowly.</p>
+<p>Science faces the same problem on a larger scale. Making new discoveries is costly, and generative artificial intelligence (AI) delivers the products of discoveries already made at almost no intellectual cost. Throughout, by AI we mean generative AI; specialised machine-learning methods for data analysis are not our concern here. AI also promises to accelerate discovery itself (Wang, Fu, Du, Gao, Huang, Liu, Chandak, Liu, Van Katwyk, Deac et al., 2023). Scientists who use AI publish more papers and receive more citations, yet AI-augmented science as a whole covers a narrower range of topics (Hao, Xu, Li and Evans, 2026). Cheaper copying has not always meant less discovery, however. After the invention of the printing press, more people came to produce new knowledge, not fewer, in part because print opened new problems to work on (Eisenstein, 1979), and the results of this work were returned to the printed record. In evolutionary terms, print led to niche expansion rather than to gene loss.</p>
+<p>Will AI, like print, open new ground for discovery, or will the scientific process go the way of Prochlorococcus? We argue that the institutions of science decide between these outcomes through what they reward. Drawing on evolutionary biology, we use a deliberately minimal model to show that researchers who make discoveries persist only while the reward for discovery exceeds the cost of discovery plus the value AI offers to those who rely on it. &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; a r L F q J 8 8 3 8 H H t Z G + J V F f T v j i P g4 = &quot; &gt; A A A B 7 H i c b V B N S 8 N A E J 2 t X 7 V + V T 1 6 W S y C p 5 C I V C 9 C 0 Y v H C q Y t t K F s t p t 2 6 W Y T d j d C C f 0 N X j w o 4 t U f 5 M 1 / 4 7 b N Q V s f D D z e m 2 F m X p g K r o 3 r f q P S 2 v r G 5 l Z 5 u 7 K z u 7 d / U D 0 8 a u k k U 5</p>
+<p>Producer-scrounger dynamics with corpus veracity Producers, Scroungers and the Black Queen Above this threshold, researchers who make discoveries persist alongside researchers who rely on AI. The balance depends on how much the field rewards discovery and on how far AI in the field learns from the world rather than from the published record.</p>
+<p>An AI that learns more directly from the world raises this threshold and can leave an accurate record that few people can verify. Because researchers who make discoveries also train the next generation, a community that loses these researchers cannot easily replace them, and the loss matters because continued access to AI is not guaranteed but depends on economic and political decisions.</p>
+<h3>2. Discovery is a costly public good</h3>
+<p>By discovery, we mean the costly production of new knowledge through experiment, observation, and the generation of sound hypotheses, as opposed to retrieving or summarising what is already recorded. Discovery takes years of training, and much of the skill involved is tacit, passed on from expert to apprentice and rarely written down (Polanyi, 1966). Published knowledge, on the other hand, is a public good, since anyone can read a paper without paying its authors. Science returns part of this value to those who produced it through jobs, grants, promotions, and credit for priority (Merton, 1957). The reward for discovery is thus the private share of a benefit that is otherwise shared by all.</p>
+<p>Behavioural ecologists know this situation as the producer-scrounger game, in which producers search for a resource at a cost and scroungers take a share of what the producers find (Barnard and Sibly, 1981). Scrounging succeeds as long as producers are common, but fails when they become rare. Cultural evolution has its own version of the game. Individual learning is learning directly from the environment through observation, experimentation, or trial and error. Social learning is learning from others, by imitation, teaching, or reading what others have recorded (Boyd and Richerson, 1985). Because individual learning is costly and social learning is cheap, social learners spread in Rogers&#x27; model, and yet at equilibrium the population tracks a changing environment no better than a population of individual learners (Rogers, 1988) (Methods). In our setting, producers are individual learners and scroungers are social learners. Producer and scrounger are strategies rather than types of people, and the same researcher can follow either strategy from one project to the next. Using AI does not make a researcher a scrounger; relying on AI in place of introspective theorising, observation and experiment does. AI lowers the cost of social learning, because a researcher who relies on AI can draw on a large part of the written record at almost no cost. The AI is itself a social learner, since the AI learns from what people have recorded.</p>
+<p>AI not only retrieves and recombines the record for presentation but also modifies it. Text generated by AI enters the corpus when scroungers publish, and subsequent models are trained on the updated corpus. This feedback between AI output and the corpus is niche construction with ecological inheritance (Odling-Smee, Laland and Feldman, 2003). Repeated training on generated content erases the tails of the original distribution, a process known as model collapse (Shumailov, Shumaylov, Zhao, Papernot, Anderson and Gal, 2024). Keeping the original human-made data alongside the synthetic data avoids this collapse (Gerstgrasser, Schaeffer, Dey, Rafailov, Sleight, Hughes, Korbak, Agrawal, Pai, Gromov, Roberts, Yang, Donoho and Koyejo, 2024). Such an archive, however, holds only the problems that people have already chosen to pursue. Grounded content on new problems accumulates only while producers keep producing it, and the better the corpus and its retrieval, the less there is to gain from producing such content.</p>
+<p>Does cheap access to the corpus remove producers, as cheap access to catalase-peroxidase removed the gene from Prochlorococcus? Or do the problems that AI opens up sustain producers, as the problems opened by print did? Analyses of AI in science have so far treated these questions as matters of data quality (Shumailov et al., 2024; Gerstgrasser et al., 2024), individual incentives (Acemoglu, Kong and Ozdaglar, 2026; Peterson, 2025), or epistemic risk (Messeri and Crockett, 2024). The Black Queen hypothesis and niche expansion recast them as a single question: which strategy spreads in a population of researchers?</p>
+<h3>3. The reward for discovery decides whether producers persist</h3>
+<p>Let us consider a large population of researchers (Methods). A fraction 𝑥 of them are producers, who make discoveries at a cost 𝜅 0 and receive a reward 𝑟 for doing so. The cost includes the training needed to become a producer, which we hold constant for now. The remaining 1 -𝑥 are scroungers, who rely on an AI trained on a shared corpus. We describe the corpus by its veracity 𝑔, the fraction of its content that is grounded in observation or experiment rather than generated from earlier content, and we take the usefulness of the AI to equal 𝑔. Scroungers draw on the corpus through the AI at no cost, so that their payoff is 𝜋 𝑆 = 𝑔. Here 𝜋 𝑆 counts only the value of the corpus that replaces discovery. Producers compete for open problems -new avenues to explore and work on. We count open problems in units of the number of such open problems without AI. AI then raises this number to 𝑛 by opening new ones. The reward for discovery is then shared among producers in proportion to 𝑥∕𝑛, and a producer receives 𝜋 𝑃 = 𝑟∕(1 + 𝑥∕𝑛) -𝜅 0 . Researchers are also rewarded for output, such as papers, and scroungers publish too. A reward for output that both strategies earn equally cancels from the payoff difference 𝜋 𝑃 -𝜋 𝑆 , so 𝑟 is the reward for discovery over and above the reward for output. If scroungers publish more than producers and output is rewarded, the extra reward that scroungers receive for output is subtracted from 𝑟.</p>
+<p>The frequency of producers changes according to the replicator dynamics (Hofbauer and Sigmund, 1998), and the veracity of the corpus changes as content is added and replaced (Methods). Producers add fully grounded content, while scroungers return AI output to the corpus. AI output drawn from the corpus keeps a fraction 𝜆 of the veracity of the corpus, and the rest is slop, content that is no longer grounded. Much of this ungrounded content comes from model hallucination, the generation of plausible content that has no basis in the corpus or the world, so an AI that hallucinates less has a larger 𝜆. AI can also learn individually, through its own observations and experiments, for example in self-driving laboratories or as embodied AI with its own sensors. We let a fraction 𝑐 of the AI output come from direct learning about the world, from physical-AI or embodied exploration of the world rather than from the corpus, and we treat this part as fully grounded. Current generative AI learns almost entirely socially, from records made by people, so 𝑐 is low today. Old content is replaced at a constant rate, and for a fixed fraction of producers the veracity of the corpus settles at</p>
+<h3>Knowledge producers</h3>
+<p>Corpus veracity When do producers persist? A rare producer has no competitors, and the corpus is then sustained by AI output alone, with veracity 𝑔 𝐶 = 𝑔(0). Producers can therefore invade a population of scroungers, 𝜋 𝑃 &gt; 𝜋 𝑆 at 𝑥 = 0, when (</p>
+<p>The reward for discovery has to exceed the cost of discovery plus the veracity of a corpus without producers, which is exactly what a scrounger receives. Below this threshold, the Black Queen process runs to completion, and producers are lost. Microbial public goods follow the same rule. In yeast, cells that make the enzyme invertase keep about one per cent of the sugar they release, and this private share is enough to keep them in the population alongside cheaters (Gore, Youk and van Oudenaarden, 2009). In equation ( 1), the reward for discovery plays the role of this private share. At the other end, when scroungers are rare, the corpus is fully grounded, 𝑔(1) = 1, and scroungers cannot invade a population of producers when</p>
+<p>Niche expansion enters through 𝑛: the more problems the AI opens, the smaller the reward needed to keep every researcher a producer. With the cost of discovery fixed, producers and scroungers coexist at a single stable equilibrium between the two thresholds because producers&#x27; payoff falls and the veracity of the corpus rises as producers become more common. Numerical integration of equations ( S2) is in excellent agreement with both thresholds (Fig. 2). Equation ( 1) contains neither 𝑛 nor the form of competition among producers, because competition vanishes when producers are rare. New problems therefore change how many producers remain, but not whether they remain.</p>
+<p>Can a better AI make producers unnecessary? Let us first consider an AI that reproduces the corpus more faithfully. Without producers, the veracity of the corpus is 𝑔 𝐶 , which is zero for 𝑐 = 0 and any 𝜆 &lt; 1, because each round of training on generated content loses part of the veracity that remains. An AI that hallucinates less only slows this loss. Only individual learning by the AI keeps the veracity of a corpus without producers above zero, and once 𝑐 &gt; 0, a more faithful AI raises 𝑔 𝐶 as well.</p>
+<p>Individual learning by the AI, 𝑐, raises the veracity of the corpus and lowers the frequency of producers at the same time (Fig. 2). A larger 𝑐 makes the AI a better substitute for producers. The threshold in equation ( 1) rises from 𝜅 0 , for an AI that learns only from the corpus, towards 𝜅 0 + 1, for an AI that learns only from the world, whereas the threshold in equation ( 2) does not depend on 𝑐. A higher reward, by contrast, raises both 𝑥 and 𝑔, because more producers add more grounded content. When 𝑐 is high, the corpus&#x27;s veracity remains high, while the researchers who could extend or correct it disappear. An accurate corpus can then coexist with a community in which few members can verify it. This outcome gives a mechanism for the concern that AI-assisted science produces more but understands less (Messeri and Crockett, 2024). The outcome also distinguishes our model from analyses in which general knowledge collapses once AI accuracy crosses a threshold (Acemoglu et al., 2026), and from extensions of Rogers&#x27; model in which humans and AI learn from each other (Collins, Bhatt and Sucholutsky, 2026).</p>
+<p>A corpus of low veracity protects producers, but only in part. As producers disappear, the veracity of the corpus falls, the payoff of scroungers falls with it, and discovery becomes relatively more rewarding. Without individual learning by the AI (𝑐 = 0), producers therefore persist whenever 𝑟 &gt; 𝜅 0 . Any individual learning by the AI weakens this feedback, and for rewards between 𝜅 0 and 𝜅 0 + 𝑔 𝐶 , producers disappear while the corpus keeps a veracity of 𝑔 𝐶 . Can producers, once lost, recover?</p>
+<h3>4. When producers train producers, the loss is hard to reverse</h3>
+<p>To answer this question, we need to look at how producers are trained. So far, we have kept the cost of becoming a producer fixed. In practice, new producers learn their skills from existing producers and can now also train with AI or a mix of human and AI mentors. Let a fraction ℎ of training come from an AI mentor and the remaining 1 -ℎ from existing producers. Training from producers is costly when producers are rare, and training from the AI is costly when the corpus&#x27;s veracity is low. A parameter 𝜏 measures how strongly the cost of training depends on its source (equation (S3), Methods).</p>
+<p>Training from producers creates an Allee effect (Courchamp, Clutton-Brock and Grenfell, 1999) because, when they are rare, few experts are available to train others. At 𝑥 = 0 the training cost is 𝜏(1 -ℎ𝑔 𝐶 ), and producers invade only when 𝑟 &gt; 𝜅 0 + 𝜏(1 -ℎ𝑔 𝐶 ) + 𝑔 𝐶 . At 𝑥 = 1, the corpus is fully grounded and training incurs no extra cost, so equation (2) remains unchanged. The cost of training thus raises the threshold for producers to invade while leaving the threshold for scrounger invasion untouched. When the first threshold exceeds the second, both a population without producers and a population of producers are stable, and the initial state determines which is reached. With training only from producers (ℎ = 0), and with 𝜅 0 + 𝜏 below the threshold in equation (2), both states become stable once the AI learns enough from the world that 𝜅 0 + 𝜏 + 𝑔 𝐶 exceeds the threshold in equation (2) (Fig. 3). A community that has lost its producers in this region is in the position of Prochlorococcus, having given up a costly function and now depending on a single provider, the AI.</p>
+<p>Who does the mentoring, therefore, matters while the AI exists. A corpus of high veracity makes training from the AI cheaper, and the threshold for producers to invade falls by 𝜏ℎ𝑔 𝐶 . As ℎ increases, the region in which both states are stable shrinks (Fig. 3). With training only from the AI, the region disappears whenever 𝜏 ≤ 1, because the threshold for producers to invade, 𝜅 0 + 𝜏 + (1 -𝜏)𝑔 𝐶 , then never exceeds 1 + 𝜅 0 and stays below the threshold in equation ( 2). This protection holds only if the AI can teach the skills of discovery, which is an empirical question. Endoscopists perform worse unassisted after a period of AI support (Budzyń, Romańczyk, Kitala, Kołodziej, Bugajski, Adami, Blom, Buszkiewicz, Halvorsen, Hassan, Romańczyk, Holme, Jarus, Fielding, Kunar, Pellise, Pilonis, Kamiński, Kalager, Bretthauer and Mori, 2025), suggesting that working with AI does not, by itself, build these skills. A researcher who drafts an analysis with AI and then tests the analysis in the laboratory or the field adds grounded content at less than the full cost of discovery. Testing AI output, however, requires skills that researchers acquire through discovery, so critical users of AI also depend on producers to train them in verification.</p>
+<p>What happens when AI support is cut off? Access to AI can be cut off by outages, price increases, regulatory restrictions, political upheavals or model retirements. To describe this case, we borrow a term from solar geoengineering, where an intervention that cools the planet masks warming only while the intervention is maintained. A sudden stop is Producers can recover after termination shock (Fig. 3) Producers lost after termination shock (Fig. 3) Right, Training only from the AI (ℎ = 1). The solid line is the threshold for producers to invade, 𝜅 0 + 𝜏(1 -ℎ𝑔 𝐶 ) + 𝑔 𝐶 , and the dashed line is the threshold for scroungers to invade, equation (2). Below both lines, producers are lost. Producers and scroungers coexist when the reward lies above the solid line but below the dashed line. Where the solid line lies above the dashed line, a population of producers and a population of scroungers are both stable (grey hatching), and the initial state decides which of the two is reached. This region begins at 𝑐 ≈ 0.18 for ℎ = 0 and at 𝑐 ≈ 0.41 for ℎ = 0.5, and is absent for ℎ = 1, because training from the AI lowers the solid line in proportion to the veracity of a corpus without producers. Above both lines, all researchers become producers, except in a narrow band just above both lines for ℎ &lt; 1 (green hatching), where a stable mixture of producers and scroungers and a population of producers are both stable. The dot-dashed line marks the recovery threshold 𝜅 0 + 𝜏, equation (3), and the dotted line marks 2(𝜅 0 + 𝜎), above which a population of producers is stable without the AI (Fig. 4). Parameters: 𝜏 = 0.8, 𝜎 = 0.1; others as in Fig. 2.</p>
+<p>expected to release masked warming faster than societies can adapt to, an event known as termination shock (Matthews and Caldeira, 2007). In our model, when AI support is withdrawn, scroungers read the corpus themselves and obtain only a fraction 𝜎 of its content, so that 𝜋 𝑆 = 𝜎𝑔, while only producers renew the corpus, ġ = 𝑥 -𝑔. The number of open problems returns to 𝑛 = 1, and all training draws on producers. Withdrawing the AI, therefore, reduces the payoff to scroungers from 𝑔 𝐶 to almost zero (Fig. 4). The drop is larger when the AI has learned more individually, because the AI then held the corpus at a higher veracity in the absence of producers. Without AI, a population of producers is stable when 𝑟 &gt; 2(𝜅 0 + 𝜎). A population without producers is a different matter. Once the corpus has decayed, scroungers receive nothing, and a new producer pays the full cost of training with no producers to learn from, so that producers return only if (3)</p>
+<p>For rewards between 2(𝜅 0 + 𝜎) and 𝜅 0 + 𝜏, and below the threshold in equation ( 2), the AI removes producers who were stable before the AI existed, and withdrawing the AI does not bring them back. The recovery threshold in equation ( 3) depends neither on the individual learning of the AI nor on the share of training that the AI provided. The speed of adoption also matters, though it lies beyond the scope of the present model. We have assumed that AI introduces new problems as soon as it arrives. In practice, scroungers benefit from AI at once, while new problems take years to emerge, at varying rates across fields. In our view, AI now supplies many solutions, while new problems are not yet being posed at a comparable pace. A community can therefore lose its producers before new problems appear, and when producers train producers, the loss persists after the problems open. A transition caused by the rate of change, at a size that would be harmless if the change occurred slowly, is known as rate-induced tipping (Ashwin, Wieczorek, Vitolo and Cox, 2012). Evolutionary biologists study analogous questions in evolutionary rescue (Gomulkiewicz and Holt, 1995). Print spread over generations, which gave new problems time to emerge. AI is spreading within months, 0 500 1000 1500 2000 2500 3000 0.0 0.2 0.4 0.6 0.8 1.0 Time Frequency of producers 0 500 1000 1500 2000 2500 3000 0.0 0.2 0.4 0.6 0.8 1.0 Time Payoff to scroungers AI winter Producers return if adequately rewarded &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; S 0 9 2 D E m 0</p>
+<p>M K M U g 5 j 2 J Y 8 4 o 8 Z K L U W u i e / 6 X r d U 9 l x v B r J M / J y U I U e t W / r q 9 B K W x S g N E 1 T r t u + l J h h T Z T g T O C l 2 M o 0 p Z U P a x 7 a l k s a o g / H s 3 g k 5 t U q P R I m y J Q 2 Z q b 8 n x j T W e h S H t j O m Z q A X v a n 4 n 9 f O T H Q V j L l M M 4 O S z R d F m S A m a t e x i t &gt; c = 0.8 Before AI With AI Scroungers are worse-off than before AI with the most withdrawl for better grounded AI Producers are replaced Producers abound Before AI, scroungers are social learners</p>
+<p>Figure 4: When producers train producers, withdrawing the AI produces a termination shock. The population starts without AI, the AI then becomes available (shaded period), and the AI is finally withdrawn. Training draws only on producers (ℎ = 0). Top, Frequency of producers, 𝑥. Producers are lost under the AI for both rewards shown, although both rewards sustained a population of producers before the AI arrived, since both exceed 2(𝜅 0 + 𝜎) = 0.6. After the AI is withdrawn, producers return for 𝑟 = 1.1, which lies above the recovery threshold 𝜅 0 + 𝜏 = 1 (equation (3); dot-dashed line in Fig. 3), and do not return for 𝑟 = 0.95. Bottom, Payoff of scroungers for 𝑟 = 0.95. Before the AI arrives, the payoff equals 𝜎 for both values of 𝑐, because 𝑐 plays no role without the AI. Under the AI, the payoff equals the veracity of the corpus, which falls towards 𝑔 𝐶 as producers leave, about 0.45 for 𝑐 = 0.2 and 0.93 for 𝑐 = 0.8. On withdrawal, the payoff drops to almost zero. The drop is larger when the AI learns directly from the world because the AI had held the corpus at a higher level of veracity. A small switching rate between strategies, 𝜇 = 10 -4 , keeps 𝑥 away from the boundaries. Parameters: 𝑐 = 0.2 (top), 𝜏 = 0.8, 𝜎 = 0.1; others as in Fig. 2. and the first signs concern training. Employment of early-career workers in occupations exposed to AI has fallen below trend (Brynjolfsson, Chandar and Chen, 2025), and clinical skill declines within months of routine AI support (Budzyń et al., 2025). Tacit skill also decays without practice. A community that loses the AI soon after giving up discovery may still have people able to train others, whereas a community that loses the AI later may not.</p>
+<h3>5. What science should incentivise</h3>
+<p>The outcomes of our model depend on the discovery reward 𝑟, the cost of training without producers 𝜏, and the AI&#x27;s individual learning 𝑐. The individual learning of the current AI is low, although embodied AI is developing rapidly, and the cost of training without producers is hard to measure and changes only slowly. Institutions can, however, directly change the reward for discovery. The incentives of science shape which practices spread, much as natural selection shapes traits, and a shared corpus is a commons that persists under institutions that match benefits to contributions (Ostrom, 1990).</p>
+<p>Hiring, funding, and citation should weigh new ideas, findings, and the critical thinking that tests them above the volume of output. Papers and patents have become less disruptive over decades (Park, Leahey and Funk, 2023), so the gap between output and discovery predates AI; AI merely widens it. The reward for discovery should also extend to replications, negative results, new datasets, and to improving understanding through clear interpretations of the presented results rather than just the presentation of results, all of which are undercounted by a simple reward for output and without which false claims could be accepted as fact (Nissen, Magidson, Gross and Bergstrom, 2016). When scroungers publish more than producers, a reward for output favours scroungers and speeds up the Black Queen process. Rewarding output is a case of Goodhart&#x27;s law: a measure that becomes a target ceases to measure what it was meant to measure (Goodhart, 1975; Strathern, 1997). Papers were counted because papers once tracked discovery. Once papers are rewarded in their own right, researchers produce papers, and generative AI makes papers cheaper to produce than ever before. Authorship, the h-index and journal impact factors have already become such targets, and researchers change how they publish to raise them (Chapman, Bicca-Marques, Calvignac-Spencer, Fan, Fashing, Gogarten, Guo, Hemingway, Leendertz, Li, Matsuda, Hou, Serio-Silva and Stenseth, 2019). Selection then favours the practices that raise the count rather than the discoveries the count was meant to reflect (Smaldino and McElreath, 2016). AI tools that save time already push researchers towards more papers, each refined less (Duede, Gross, Crockett and Bergstrom, 2026). Scroungers who claim credit for the problems that producers work on further reduce the reward for discovery. In our model, a degrading corpus favours producers by lowering what scroungers gain from the AI. If institutions keep rewarding the output of scroungers without asking whether the output is grounded or verifiable, the extra reward that scroungers receive for output is subtracted from 𝑟, and producers are lost even when the corpus is unreliable. Telling AI-generated research from AI-augmented or AI-free research is still costly. A reward for discovery above 𝜅 0 + 𝜏 allows producers to return if the AI is ever withdrawn, provided that a new generation of producers is trained.</p>
+<p>Part of the training of students and junior staff should therefore take place without AI support. In biology, this training includes fieldwork, organism identification, and bench work, in which much of the skill is learned by doing. This training should separate the formulation of questions and hypotheses from the verification of results, and should teach methods of data handling and analysis that do not require generative AI. Training programmes and documented methods that keep training possible when few producers remain reduce 𝜏, thereby lowering the threshold in equation ( 3). Human-generated data should be archived and labelled, so that future models can train on them alongside synthetic data (Gerstgrasser et al., 2024). Self-driving laboratories and embodied AI raise 𝑐 and slow the loss of veracity, but direct coupling of AI to the world is no substitute for rewarding people. In our model, a larger 𝑐 raises the threshold in equation ( 1), so the reward for discovery must increase with 𝑐 to keep producers.</p>
+<p>Our model makes predictions that can be tested with existing records. The share of publications reporting primary data should fall fastest after AI adoption in fields and funding systems that give the least credit to data papers, replications, and fieldwork. Fields in which AI learns individually, through its own experiments, should lose producers faster than other fields, unless these fields also reward new data more. Where producers decline, the share of generated text in publications and repositories should rise. Outages and suspensions of access to AI act as natural experiments, and unassisted performance measured before and after an interruption shows how far a community has moved towards the state without producers.</p>
+<p>The model rests on simplifying assumptions. We treat researchers as a large, well-mixed population and the AI as a single system, and we ignore differences in skill, field, and access, as well as competition between models. We consider only pure producers and pure scroungers, whereas researchers mix the two strategies. AI also differs from print in ways that the model does not capture. A few models now take part in billions of exchanges, which shrinks the effective population size of the cultural system, and small populations are known to lose complex skills (Henrich, 2004). Many decision-makers who rely on a single algorithm can perform worse together, even when the algorithm is accurate (Kleinberg and Raghavan, 2021); generative AI already narrows what people write (Doshi and Hauser, 2024); and, as we see it, the decision of which models are kept rests with a few firms (Brinkmann, Baumann, Bonnefon, Derex, Müller, Nussberger, Czaplicka, Acerbi, Griffiths, Henrich, Leibo, McElreath, Oudeyer, Stray and Rahwan, 2023). Each of these effects reduces the diversity of the corpus used to train models. The thresholds in equations ( 1) and (3), however, depend only on payoffs when producers are rare or absent, and we expect the conditions they express to remain informative in richer models.</p>
+<p>In our view, recent progress of AI on open problems in mathematics shows why new problems matter. The problems being solved were posed by mathematicians, often decades or centuries ago, and AI does best on them because a proposed proof can be checked and formally verified. Open problems are therefore part of the corpus built by producers, and AI systems consume this resource without replenishing it. As we see it, attempts to have AI pose research problems have so far produced questions that are new to experts but seldom redirect a field. Many good problems arise as byproducts of failed attempts, and relying on AI to solve a problem forgoes the questions that the attempt would have raised. AI also goes through a similar chain-of-thought process, often making mistakes and misinterpretations, then attempting to course-correct; seeing this process transparently might allow us to jointly open new problems. Niche expansion in our model therefore depends, for now, on producers who can recognise which new questions are worth asking. Disciplines built on hypothesis generation, such as theoretical biology, depend on such producers in the same way, because these disciplines contribute methods as much as applications.</p>
+<p>Not every discipline may need such protection of discovery. If AI systems solve health and climate problems without providing an understandable solution to follow, it would be unwise and even arrogant to discard the results without pause. Our results are therefore no argument against using AI. They argue for keeping a science that can still discover and verify without AI in the fields where such a science matters. Prochlorococcus lost the catalase-peroxidase gene because its neighbours kept making the enzyme. We think that print expanded discovery in part because people were still rewarded for working on the problems that print opened up, although print also brought its own harms, such as plagiarism, disputes over authorship, and forgeries. AI can introduce exciting new problems, but it also exacerbates the harms of earlier systems of information exchange and introduces new harms specific to generative systems. Among these new harms is a change in what we value: discoveries come to count for more than the process of making them, although the process, with the struggle that has rewards of its own, is where researchers learn to verify and to train others. Who has access to the new problems, who has the tools to solve them, and who is rewarded for solving them are questions that we, as a scientific community, need to address together. The first step is to decide what we incentivise, because AI expands discovery only while discovery is rewarded.</p>
+<h3>Niche expansion.</h3>
+<p>A new trait or technology opens resources or problems that were not available before, increasing the number of roles a population can fill.</p>
+<h3>Rate-induced tipping and evolutionary rescue.</h3>
+<p>A system can track a slowly changing environment yet fail when the same change comes fast (Ashwin et al., 2012; Gomulkiewicz and Holt, 1995). Allee effect. The growth rate per individual is low when the population is small, for example because individuals depend on each other to reproduce or to learn (Courchamp et al., 1999). Termination shock. The abrupt end of an intervention releases the change that the intervention had masked, faster than the system can adapt. The term comes from studies of solar geoengineering (Matthews and Caldeira, 2007).</p>
+<h3>S1.2. A minimal model of discovery with AI</h3>
+<p>A fraction 𝑥 of researchers are producers and 1 -𝑥 are scroungers. Producers pay a cost 𝜅 0 and compete for a reward 𝑟 for discovery on 𝑛 open problems, while scroungers receive the veracity 𝑔 of the corpus through the AI,</p>
+<p>Strategies follow the replicator dynamics, and the veracity of the corpus changes as producers add grounded content and scroungers return AI output to the corpus, where AI output drawn from the corpus keeps a fraction 𝜆 of its veracity, which is smaller for an AI that hallucinates more, and a fraction 𝑐 of AI output comes from the AI&#x27;s own learning from the world.</p>
+<p>Old content is replaced at rate one, so for a fixed 𝑥 the corpus settles at 𝑔(𝑥) = [𝑥 + (1 -𝑥)𝑐]∕[1 -(1 -𝑥)(1 -𝑐)𝜆], and at equilibrium 𝑔 * = 𝑔(𝑥 * ).</p>
+<p>With the cost of discovery fixed, 𝑔(𝑥) increases with 𝑥 while 𝜋 𝑃 decreases, so there is at most one interior equilibrium. When a fraction ℎ of training comes from an AI mentor and 1 -ℎ from existing producers, the payoff of a producer becomes where 𝜅 0 is now the cost under ideal training and 𝜏 measures how strongly the cost of training depends on its source; setting 𝜏 = 0 recovers equation (S1).</p>
+<p>Because the cost of training falls as producers become more common, 𝜋 𝑃 can now increase with 𝑥, and more than one interior equilibrium is possible (Fig. 3). Without AI, scroungers read the corpus themselves and obtain 𝜋 𝑆 = 𝜎𝑔, only producers renew the corpus, ġ = 𝑥-𝑔, the number of open problems returns to 𝑛 = 1, and all training draws on producers. In Fig. 4, switching between strategies at a small rate 𝜇 adds the term 𝜇(1 -2𝑥) to ẋ. The thresholds in the main text follow from the sign of 𝜋 𝑃 -𝜋 𝑆 at 𝑥 = 0 and 𝑥 = 1, with 𝑔 at 𝑔(𝑥).</p>
+<h3>Acknowledgements</h3>
+<p>CSG would like to thank Pete Czuppon, Dharanish Rajendra and Mike Klaus for stimulating discussions. The discussions held at the Klaus Tschira Foundation Sandpit Workshop on Beyond Equations: AI, Models and the Future of Theoretical Biology helped concretise some of the thoughts about this topic.</p>
+<h3>CRediT authorship contribution statement</h3>
+<p>Chaitanya S. Gokhale: Writing -review &amp; editing, Writing -original draft, Visualization, Methodology, Investigation, Formal analysis, Conceptualization.</p>
+<h3>S1.1. Concepts used in this article</h3>
+<p>Individual and social learning. Individual learning is learning directly from the environment. Social learning is learning from others, including from what others have recorded (Boyd and Richerson, 1985). Rogers&#x27; paradox. Social learning spreads because it is cheap, yet at equilibrium a population with social learners tracks a changing environment no better than one without them (Rogers, 1988). Producer-scrounger game. Producers search for resources at a cost. Scroungers take a share of what producers find. Scrounging pays when producers are common (Barnard and Sibly, 1981).</p>
+<h3>Black Queen hypothesis.</h3>
+<p>A costly function that produces a leaky public good is lost from most members of a community, which then depend on a few providers (Morris et al., 2012). Niche construction and ecological inheritance. Organisms change their environment, and later generations inherit the changed environment (Odling-Smee et al., 2003).</p>
+<p>Table S1 State variables and parameters of the model. Symbol Meaning State variables 𝑥 Fraction of researchers who are producers 𝑔 Veracity of the corpus, the fraction of its content that is grounded, equal to the usefulness of the AI Parameters 𝑟 Reward for discovery beyond the reward for output 𝑐 Fraction of AI output from the AI&#x27;s own learning from the world rather than from the corpus 𝜅 0 Cost of learning from the world under ideal training 𝜆 Fraction of veracity kept when AI output returns to the corpus (faithfulness; smaller for an AI that hallucinates more) 𝑛 Number of open problems with AI, relative to the number without AI 𝜏 Dependence of the cost of training on its source ℎ Share of training that draws on the AI 𝜎 Fraction of the corpus that scroungers obtain without AI 𝜇 Switching rate between strategies (Fig 4 only)</p>
+<h3>References</h3>
+<p>Acemoglu, D., Kong, D., Ozdaglar, A., 2026. AI, human cognition and knowledge collapse. NBER Working Paper 34910. National Bureau of Economic Research. URL: https://www.nber.org/papers/w34910.</p>
+<p>Ashwin, P., Wieczorek, S., Vitolo, R., Cox, P., 2012. Tipping points in open systems: bifurcation, noise-induced and rate-dependent examples in the climate system. Philosophical Transactions of the Royal Society A 370, 1166-1184. doi:10.1098/rsta.2011.0306.</p>
+<p>Barnard, C.J., Sibly, R.M., 1981. Producers and scroungers: A general model and its application to captive flocks of house sparrows. Animal Behaviour 29, 543-550. doi:10.1016/s0003-3472(81)80117-0.</p>
+<p>Boyd, R., Richerson, P.J., 1985. Culture and the Evolutionary Process. University of Chicago Press, Chicago.</p>
+<p>Brinkmann, L., Baumann, F., Bonnefon, J.F., Derex, M., Müller, T.F., Nussberger, A.M., Czaplicka, A., Acerbi, A., Griffiths, T.L., Henrich, J., Leibo, J.Z., McElreath, R., Oudeyer, P.Y., Stray, J., Rahwan, I., 2023. Machine culture. Nature Human Behaviour 7, 1855-1868. doi:10.1038/s41562-023-01742-2.</p>
+<p>Brynjolfsson, E., Chandar, B., Chen, R., 2025. Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artifi- cial Intelligence. Working paper. Stanford Digital Economy Lab. URL: https://digitaleconomy.stanford.edu/publication/ canaries-in-the-coal-mine/.</p>
+<p>Budzyń, K., Romańczyk, M., Kitala, D., Kołodziej, P., Bugajski, M., Adami, H.O., Blom, J., Buszkiewicz, M., Halvorsen, N., Hassan, C., Romańczyk, T., Holme, Ø., Jarus, K., Fielding, S., Kunar, M., Pellise, M., Pilonis, N., Kamiński, M.F., Kalager, M., Bretthauer, M., Mori, Y., 2025. Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study. The Lancet Gastroenterology &amp; Hepatology 10, 896-903. doi:10.1016/s2468-1253(25)00133-5.</p>
+<p>Chapman, C.A., Bicca-Marques, J.C., Calvignac-Spencer, S., Fan, P., Fashing, P.J., Gogarten, J., Guo, S., Hemingway, C.A., Leendertz, F., Li, B., Matsuda, I., Hou, R., Serio-Silva, J.C., Stenseth, N.C., 2019. Games academics play and their consequences: how authorship, h-index and journal impact factors are shaping the future of academia. Proceedings of the Royal Society B 286, 20192047. doi:10.1098/rspb.2019.2047.</p>
+<p>Collins, K.M., Bhatt, U., Sucholutsky, I., 2026. Revisiting Rogers&#x27; paradox in the context of human-AI interaction. Philosophical Transactions of the Royal Society A arXiv:2501.10476.</p>
+<p>Courchamp, F., Clutton-Brock, T., Grenfell, B., 1999. Inverse density dependence and the Allee effect. Trends in Ecology &amp; Evolution 14, 405-410. doi:10.1016/s0169-5347(99)01683-3.</p>
+<p>Doshi, A.R., Hauser, O.P., 2024. Generative AI enhances individual creativity but reduces the collective diversity of novel content. Science Advances 10, eadn5290. doi:10.1126/sciadv.adn5290.</p>
+<p>Duede, E., Gross, K., Crockett, M.J., Bergstrom, C.T., 2026. The unintended consequences of large language models as a labor-augmenting technology in science. arXiv preprint arXiv:2607.17397.</p>
+<p>Eisenstein, E.L., 1979. The Printing Press as an Agent of Change. Cambridge University Press, Cambridge.</p>
+<p>Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Sleight, H., Hughes, J., Korbak, T., Agrawal, R., Pai, D., Gromov, A., Roberts, D.A., Yang, D., Donoho, D.L., Koyejo, S., 2024. Is model collapse inevitable? Breaking the curse of recursion by accumulating real and synthetic data. arXiv preprint arXiv:2404.01413 doi:10.48550/arXiv.2404.01413.</p>
+<p>Gomulkiewicz, R., Holt, R.D., 1995. When does evolution by natural selection prevent extinction? Evolution 49, 201-207. doi:10.1111/j.1558-5646.1995.tb05971.x.</p>
+<p>Goodhart, C.A.E., 1975. Problems of monetary management: the U.K. experience, in: Papers in Monetary Economics. Reserve Bank of Australia. volume 1.</p>
+<p>Gore, J., Youk, H., van Oudenaarden, A., 2009. Snowdrift game dynamics and facultative cheating in yeast. Nature 459, 253-256. doi:10.1038/nature07921.</p>
+<p>Hao, Q., Xu, F., Li, Y., Evans, J., 2026. Artificial intelligence tools expand scientists&#x27; impact but contract science&#x27;s focus. Nature 649, 1237-1243. doi:10.1038/s41586-025-09922-y.</p>
+<p>Henrich, J., 2004. Demography and cultural evolution: How adaptive cultural processes can produce maladaptive losses-The Tasmanian case. American Antiquity 69, 197-214. doi:10.2307/4128416.</p>
+<p>Hofbauer, J., Sigmund, K., 1998. Evolutionary Games and Population Dynamics. Cambridge University Press, Cambridge. doi:10.1017/cbo9781139173179.</p>
+<p>Kleinberg, J., Raghavan, M., 2021. Algorithmic monoculture and social welfare. Proceedings of the National Academy of Sciences 118, e2018340118. doi:10.1073/pnas.2018340118.</p>
+<p>Matthews, H.D., Caldeira, K., 2007. Transient climate-carbon simulations of planetary geoengineering. Proceedings of the National Academy of Sciences 104, 9949-9954. doi:10.1073/pnas.0700419104.</p>
+<p>Merton, R.K., 1957. Priorities in scientific discovery: A chapter in the sociology of science. American Sociological Review 22, 635-659. doi:10.2307/2089193.</p>
+<p>Messeri, L., Crockett, M.J., 2024. Artificial intelligence and illusions of understanding in scientific research. Nature 627, 49-58. doi:10.1038/s41586-024-07146-0.</p>
+<p>Morris, J.J., Lenski, R.E., Zinser, E.R., 2012. The Black Queen hypothesis: Evolution of dependencies through adaptive gene loss. mBio 3, e00036-12. doi:10.1128/mbio.00036-12.</p>
+<p>Nissen, S.B., Magidson, T., Gross, K., Bergstrom, C.T., 2016. Publication bias and the canonization of false facts. eLife 5, e21451. doi:10.7554/eLife.21451.</p>
+<p>Odling-Smee, F.J., Laland, K.N., Feldman, M.W., 2003. Niche Construction: The Neglected Process in Evolution. Number 37 in Monographs in Population Biology, Princeton University Press, Princeton.</p>
+<p>Ostrom, E., 1990. Governing the Commons: The Evolution of Institutions for Collective Action. Cambridge University Press, Cambridge. doi:10.1017/cbo9780511807763.</p>
+<p>Park, M., Leahey, E., Funk, R.J., 2023. Papers and patents are becoming less disruptive over time. Nature 613, 138-144. doi:10.1038/s41586-022-05543-x.</p>
+<p>Peterson, A.J., 2025. AI and the problem of knowledge collapse. AI &amp; Society 40, 3249-3269. doi:10.1007/s00146-024-02173-x.</p>
+<p>Polanyi, M., 1966. The Tacit Dimension. Doubleday, Garden City, NY.</p>
+<p>del Rio-Chanona, R.M., Laurentsyeva, N., Wachs, J., 2024. Large language models reduce public knowledge sharing on online Q&amp;A platforms. PNAS Nexus 3, pgae400. doi:10.1093/pnasnexus/pgae400.</p>
+<p>Rogers, A.R., 1988. Does biology constrain culture? American Anthropologist 90, 819-831. doi:10.1525/aa.1988.90.4.02a00030.</p>
+<p>Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., Gal, Y., 2024. AI models collapse when trained on recursively generated data. Nature 631, 755-759. doi:10.1038/s41586-024-07566-y.</p>
+<p>Smaldino, P.E., McElreath, R., 2016. The natural selection of bad science. Royal Society Open Science 3, 160384.</p>
+<p>Strathern, M., 1997. &#x27;improving ratings&#x27;: audit in the British University system. European Review 5, 305-321.</p>
+<p>Wang, H., Fu, T., Du, Y., Gao, W., Huang, K., Liu, Z., Chandak, P., Liu, S., Van Katwyk, P., Deac, A., et al., 2023. Scientific discovery in the age of artificial intelligence. Nature 620, 47-60. doi:10.1038/s41586-023-06221-2.</p>
+<p>t e x i t s h a 1 _ b a s e 64 = &quot; G 6 M F n 4 j l H d h z 4 U / I z w L 9 t 1 bG P t k = &quot; &gt; A A A B 7 H i c b V B N S 8 N A E J 3 U r 1 q / q h 6 9 L B b B U 0 h E q h e h 6 M V j B d M W 2 l A 2 2 0 2 7 d L M b d j d C C f 0 N X j w o 4 t U f 5 M 1 / 4 7 b N Q V s f D D z e m 2 F m X p R y p o 3 n f T u l t f W N z a 3 y d m V n d 2 / / o H p 4 1 N I y U 4 Q G R H K p O h H W l D N B A 8 M M p 5 1 U U Z x E n L a j 8 d 3 M b z 9 R p Z k U j 2 a S 0 j D B Q 8 F i R r C x U q B u P P e y X 6 1 5 r j c H W i V + Q W p Q o N m v f v U G k m Q J F Y Z w r H X X 9 1 I T 5 l g Z R j i d V n q Z p i k m Y z y k X U s F T q g O 8 / m x U 3 R m l Q G K p b I l D J q r v y d y n G g 9 S S L b m W A z 0 s v e T P z P 6 2 Y m v g 5 z J t L M U E E W i + K M I y P R 7 H M 0 Y I o S w y e W Y K K Y v R W R E V a Y G J t P x Y b g L 7 + 8 S l o X r l 9 3 6 w + X t c Z t E U c Z T u A U z s G H K 2 j A P T Q h A A I M n u E V 3 h z h v D j v zs e i t e Q U M 8 f w B 8 7 n D 7 E 2 j f g = &lt; / l a t e x i t &gt; r = 0.4</p>
+<p>F n G U 4 Q R O 4 R w 8 u I I G 3 E M T f K D A 4 R l e 4 Q 1 J 9 I L e 0 c e i t Y S K m W P 4 A / T 5 A 6 y s j f U = &lt; / l a t e x i t &gt; r = 1.0 &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; J m u</p>
+<p>Figure1: Producers, scroungers and a shared corpus. Left, Producers observe the world, make discoveries at a cost, and add grounded content to a shared corpus. AI models are trained on the corpus, and scroungers draw on the corpus through the AI. AI output returns to the corpus with reduced veracity. The AI may also learn directly from the world (arrows in dashed outlines); such individual learning by the AI is rare today but may grow. Scroungers obtain the products of discovery through the AI at almost no cost, while only producers receive the reward for discovery. This difference drives the Black Queen process. Image sketched in Goodnotes, handwriting autocorrected by AI. Right, top, Coupled dynamics of the frequency of producers and the veracity of the corpus. Producers and scroungers coexist at the stable equilibrium (black dot). Right, bottom, Change in the frequency of producers, with the corpus at its equilibrium veracity, for rewards for discovery from 𝑟 = 0.4 to 𝑟 = 1.6; the highlighted curve is 𝑟 = 1. New problems found by the AI reduce competition among producers, thereby expanding their niches. Producers persist only if the reward for discovery exceeds the cost of discovery plus the veracity of a corpus that the AI sustains without producers, which is what a scrounger receives. Parameters: 𝑟 = 1 (top), 𝑐 = 0.2; others as in Fig.2.</p>
+<p>Figure 2: Rewarding discovery and individual learning by the AI act differently on producers and on the corpus. Left, Equilibrium frequency of producers, 𝑥 * , against the reward for discovery, 𝑟, and the fraction of AI output that comes from individual learning by the AI, 𝑐. To the left of the solid line (equation (1)), producers cannot invade and are lost. Right of the dashed line (equation (2)), scroungers cannot invade, and all researchers are producers. Between the lines, the two strategies coexist. The solid line moves to the right as 𝑐 increases, from 𝜅0 = 0.2 at 𝑐 = 0 to 1.2 at 𝑐 = 1, while the dashed line stays at 1.42; without new problems (𝑛 = 1), the dashed line would lie at 2.4. Right, Veracity of the corpus at equilibrium, 𝑔 * , on the same axes. Rewarding discovery raises both 𝑥 * and 𝑔 * . As the AI learns more directly from the world (larger 𝑐), 𝑔 * increases while 𝑥 * decreases. Shading shows the stable equilibrium of equations (S2) obtained by numerical integration, and lines show the analytical thresholds. To the left of the solid line, where producers are lost, the veracity of the corpus is 𝑔 𝐶 = 𝑐∕[1 -(1 -𝑐)𝜆] ((1)): AI output from individual learning is fully grounded. The AI output drawn from the corpus keeps a fraction 𝜆 of its veracity, so that 𝑔 𝐶 already reaches 0.69 at 𝑐 = 0.4. Parameters: 𝜅0 = 0.2, 𝜆 = 0.7, 𝑛 = 5.5, 𝜏 = 0.</p>
+<p>next generation?( ) &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; 6 I E F C P M X j 6 h q r c G C p W b R r B o F o p w = &quot; &gt; A A A B 6 H i c b V B N S 8 N A E J 3 4 W e t X 1 a O X x S J 4 K o l I 9 V j 0 4 r E F + w F t K J v t p F 2 7 2 Y T d j V B C f 4 E X D 4 p 4 9 S d 5 8 9 + 4 b</p>
+<p>0 X 5 9 3 5 W L S u O f n M C f y B 8 / k D 0 Y u M 9 w = = &lt; / l a t e x i t &gt; h</p>
+<p>Figure 3: Who trains new producers decides whether producers persist. Regimes of the dynamics with training, equation (S3), against the fraction of AI output that comes from individual learning by the AI, 𝑐, and the reward for discovery, 𝑟. Left, Training only from producers (ℎ = 0). Middle, Training half from producers and half from the AI (ℎ = 0.5).Right, Training only from the AI (ℎ = 1). The solid line is the threshold for producers to invade, 𝜅 0 + 𝜏(1 -ℎ𝑔 𝐶 ) + 𝑔 𝐶 , and the dashed line is the threshold for scroungers to invade, equation (2). Below both lines, producers are lost. Producers and scroungers coexist when the reward lies above the solid line but below the dashed line. Where the solid line lies above the dashed line, a population of producers and a population of scroungers are both stable (grey hatching), and the initial state decides which of the two is reached. This region begins at 𝑐 ≈ 0.18 for ℎ = 0 and at 𝑐 ≈ 0.41 for ℎ = 0.5, and is absent for ℎ = 1, because training from the AI lowers the solid line in proportion to the veracity of a corpus without producers. Above both lines, all researchers become producers, except in a narrow band just above both lines for ℎ &lt; 1 (green hatching), where a stable mixture of producers and scroungers and a population of producers are both stable. The dot-dashed line marks the recovery threshold 𝜅 0 + 𝜏, equation (3), and the dotted line marks 2(𝜅 0 + 𝜎), above which a population of producers is stable without the AI (Fig.4). Parameters: 𝜏 = 0.8, 𝜎 = 0.1; others as in Fig.2.</p>
+<p>8 t 6 M E x o I P J A s Y g Q b K 7 U V u k K e e 3 n W K 1 c 8 1 5 s B / S V + T i q Q o 9 4 r f 3 b 7 M U k F l Y Z w r H X H 9 x I T Z F g Z R j i d l L q p p g k m I z y g H U s l F l Q H 2 e z e C T q y S h 9 F s b I l D Z q p P y c y L L Q e i 9 B 2 C m y G e t G b i v 9 5 n d R E F 0 H G Z J I a K s l 8 U Z R y Z G I 0 f R 7 1 m a L E 8 L E l m C h m b 0 V k i B U m x k Z U s i H 4 i y / / J c 0 T 1 6 + 6 1 b v T S u 0 6 j 6 M I B 3 A I x + D D O d T g F u r Q A A I c n u A F X p 0 H 5 9 l 5 c 9 7 n r Q U n n 9 m H X 3 A + v g H c n o 6 Q &lt; / l a t e x i t &gt; r = 0.95 &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; i J w 5 + x + + f b W l q C Q q f r m G O X Z C + o A = &quot; &gt; A A A B 7 3 i c b V B N S 8 N A E J 3 4 W e t X 1 a O X x S J 4 C o l I 9 S I U v X i s Y D + g D W W z n b R L N 5 u 4 u x F K 6 Z / w 4 k E R r / 4 d b / 4 b t 2 0 O 2 v p g 4 P H e D D P z w l R w b T z</p>
+<p>0 X 5 9 3 5 m L e u O P n M E f y B 8 / k D y m m O h A = = &lt; / l a t e x i t &gt; r = 1.10 &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; R a v O y h 4 I I D I V 1 4 v 6 h y M u c c b 7 D z s = &quot; &gt; A A A B 7 H i c b V B N S 8 N A E J 3 4 W e t X 1 a O X x S J 4 C k m R 6 k U o e v F Y w b S F N p T N d t M u 3 e y G 3 Y 1 Q Q n + D F w + K e P U H e f P f u G 1 z 0 N Y H A 4 / 3 Z p i Z F 6 W c a e N 5 3 8 7 a + s b m 1 n Z p p 7 y 7 t 3 9 w W D k 6 b m m Z K U I</p>
+<p>s e i t e Q U M 8 f w B 8 7 n D 6 B O j e0 = &lt; / l a t e x i t &gt; c = 0.8 &lt; l a t e x i t s h a 1 _ b a s e 64 = &quot; i J w 5 + x + + f b W l q C Q q f r m G O X Z C + o A = &quot; &gt; A A A B 7 3 i c b V B N S 8 N A E J 3 4 W e t X 1 a O X x S J 4 C o l I 9 S I U v X i s Y D + g D W W z n b R L N 5 u 4 u x F K 6 Z / w 4 k E R r / 4 d b / 4 b t 2 0 O 2 v p g 4 P H e D D P z w l R w b T z</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
