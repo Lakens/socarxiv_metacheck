@@ -109,8 +109,11 @@ SOURCE_DOWN_MIN = 3
 # not count as a try; later ones do, as the job itself may be their cause
 RESTART_FREE = 2
 RESTARTED = "The service restarted while the job was running"
-BACKFILL_LIMIT = 1000           # older preprints sent to the server, at most (Daniel,
-                                # 21 December 2026; 100 since 6 December, 0 at first: only new ones)
+# Going back is switched off (BACKFILL_LIMIT 0; Daniel, 25 December 2026:
+# the OSF blocked our requests after many downloads; 1000 before). Older
+# preprints already in the queue wait there until it is raised again.
+# Earlier: Daniel, 21 December 2026; 100 since 6 December, 0 at first: only new ones.
+BACKFILL_LIMIT = 0              # older preprints sent to the server, at most
 OLDER_GAP_MINUTES = 60          # an older preprint is sent at most once in this time
                                 # (Daniel, 6 December 2026: the SURF server's OSF key
                                 # reached the OSF's limit while five sites sent older
@@ -281,11 +284,20 @@ class NotStored(Exception):
     pass
 
 
+def agent(url):
+    # no User-Agent of our own for the OSF: since 24 December 2026 it refuses
+    # (403) every request whose User-Agent contains "metacheck", a block that
+    # it says starts by itself after many downloads; Python's own name is sent
+    # (Daniel, 25 December 2026)
+    host = urllib.parse.urlsplit(url).hostname or ""
+    return {} if host == "osf.io" or host.endswith(".osf.io") else {"User-Agent": UA}
+
+
 def get(url, raw=False, tries=4):
     url = urllib.parse.quote(url, safe=":/?&=[]%,._-~")
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers=agent(url))
             with urllib.request.urlopen(req, timeout=300) as r:
                 data = r.read()
             return data if raw else json.loads(data)
@@ -1915,17 +1927,21 @@ def main():
                 continue
             # an older preprint waits until OLDER_GAP_MINUTES have passed since
             # the last one; a preprint of another kind behind it goes first
+            # and none is sent while going back is switched off (BACKFILL_LIMIT
+            # reached); those in the queue wait there
             wait = older_wait(state)
-            if state["queue"][0]["source"] == "older" and wait > 0:
+            older_off = state["backfill_sent"] >= BACKFILL_LIMIT
+            if state["queue"][0]["source"] == "older" and (older_off or wait > 0):
                 other = next((i for i, q in enumerate(state["queue"]) if q["source"] != "older"), None)
                 if other is not None:
                     state["queue"].insert(0, state["queue"].pop(other))
                     continue
                 if said != "older":
-                    print(f"Older preprints wait: the next one in about {wait // 60 + 1} min "
-                          f"(one per {OLDER_GAP_MINUTES} minutes).", flush=True)
+                    print("Older preprints wait: going back is switched off (BACKFILL_LIMIT)." if older_off
+                          else f"Older preprints wait: the next one in about {wait // 60 + 1} min "
+                               f"(one per {OLDER_GAP_MINUTES} minutes).", flush=True)
                     said = "older"
-                if not pause(stop_at, min(wait, 120)):
+                if not pause(stop_at, 600 if older_off else min(wait, 120)):
                     break
                 continue
             # one preprint at a time, and only when the server has a place
