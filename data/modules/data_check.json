@@ -137,6 +137,7 @@
   "9cek4_v1",
   "9dtu3_v1",
   "9g3rk_v1",
+  "9g3rk_v2",
   "9h6nb_v1",
   "9htgw_v1",
   "9nrhm_v2",
@@ -501,6 +502,581 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "9g3rk_v2",
+   "title": "Institutional Participation beyond Proportional Thinning in the 2025–2026 Contraction of NSF Funding",
+   "url": "https://osf.io/preprints/socarxiv/9g3rk_v2/",
+   "published": "2026-12-26T17:06:26.598724",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 265 files: 179 data, 18 code, 59 documentation, 9 materials.\n-  We found 175 tabular data files and extracted 1210 columns from 155 of them.\n-  12 data files were not read. They belong to a group of many data files of the same kind and similar size in one folder; we read 3 of each group, and as these had the same columns, we took the others to have the same.\n-  We grouped the files into 1 study group (ex1), plus 1 collection-level file (README/ro-crate metadata).\n-  8 files read as a table but are not a usable rectangular dataset (H_closed_programmes.csv: 100% of columns are free text, not variables; summary_b5.txt: 100% of columns are free text, not variables; summary_f.txt: 100% of columns are free text, not variables; summary_n5.txt: 100% of columns are free text, not variables; summary_p5.txt: 100% of columns are free text, not variables; summary_r.txt: 50% of columns are free text and 50% are mostly empty -- this looks like a coding worksheet, not a rectangular dataset; summary_s.txt: 100% of columns are free text, not variables; step1b_gaps.csv: the file has no data rows or columns). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: H_closed_programmes.csv, summary_b5.txt, summary_f.txt, summary_n5.txt, summary_p5.txt, summary_r.txt, summary_s.txt, step1b_gaps.csv. We ran automated data-quality checks on 1210 columns; 70 columns have at least one potential issue (57 columns whose name contains file-illegal characters or is excessively long; 30 columns with no observed values (entirely empty); 6 columns with inconsistent category casing; 1 column with leading/trailing whitespace).",
+   "findings": [
+    {
+     "file": "institutions_c.csv",
+     "column": "name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Northwest Indian College/NORTHWEST INDIAN COLLEGE; Chabot-Las Positas Community College District/CHABOT-LAS POSITAS COMMUNITY COLLEGE DISTRICT; RUTGERS, THE STATE UNIVERSITY OF NEW JERSEY/Rutgers, The State University of New Jersey; Metropolitan Community College/…"
+    },
+    {
+     "file": "institutions_c.csv",
+     "column": "state",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: IN/in; IL/il"
+    },
+    {
+     "file": "institutions_class.csv",
+     "column": "name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Northwest Indian College/NORTHWEST INDIAN COLLEGE; Chabot-Las Positas Community College District/CHABOT-LAS POSITAS COMMUNITY COLLEGE DISTRICT; RUTGERS, THE STATE UNIVERSITY OF NEW JERSEY/Rutgers, The State University of New Jersey; Metropolitan Community College/…"
+    },
+    {
+     "file": "institutions_class.csv",
+     "column": "state",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: IN/in; IL/il"
+    },
+    {
+     "file": "data/results/C_lpm.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/results/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/results/summary.txt",
+     "column": "awards FY2011-2026: 176547",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/results/summary.txt",
+     "column": "institutions: 7529",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/results/summary.txt",
+     "column": "multi-institution projects: 14235",
+     "label": "Empty column",
+     "detail": "Column is empty: all 821 values are missing."
+    },
+    {
+     "file": "data/results/summary.txt",
+     "column": "multi-institution projects: 14235",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "M_ppml_contrasts.csv",
+     "column": "net25",
+     "label": "Empty column",
+     "detail": "Column is empty: all 28 values are missing."
+    },
+    {
+     "file": "M_ppml_contrasts.csv",
+     "column": "se_net25",
+     "label": "Empty column",
+     "detail": "Column is empty: all 28 values are missing."
+    },
+    {
+     "file": "M_ppml_contrasts.csv",
+     "column": "net26",
+     "label": "Empty column",
+     "detail": "Column is empty: all 28 values are missing."
+    },
+    {
+     "file": "M_ppml_contrasts.csv",
+     "column": "se_net26",
+     "label": "Empty column",
+     "detail": "Column is empty: all 28 values are missing."
+    },
+    {
+     "file": "M_ppml_state.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "R sample construction (step 3): awards in: 187533; analysis sample: 181278 transfer rule used: strict; transfers flagged under prefix rule: 6309",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"); a length of 144 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A …"
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "under strict rule: 4731; removed: 4731 transfers by FY: 2011:0",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2012:23",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2013:129",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2014:230",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2015:279",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2015:279",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2016:319",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2016:319",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2017:351",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2017:351",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2018:298",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2018:298",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2019:353",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2019:353",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2020:372",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2020:372",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2021:296",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2021:296",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2022:299",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2022:299",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2023:500",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2023:500",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2024:545",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2024:545",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2025:427",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2025:427",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2026:310 name-based institution rows: 1072; merged into UEI keys: 2 institutions before: 7552; after: 7551 outputs: awards_analysis.parquet",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "2026:310 name-based institution rows: 1072; merged into UEI keys: 2 institutions before: 7552; after: 7551 outputs: awards_analysis.parquet",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"); a length of 139 characters (SPSS allows at most 64, SAS and Stata 32, so this name cannot be imported there without renaming). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A …"
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "projects.parquet",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part1.txt",
+     "column": "institutions_c.csv",
+     "label": "Empty column",
+     "detail": "Column is empty: all 237 values are missing."
+    },
+    {
+     "file": "summary_part2.txt",
+     "column": "eligible groups: [{'events': 10577",
+     "label": "Empty column",
+     "detail": "Column is empty: all 15 values are missing."
+    },
+    {
+     "file": "summary_part2.txt",
+     "column": "eligible groups: [{'events': 10577",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part2.txt",
+     "column": "'eligible': 9747",
+     "label": "Empty column",
+     "detail": "Column is empty: all 15 values are missing."
+    },
+    {
+     "file": "summary_part2.txt",
+     "column": "'eligible': 9747",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_part2.txt",
+     "column": "'share': 0.921527843433866}]",
+     "label": "Empty column",
+     "detail": "Column is empty: all 15 values are missing."
+    },
+    {
+     "file": "summary_part2.txt",
+     "column": "'share': 0.921527843433866}]",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_g.txt",
+     "column": "frozen design",
+     "label": "Empty column",
+     "detail": "Column is empty: all 37 values are missing."
+    },
+    {
+     "file": "summary_g.txt",
+     "column": "AMEs of log strong-tie partners:",
+     "label": "Empty column",
+     "detail": "Column is empty: all 37 values are missing."
+    },
+    {
+     "file": "summary_g.txt",
+     "column": "AMEs of log strong-tie partners:",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_o.txt",
+     "column": "O draw 0: {'draw': 0",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_o.txt",
+     "column": "'events': 10577",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_o.txt",
+     "column": "'eligible': 9747",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "summary_o.txt",
+     "column": "'failed_draws': 0}",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/no_epscor_prog/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/no_epscor_prog/summary.txt",
+     "column": "awards FY2011-2026: 172602",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/no_epscor_prog/summary.txt",
+     "column": "institutions: 7500",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/no_epscor_prog/summary.txt",
+     "column": "multi-institution projects: 13914",
+     "label": "Empty column",
+     "detail": "Column is empty: all 716 values are missing."
+    },
+    {
+     "file": "data/sens/no_epscor_prog/summary.txt",
+     "column": "multi-institution projects: 13914",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/strict_map/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/strict_map/summary.txt",
+     "column": "awards FY2011-2026: 166522",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/strict_map/summary.txt",
+     "column": "institutions: 7226",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/strict_map/summary.txt",
+     "column": "multi-institution projects: 13085",
+     "label": "Empty column",
+     "detail": "Column is empty: all 716 values are missing."
+    },
+    {
+     "file": "data/sens/strict_map/summary.txt",
+     "column": "multi-institution projects: 13085",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_none/C_lpm.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_none/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_none/summary.txt",
+     "column": "awards FY2011-2026: 181278",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_none/summary.txt",
+     "column": "institutions: 7543",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_none/summary.txt",
+     "column": "multi-institution projects: 14270",
+     "label": "Empty column",
+     "detail": "Column is empty: all 716 values are missing."
+    },
+    {
+     "file": "data/sens/transfer_none/summary.txt",
+     "column": "multi-institution projects: 14270",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_prefix/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_prefix/summary.txt",
+     "column": "awards FY2011-2026: 174969",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_prefix/summary.txt",
+     "column": "institutions: 7515",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/transfer_prefix/summary.txt",
+     "column": "multi-institution projects: 14214",
+     "label": "Empty column",
+     "detail": "Column is empty: all 716 values are missing."
+    },
+    {
+     "file": "data/sens/transfer_prefix/summary.txt",
+     "column": "multi-institution projects: 14214",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win3/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win3/summary.txt",
+     "column": "awards FY2011-2026: 176547",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win3/summary.txt",
+     "column": "institutions: 7529",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win3/summary.txt",
+     "column": "multi-institution projects: 14235",
+     "label": "Empty column",
+     "detail": "Column is empty: all 700 values are missing."
+    },
+    {
+     "file": "data/sens/win3/summary.txt",
+     "column": "multi-institution projects: 14235",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win7/D_eventstudy.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win7/D_ppml.csv",
+     "column": "Pr(>|t|)",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\">\", \"|\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win7/summary.txt",
+     "column": "awards FY2011-2026: 176547",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win7/summary.txt",
+     "column": "institutions: 7529",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data/sens/win7/summary.txt",
+     "column": "multi-institution projects: 14235",
+     "label": "Empty column",
+     "detail": "Column is empty: all 716 values are missing."
+    },
+    {
+     "file": "data/sens/win7/summary.txt",
+     "column": "multi-institution projects: 14235",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\":\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "step1_missing_vs_first_harvest.csv",
+     "column": "awardee",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Bureau of the Census/BUREAU OF THE CENSUS; GENERAL SERVICES ADMINISTRATION/General Services Administration"
+    },
+    {
+     "file": "step1_missing_vs_first_harvest.csv",
+     "column": "title",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Collaborative Research: Study of turbulence in physical systems through complex singularities and determining modes/Collaborative Research: Study of Turbulence in Physical Systems Through Complex Singularities and Determining Modes; Collaborative Research: Autotro…"
+    },
+    {
+     "file": "step1_missing_vs_first_harvest.csv",
+     "column": "title",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"TWC: Medium: A Layered Approach to Securing Web Services \", \"NeTS: Large: Collaborative Research:Programmable Inter-domain Observation and Control \""
+    }
+   ]
+  },
   {
    "id": "th5jr_v1",
    "title": "Commander's Game Changers List and Card Prices: A Preregistered Test",
