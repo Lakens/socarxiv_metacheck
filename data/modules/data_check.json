@@ -160,6 +160,7 @@
   "9htgw_v1",
   "9jcwm_v1",
   "9k5bg_v1",
+  "9nm4c_v1",
   "9nrhm_v2",
   "9rbh8_v1",
   "9vrqb_v1",
@@ -560,6 +561,1679 @@
   "zy4wm_v1"
  ],
  "papers": [
+  {
+   "id": "9nm4c_v1",
+   "title": "Performance is borrowed, structure is inherited: Uncovering global patterns in the evolution of music",
+   "url": "https://osf.io/preprints/socarxiv/9nm4c_v1/",
+   "published": "2026-12-31T14:53:24.860476",
+   "report_page": true,
+   "light": "yellow",
+   "summary": "-  We classified 419 files: 361 data, 39 code, 8 documentation, 11 materials.\n-  We found 78 tabular data files and extracted 3576 columns from 77 of them.\n-  We grouped the files into 1 study group (ex1), plus 7 collection-level files (README/ro-crate metadata).\n-  1 file read as a table but is not a usable rectangular dataset (latent_variablemodel.txt: 100% of columns are free text, not variables). No columns were extracted and they were not sent to the LLM. Share the underlying data as a plain rectangular table (one header row, one column per variable) with a codebook: latent_variablemodel.txt. We ran automated data-quality checks on 3576 columns; 153 columns have at least one potential issue (43 columns with leading/trailing whitespace; 37 columns that look like geographic coordinates; 32 columns with no observed values (entirely empty); 31 columns with inconsistent category casing; 14 columns with numeric values stored as text; 13 columns whose name contains file-illegal characters or is excessively long; 3 columns whose names become identical when special characters are removed; 1 column whose name suggests personal information; 1 column whose values look like personal information). 4 of 4 spreadsheet files have at least one formatting issue (colour coding, merged cells, empty rows/columns, or an offset header).",
+   "findings": [
+    {
+     "file": "blasi_et_al_2019/data/Glottolog_Languages.csv",
+     "column": "Name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Iha-based pidgin/Iha-based Pidgin"
+    },
+    {
+     "file": "blasi_et_al_2019/data/Glottolog_Languages.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "blasi_et_al_2019/data/Glottolog_Languages.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "data_labiodentals_worldwide.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "data_labiodentals_worldwide.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "global_tsi_audit.csv",
+     "column": "Dataset / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_glmm_reanalysis.csv",
+     "column": "Model / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_glmm_reanalysis.csv",
+     "column": "TSI/Gamma",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_glmm_reanalysis.csv",
+     "column": "AGR_f/v_%",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_glmm_reanalysis.csv",
+     "column": "HG_f/v_%",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "within_family_matched_subsistence.csv",
+     "column": "AGR_f/v_%",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "within_family_matched_subsistence.csv",
+     "column": "HG_f/v_%",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "jackson_et_al_2019/data/Glottolog_Languages.csv",
+     "column": "Name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Iha-based pidgin/Iha-based Pidgin"
+    },
+    {
+     "file": "jackson_et_al_2019/data/Glottolog_Languages.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "jackson_et_al_2019/data/Glottolog_Languages.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "ID",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Sw/SW; Bl/BL"
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "Name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: barí/Barí; páez/Páez; puinave/Puinave; siona/Siona; tuyuca/Tuyuca; amaimon/Amaimon; amele/Amele; anam/Anam; anamgura/Anamgura; anjam/Anjam; apali/Apali; arawum/Arawum; asas/Asas; atemble/Atemble; awa/Awa; bagupi/Bagupi; baimak/Baimak; bargam/Bargam; bau/Bau; bepou…"
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "Name",
+     "label": "Whitespace",
+     "detail": "4 values with leading/trailing whitespace: \"Tsez (Mokok dialect) \", \"Ancient Greek \", \"Middle High German \", \"Hindi \""
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "checkedby",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3030 values are missing."
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "Population",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3030 values are missing."
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "time_frame",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3030 values are missing."
+    },
+    {
+     "file": "languages_v2.csv",
+     "column": "Coverage",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3030 values are missing."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx [GeneticDist]",
+     "column": "...41",
+     "label": "Numeric as text",
+     "detail": "Column is 98% numeric but 1 value cannot be parsed: \"rownames(genetics_matrix)\""
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx [Language R]",
+     "column": "...42",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"Sorted results for 1000 bootstraps, showing every 10th value\""
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx [GeneticDist]",
+     "column": "...118",
+     "label": "Numeric as text",
+     "detail": "Column is 99% numeric but 1 value cannot be parsed: \"rownames(genetics_matrix)\""
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx [GeneticDist]",
+     "column": "...21",
+     "label": "Numeric as text",
+     "detail": "Column is 95% numeric but 1 value cannot be parsed: \"rownames(genetics_matrix)\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Society_latitude",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Society_latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Society_longitude",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Society_longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Area_latitude",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Area_latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Area_longitude",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Area_longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Division",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"Russia \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Subregion",
+     "label": "Whitespace",
+     "detail": "5 values with leading/trailing whitespace: \"Torres Straits \", \"Gulf of Mexico \", \"Carpathians \", \"S C France \", \"Greater Sundas \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Area",
+     "label": "Whitespace",
+     "detail": "11 values with leading/trailing whitespace: \"Israel/ Jordan/ Lebanon/ Syria \", \"Inhambane Prov S E Coastal Mozambique \", \"Lebanon \", \"Equateur Prov N W DR Congo \", \"Ituri Prov N E DR Congo \", \"C Malawi/ C Mozambique/ E Zimbabwe \", \"E C Cameroon/ W Central African Rep/ N Congo/ N W DR Congo \", \"S Ma…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "society",
+     "label": "Whitespace",
+     "detail": "5 values with leading/trailing whitespace: \"Lower Saxony \", \"Kirovskaya \", \"Vladimir \", \"Chugoku \", \"Vologda \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "alternative_names",
+     "label": "Whitespace",
+     "detail": "4 values with leading/trailing whitespace: \"Maritige; Muringata; Muringe; Berinken; Berinkin; Berringin; Brinken; Brinkan; Mati Ke \", \"Yarnangu; Yaṉangu; Ngaanyatjarra; Pitjantjatjara; Yankunytjatjara \", \"Bouxcuengh; Rau; Rao \", \"Barunga; Rembarunga; Kaltuy; Rainbargo; Rembarranga; Rembarrnga; Remb…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "People",
+     "label": "Whitespace",
+     "detail": "11 values with leading/trailing whitespace: \"Druze \", \"Low Saxons \", \"Tennessee White \", \"Piedmont White \", \"Appalachian White \", \"Ozarks White \", \"Luban \", \"Yoruba \", \"Permian Finno-Ugric \", \"Texas White \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "People2",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"Old Greeks \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "cantometrics_samplesize",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Koppen_climate_terrain",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Warm Continental/ Humid/Warm Continental/ humid"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Koppen_climate_terrain",
+     "label": "Whitespace",
+     "detail": "10 values with leading/trailing whitespace: \"Semi Arid Steppe Hot \", \"Tropical Rainforest Monsoon \", \"Monsoon \", \"Humid Subtropical Tropical Savannah \", \"Temperate No Dry Season/ Warm Summer \", \" Subarctic /Tundra\", \"Warm Summer Continental Subarctic \", \"Warm Oceanic Humid Subtropical \", \" Temperat…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Koppen_code",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"BSk \", \"Af, Am, Aw \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Arensberglomax_taxon",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Uah (Unclassified Animal Husbanders)/UAH (Unclassified Animal Husbanders)"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Language",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"Comanche \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Glottocode",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"elmo1238 \", \" latv1249\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "dplace_id",
+     "label": "Empty column",
+     "detail": "Column is empty: all 5474 values are missing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "EA_cu..UPDATE",
+     "label": "Whitespace",
+     "detail": "4 values with leading/trailing whitespace: \"Ie14 \", \"Ej12 \", \"Ch6 \", \"Ie38 \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "EA_.",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 12 values cannot be parsed: \"38453; 7258; 23354\", \"45422; 21031\", \"19826; 45652\", \"1100; 49454\", \"56620; 62252\", \"47164; 10096\", \"59970; 37675\", \"44359; 32065\", \"10578; 48753\", \"8496; 31539\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Society_summary",
+     "label": "Whitespace",
+     "detail": "29 values with leading/trailing whitespace: \"The Māori people are the native Polynesian people of New Zealand. The Māori migrated from Polynesia to New Zealand in the 13th century C.E. Centuries of isolation resulted in their developing their own language and creating a unique culture with a rich m…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Local_latitude",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Local_latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Local_longitude",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 1 value cannot be parsed: \"NA\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Local_longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Homeland_latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Homeland_longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Preferred_name",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Lower Saxony \", \"Chugoku \", \"Tamil \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Society_location",
+     "label": "Whitespace",
+     "detail": "13 values with leading/trailing whitespace: \"Oldenburg in Holstein Schleswig-Holstein \", \"Manu Manu Central Province Papua New Guinea \", \"Monacia-d'Orezza Corsica \", \"Ambasu Village Northeastern Democratic Republic of the Congo \", \"Tunka Valley Buryatia Russia \", \"Choon-Khemchik Kozhuun Khondergei …"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Audio_notes",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Redo audio/redo audio"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Audio_notes",
+     "label": "Whitespace",
+     "detail": "17 values with leading/trailing whitespace: \"Glitch near end \", \"Second half bleed from another recording on the original \", \"Same as T5407R10-14 together \", \"Rough transitions where recorder was stopped and started \", \"WS15.05 contains entire cut, A9 \", \"Drop out in original near end \", \"Break in …"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Audio_file",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \" T9700R6\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "archivalsource_id",
+     "label": "Whitespace",
+     "detail": "7 values with leading/trailing whitespace: \"1A19.A1 \", \"4A116.B2 ; TR168.A1 \", \"TR161.07 \", \"1A39A.B1, middle of band 1 \", \"T5.9; T1055R09 \", \"T1302.Song 2 or 3 \", \"T189.5 \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Song",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Popular love song/Popular Love Song; Fiesta Song/Fiesta song; Antiphonal Song/Antiphonal song; Wedding Song/Wedding song; Story Song/Story song; Love Song/Love song; Lyric Song/Lyric song; Ninna nanna/Ninna Nanna; Work Song/Work song; Usiai Song/Usiai song; Dance …"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Song",
+     "label": "Whitespace",
+     "detail": "169 values with leading/trailing whitespace: \"Huddle Song \", \"Do-do Pauv' Piti \", \"Si Ya Leve La Main Pou Non Alle \", \"Lawivyè Leza, Sové Nou! \", \"Hush Baby, Hush \", \"Ñuque, Ñuyquen y Mamita \", \"Wake Anthem \", \"Hush, Baby, Hush \", \"Khajri \", \"Zimmermannslied \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Genre",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Love Song/Love song"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Genre",
+     "label": "Whitespace",
+     "detail": "5 values with leading/trailing whitespace: \"Tree Song; Nature Song \", \"Composed Aylala, followed by dance song \", \"Verses sung while playing friction drum \"\"Ximbomba\"\" \", \"Cant d'estil: l'Ú i dos \", \"Jota de estilo \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Song_notes",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Women's song/Women's Song; Dance song/Dance Song; Humorous Song/Humorous song; Dance song Recorded at Festival of Pacific Arts Raratonga Cook Islands/Dance song recorded at Festival of Pacific Arts Raratonga Cook Islands; Love song/Love Song"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Song_notes",
+     "label": "Whitespace",
+     "detail": "206 values with leading/trailing whitespace: \"Fight song litany form held notes mark the end of each line \", \"Male leader initiating group unison \", \"Quickly paced \", \"Toumblak fast two-sound rhythm expressing happiness love and good mood deals with the love theme belly dance fertility dance tradit…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Performers",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Pwahej leader Chorus of four young men/Pwahej leader chorus of four young men; Male leader male chorus/male leader male chorus; Female & male soloists mixed chorus/Female & Male soloists mixed chorus; Mixed chorus/mixed chorus; Female lead female chorus/female lea…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Performers",
+     "label": "Whitespace",
+     "detail": "125 values with leading/trailing whitespace: \"Johanes Matawai \", \"Male chorus guitar \", \"Walter Roberts leader Roy Gumbs Reginald Syder Franklin Skeete Reuben Morris \", \"May Elias Carrie Belle Gervais Vincent Gervais Anelta Nicholas Clemencia Nicholas Lionel Simon \", \"May Elias Carrie Belle Gervais…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Instruments",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Mixed Voices/Mixed voices; Female Voice/Female voice; Male Voice/Male voice"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Instruments",
+     "label": "Whitespace",
+     "detail": "8 values with leading/trailing whitespace: \"2 Males; Grinding \", \"13 Mixed Voices; Chac Chac; Drum Ensemble \", \"Female Voice; 20-30 Female Voices \", \"Mixed Voices; Friky Hand-Held Idiophones (a metal ring worn on the thumb and a small round bell constructed to be worn on the middle finger); Tamole …"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Lyrics",
+     "label": "Whitespace",
+     "detail": "37 values with leading/trailing whitespace: \"Mine is the prettiest – Do you hear my sisi-o? Mine is the prettiest – Do you hear my sisi-o? [“sisi” is the local name for a type of bird the bananaquit] I want one of them. Do you hear my sisi-o? I want one of them. Do you hear my sisi-o? Which of them…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Living_metadata",
+     "label": "Whitespace",
+     "detail": "4 values with leading/trailing whitespace: \"SAETAS/Easter procession songs \", \" Lomax's notes in his log and on the tape boxes remark that these recordings were made during a fiesta in Tarifa in the southwest of Andalusia. Lomax calls the tent \"\"poor \"\" and says that the gathering was of people who…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Living_metadata",
+     "label": "Personal info (values)",
+     "detail": "Values look like personal information: ip_address (1 value, 0%). Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Recorded_by",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Lu Bing-Chuan/Lu BIng-Chuan"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Recorded_by",
+     "label": "Whitespace",
+     "detail": "22 values with leading/trailing whitespace: \"C. Templeton Crocker \", \"Alan Lomax; Roger Abrahams \", \"Georges Condominas \", \"Felix Quilici \", \"E. D. Robertson; H. D. Noone \", \"Charles A. Morris; A. Barrington-Brown; T.J. Chappel; S. Wavell \", \"Cetra \", \"Liu Wu-Nan \", \"Hong Guo-Sheng \", \"Li Paul Jen-…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Year",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Unknown/unknown"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Year",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"1907-1908 \", \"1955-60 \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Publisher",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: EMAP radio/EMAP Radio; Chant du Monde/Chant Du Monde"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Publisher",
+     "label": "Whitespace",
+     "detail": "2 values with leading/trailing whitespace: \"EMAP Radio \", \"Chant du Monde \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Publcation_collection",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Ted Schwartz Collection/Ted Schwartz collection; Miscellaneous recordings ACE Online Archive/Miscellaneous Recordings ACE Online Archive"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Publcation_collection",
+     "label": "Whitespace",
+     "detail": "59 values with leading/trailing whitespace: \"Taos Indian Songs. Taos Recordings & Publications TRP1 \", \"The Aretz Collection \", \"Music Of The American Indians: Great Basin: Paiute Washo Ute Bannock Soshone; AAFS L38 \", \"David Ames Music of the Hausa Tape II University of Indiana \", \"David Ames Musi…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Classification_notes",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"Region/Area inaccurate; Hokkaido is an island in N. Japan. See T1477 for, most likely, accurate region/area. \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Metadata_notes",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Unable to locate village liner notes say recorded in. \", \"Near end of tape can't be the 6th cut but is the right song; coding sheet is misleading \", \"SS corrected metadata on 2.16.21 because wrong audio was used. Awaiting correct audio file. \""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Sources",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: edited by P. Tonkovic/Edited by P. Tonkovic; Presented to A. L. by the Georgian Union of Composers in 1964; Edited by Grigol Z. Chkhikvadze A. Georgesashvili and Vladimir V. Akhobadze/Presented to A. L. by the Georgian Union of Composers in 1964; edited by Grigol …"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "Sources",
+     "label": "Whitespace",
+     "detail": "23 values with leading/trailing whitespace: \"Caribbean Voyage: Caribbean Sampler. Rounder 11661-1721-2 1999 \", \"Edited and compiled by Claudite Marcel-Dubois; Marguerite Pinochet-Andral; Alan Lomax; Robin Roberts \", \"Songs and Dances of Spain: Volume 9: Asturias and Santander. Westminster W12021. \"…"
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "glottocodeProxyGJB",
+     "label": "Numeric as text",
+     "detail": "Column is 100% numeric but 2 values cannot be parsed: \"clas1256\", \"nucl1736\""
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "lat",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "paired_data.csv",
+     "column": "lon",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "Variable number",
+     "label": "Numeric as text",
+     "detail": "Column is 97% numeric but 1 value cannot be parsed: \"Mean\""
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "κ",
+     "label": "Colliding column names",
+     "detail": "Column name becomes \"κ\" when special characters are replaced, the same as 1 other identically named column: tools that sanitize names (R's make.names(), SPSS/SAS/Stata import, codebook section links) cannot tell these columns apart."
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "% agreement",
+     "label": "Colliding column names",
+     "detail": "Column name becomes \"__agreement\" when special characters are replaced, the same as 1 other identically named column: tools that sanitize names (R's make.names(), SPSS/SAS/Stata import, codebook section links) cannot tell these columns apart."
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "r",
+     "label": "Colliding column names",
+     "detail": "Column name becomes \"r\" when special characters are replaced, the same as 1 other identically named column: tools that sanitize names (R's make.names(), SPSS/SAS/Stata import, codebook section links) cannot tell these columns apart."
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "κ",
+     "label": "Colliding column names",
+     "detail": "Column name becomes \"κ\" when special characters are replaced, the same as 1 other identically named column: tools that sanitize names (R's make.names(), SPSS/SAS/Stata import, codebook section links) cannot tell these columns apart."
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "% agreement",
+     "label": "Colliding column names",
+     "detail": "Column name becomes \"__agreement\" when special characters are replaced, the same as 1 other identically named column: tools that sanitize names (R's make.names(), SPSS/SAS/Stata import, codebook section links) cannot tell these columns apart."
+    },
+    {
+     "file": "woodetal_tables12.csv",
+     "column": "r",
+     "label": "Colliding column names",
+     "detail": "Column name becomes \"r\" when special characters are replaced, the same as 1 other identically named column: tools that sanitize names (R's make.names(), SPSS/SAS/Stata import, codebook section links) cannot tell these columns apart."
+    },
+    {
+     "file": "categorical_tsi_audit.csv",
+     "column": "Dataset / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "phylo_tsi_audit.csv",
+     "column": "Dataset / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_latent_dimensions.csv",
+     "column": "Scenario / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_mantel_subsets.csv",
+     "column": "Scenario / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "data.csv",
+     "column": "Comment",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"Date for population estimate missing; Data source gives population data as \"\"a relatively small minority of the total Hausa population of over 5,000,000\"\" \""
+    },
+    {
+     "file": "data.csv",
+     "column": "admin_comment",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"This code is based on variable EA012, which for this society is coded as \"\"ambilocal with a preponderance of virilocal\"\", a code present in Murdock but not Gray (1999), where it was combined with the code for \"\"virilocal\"\". We have recoded this variable a…"
+    },
+    {
+     "file": "societies.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "societies.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "societies.csv",
+     "column": "origLat",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "societies.csv",
+     "column": "glottocode_comment",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Note 8Feb2018: Not changed, despite comment from HH: \"\"Naskapi [nsk] is a different lg from Montagnais [moe]\"\". KK: Decided to leave, after looking into ethnographic materials: Foci are Lake St. John Band and Mistassini band [see KK notes for geographical…"
+    },
+    {
+     "file": "forms.csv",
+     "column": "ID",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: v_haliahali1244-fHB-1/v_haliahali1244-fhB-1; v_haliahali1244-fHZ-1/v_haliahali1244-fhZ-1; v_niasnias1242-mFMB-1/v_niasnias1242-mFmB-1; v_niasnias1242-mEFMB-1/v_niasnias1242-mEFmB-1; v_niasnias1242-fFMB-1/v_niasnias1242-fFmB-1; v_niasnias1242-fEFMB-1/v_niasnias1242…"
+    },
+    {
+     "file": "forms.csv",
+     "column": "Local_ID",
+     "label": "Empty column",
+     "detail": "Column is empty: all 218654 values are missing."
+    },
+    {
+     "file": "forms.csv",
+     "column": "Parameter_ID",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: mHB/mhB; mHZ/mhZ; fHB/fhB; fHZ/fhZ; fMZD/FMZD; mFMB/mFmB; mEFMB/mEFmB; fFMB/fFmB; fEFMB/fEFmB"
+    },
+    {
+     "file": "forms.csv",
+     "column": "Value",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: taina/Taina; tamana/Tamana; tsinana/Tsinana; tama/Tama; tupuna/Tupuna; makopuna/Makopuna; avanga/Avanga; ma'a/Ma'a; kaikuahine/Kaikuahine; kaikuane/Kaikuane; ni'I 'am̄an/ni'i 'am̄an; natuna/Natuna; ivana/Ivana; tammudu/tammuDu; nin/NIN; mamm/Mamm; Poti/poti; Cousi…"
+    },
+    {
+     "file": "forms.csv",
+     "column": "Form",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: taina/Taina; tamana/Tamana; tsinana/Tsinana; tama/Tama; vosa/Vosa; tupuna/Tupuna; makopuna/Makopuna; avanga/Avanga; ma'a/Ma'a; kaikuahine/Kaikuahine; kaikuane/Kaikuane; tu-/tU-; toupu'una/Toupu'una; ni'I 'am̄an/ni'i 'am̄an; natuna/Natuna; ivana/Ivana; tammudu/tamm…"
+    },
+    {
+     "file": "forms.csv",
+     "column": "Segments",
+     "label": "Empty column",
+     "detail": "Column is empty: all 218654 values are missing."
+    },
+    {
+     "file": "forms.csv",
+     "column": "Comment",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: moghamo?/Moghamo?; inferred/Inferred; Inalienable/inalienable; plural/PLURAL; 1SG/1sg; son of father/Son of father; daughter of father/Daughter of father; daughter of mother/Daughter of mother; polite/Polite; if older than Ego/if older than ego; wife's YOUNGER bro…"
+    },
+    {
+     "file": "forms.csv",
+     "column": "Comment",
+     "label": "Whitespace",
+     "detail": "15 values with leading/trailing whitespace: \"unlike male speakers, female speakers do not have different terms for female siblings/paralell cousins based on age. \", \"with the kinship system, it seems more intuitive that this should be mFFBSS instead. But this is what the source said. \", \"Inferred, …"
+    },
+    {
+     "file": "forms.csv",
+     "column": "Cognacy",
+     "label": "Empty column",
+     "detail": "Column is empty: all 218654 values are missing."
+    },
+    {
+     "file": "forms.csv",
+     "column": "Loan",
+     "label": "Empty column",
+     "detail": "Column is empty: all 218654 values are missing."
+    },
+    {
+     "file": "forms.csv",
+     "column": "Graphemes",
+     "label": "Empty column",
+     "detail": "Column is empty: all 218654 values are missing."
+    },
+    {
+     "file": "forms.csv",
+     "column": "Profile",
+     "label": "Empty column",
+     "detail": "Column is empty: all 218654 values are missing."
+    },
+    {
+     "file": "passmore_jordan_2020/data/kinbank_cldf/languages.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "passmore_jordan_2020/data/kinbank_cldf/languages.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "passmore_jordan_2020/data/kinbank_cldf/languages.csv",
+     "column": "ProjectName",
+     "label": "Empty column",
+     "detail": "Column is empty: all 1315 values are missing."
+    },
+    {
+     "file": "passmore_jordan_2020/data/kinbank_cldf/languages.csv",
+     "column": "Comment",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \"Ngaatjatjara could be the same as Ngaanyatjarra, in which case the language has been collected twice. \""
+    },
+    {
+     "file": "passmore_jordan_2020/data/kinbank_cldf/languages.csv",
+     "column": "Set",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Varikin/varikin"
+    },
+    {
+     "file": "parameters.csv",
+     "column": "ID",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: FMZD/fMZD; mHB/mhB; fHZ/fhZ; fHB/fhB; mHZ/mhZ; mFMB/mFmB; mEFMB/mEFmB; fFMB/fFmB; fEFMB/fEFmB"
+    },
+    {
+     "file": "parameters.csv",
+     "column": "Parameter",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: FMZD/fMZD; mHB/mhB; fHZ/fhZ; fHB/fhB; mHZ/mhZ; mFMB/mFmB; mEFMB/mEFmB; fFMB/fFmB; fEFMB/fEFmB"
+    },
+    {
+     "file": "parameters.csv",
+     "column": "Group",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: children/Children"
+    },
+    {
+     "file": "global_phylo_modeling_dataset.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "global_phylo_modeling_dataset.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_ea_joined_societies.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_ea_joined_societies.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_ea_joined_societies.csv",
+     "column": "ProjectName",
+     "label": "Empty column",
+     "detail": "Column is empty: all 448 values are missing."
+    },
+    {
+     "file": "kinbank_ea_joined_societies.csv",
+     "column": "Set",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Varikin/varikin"
+    },
+    {
+     "file": "kinbank_ua_glottocode_diff.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_ua_glottocode_diff.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_ua_glottocode_diff.csv",
+     "column": "ProjectName",
+     "label": "Empty column",
+     "detail": "Column is empty: all 40 values are missing."
+    },
+    {
+     "file": "kinbank_ua_glottocode_diff.csv",
+     "column": "EntryDate",
+     "label": "Empty column",
+     "detail": "Column is empty: all 40 values are missing."
+    },
+    {
+     "file": "kinbank_ua_glottocode_diff.csv",
+     "column": "Comment",
+     "label": "Empty column",
+     "detail": "Column is empty: all 40 values are missing."
+    },
+    {
+     "file": "kinbank_ua_glottocode_diff.csv",
+     "column": "Link",
+     "label": "Empty column",
+     "detail": "Column is empty: all 40 values are missing."
+    },
+    {
+     "file": "kinbank_utoaztecan_audit.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_utoaztecan_audit.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "kinbank_utoaztecan_audit.csv",
+     "column": "ProjectName",
+     "label": "Empty column",
+     "detail": "Column is empty: all 46 values are missing."
+    },
+    {
+     "file": "kinbank_utoaztecan_audit.csv",
+     "column": "EntryDate",
+     "label": "Empty column",
+     "detail": "Column is empty: all 46 values are missing."
+    },
+    {
+     "file": "kinbank_utoaztecan_audit.csv",
+     "column": "Comment",
+     "label": "Empty column",
+     "detail": "Column is empty: all 46 values are missing."
+    },
+    {
+     "file": "kinbank_utoaztecan_audit.csv",
+     "column": "Link",
+     "label": "Empty column",
+     "detail": "Column is empty: all 46 values are missing."
+    },
+    {
+     "file": "watts_et_al_2016/data/phlorest-gray_et_al2009-958d17b/cldf/languages.csv",
+     "column": "Macroarea",
+     "label": "Empty column",
+     "detail": "Column is empty: all 400 values are missing."
+    },
+    {
+     "file": "watts_et_al_2016/data/phlorest-gray_et_al2009-958d17b/cldf/languages.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "watts_et_al_2016/data/phlorest-gray_et_al2009-958d17b/cldf/languages.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "watts_et_al_2016/data/phlorest-gray_et_al2009-958d17b/cldf/languages.csv",
+     "column": "ISO639P3code",
+     "label": "Empty column",
+     "detail": "Column is empty: all 400 values are missing."
+    },
+    {
+     "file": "media.csv",
+     "column": "Name",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "media.csv",
+     "column": "Description",
+     "label": "Empty column",
+     "detail": "Column is empty: all 3 values are missing."
+    },
+    {
+     "file": "media.csv",
+     "column": "Path_In_Zip",
+     "label": "Personal info (column name)",
+     "detail": "Column name suggests personal information (matched: zip). Review before sharing."
+    },
+    {
+     "file": "trees.csv",
+     "column": "Tree_Is_Rooted",
+     "label": "Empty column",
+     "detail": "Column is empty: all 1001 values are missing."
+    },
+    {
+     "file": "sensitivity_reanalysis_summary.csv",
+     "column": "Model / Subset",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "sensitivity_reanalysis_summary.csv",
+     "column": "TSI/Gamma",
+     "label": "Problematic column name",
+     "detail": "Column name has characters not allowed in file names (\"/\"). Such names break when reused as file names or in code; prefer short names of letters, digits and underscores. A name like this can also mean the file's header was not parsed as intended."
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/Glottolog_Languages.csv",
+     "column": "Name",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Iha-based pidgin/Iha-based Pidgin"
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/Glottolog_Languages.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/Glottolog_Languages.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "ImpDatRepl.csv",
+     "column": "ConformityLR",
+     "label": "Empty column",
+     "detail": "Column is empty: all 8280 values are missing."
+    },
+    {
+     "file": "ImpDatRepl.csv",
+     "column": "ConformityWR",
+     "label": "Empty column",
+     "detail": "Column is empty: all 8280 values are missing."
+    },
+    {
+     "file": "ImpDatRepl.csv",
+     "column": "ConformityFR",
+     "label": "Empty column",
+     "detail": "Column is empty: all 8280 values are missing."
+    },
+    {
+     "file": "ImpDatRepl.csv",
+     "column": "ConformityER",
+     "label": "Empty column",
+     "detail": "Column is empty: all 8280 values are missing."
+    },
+    {
+     "file": "ImpDatRepl.csv",
+     "column": "FreqDR",
+     "label": "Empty column",
+     "detail": "Column is empty: all 8280 values are missing."
+    },
+    {
+     "file": "ImpDatRepl.csv",
+     "column": "ConformityDR",
+     "label": "Empty column",
+     "detail": "Column is empty: all 8280 values are missing."
+    },
+    {
+     "file": "NGAcoords.csv",
+     "column": "Latitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "NGAcoords.csv",
+     "column": "Longitude",
+     "label": "Geographic coordinates",
+     "detail": "Column name suggests geographic coordinates. Review before sharing."
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/PolsVars.Rdata",
+     "column": "PolName",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Middle Jomon \", \"Late Jomon \", \"Final Jomon \""
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/PolsVars.Rdata",
+     "column": "Language",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Middle Mongolian \", \"Old Turkic \", \"Old Hawaiian \""
+    },
+    {
+     "file": "exportdat.csv",
+     "column": "Subsection",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: Bureaucracy characteristics/Bureaucracy Characteristics; Specialized Buildings: polity owned/Specialized Buildings: Polity Owned; Normative ideological or Normative Ideology System/Normative Ideological or Normative Ideology System"
+    },
+    {
+     "file": "exportdat.csv",
+     "column": "Variable",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: drinking water supply systems/Drinking water supply systems; food storage sites/Food storage sites; markets/Markets; irrigation systems/Irrigation systems; Professional Lawyers/Professional lawyers; Linguistic family/Linguistic Family"
+    },
+    {
+     "file": "exportdat.csv",
+     "column": "Value From",
+     "label": "Case issues",
+     "detail": "Categories differing only by case: continuity/Continuity; Land/land; Killke Period/Killke period; state salary/State salary; Six nations convention/Six Nations convention; Apo festival/Apo Festival; governed population/Governed population; present/Present; regime change/Regime change; Abbasid Calip…"
+    },
+    {
+     "file": "exportdat.csv",
+     "column": "Value From",
+     "label": "Whitespace",
+     "detail": "1 value with leading/trailing whitespace: \" \"\"Old Norse\"\" Religion\""
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/turchin_2022/PolsVars.Rdata",
+     "column": "PolName",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Middle Jomon \", \"Late Jomon \", \"Final Jomon \""
+    },
+    {
+     "file": "whitehouse_et_al_2023/data/turchin_2022/PolsVars.Rdata",
+     "column": "Language",
+     "label": "Whitespace",
+     "detail": "3 values with leading/trailing whitespace: \"Middle Mongolian \", \"Old Turkic \", \"Old Hawaiian \""
+    },
+    {
+     "file": "id_matches.xlsx",
+     "column": null,
+     "label": "id_matches",
+     "detail": "39 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "id_matches.xlsx",
+     "column": null,
+     "label": "Society-level Matches",
+     "detail": "245 cells use fill colour to encode information; colour is lost on CSV export."
+    },
+    {
+     "file": "id_matches.xlsx",
+     "column": null,
+     "label": "Sheet1",
+     "detail": "1 column is empty or has a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "LanguageDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "LanguageDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Language R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Language R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "GeneticDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "GeneticDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Genetic R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Genetic R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "MusicalDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "MusicalDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Musical R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Musical R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "DifferentiationDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "DifferentiationDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Differentiation R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Differentiation R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "DynamicsDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "DynamicsDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Dynamics R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Dynamics R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "OrnamentationDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "OrnamentationDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Ornamentation R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Ornamentation R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "RhythmDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "RhythmDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Rhythm R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Rhythm R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "TensionDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "TensionDist",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Tension R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_10songsdistances.xlsx",
+     "column": null,
+     "label": "Tension R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "LanguageDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "LanguageDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Language R",
+     "detail": "23 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Language R",
+     "detail": "80 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "GeneticDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "GeneticDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Genetic R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Genetic R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "MusicalDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "MusicalDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Musical R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Musical R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "DifferentiationDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "DifferentiationDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Differentiation R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Differentiation R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "DynamicsDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "DynamicsDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Dynamics R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Dynamics R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "OrnamentationDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "OrnamentationDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Ornamentation R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Ornamentation R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "RhythmDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "RhythmDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Rhythm R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Rhythm R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "TensionDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "TensionDist",
+     "detail": "117 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Tension R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_2songsdistances.xlsx",
+     "column": null,
+     "label": "Tension R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "LanguageDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "LanguageDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Language R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Language R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "GeneticDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "GeneticDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Genetic R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Genetic R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "MusicalDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "MusicalDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Musical R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Musical R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "DifferentiationDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "DifferentiationDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Differentiation R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Differentiation R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "DynamicsDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "DynamicsDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Dynamics R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Dynamics R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "OrnamentationDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "OrnamentationDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Ornamentation R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Ornamentation R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "RhythmDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "RhythmDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Rythmn R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Rythmn R",
+     "detail": "40 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "TensionDist",
+     "detail": "1 fully empty row inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "TensionDist",
+     "detail": "20 columns are empty or have a blank header."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Tension R",
+     "detail": "20 fully empty rows inside the data range."
+    },
+    {
+     "file": "latent_variablemodelcantometrics_sccsdistances.xlsx",
+     "column": null,
+     "label": "Tension R",
+     "detail": "40 columns are empty or have a blank header."
+    }
+   ]
+  },
   {
    "id": "9g3rk_v2",
    "title": "Institutional Participation beyond Proportional Thinning in the 2025–2026 Contraction of NSF Funding",
