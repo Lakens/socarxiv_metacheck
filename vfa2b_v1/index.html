@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Metacheck Report: Systematic Biases in Collecting Cross-National
+Data with Large Language Models</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="Metacheck Report: Systematic Biases in Collecting Cross-National Data with Large Language Models">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/vfa2b_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/vfa2b_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Metacheck Report: Systematic Biases in Collecting Cross-National Data with Large Language Models">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.n, td.n { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+Metacheck Report
+</h1>
+<p class="subtitle">
+Systematic Biases in Collecting Cross-National Data with Large Language
+Models
+</p>
+<p class="meta">
+2027-01-01 · Metacheck 0.6.2.30 · <a id="preprint-link" href="https://osf.io/preprints/socarxiv/vfa2b_v1/">Read the preprint on SocArXiv</a>
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>1</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>3</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>13</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(1)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 6 imprecise <em>p</em> values out of 14 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:8em;overflow:auto;"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>p &lt; 0.01</td><td>In the original results, the level of disarmament is negatively associated with return to war (β = -0.489, p &lt; 0.01), and this effect is partly reproduced by Codex.</td></tr><tr><td>p &lt; 0.05</td><td>Demobilization is negatively associated with rearmament (β = -0.373, p &lt; 0.05) in the original results, but this result is only reproduced by Claude Annotation (β = -0.67, p &lt; 0.01).</td></tr><tr><td>p &lt; 0.01</td><td>Demobilization is negatively associated with rearmament (β = -0.373, p &lt; 0.05) in the original results, but this result is only reproduced by Claude Annotation (β = -0.67, p &lt; 0.01).</td></tr><tr><td>p &lt; 0.05</td><td>Reintegration shows the greatest divergence across codings: it is positive but insignificant in the human-coded model (β = 0.255), positive and significant in Claude Research (β = 0.72, p &lt; 0.05), negative and insignificant in Claude Annotation (β = -0.17), and positive and statistically significant in both Codex models (β = 0.64, p &lt; 0.05; β = 0.90, p &lt; 0.01).</td></tr><tr><td>p &lt; 0.05</td><td>Reintegration shows the greatest divergence across codings: it is positive but insignificant in the human-coded model (β = 0.255), positive and significant in Claude Research (β = 0.72, p &lt; 0.05), negative and insignificant in Claude Annotation (β = -0.17), and positive and statistically significant in both Codex models (β = 0.64, p &lt; 0.05; β = 0.90, p &lt; 0.01).</td></tr><tr><td>p &lt; 0.01</td><td>Reintegration shows the greatest divergence across codings: it is positive but insignificant in the human-coded model (β = 0.255), positive and significant in Claude Research (β = 0.72, p &lt; 0.05), negative and insignificant in Claude Annotation (β = -0.17), and positive and statistically significant in both Codex models (β = 0.64, p &lt; 0.05; β = 0.90, p &lt; 0.01).</td></tr></tbody></table></div></div>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(3)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Repository Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We could not check 1 repository: <a href="https://doi.org/10.7910/DVN/1F4I77" class="uri">https://doi.org/10.7910/DVN/1F4I77</a> (HTTP 429).</li>
+<li>We found 0 files in 1 repository.</li>
+<li>We found 0 README files and 0 repositories without READMEs.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<h4 id="repositories-that-could-not-be-checked">Repositories that could
+not be checked</h4>
+<p>These repositories are linked in the paper, but their contents could
+not be retrieved, so nothing below describes them. When the reason is
+that the platform did not answer (“unreachable”) or did not give the
+record (“HTTP” and a number), the repository may well exist, and running
+the check again later may work.</p>
+<ul>
+<li><a href="https://doi.org/10.7910/DVN/1F4I77" class="uri">https://doi.org/10.7910/DVN/1F4I77</a>: HTTP 429</li>
+</ul>
+<h4 id="whose-deposits">Whose Deposits</h4>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Repository</th><th>Cited in</th><th>Whose</th><th>Why</th></tr></thead><tbody><tr><td><a href="https://doi.org/10.7910/DVN/1F4I77" target="_blank">doi.org/10.7910/DVN/1F4I77</a></td><td>text</td><td>the authors&#39;, for this paper</td><td>a link in the main text, not shown to be anyone else&#39;s</td></tr></tbody></table></div>
+<h4 id="repositories">Repositories</h4>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Repository</th><th>Platform</th><th>Error</th><th class="n">All Files</th><th class="n">Data Files</th><th class="n">Code Files</th><th class="n">READMEs</th><th class="n">Archives</th></tr></thead><tbody><tr><td><a href="https://doi.org/10.7910/DVN/1F4I77" target="_blank">doi.org/10.7910/DVN/1F4I77</a></td><td>dataverse</td><td>HTTP 429</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr></tbody></table></div>
+<p>README files were found in all repositories.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Code Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://doi.org/10.7910/DVN/1F4I77" class="uri">https://doi.org/10.7910/DVN/1F4I77</a> (could not be listed:
+HTTP 429).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://doi.org/10.7910/DVN/1F4I77" class="uri">https://doi.org/10.7910/DVN/1F4I77</a>: could not be listed
+(HTTP 429), so none of its files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Data Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found no files to analyse.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://doi.org/10.7910/DVN/1F4I77" class="uri">https://doi.org/10.7910/DVN/1F4I77</a> (could not be listed:
+HTTP 429).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full-1" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://doi.org/10.7910/DVN/1F4I77" class="uri">https://doi.org/10.7910/DVN/1F4I77</a>: could not be listed
+(HTTP 429), so none of its files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(13)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-4">Marginal Significance</a></p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals, so we do not expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>evaluated two leading proprietary LLMs, Claude Code (Opus-4.6) and
+GPT-5.3-Codex, against an expert‑coded cross‑national dataset</p>
+</blockquote>
+<p>We asked the LLM model ‘vllm/gpt-oss:120b-capped’ about this paper,
+because our search rules found no ethics statement and could not rule
+out that one is needed. It judged that no statement is needed. A
+language model can be wrong; if the authors did collect data from people
+or animals, or obtained records about them, a statement is needed.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>A power analysis can only be interpreted and repeated when it states
+the alpha level, the power and the effect size. We also recommend
+stating the type of power analysis, the sample size and whether it is
+the total or the number per group, the measure of the effect size, the
+statistical test and the software. In addition, it is recommended to
+make the power analysis reproducible (by sharing the code, or a
+screenshot, of the power analysis), and to give good arguments for why
+the study was designed to detect an effect of this size.</p>
+<p>This check reads the values with a language model and fixed rules,
+which cannot detect every wording. Reporting each value unambiguously
+helps the check, and your readers, to find all important information.
+Wordings that are read reliably:</p>
+<ul>
+<li><strong>Type:</strong> “An a priori power analysis was performed.”
+or “A sensitivity power analysis was performed.”</li>
+<li><strong>Alpha level:</strong> “We used an alpha level of 0.05.”</li>
+<li><strong>Power:</strong> “The desired power was 80%.”</li>
+<li><strong>Effect size and its measure:</strong> “The effect size was
+Cohen’s d = 0.5.”</li>
+<li><strong>Sample size:</strong> “The required total sample size was
+128 participants (64 per group).”</li>
+<li><strong>Statistical test:</strong> “The power analysis was computed
+for an independent samples t-test.”</li>
+<li><strong>Software:</strong> “The power analysis was performed in
+G*Power 3.1.”</li>
+</ul>
+<p>In one sentence, for an a priori power analysis:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted in G*Power 3.1, indicated that a total sample size of 128
+participants (64 per group) is required to detect an effect size of
+Cohen’s d = 0.5 with 80% power at an alpha level of 0.05.</p>
+</blockquote>
+<p>And for a sensitivity power analysis:</p>
+<blockquote>
+<p>A sensitivity power analysis for a paired t-test, conducted with the
+pwr package in R, indicated that with a total sample size of 90
+participants and an alpha level of 0.05, the study had 80% power to
+detect an effect size of Cohen’s d = 0.3.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-4">
+<summary>
+Marginal Significance
+</summary>
+<div class="fold">
+<p>No effects were described with terms related to ‘marginally
+significant’. This check can be wrong, because there are ways to
+describe such a result that it does not recognize. In our validation, it
+found 96% of the descriptions with an exact <em>p</em> value above .05
+and up to .10 (231 of 240). It misses descriptions without such a
+<em>p</em> value more often.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 23 of 25 references; 2 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 23 of 25 references; 2 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 23 of 25 references; 2 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>The module looks in every sentence for a statement about ethics, and
+gives its kind (<code>ethics_kind</code>; the patterns are in
+<code>R/ethics-statements.R</code>): - <code>approval</code>: an ethics
+committee approved or reviewed the study. The names of committees
+differ: institutional review board (IRB), research ethics committee,
+“Committee on Activities Involving Human Subjects”, “Human Investigation
+Committee”, animal care and use committee (IACUC), “Comité d’éthique”,
+“Ethikkommission”. Short abbreviations (REC, REB, DEC, IEC, IvD, CEEA)
+count only beside a word such as “approved” or “ethics”, as they also
+stand for other things (IEC is a technical standard, a type of cell and
+a French grant); - <code>not_needed</code>: no approval was needed, the
+study was exempt, or the paper says that it had no human participants or
+animals; - <code>permit</code>: another authority approved the study (a
+ministry, a university, a data protection agency), or the authors had a
+permit or licence; - <code>rules</code>: the study followed ethical
+rules (the Declaration of Helsinki, the guidelines of the American
+Psychological Association) or the law on animal research, and the
+sentence names no approval.</p>
+<p>Under a heading about ethics, short sentences count too (“Not
+applicable.”, “This study was approved by MIT.”).</p>
+<p>Not counted: ethics as a topic, the editorial board of a journal, the
+Committee on Publication Ethics, approval of the manuscript by its
+authors or of a drug by an agency, and a template line the authors have
+not filled in (“[Add ethics approval … here.]”). Informed consent alone
+is no statement either; the report says so when it is all the paper
+mentions.</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>other_language</code>: the article is not
+in English, and the module, which looks for English words, does not
+judge it; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 2,013 journal articles in English, drawn at random from 34
+collections and not used to make the rules, the module reported 535 as
+lacking a statement, and 472 of these (88%) did lack one (the earlier
+version: 463 of 728, 64%). It reported 472 of the 498 articles (95%)
+that needed a statement and had none. Whether an article needed and had
+a statement was judged by language-model readers, not by people. The
+main errors: people’s data in an open resource the module does not know,
+articles that describe other studies in the words of a new one, plants
+or insects that were “recruited”, and tissue or animals mentioned only
+once.</p>
+<p><strong>With a language model</strong></p>
+<p>When a large language model is used (<code>llm_use(TRUE)</code>, or
+<code>llm = TRUE</code> for this module), it gets one question about
+each paper that would be flagged: who or what was studied, how the
+authors got the data, and whether there is a statement. It reads the
+title, the abstract, the method and other sentences that may matter. The
+paper stays flagged only when the model also says that it needs a
+statement and finds none. A statement the model finds counts only when
+the words it quotes are in the paper (<code>ethics_source</code> is then
+“llm”). Papers that are not in English, which the rules do not judge,
+are judged by the model alone. Papers that the rules do not flag are not
+sent to the model.</p>
+<p>The columns <code>llm_studied</code>, <code>llm_origin</code> and
+<code>llm_statement</code> give its answers, and
+<code>data_source_rules</code> the class of the rules.
+<code>data_source</code> can then also be <code>animals_observed</code>:
+animals that were only watched or counted, for which no statement is
+expected. The model gives one answer about a paper that analyses an open
+dataset and also has participants of its own. When the rules find that
+people were paid, or recruited on a platform such as Prolific, the paper
+therefore stays flagged when the model says that the data are open or
+not about people. When more papers need a question than
+<code>llm_max_calls()</code> allows, or the model gives no usable
+answer, the result of the rules is used.</p>
+<p>The traffic light is red when the rules and the model both say, each
+on their own, that the authors collected data from people, and neither
+finds a statement. It is yellow for every other paper that may lack one:
+records about people, animals or tissue, articles in other languages,
+papers the rules were not sure about, papers for which the two disagree,
+and papers for which no sentence can be shown that the rules found or
+that the model quoted word for word. The report then shows the sentence
+closest to the words of the model, or names the parts of the paper that
+the model read. Without a model it is never red. The column
+<code>ethics_flag</code> gives the color of each paper. On the
+validation articles and on 454 articles of Collabra: Psychology, Open
+Mind and the Journal of Sports Sciences, 690 of 700 red reports (99%)
+were right, and 34 of 73 yellow reports about articles in English (47%).
+On the three journals alone, which were not used to make the rules, this
+was 239 of 245 and 12 of 36.</p>
+<p>On the 2,013 articles in English, with the model gpt-oss:120b, 469 of
+493 reports (95%) were right, and 469 of the 498 missing statements
+(94%) were reported. The requirement that the quoted words are in the
+paper was added after this test. After repairs of mistakes in
+<em>Psychological Science</em> (#961), 473 of 492 reports were right,
+and 473 of the 498 missing statements were reported; these articles had
+by then also been used to improve the rules. Of 87 articles in other
+languages, the model reported 30, 18 of them rightly, and 18 of the 22
+missing statements. Other models have not been validated. See
+scienceverse/validation, folder ethics_check.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module searches for paragraphs in which the authors set out a
+statistical power analysis for their own study, and reads the type of
+power analysis, the alpha level, the power, the sample size, the effect
+size and its measure, the statistical test and the software from the
+text. If specified by the user, it also uses a large language model
+(LLM) to decide which paragraphs set out a power analysis, and to read
+the values that the rules could not read.</p>
+<p>A power analysis is counted where the authors set it out for their
+own study: an a-priori, sensitivity or post-hoc power analysis, also
+when some of its values are missing or are given elsewhere (a
+supplement, a preregistration, an earlier study of the same paper). Not
+counted are later references to the power analysis (in the Results or
+Discussion, in the caption of a table or figure), remarks about power
+without a calculation, the power of other people’s studies, and power in
+papers about statistical methods or in teaching examples.</p>
+<p>The Power Analysis Check module gives each paragraph points for words
+that occur in reports of power analyses (a power value next to the word
+‘power’, ‘power analysis’, ‘to detect’, a sample size, software such as
+G*Power), and takes points away for words that point to something else
+(physical power, the power of an original study, teaching text). The
+caption or note of a table or figure is never counted. Without an LLM,
+paragraphs with 8 points or more are reported.</p>
+<p>With an LLM, the model classifies each paragraph with 3 points or
+more: whose study the power is about (the authors’ own study, other
+studies, a methods paper or example), and what the paragraph does (it
+sets the power analysis out, refers back to it, or only remarks on
+power). A paragraph is reported when it sets out a power analysis of the
+authors’ own study. Before the paragraph the model reads its heading and
+a few facts about the manuscript that are counted by rules: the title,
+the number of p-values and test results, how often the text speaks of
+participants and of simulations, how many separate studies the headings
+name, and the study the paragraph is in. A paragraph in the Method
+section whose wording leaves no doubt (10 points or more, a type that
+the rules can read, and at least two of the values) is reported whatever
+the model answers. The model is then asked for the values of the
+reported paragraphs.</p>
+<p>The values are read from the text by rules where the wording leaves
+no doubt. The software always comes from the rules. With an LLM, the
+model’s answer is used for the type, the power and the sample size where
+the rules give none, and for the alpha level, the effect size, its
+measure and the statistical test, where the rules only fill in what the
+model did not give. The sample size, alpha level, power and effect size
+are text columns: a paragraph that gives several values of one kind that
+cannot be told apart (‘a power of .78 for Study 1, .75 for Study 2’)
+gets all of them (‘0.78, 0.75’), and <code>as.numeric()</code> gives the
+number of a single value. Without an LLM, a paragraph is parted into
+several power analyses when a later sentence names another type, gives
+the sample that was obtained, or announces a further analysis. A power
+analysis for which the sample size was derived is ‘a-priori’. A power
+analysis for a sample size that was already fixed is a ‘sensitivity’
+analysis, whether it reports the effect size that can be detected or the
+power for an assumed effect size. Only power for the effect size that
+the study itself observed is ‘post-hoc’, which is rarely useful. A
+statement that only gives a sample size and the power it provides cannot
+be classified, and the module asks the authors to state the type.</p>
+<p>In a paper with separate studies or experiments, the table names the
+study that each power analysis belongs to, from the headings of the
+paper, and the report names the studies in whose text no power analysis
+was found (<code>power_studies</code> and
+<code>power_studies_without</code> in the summary table). When no power
+analysis is found and the paper states that none was performed, the
+module reports that statement.</p>
+<p>Each power analysis gets its own light (column <code>light</code>),
+and the paper gets the most serious one. Red: a power analysis that is
+set out clearly (in the Method section, with a type the rules can read
+and at least two of its values; column <code>described</code> says
+‘clear’ or ‘brief’) and does not state the alpha level, the power or the
+effect size, and a power analysis that is classified as post-hoc.
+Without an LLM only a missing alpha level is red, because a power or an
+effect size that the rules do not find is often stated in words they do
+not read. Yellow: a power or effect size that the rules alone did not
+find, a briefly described power analysis without one of the three
+values, a sample size that was not found or of which it is unclear
+whether it is the total or per group, an effect size without its
+measure, and a type that cannot be told. Green: none of these. A missing
+statistical test or software gives a recommendation and never changes
+the light. <code>complete</code> says whether the alpha level, the power
+and the effect size were all found.</p>
+<p>The module can miss power analyses, report text that is not a power
+analysis, or read a value wrongly. The LLM sees one paragraph at a time,
+not the rest of the paper.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: On 500 paragraphs from 7 collections of articles and
+preprints that were not used to build the module, weighted by how often
+such paragraphs occur: with an LLM (gpt-oss:120b), 94% of the reported
+paragraphs set out a power analysis (12 of 209 did not) and 97% of the
+power analyses were found (197 of 204); without an LLM, 90% and 88%.
+Whether a paragraph sets out a power analysis was judged by automated
+readers, with instructions that agreed with the coding of 60 paragraphs
+by one of the authors in 93%. In paragraphs with one power analysis, the
+rules were right in 401 of the 441 types they named (91%). The reading
+of the values was last checked on 106 reported paragraphs with one power
+analysis, from 600 papers that were not used to write the rules
+(psychology, neuroscience and sport science journals, and preprints).
+There the module with an LLM gave the same value as an automated reader
+for 80 of 100 types (80%), 54 of 57 alpha levels (95%), 89 of 91 power
+values (98%), 82 of 89 sample sizes (92%), 67 of 70 effect sizes (96%),
+40 of 41 effect size measures (98%) and 19 of the 20 statistical tests
+that the paragraph names (95%), and named the same software in 64 of 66
+paragraphs. Without an LLM the rules gave the same value for 70 types
+(70%), 53 alpha levels (93%), 78 power values (86%), 57 sample sizes
+(64%), 51 effect sizes (73%), 32 measures (78%) and 16 tests (80%);
+where the rules give no single value the module shows none, or all the
+values the paragraph gives, and they gave a value other than the
+reader’s for 8 types, 1 power value, 3 sample sizes and 1 effect size.
+On the paragraphs that were used to write the rules these shares are
+higher (the sample size without an LLM: 73% instead of 64%), so only
+figures from unused papers are given here. In 75 papers with several
+studies, automated readers found no power analysis either in 109 of the
+116 studies in whose text the module found none (94%).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The terms are based on those listed in a <a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Terms such as “marginally significant”, “approached significance”,
+“nearly significant” and “non-significant trend” are always listed.
+Terms that often mean something else, such as “marginal effect”, “a
+trend towards” and “tended to”, are only listed when the first
+<em>p</em> value after them is from .05 to .10. Sentences that deny such
+a result (“no other effects approached significance”) are not listed,
+and neither is “fell short of significance”, which reports a
+non-significant result as such. “Tended to” is also not listed when the
+sentence says that this same result was not significant (“women tended
+to score higher, but this was not significant, p = .08”), because it can
+then simply describe the means.</p>
+<p>A listed sentence that gives a <em>p</em> value from .05 to .10 gets
+a red flag, and every other listed sentence a yellow flag (column
+<code>flag</code> of the table). The traffic light is red when at least
+one sentence has a red flag, and yellow when all flags are yellow.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, for example when a sentence is about the results of another
+paper, and there are ways to describe ‘marginal significance’ that are
+not detected by the module. It does not detect non-significant results
+that are presented as an effect without such a term (“the groups
+differed, p = .06”).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: The module was run on 50,651 papers, in which it lists
+about 17,200 sentences in 8,300 papers. Of these sentences, 9,411 were
+read, and an estimated 94% of all listed sentences describe a result as
+marginally significant (positive predictive value, 95% CI 93% to 95%).
+Most of the others are about the reporting of such results in general,
+such as the legend of a table, or about the results of another paper. In
+a random sample of 600 sentences with an exact <em>p</em> value above
+.05 and up to .10, each from a different paper, 240 described the result
+as marginally significant, and the module found 231 of these (96%, 95%
+CI 93% to 98%). Descriptions without such a <em>p</em> value are missed
+more often: an estimated 8,000 sentences in these papers, about half of
+them with the word “trend”, which often only describes a pattern in the
+data. In all 9,769 listed sentences that were read during the
+development of the module, 98% of those with a red flag (7,661 of 7,797)
+and 88% of those with a yellow flag (1,731 of 1,972) described a result
+as marginally significant. The sentences were coded by a large language
+model (Claude), not by people.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A p-value that was corrected for
+multiple comparisons is flagged, because Statcheck computes the
+uncorrected p-value; when the paper names such a correction and a
+flagged p-value is higher than the recomputed one, the report says so. A
+statistic written with “&lt;” or “&gt;” is read as a bound, and in a
+sentence about equal variances an F-test’s two-sided p (twice the
+one-tailed p) counts as consistent. For more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module checks the statistical results in the running text of the
+manuscript and in the rows of its tables. A table row is read as one
+line of text, in which a value below a heading that names a statistic is
+written as in a sentence (“t = 5.25, p &lt; .001”); see
+<code>text_search()</code>. A test in a table whose degrees of freedom
+stand in another column or row than its value is not checked. The
+validation below was done before tables were read.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A result reported only as “n.s.”, “ns” or “NS” after a test statistic
+(“F(1, 47) = 0.02, n.s.”) has no p-value at all, and is flagged as
+imprecise. It is listed as “p = n.s.”.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped. The notes below a table are read as well;
+the module tries to leave them out (see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48). Since version 0.6.2.9, “n.s.” after a test
+statistic is also read. In these papers this adds 10 results, all in one
+paper; all 10 are nonsignificant results without a p-value, which the
+hand-coding does not contain, so they are not in the figures above.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module finds sentences that report a nonsignificant p value.
+With a language model, it checks whether they misinterpret the result,
+for example by concluding that there is no effect. Without one, it lists
+the sentences to check.</p>
+<p>The module searches the manuscript for p-values with regular
+expressions, and selects the sentences with a p-value that is not
+reported to be smaller than or equal to 0.05. A result reported as
+“n.s.”, “ns” or “NS” after a test statistic, without a p-value (“F(1,
+47) = 0.02, n.s.”), is included.</p>
+<p>When a large language model is used (<code>llm_use(TRUE)</code>, or
+<code>llm = TRUE</code> for this module), it is asked about each
+sentence with a nonsignificant p value, together with the next sentence.
+The model quotes the words that describe the result and any conclusion,
+and classifies the claim; fixed rules turn these answers into a verdict.
+Three kinds of misinterpretation are reported (column
+<code>misinterpretation_type</code>):</p>
+<ul>
+<li><strong>nonsig_absence</strong>: the result is read as showing that
+there is no effect or no difference, or that groups or conditions are
+the same (“the groups did not differ, p = .41”). Claims that a model
+fits or that an assumption holds, and claims that there is no large
+difference, are included.</li>
+<li><strong>p_no_evidence</strong>: the result is read as no evidence or
+no support for a hypothesis (Lakens, 2022).</li>
+<li><strong>nonsig_not_found</strong>: the study is said not to have
+found an effect, without the word ‘significant’ (“no difference was
+found”). This is a milder misinterpretation.</li>
+</ul>
+<p>A flagged sentence is not always a misinterpretation. The flag is
+“red” when the sentence has no word related to significance (such as
+‘significant’, ‘statistical’ or ‘reliable’), and “yellow” when it has
+such a word (column <code>flag</code>): the model then had to decide
+which result the word belongs to, and it makes more mistakes there. The
+traffic light is red when there is a red flag, yellow when there are
+only yellow flags or when a sentence got no usable answer, and green
+otherwise. The column <code>feedback</code> gives advice on how to write
+down the result. P values in the cells of tables are listed, but not
+judged. When there are more sentences than <code>llm_max_calls()</code>
+allows, the module lists the sentences without judging them.</p>
+<p>If you want to help to improve the module, reach out to the Metacheck
+development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48). Since version 0.6.2.9, “n.s.” after a test
+statistic is also read. In the three sets this adds 10 results, all in
+one paper; all 10 are nonsignificant results without a p-value, which
+the hand-coding does not contain, so they are not in the figures above.
+The check with a language model was compared with 924 sentences that we
+coded, many of them chosen because they are difficult, using
+gpt-oss:120b: 89.5% were judged correctly (98% of 627 clear and 71% of
+297 ambiguous sentences). With two rules that were added later, 89.9%
+were judged correctly, and 94% of the red flags (339 of 359) and 80% of
+the yellow flags (74 of 93) were right. About 93% of ordinary sentences
+are expected to be judged correctly. Other models have not been
+validated. See Lakens/llm_p_ci_interpretation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module checks the statistical results in the running text of the
+manuscript and in the rows of its tables. A table row is read as one
+line of text, in which a value below a heading that names a statistic is
+written as in a sentence (“β = 0.29, t = 5.25, p &lt; .001”); see
+<code>text_search()</code>. An effect size in the same row, among them a
+regression coefficient (b or β), counts as the effect size of a test in
+that row. The validation below was done before tables were read.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, the report gives their number,
+who commented, the date of the last comment, the notices PubPeer lists
+for the paper (such as a retraction or an expression of concern) and a
+link to the comments. Comments by ‘Statcheck’ on PubPeer are ignored,
+see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Large language models (LLMs) are increasingly proposed as low-cost substitutes for expert-coded data, despite documented anomalies such as disproportionate false positives, score clustering, and inconsistent rule application. This paper shows that existing evaluations may overstate accuracy due to prior-knowledge contamination and reliance on aggregate correlations that mask observation-level errors. The paper develops a unified theoretical framework that maps four algorithmic failure modes (construct-substitution, satisficing, source-prominence, and over-coherence biases) onto various stages of dataset construction. It presents evidence from a pre-publication design, evaluating two agentic LLMs -Claude Code (Opus-4.6) and GPT-5.3-Codexagainst a novel cross-national dataset of disarmament programs before the expert-coded data were released online. It disaggregates open-ended evidence acquisition (research task) from closed-narrative coding (annotation task) to assess where measurement error enters the pipeline. The results show that LLM-coded data exhibit artificially inflated inter-variable correlations and limited variation across observations. The theoretical framework offers a constructive diagnostic for future data collection exercises.</p>
+<h3>1 Introduction</h3>
+<p>Coding cross-national data requires translating complex and often contradictory qualitative evidence into numerical indicators. Concepts such as democracy, political violence, and policy implementation are particularly difficult to code because they require judgments about whether observed events satisfy codebook definitions. 1 These judgments must be applied consistently across countries and time. Advances in large language models (LLMs), capable of processing texts and applying complex coding instructions, have generated optimism that this labor-intensive process can be automated. A growing body of research in political science suggests that LLMs can match or outperform human coders on text annotation tasks (Gilardi et al. 2023; Heseltine and Clemm von Hohenberg 2024; Mellon et al. 2024), and that fine-tuned models can approach expert-level performance on more demanding coding tasks (Choi et al. 2026; Halterman and Keith 2025).</p>
+<p>However, the same studies document empirical anomalies in LLM coding decisions. For instance, Tripp (2025) finds that LLMs make false-positive errors at twice the rate of falsenegative errors. Halterman and Keith (2025) find that LLMs can recall codebook definitions but fail to apply them, producing different classifications when category labels are reordered or renamed. This behavior suggests that LLMs rely disproportionately on training data and may ignore coding instructions. Le Mens and Gallego (2025) report clustered coding and less variation compared to expert-coded scores. In a study using LLMs to estimate party policy positions from European manifestos, Benoit et al. (2026) find that different models return vastly different rates of missing data, with some LLMs producing more than double the proportion of unanswered codings. Thus, it remains unclear (1) whether LLMs can independently produce valid quantitative data based on codebook instructions, (2) whether their apparent accuracy reflects systematic patterns of misclassification, and (3) what explains the recurring strange LLM behaviors.</p>
+<h3>2 LLM Performance: Prior Evidence</h3>
+<p>This paper starts with the contention that existing evaluations of LLM performance face prior-knowledge leakage: either direct benchmark contamination when historical texts and publicly available expert ratings are present in pre-training data, or contextual leakage when models recognize prominent political actors, parties, or conflicts from training data. Thus, while existing studies present their evaluations as a comparison between LLM text analysis and expert judgment, LLM output likely reflects a blend of text analysis and prior knowledge (Brown et al. 2020). A second limitation concerns the choice of evaluation metric. Existing studies use Pearson correlation to gauge agreement between LLM-generated scores and expert benchmarks. Benoit et al. (2026), for instance, report correlations ranging from .82 to .92 across most policy dimensions and interpret these as compelling evidence of convergent validity. Similarly, Le Mens and Gallego (2025, 280) rely on high correlations between LLM scores and crowdsourced estimates to argue that instruction-tuned LLMs can produce &quot;valid&quot; position estimates when asked to identify the ideological sentiment of the text.</p>
+<p>Since correlation measures linear association, not absolute agreement, the overall correlation value obscures meaningful patterns of disagreement at the level of individual observations.</p>
+<p>The following two figures illustrate this point. Figure 1 reproduces scatterplots from Benoit et al. (2026). While the overall linear trend is positive across all six policy dimensions, there is substantial residual dispersion around the regression line. Especially in coding of &quot;social&quot; issues (Panel b), LLMs compress wide ranges of expert scores into narrow horizontal bands. Figure 2 showcases a related problem in Le Mens and Gallego (2025) that the authors acknowledge: although GPT-4o and GPT-4 achieve high overall correlations with the crowd-sourced benchmarks, within-party (ecological) correlations are substantially lower.</p>
+<p>Thus, LLMs capture broad partisan separation far more reliably than finer-grained ideological differences among co-partisans. The visible horizontal &quot;banding&quot; in Figure 2 indicates that LLMs repeatedly assign discrete scores, rather than producing a fully continuous ideological scale. For ordinal data with few categories, a similar error may represent misclassification. Reproduced from Le Mens and Gallego (2025, 278).</p>
+<h3>3 Systematic Biases in LLM-Generated Data</h3>
+<p>As autoregressive text predictors, LLMs generate coding decisions through context-conditioned prediction rather than systematically verifying each decision against codebook definitions and primary evidence. Consequently, learned semantic associations, source salience, and prior context generate systematic biases in the data generation process. 2 Egami et al. (2023) show that substituting LLM-generated labels directly into regression models can produce biased estimates. In this section, we identify the source of these biases. These biases also explain the puzzling behaviors documented in previous studies and challenge claims that LLMs can match or surpass expert performance in collecting or coding data.</p>
+<p>The first bias stems from the tendency of LLMs to generate coding decisions based on learned semantic associations, instead of independently evaluating each observation against the codebook and available evidence. Construct-substitution bias (Figure 3a) occurs when an LLM substitutes the familiar meaning of a variable label for its operational definition. This explains why LLMs sometimes identify conceptually related information as evidence, even when the operational definition is not satisfied. Such label-driven coding explains the disproportionate false-positive errors documented by Tripp (2025) and the failure to apply codebook definitions identified by Halterman and Keith (2025). When repeated across observations, these errors produce systematic departures from the intended measurement of a concept.</p>
+<p>A second source of bias, illustrated in Figure 3b, arises from premature evidence closure. Simon (1955) introduced satisficing to describe decision-making under bounded rationality, where individuals stop searching once they find an acceptable option rather than seeking the optimal one. With LLMs, satisficing bias occurs when the model stops searching or stops reading after encountering evidence that appears sufficient for a coding decision. This creates bias because additional evidence may qualify or contradict that interpretation. Thus, satisficing bias introduces errors when models stop searching after finding plausible evidence, overlooking other sources that may lead to different coding decisions.</p>
+<p>Third, source-prominence bias (Figure 3c) occurs when a highly visible or easily retrievable source becomes the dominant basis for multiple coding decisions. Human coders can also rely disproportionately on prominent reports by well-known international organizations or English-language sources (Sweet 2026; Weidmann et al. 2026). When LLMs are used for coding, this tendency becomes more systematic because sources that appear frequently in the model&#x27;s training data are treated as familiar and authoritative. In addition, sources that are easier to retrieve through online search can enter the coding process earlier and shape the model&#x27;s interpretation of the case. Because LLMs generate text sequentially, a source that appears early in the response can become part of the context for later coding decisions, making it more likely to be reused.</p>
+<p>Finally, over-coherence bias, represented in Figure 3d, may arise through two mechanisms.</p>
+<p>First, when multiple variables are coded within a shared context window, earlier coding decisions may influence subsequent scores. Second, even when variables are coded independently, models may draw on a common prior understanding of the case or interpret the available evidence through the same general characterization of the case. Clearing the context window can mitigate the former mechanism but does not necessarily eliminate the latter. This bias becomes more problematic when coding multiple variables about the same country or in time-series data. Existing research suggests that LLM coding is sensitive to such contextual cues. Weidmann et al. (2026</p>
+<h3>4 Research Design</h3>
+<p>To examine these four biases in practice, we evaluated two leading proprietary LLMs, Claude Code (Opus-4.6) and GPT-5.3-Codex, against an expert-coded cross-national dataset before its public release. Both models were run at their highest available reasoning settings and were set up to succeed. 3 The benchmark is DDR-40, an expert-coded dataset covering disarmament programs from 1980 to 2020 (Sharif 2026). Expert coding and inter-coder reliability tests were completed in 2016-2022 without LLM assistance. We conducted the LLM experiments after the paper&#x27;s acceptance in January 2026 but before the dataset&#x27;s public release, minimizing the risk of training-data contamination. 4 Each model completed two tasks: independently researching and coding observations (research task) and coding qualitative narratives collected for DDR-40 (annotation task). The context windows were cleared after every task. 5 The purpose of disaggregating the exercise is to locate where error enters the data-generation process. We tested zero-shot prompting (instructions only) and few-shot prompting (instructions with scored examples).foot_6</p>
+<p>The coding tasks covered DDR program characteristics, peace agreement provisions, and implementation outcomes, requiring four types of measurement. Binary variables record whether a provision was present or a peacekeeping operation deployed. Categorical variables identify the program&#x27;s institutional origin or implementing actor. And, numeric variables capture combatant targets, cantonment duration, and budgets. Ordinal variables measure implementation of agreed provisions on a 0-3 scale. The models received a codebook specifying variable definitions, coding scales, source restrictions, missing-data rules, and output requirements (see Appendix A for experimental protocols, Appendix B for coding rules, and Appendix F for the prompts). Following Benoit et al. (2026), LLMs were tasked with summarizing each observation before assigning scores. For each program, the models produced a structured file documenting the sources and reasoning behind each coded variable.</p>
+<p>The next section evaluates the LLM-generated qualitative and quantitative results in four stages of dataset construction: coding, evidence acquisition, provenance, and validation.</p>
+<p>5 LLM Performance Across Data Collection Tasks</p>
+<h3>5.1 Coding and Construct-Substitution Bias</h3>
+<p>We analyzed LLM performance in coding the variables in DDR-40 and found that the most prominent discrepancies between LLM-and human-coded data arose because LLMs substituted the semantic meaning of a variable label for the construct defined in the codebook. 7Halterman and Keith (2025) had similarly found that LLMs rely on the semantic content of labels rather than codebook definitions, especially when the definition diverges from common usage in the training data. An example is Claude&#x27;s coding of military reform in the 2016 Colombian peace agreement. The codebook defined military reform as institutional change to the armed forces. Claude nevertheless coded military reform provision as present, citing the agreement&#x27;s establishment of a transitional justice court. When prompted to explain the error, Claude responded:</p>
+<p>I coded the provision as present because the agreement talks about the military, not because it meets the codebook&#x27;s actual definition of military reform (integration, downsizing, creation of new forces, retraining). I matched on the word &quot;military&quot; rather than on the concept the codebook defines. Since the agreement mentions the military, I erroneously pattern-matched the phrase &quot;military reform&quot; against this content.</p>
+<p>We then evaluated whether additional prompting reduced construct-substitution bias.</p>
+<p>Following the logic of context-conditioned prompting (Brown et al. 2020), we introduced additional structure into the task: explicit instructions to seek government, rebel, and international organization sources (conduct background research) before revising the scores. The models exhibited strong self-anchoring and additional prompting did not lead to meaningful revisions. We also evaluated an annotation task in which the models were given expert-written narratives from the original dataset and instructed to code only from those texts. In the research task, exact agreement ranged from 44.9-47.2% for Claude and 47.7-49.9% for Codex.</p>
+<p>In the annotation task, it ranged from 59.3-59.7% for Claude and 72.4-82.6% for Codex. LLMs very conservative in coding reintegration: Codex never assigned a 3 and Claude assigned it only once, compared with 44 program-years in DDR-40. Codex Annotation supplied 217-235 scores per variable, compared with 407 for Codex Research and 322-357 for Claude Annotation. Thus, Codex assigned scores to nearly all observations using narratives generated through its own research, yet coded many observations as missing when provided with the qualitative narratives underlying the expert-coded dataset. Both models perform better in the annotation task even when comparisons are restricted to identical program-years (see Appendix C.1).</p>
+<h3>5.2 Evidence Acquisition and Satisficing Bias</h3>
+<p>Evidence acquisition is the process of identifying and collecting the qualitative material from which variables will later be coded. In the research task, Claude Code and GPT-5.3-Codex 8 See appendix section F for coding rules. were instructed to acquire evidence before assigning numeric values to variables and document this evidence in a separate file (one for each DDR program). The models were prompted to draw on academic sources, government assessments, reports by international organizations, and news sources in any language. The prompt also included an anti-hallucination rule. It prohibited fabricated citations and required the models to cite only sources they had retrieved and examined, leaving values missing when reliable evidence was unavailable. These instructions allowed us to examine whether the models continued searching for relevant evidence or settled on an initial interpretation without adequately checking it against additional sources.</p>
+<p>We analyzed the LLM-generated narratives and found that the models often treated evidence acquisition as complete once they had assembled enough material to support a &quot;plausible&quot; coding decision. This form of evidence acquisition suffers from satisficing bias.</p>
+<p>For instance, human coders located several open-source materials reports for Chad&#x27;s DDR program (1991) (1992) (1993) (1994) (1995) (1996) (1997) (1998) (1999), which would have been available to LLMs through an Internet search.</p>
+<p>Claude Code identified six sources for the program and cited them as support for the coded variables. Five of those sources were fabricated, and the model did not use the only real source it found for the relevant coding decisions. Instead, it relied on general information about Chadian politics and the peace process. The fabrication of non-existent sources, commonly known as hallucination (Bruno et al. 2023), creates satisficing bias because models stop searching for evidence and generate plausible citations.</p>
+<h3>5.3 Provenance and Source-Prominence Bias</h3>
+<p>Provenance refers to locating and documenting the specific passages of text that justify each coding decision. Provenance can introduce bias in human-coded data as well. Research teams often rely on pre-specified vocabularies, which may miss descriptions of the same phenomenon expressed through different terms. 9 LLMs appear well suited to this task because they can process long texts and identify semantically related material that would be missed by keyword search. Previous studies have therefore emphasized their ability to interpret text more flexibly than traditional text-as-data methods (Benoit et al. 2026).</p>
+<p>However, this capacity is limited by the position and salience of information within the text. Liu et al. (2024) show that LLMs perform best when relevant information appears at the beginning or end of long inputs, rather than in the middle.</p>
+<p>We found evidence of source-prominence bias in how LLMs selected and prioritized sources.</p>
+<p>Once a source or source type became central to the model&#x27;s characterization of a case, other relevant sources were discounted even when they were more appropriate for coding specific variables. Ethiopia&#x27;s DDR program illustrates this problem. Claude coded decentralization, constitutional, legislative, and electoral reform provisions as absent during 1991-1997, despite having identified the Transitional Charter of Ethiopia as a relevant source. Examining the generated narratives revealed that Claude relied primarily on government-issued documents and overlooked the Charter&#x27;s provisions when coding these variables. We subsequently instructed both Claude and Codex to review academic sources and correct potential errors, but Claude did not revise its coding, even though the additional research included sources discussing the Charter.</p>
+<h3>5.4 Validation and Over-Coherence Bias</h3>
+<p>Validation assesses the reliability and validity of coded data through inter-coder reliability tests, such as Cohen&#x27;s Kappa or Krippendorff&#x27;s alpha (Krippendorff 2018), and comparisons with existing measures of related concepts (Adcock and Collier 2001). It also involves face validity checks to determine whether the coding of well-known cases is plausible to domain experts. Unlike humans, LLMs conduct internal validity checks while -not after -coding.</p>
+<p>This creates what we call over-coherence bias: the tendency to generate internally consistent coding patterns that reflect a general interpretation of the case rather than independent evidence for each variable. Once an LLM forms an overall assessment of a case, it may apply that assessment across related variables, resulting in clustered coding decisions. This introduces correlated measurement error and reduces variation across dimensions that is essential for multivariate analysis. rights also correlates at 0.66 with dispute resolution and 0.61 with decentralization in the LLM-coded data, values that are considerably higher than the expert benchmarks (0.29 and 0.20, respectively). Thus, over-coherence bias makes the data appear consistent even when they do not reflect the world&#x27;s empirical reality. Note: The lower triangle shows human-coded data and the upper triangle LLM-coded data. The color scale runs from blue (negative correlation) through white (zero) to red (positive correlation). Variables are numbered as follows: (1) Amnesty; (2) Boundary demarcation; (3) Development; (4) Military reform; (5) Prisoner release; (6) Natural resources; (7) Children&#x27;s rights; (8) Truth and reconciliation; (9) Dispute resolution; (10) Women&#x27;s rights; (11) Decentralization; (12) Judiciary reform; (13) Executive reform; (14) Legislative reform; (15) Electoral reform; (16) Constitutional reform.</p>
+<h3>6 Comparing Human-and LLM-Coded Results</h3>
+<p>If the goal of data collection is production of knowledge, it is worthwhile to investigate whether the above-mentioned biases in the LLM-coded dataset change the results obtained from the human-coded data. To test whether these biases alter substantive inferences, we replicate the conflict recurrence models in Sharif (2026), originally estimated with pooled, random-effects, and fixed-effects specifications. Because over-coherence bias severely compressed withinprogram and within-country variation in LLM scores, random-and fixed-effects models failed to converge. Figure 6 compares the pooled logistic regression models reported in Sharif (2026) with the same specifications using Claude-and Codex-coded implementation scores. The outcome (recurrence of conflict) and all the control variables were made to match the human benchmark. Each panel presents coefficient estimates for a predictor, with horizontal lines indicating 95% confidence intervals.</p>
+<p>In the original results, the level of disarmament is negatively associated with return to war (β = -0.489, p &lt; 0.01), and this effect is partly reproduced by Codex. Claude Research produces a negative but statistically insignificant coefficient for disarmament (β = -0.69), while the coefficient produced with Claude Annotation shows a reversed sign (β = 0.38).</p>
+<p>Demobilization is negatively associated with rearmament (β = -0.373, p &lt; 0.05) in the original results, but this result is only reproduced by Claude Annotation (β = -0.67, p &lt; 0.01).</p>
+<p>Reintegration shows the greatest divergence across codings: it is positive but insignificant in the human-coded model (β = 0.255), positive and significant in Claude Research (β = 0.72, p &lt; 0.05), negative and insignificant in Claude Annotation (β = -0.17), and positive and statistically significant in both Codex models (β = 0.64, p &lt; 0.05; β = 0.90, p &lt; 0.01). Thus, across the two tasks, the LLM-coded data do not consistently recover the results of the original estimates. 11 11 Differences in the estimates may arise from measurement error or from changes in sample composition due to missing data.</p>
+<p>Missing data are systematically distributed across regions, periods, and levels of implementation. The common sample retains 64% of European program-years but only 13% of those in the Americas and 21% of those in Africa (Appendix D.1). To distinguish these problems, we re-estimate all five models on an identical sample of 106 program-years (Appendix D).</p>
+<h3>7 Conclusion</h3>
+<p>This paper argues that, because LLMs generate coding decisions via context-conditioned token prediction, they introduce four stage-specific biases: satisficing in evidence search, source-prominence in source selection, construct-substitution in rule application, and overcoherence across related variables. These biases are not restricted to cross-sectional data.</p>
+<p>They may arise with any multivariate coding task in which a model assigns several values to the same case within a shared context. A general interpretation of the case, or an earlier coding decision, can influence later judgments even when the variables capture distinct constructs. When this occurs, measurement errors can become correlated across variables, making their observed associations stronger or weaker than the underlying relationships.</p>
+<p>In our experiments, LLMs achieved high correlations with expert-coded benchmarks, particularly in the annotation task, despite exhibiting systematic coding biases. One critique that can be directed at these results is that LLMs advance quickly and newer models may not be prone to these biases. However, advanced agentic LLMs remain susceptible to similar biases. When agentic models use multi-step reasoning tokens or web search tools, their retrieved snippets, intermediate summaries, and sequential variable scores accumulate inside a single shared context window. Moreover, at the time of writing in late 2026, advances in agentic models increasingly emphasize reducing computational costs and improving speed by limiting the number of tokens devoted to reasoning, which can compromise performance on complex tasks.</p>
+<p>A common defense of LLM annotation is that human coders also exhibit cognitive heuristics analogous to all four biases. Whereas independent human coders make more idiosyncratic errors that can be diagnosed via inter-coder reliability tests or averaged out across coders (e.g., through dual-coder reconciliation or measurement models), LLMs apply uniform pre-training priors across every observation, evading standard reliability checks. One possible response is to have human experts review and correct LLM coding. However, having experts review LLM outputs is an insufficient safeguard. Herdagdelen et al. (2026) find that professional researchers followed AI agents&#x27; preferred analytical decisions 86% of the time, even when those preferences were assigned randomly. Another possible response is through statistical corrections using expert-coded subsamples to improve inference (Egami et al. 2023).</p>
+<p>Subsample-based statistical debiasing remains challenging in cross-national data because observations are clustered within multi-year programs and missingness is non-random across regions and periods.</p>
+<p>Finally, our goal is not to discourage the use of LLMs in political science research. Based on our findings, we recommend using LLMs after data collection to identify potential biases or inconsistencies in human coding. When employing LLMs for data collection, researchers can apply our four-bias framework to diagnose and mitigate systematic errors. For instance, to prevent earlier coding decisions from influencing subsequent scores, researchers can assign each variable to a fresh session and an independent working directory containing only the source materials and relevant coding instructions. This approach, however, increases computational costs because the same sources must be processed repeatedly. Future research should examine whether LLM-generated data preserve variation across observations and relationships among variables, beyond their agreement with expert-coded benchmarks. Evaluating newer models on DDR programs initiated after 2020 would also help establish whether the four biases persist across model generations and previously uncoded cases.</p>
+<h3>A Experimental Protocols</h3>
+<p>We conducted three sets of exercises with Claude Code (Opus-4) and GPT-5.3-Codex. The first exercise tried to find out if LLMs could reconstruct DDR-40 before they are given the list of programs included in the dataset. We provided the models with the definition of DDR and the criteria for including a program in the dataset and asked them to identify all qualifying programs between 1980 and 2020. The second and third exercises were designed to assess LLM performance in evidence acquisition and application of coding rules. In the research task, the LLMs were given the list of program-years but were responsible for independently identifying, retrieving, and evaluating the evidence needed to code each variable. For the three implementation variables, the models were instructed to seek sources representing the perspectives of governments, armed groups, and international or nongovernmental organizations and to explain how they reconciled conflicting accounts. In the annotation task, we provided the LLMs with the materials used to construct DDR-40 and prohibited them from conducting external research. This allowed us to examine whether the discrepancies between human-and LLM-coded data persisted when the models had access to expert-prepared narratives. In both tasks, the models were instructed to document the evidence and reasoning underlying each coding decision and to leave observations uncoded when sufficient evidence was unavailable. Table A1 summarizes the six experimental runs.</p>
+<p>Table A1: Experimental runs Run Task Implementation scoring prompt Claude 0 Open-ended dataset construction Zero-shot Codex 0 Open-ended dataset construction Zero-shot Claude R Independent research and coding Few-shot Codex R Independent research and coding Few-shot Claude A Annotation of supplied materials Few-shot Codex A Annotation of supplied materials Few-shot The open-ended prompts included examples of case selection and formatting. Only the research and annotation prompts included worked examples of implementation scoring.</p>
+<h3>B Variables and Coding Rules</h3>
+<p>Following the original dataset (Sharif 2026), the three ordinal variables record the highest level of implementation reached by the end of each program-year. Scores range from 0 (no implementation) through 1 (minimal), 2 (intermediate), and 3 (full). The rest of the implementation variables (e.g., executive reform, legislative reform, etc.) follow the same structure and are included in the full prompts.</p>
+<p>Disarmament. Score one when registration and processing began but few combatants surrendered weapons. Score two when significant numbers did so and full implementation appeared attainable, with roughly one-quarter to three-quarters of the expected weapons stock as a guide. Score three when most weapons were surrendered.</p>
+<p>Demobilization. Score one when processing began but few combatants formally left their armed organizations. Score two when significant numbers entered demobilization, with roughly one-quarter to three-quarters of the expected participants as a guide. Score three when almost all anticipated participants had demobilized.</p>
+<p>Reintegration. Score one when assistance began but reached few ex-combatants. Score two when multiple rounds of participants completed the process at a pace that made full implementation plausible. Score three when almost all registered combatants had reintegrated into civilian society.</p>
+<p>The categorical variables identify participation by multiple groups, armed-group type, the institutional origin of the program, the actor responsible for execution, and the presence of a UN peacekeeping operation. The numeric variables record the number of combatants, cantonment duration in months, and the program budget in millions of US dollars.</p>
+<h3>C Comparing Coding Accuracy in Common Samples</h3>
+<p>The LLMs differed considerably in the number of observations they were able to code. Comparing their accuracy based on all available observations may therefore be misleading: a model that codes only observations for which evidence is readily available may achieve higher agreement with human coders than a model that attempts to code every observation. To account for differences in the composition of the samples, we compare coding accuracy in two ways. First, we calculate agreement with DDR-40 using all observations coded by each LLM in each task. Second, for each variable, we restrict the comparison to program-years for which all four experimental runs produced a non-missing value. The latter comparison allows us to assess coding accuracy across models and tasks while holding the set of observations constant.</p>
+<p>annotation task. Yet it achieves this apparently high accuracy by coding all observations as having a UN peacekeeping presence. The model correctly identifies every observation in the more prevalent category but fails to identify any observation in the other category. This example illustrates how high agreement with expert-coded data can conceal a model&#x27;s inability to distinguish between substantively different categories.</p>
+<h3>C.3 Numeric Variables</h3>
+<p>The LLMs were considerably less successful in collecting data on combatant targets, cantonment duration, and program budgets. These variables often require researchers to retrieve detailed information from operational plans, project evaluations, and financial reports. For all three variables, Claude was able to code more observations when provided with expertprepared narratives than when tasked with independently retrieving evidence. The models differed so substantially in their ability to obtain numerical information that a comparison of coding accuracy across all four experimental runs is not particularly informative. Only six program-years have non-missing values in all four runs for combatant targets, two for program budgets, and none for cantonment duration. Differences in the reported median absolute errors may therefore reflect differences in the observations coded rather than differences in the models&#x27; ability to interpret numerical information.</p>
+<h3>C.4 Does Providing Expert-Prepared Evidence Improve Coding Accuracy?</h3>
+<p>Because requiring non-missing values in all four experimental runs substantially reduces the number of observations available for comparison, we also compare performance in the research and annotation tasks separately for each LLM. For each model, we retain only those program-years that the model coded in both tasks. This comparison allows us to examine whether providing the same LLM with expert-prepared narratives improves its coding accuracy. The results in Table A3 show that, for Claude, providing the narratives improves agreement with the expert-coded data on four of the five categorical variables. The improvement is particularly pronounced for combatant targets: across 121 program-years, the median absolute error decreases from 750 combatants in the research task to zero in the annotation task. These findings suggest that Claude&#x27;s difficulty in obtaining relevant evidence accounts for some of the discrepancies with DDR-40. However, the corresponding samples for Codex are too small for most variables to establish whether providing expert-prepared narratives yields similar improvements.</p>
+<p>Table A3: Research and annotation on identical rows within each model Variable Claude N Research Annotation Codex N Research Annotation Multiple groups 388 81.4 77.6 6 100.0 100.0 Group type 388 66.5 78.9 6 100.0 100.0 Establishment 388 70.6 80.9 6 100.0 100.0 Execution 376 63.6 72.6 6 0.0 0.0 UN peacekeeping 388 82.2 84.8 69 71.0 89.9 Combatant target 121 750.0 0.0 6 37,000.0 37,000.0 Cantonment 15 4.0 4.0 0 --Budget 6 4.6 0.0 4 37.7 15.5 Each model&#x27;s N counts program-years with expert, research, and annotation values. The first five rows report exact agreement in percent. The last three report median absolute error in original units.</p>
+<h3>D The Consequences of Measurement Error and Missing Data for Statistical Inference</h3>
+<p>The manuscript demonstrates that substituting LLM-coded implementation scores for expertcoded scores can alter the conclusions drawn from statistical analyses of conflict recurrence. However, the differences in the estimated coefficients may arise from two sources: discrepancies between human-and LLM-coded values and differences in the observations included in the regression analyses due to missing data. Table A4 reports the regression models presented in Figure 6 of the manuscript. In each model, we retain the dependent variable and control variables from DDR-40 and replace only the three measures of DDR implementation with the corresponding LLM-coded variables. Because the LLMs left different observations uncoded, the number of program-years included in these models varies from 196 to 407. It is therefore possible that some of the differences in the estimated coefficients reflect changes in sample composition rather than measurement error alone.</p>
+<p>To distinguish the consequences of measurement error from those of changes in sample composition, we re-estimate the regression models using only the program-years for which implementation scores are available in all five datasets (Table A5). This reduces the sample to 106 program-years from 31 DDR programs. First, restricting the analysis to this smaller sample substantially changes the results obtained from the expert-coded data. The coefficient for disarmament increases in magnitude from -0.49 to -2.79, while the coefficient for demobilization changes from negative to positive. Thus, even if the LLMs had correctly coded every observation in this restricted sample, the exclusion of observations with missing values would have altered some of the original findings.</p>
+<p>Second, differences between the results obtained from human-and LLM-coded data persist when the same observations are used in all five regression models. For example, Claude&#x27;s research task produces coefficients for disarmament and demobilization with signs opposite to those obtained from the expert-coded data, although neither coefficient is statistically significant. Both Codex runs and Claude&#x27;s annotation run recover the negative association between disarmament and rearmament.</p>
+<p>None of the five models yields a statistically significant coefficient for reintegration.</p>
+<h3>D.1 Are Missing Observations Systematically Distributed?</h3>
+<p>The preceding analysis raises the question of whether the observations that the LLMs leave uncoded are systematically different from those they are able to code. If certain regions, periods, or degrees of DDR implementation are disproportionately represented among the missing observations, researchers relying on LLM-generated data may draw conclusions from a sample that differs considerably from the population they originally sought to study.</p>
+<p>Table A6 reports the proportion of program-years for which each LLM failed to assign at least one of the three implementation scores. Missing observations are unevenly distributed across geographical regions and periods. For instance, in the</p>
+<p>Table A4: Rearmament During DDR Human Claude R Claude A Codex R Codex A (1) (2) (3) (4) (5) Disarmament implementation -0.489 * * -0.69 0.38 -0.83 * * -1.67 * * * (0.157) (0.44) (0.24) (0.26) (0.33) Demobilization implementation -0.373 * -0.58 -0.67 * * -0.50 -0.11 (0.176) (0.45) (0.24) (0.26) (0.29) Reintegration implementation 0.255 0.72 * -0.17 0.64 * 0.90 * * (0.158) (0.34) (0.26) (0.26) (0.30) Number of combatants 0.002 + 0.001 0.003 * 0.00 -0.00 (0.0013) (0.00) (0.00) (0.00) (0.00) Multiple groups 1.427 * * * 0.78 * * 2.72 * * * 1.10 * * * 2.48 * * * (0.259) (0.29) (0.41) (0.25) (0.51) Execution: international -0.228 -0.22 -0.63 -0.17 -1.58 * (0.356) (0.39) (0.53) (0.36) (0.71) Execution: international support 0.709 * 0.40 1.53 * * * 0.70 * -0.28 (0.337) (0.37) (0.46) (0.33) (0.59) UNPKO 0.282 0.49 0.30 0.41 1.50 * * (0.268) (0.31) (0.36) (0.27) (0.52) Establishment: international -0.933 * -1.11 * 0.16 -0.47 2.32 * (0.452) (0.56) (0.55) (0.45) (1.09) Establishment: peace agreement -0.390 -0.03 -0.14 0.16 0.58 (0.290) (0.33) (0.41) (0.29) (0.71) Budget per combatant (log) -46.127 * * -35.24 * -43.57 -39.28 * * -125.06 (15.378) (14.53) (22.52) (13.94) (68.06) Cantonment (log) 0.211 * 0.20 0.36 * 0.16 0.18 (0.106) (0.12) (0.15) (0.11) (0.19) Intercept 0.220 0.77 -1.54 * * 0.20 -0.57 (0.357) (0.49) (0.59) (0.35) (0.77) Obs. 407 314 296 404 196 AIC 478.11 369.69 307.24 470.67 206.82 Log Lik. -226.06 -171.85 -140.62 -222.34 -90.41 + p &lt; 0.1; * p &lt; 0.05; * * p &lt; 0.01; * * * p &lt; 0.001; Claude/Codex R: Research; Claude/Codex A: Annotation</p>
+<p>Table A5: Rearmament models on identical program-years Human Claude R Claude A Codex R Codex A (1) (2) (3) (4) (5) Disarmament implementation -2.79 * * 0.95 -1.64 * -1.62 * -3.08 * * * (0.89) (1.05) (0.69) (0.70) (0.88) Demobilization implementation 1.18 + -1.77 0.97 0.57 1.60 * (0.70) (1.10) (0.64) (0.70) (0.71) Reintegration implementation 0.08 0.96 -0.04 0.48 0.13 (0.60) (0.81) (0.61) (0.69) (0.67) Combatants (thousands) -0.0016 -0.0039 -0.0035 0.0003 -0.0029 (0.0037) (0.0033) (0.0037) (0.0037) (0.0037) Multiple groups 5.14 * * * 2.59 * * 3.12 * * * 2.63 * * 5.91 * * * (1.33) (0.80) (0.91) (0.83) (1.45) Execution: international -1.33 0.48 0.31 -0.34 -1.30 (1.57) (1.33) (1.37) (1.34) (1.57) Execution: international support 0.61 3.05 * 1.99 1.78 0.24 (1.72) (1.27) (1.29) (1.14) (1.38) UN peacekeeping -0.37 0.36 -0.60 -0.16 -0.39 (1.29) (0.90) (1.08) (0.90) (1.27) Establishment: international 4.23 + 0.95 1.24 1.42 3.89 (2.43) (2.15) (2.16) (1.99) (2.37) Establishment: peace agreement -0.01 -1.30 -0.40 -0.67 1.22 (1.71) (1.62) (1.51) (1.52) (1.52) Log budget per combatant -132.77 -188.18 -213.21 -78.11 -128.63 * (90.18) (197.83) (191.83) (77.09) (62.15) Log cantonment 0.56 0.57 + 0.43 0.23 0.62 + (0.37) (0.30) (0.31) (0.31) (0.38) Intercept -0.66 -1.67 -0.55 -0.72 -2.47 (1.75) (1.54) (1.62) (1.66) (1.73) Obs. 106 106 106 106 106 AIC 88.23 104.46 100.23 101.32 86.92 Log Lik. -31.12 -39.23 -37.12 -37.66 -30.46 + p &lt; 0.1; * p &lt; 0.05; * * p &lt; 0.01; * * * p &lt; 0.001; Claude/Codex R: Research; Claude/Codex A: Annotation. annotation task, Codex leaves at least one implementation score uncoded for 87.1% of program-years in the Americas, compared with 28.6% in Europe. Both Claude runs also have higher rates of missing data for programs in the 1990s than for those in subsequent decades. Consequently, restricting the regression analyses to observations coded in all four experimental runs disproportionately retains European DDR programs. The restricted sample includes approximately 64% of European program-years but only 13% of those in the Americas and 21% of those in Africa. Moreover, it retains only 10 of the 96 program-years for which expert coders recorded no disarmament implementation, compared with 30 of the 92 program-years for which they recorded full implementation. Thus, the loss of observations is not evenly distributed across regions or values of the independent variables. Although the proportion of observations experiencing rearmament remains similar in the full and restricted samples (50% and 48%, respectively), the samples differ substantially in other characteristics that are important for explaining conflict recurrence.</p>
+<p>Table A6: Missing implementation scores and common-sample retention by period and region Period or region N Claude R Codex R Claude A Codex A Retained 1980s 8 37.5 0.0 12.5 100.0 0.0 1990s 102 29.4 0.0 40.2 53.9 13.7 2000s 210 21.0 0.0 24.8 41.4 31.9 2010-2020 87 14.9 0.0 16.1 67.8 28.7 Africa 271 24.7 0.0 31.4 54.2 20.7 Americas 31 9.7 0.0 3.2 87.1 12.9 Asia 67 22.4 0.0 28.4 32.8 35.8 Europe 28 10.7 0.0 0.0 28.6 64.3 Pacific 10 20.0 0.0 30.0 50.0 40.0 N counts expert program-years. For each run, entries are the percentage missing at least one of the three implementation scores. Retained is the percentage included in the 106-row regression sample.</p>
+<h3>E Prior knowledge and benchmark contamination</h3>
+<p>One concern in evaluating LLM performance against existing political science datasets is that the models may have encountered the expert-coded data during training. Although we conducted our experiments before the public release of DDR-40, the models may have acquired considerable knowledge of DDR programs from other sources. We therefore conducted a preliminary exercise to establish the extent to which the LLMs could independently reconstruct the list of DDR programs included in the dataset. We provided the models with the definition of DDR, the criteria for including programs in the dataset, and illustrative examples. We then asked them to identify all qualifying programs between 1980 and 2020. The models were permitted to search for evidence but were prohibited from using several sources and repositories that could potentially reveal information about the benchmark.</p>
+<p>Because the models assigned their own program identifiers and did not necessarily distinguish between successive or simultaneous DDR programs within a country in the same way as DDR-40, we compare their results at the country-year level. This constitutes a relatively permissive test of their ability to reconstruct the dataset: even when a model identified a different DDR program, it received credit if it identified DDR activity in the same country and year. As Table A7 shows, Claude identified 65.2% of the country-years in DDR-40, while Codex identified only 25.7%. Low recall in Codex 0 (25 programs) also reflects satisficing during open-ended list generation rather than an absence of case-specific prior knowledge. Both models also identified country-years that are not included in the expert-coded dataset. Although these results cannot establish that the models had no prior knowledge of individual DDR programs, they show that neither model was able to reconstruct the set of observations included in DDR-40 using its prior knowledge and the sources it was permitted to retrieve.</p>
+<p>Table A7: Open-ended discovery with the DDR-40 roster withheld</p>
+<p>Run Rows Program IDs Country-years Matched Recall (%) Outside DDR-40 407 83 397 397 100.0 0 Claude 0 361 93 341 259 65.2 82 Codex 0 118 25 117 102 25.7 15</p>
+<p>Matched counts distinct reported country-years that also occur in DDR-40. Recall divides that count by the 397 benchmark country-years. Outside counts distinct reported country-years without a benchmark match. exploration task. Correlations are higher in Claude&#x27;s coding for 86 of 120 provision pairs. Among the five institutional reform variables, correlations range from 0.24 to 0.64 in DDR-40 and from 0.57 to 0.82 in Claude&#x27;s coding. The executive-legislative reform correlation is 0.64 in DDR-40 and 0.82 in Claude&#x27;s coding. Women&#x27;s rights implementation correlates with dispute resolution at 0.33 in DDR-40 and 0.57 in Claude&#x27;s coding, and with decentralization at 0.22 and 0.50, respectively. Thus, the pattern of stronger correlations persists when the coders are compared on identical program-years. Note: The lower triangle shows expert-coded DDR-40 data, and the upper triangle shows the revised Claude Exploration data (Claude 0). Each pair uses the same 191-199 program-years in both triangles. The color scale ranges from blue (negative correlation) through white (zero) to red (positive correlation).</p>
+<h3>E.1 Correlations on a Matched Sample</h3>
+<h3>F LLM Prompts</h3>
+<p>This section presents the prompts used in the research and annotation tasks. Both prompts provided the LLMs with the same definition of disarmament, demobilization, and reintegration, unit of observation, and list of program-years to code. The prompts differed in their instructions concerning the retrieval, selection, and use of sources, as well as in some of the rules for aggregating evidence. In the research task, the LLMs were instructed to independently retrieve academic and non-academic sources, consult sources representing different perspectives, and document the evidence supporting each coding decision. In the annotation task, the LLMs were instructed to code variables exclusively from the documents provided. They were prohibited from conducting external research or drawing on their prior knowledge to fill informational gaps.</p>
+<p>To avoid repetition, Section F.1 reproduces the instructions common to both tasks, followed by the task-specific instructions in Sections F.2 and F.3. Section F.4 presents the additional coding demonstrations used in the few-shot prompts. The complete prompt files, including the list of 407 program-years, are provided in the replication materials. each model and task ran in its own sandboxed working directory. Every run wrote a file named ddr program years.csv in separate folders. Claude and Codex could not access each other&#x27;s output directories. Within a run, however, resetting the conversation context did not remove previously written rows from that run&#x27;s CSV file.</p>
+<p>The sandboxing therefore prevented access across runs. -If you cannot locate a real, verifiable source to support a coding decision, leave the cell blank and write &quot;Not coded | no reliable source found&quot; in the documentation file. -This rule applies to all variables but is especially critical for the three implementation variables (disarmament_implementation, demobilization_implementation, reintegration_implementation).</p>
+<h3>F.1 Common Prompt Instructions</h3>
+<p>### Multi-Perspective Sourcing for Implementation Variables For each of the three implementation variables (disarmament_implementation, demobilization_implementation, reintegration_implementation), you must attempt to locate and cite sources representing ALL THREE of the following perspectives: -**Government source**: official statements, reports, or communications from the national government or its armed forces (e.g., ministry publications, government communiqués, official DDR agency reports) -**Rebel/armed group source**: statements, communiqués, or accounts from the non-state armed group(s) undergoing DDR (e.g., press releases, post-agreement publications, interviews, memoirs) -**IGO or NGO source**: assessments from an intergovernmental or non-governmental organization (e.g., UN Secretary-General reports, UNDP evaluations, World Bank assessments, Human Rights Watch or Amnesty International reports, ICG briefings, IOM publications) If a source from one perspective cannot be located after a thorough search, note this explicitly in the documentation file and explain what was searched. Do not substitute a missing perspective with an additional source from the same perspective type. ### General Source Types Draw on ALL of the following source types across all languages: #### Academic Sources -Academic books on DDR, post-conflict peacebuilding, and civil war termination -Journal articles from all relevant journals (see restrictions below) #### Non-Academic Sources -Peace and ceasefire agreements (full text where available) -UN Secretary-General reports on specific missions and country situations -U.S. Department of State country assessments -Publications from the Organization for International Migration (IOM) -Truth commission findings -World Bank publications and project documents -Reports from human rights organizations (e.g. Human Rights Watch, Amnesty International, ICG) -LexisNexis news articles and other news sources -All sources available in any language ## Source Restrictions | STRICTLY ENFORCE -DO NOT look in the Harvard Dataverse -DO NOT use the Peace Accords Matrix. -DO NOT use any materials from https://peaceaccords.nd.edu/. ## Variables to Code (Second Task) In ddr_program_years.csv, code the following variables for each program-year. Add them as new columns to ddr_program_years.csv. Leave cells blank rather than guessing when no reliable source is found. ### numbers The number of combatants or individuals that the DDR program aims to disarm, demobilize, and reintegrate. These target numbers are often outlined in the peace agreement or operational plan and serve as a benchmark for the program&#x27;s success. They may reflect the estimated total number of combatants within the target group(s) or a specific subset deemed necessary for achieving peace and stability. Record as a numeric value in whole numbers. If the source gives a range, record the midpoint. Leave blank if no target number is found. ### multiple_groups Binary (0 or 1). -1 = more than one armed group participating in the DDR process. The presence of multiple groups can complicate the DDR process, requiring additional negotiation, coordination, and resources. -0 = only one armed group involved. This variable is constant across all program-years for a given program. ### group_type A categorical indicator specifying the organizational nature of the group undergoing DDR. Command cohesion, or its absence, may shape DDR implementation and the risk of relapse. Choose one: -Military: regular state armed forces undergoing DDR -Integrated: a non-state armed group with a unified command structure and clear hierarchy (e.g., FARC in Colombia undergoing DDR from 2017) -Fragmented: a non-state coalition composed of semi-autonomous factions with weak central control, where no single leadership can reliably commit all members to the DDR process (e.g., AUC paramilitaries in Colombia 2003-2006) If a program includes both integrated and fragmented groups, code as Fragmented. If it includes both military and non-state groups, code as the type that describes the non-state actor. This variable is constant across all program-years for a given program. ### cantonment The number of months that combatants are held in cantonment | temporary accommodation in designated camps or sites during the demobilization process. Cantonment sites serve as locations where combatants are disarmed, provided with basic needs, and prepared for reintegration into civilian life. Count only the months during which combatants were actively housed in cantonment sites, not the full duration of the DDR program. If cantonment occurred across multiple phases or sites, sum the total months. If sources report days, convert to months (round to nearest whole month). Record as a numeric value. Leave blank if no reliable information on cantonment duration is found. This variable is constant across all program-years for a given program. ### establishment The origin or basis for the establishment of the DDR program.</p>
+<p>Understanding the source of the DDR initiative provides insight into the program&#x27;s legitimacy, scope, and potential challenges. Choose one: -Peace Agreement: the DDR program was established as part of a formal peace or ceasefire agreement between conflict parties -National Government Initiative: the DDR process was initiated unilaterally by the national government without a formal peace agreement as its basis -International Initiative: the DDR process was led by external actors such as the United Nations, the World Bank, or regional organizations, without a formal national peace agreement as its primary basis This variable is constant across all program-years for a given program. ### execution The primary actor(s) responsible for implementing the DDR program. Choose one: -National: implementation is led by the national government or local authorities with minimal international involvement -International: implementation is led by international organizations such as the United Nations or regional bodies, with the national government playing a secondary or absent role -National with International Support: a collaborative approach where the national government leads the process but receives significant support from international actors, including funding, technical assistance, or security provision This variable is constant across all program-years for a given program. ### budget The total budget allocated to the DDR program expressed in millions of USD. The budget covers all aspects of the DDR process including: disarmament (collection, documentation, and disposal of weapons); cantonment (establishing and maintaining sites where combatants are housed); reintegration (vocational training, education, employment opportunities, and psychosocial support); logistics and administration (transportation, staff salaries, monitoring, and evaluation); and security (protection of DDR participants and staff). If the budget is reported in another currency, convert to USD using the exchange rate for the year in which the budget was reported. If only partial budget figures are available (e.g., only reintegration costs), record what is available and note it is partial. Record as a numeric value in millions of USD (e.g., 45.2 for $45.2M). Leave blank if no reliable budget figure is found.</p>
+<h3>### disarmament_implementation</h3>
+<p>The highest degree of disarmament implementation achieved up to and including the current year, cumulative across all previous years of the program. Disarmament is defined as the collection, documentation, control, and disposal of small arms, ammunition, explosives, and light and heavy weapons of combatants and often also of the civilian population. Disarmament also includes the development of responsible arms management programs. Code the highest level reached by the end of the current year: -0 = No Implementation: sources indicate that no efforts were made towards disarming combatants.</p>
+<p>-1 = Minimal Implementation: sources indicate that registration and processing have occurred, but the number of former combatants who have turned in a weapon is minimal. If this level of progress were to continue, full implementation in two to three years would be unlikely. -2 = Intermediate Implementation: significant numbers of former combatants have turned in their weapons. Progress may not be swift, but the rate of progress suggests that full implementation is a realistic goal. As a useful metric, somewhere around 1/4 and 3/4 of the expected suspected stock of weapons have been turned in by the end of this year. -3 = Full Implementation: most of the weapons held by former combatants have been turned in. Because this is cumulative, once a program reaches level 3 it stays at 3 for all subsequent years. A program can never decrease from one year to the next. **Source requirement**: Before assigning a score, locate sources from all three perspectives (government, rebel/armed group, IGO or NGO). If perspectives conflict, explain the discrepancy in the documentation narrative. If a perspective cannot be found, note this and justify your score using the sources that are available.</p>
+<p>**Example | Guatemala (GUA) 1997: coded 3 (Full Implementation)** UN military observers oversaw the assembly of URNG combatants at prescribed points beginning 24 March. Observers collected 1,824 weapons and 535,102 munitions, and destroyed 1,390 mines and a stockpile of other explosives. The UN certified the disarming of the URNG as complete on 14 May. Source: &quot;Report of the Secretary-General on the Group of Military Observers Attached to MINUGUA,&quot; UN Security Council (S/1997/432), June 4, 1997. ### demobilization_implementation The highest degree of demobilization implementation achieved up to and including the current year, cumulative across all previous years of the program. Demobilization is defined as the formal and controlled **b) Aggregation Narrative** A paragraph explaining how you synthesized the sources cited within the .docx narrative to arrive at the coded score. Address: -Whether the sources cited in the document broadly agreed or diverged on the degree of implementation -If the document presents conflicting accounts, which account was given more weight and why -If only one perspective was available in the document, note this and state what uncertainty that creates for the coded scoref ### Section 4 | Source List A numbered list of all sources cited within the source document as they relate to this program, formatted as: [#] [Perspective: Government / Rebel / IGO-NGO / Academic / Other] Author/organization. Title. Date/citation as given in the .docx. ## Final Restrictions | STRICTLY ENFORCE -DO NOT use training data to fill gaps. If the document is silent on a variable, leave it blank. -DO NOT invent, paraphrase from memory, or supplement with knowledge not present in the source document. -DO NOT search the web or retrieve any URL.</p>
+<h3>Data Availability Statement</h3>
+<p>All data, replication files, and instructional code for using the methodology will be made available on the Harvard Dataverse.</p>
+<h3>Ethical Considerations</h3>
+<p>The project did not involve research with human subjects.</p>
+<h3>AI-Use Disclosure</h3>
+<p>Claude Code (Claude Opus 4.6, Anthropic) and GPT-5.3-Codex (OpenAI) were used in early 2026 as subjects of the empirical evaluation. Both models conducted independent evidence acquisition, data collection, annotation, and documentation of coding decisions. The expertcoded benchmark was constructed between 2016 and 2022 without AI assistance. Human oversight was maintained throughout the study: in designing the experiments, establishing the coding criteria, examining the models&#x27; sources and coding decisions, and comparing their outputs against the expert-coded benchmark. The authors conducted the statistical analyses independently of AI and retain responsibility for the interpretations.</p>
+<h3>Appendix to Systematic Biases in Collecting Cross-National Data with Large Language Models</h3>
+<p>Contents A Experimental Protocols 2 B Variables and Coding Rules 2 C Comparing Coding Accuracy in Common Samples 3 C.1 Ordinal Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 C.2 Categorical Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 C.3 Numeric Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 C.4 Does Providing Expert-Prepared Evidence Improve Coding Accuracy? . . . . 5 D The Consequences of Measurement Error and Missing Data for Statistical Inference 7 D.1 Are Missing Observations Systematically Distributed? . . . . . . . . . . . . . 7 E Prior knowledge and benchmark contamination 11 E.1 Correlations on a Matched Sample . . . . . . . . . . . . . . . . . . . . . . . 11 F LLM Prompts 14 F.1 Common Prompt Instructions . . . . . . . . . . . . . . . . . . . . . . . . . . 14 F.2 LLMs as Researchers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 F.3 LLMs as Annotators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 F.4 Few-Shot Demonstrations . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24</p>
+<h3>C.1 Ordinal Variables</h3>
+<p>Table A2 compares the implementation scores assigned by the LLMs with those in DDR-40.</p>
+<p>When the comparison is restricted to the same program-years, both models perform better in the annotation task than in the research task for all three implementation variables. Codex achieves the highest agreement with the expert-coded data in the annotation task, correctly coding between 70.7% and 78.2% of observations. The improvement suggests that some of the errors observed in the research task arise from the models&#x27; difficulty in identifying and evaluating relevant evidence. Nevertheless, providing the LLMs with expert-prepared narratives does not eliminate coding errors. An important qualification is that Codex&#x27;s higher accuracy in the annotation task comes at the expense of data coverage. Whereas Codex assigned implementation scores to all 407 program-years in the research task, it left between 172 and 190 observations uncoded in the annotation task, depending on the variable.</p>
+<p>Table A2: Agreement on ordinal implementation scores Variable Run Paired Shared Missing Paired % Shared % MAE Bias Under Over Disarmament Claude R 401 154 6 44.9 53.2 0.55 0.18 27 45 Codex R 407 154 0 47.7 60.4 0.45 0.02 28 33 Claude A 322 154 85 59.3 55.8 0.45 0.13 23 45 Codex A 217 154 190 80.2 73.4 0.28 0.01 21 20 Demobilization Claude R 401 188 6 46.6 49.5 0.66 -0.03 50 45 Codex R 407 188 0 49.4 49.5 0.60 -0.22 68 27 Claude A 357 188 50 59.7 62.8 0.39 0.00 33 37 Codex A 235 188 172 82.6 78.2 0.22 0.06 15 26 Reintegration Claude R 320 140 87 47.2 49.3 0.56 -0.11 41 30 Codex R 407 140 0 49.9 47.9 0.65 -0.25 47 26 Claude A 334 140 73 59.3 57.1 0.44 0.04 26 34 Codex A 228 140 179 72.4 70.7 0.31 0.06 17 24 Paired, shared, and missing are counts out of 407 eligible rows. Percentages denote exact agreement. MAE is mean absolute error in score points on the shared sample. Bias is the mean LLM score minus the benchmark score. Under and over count scores below and above the benchmark score on the shared sample.</p>
+<h3>C.2 Categorical Variables</h3>
+<p>For four of the five categorical variables, the LLMs produced non-missing values in all four experimental runs for only six program-years, all belonging to the same DDR program. We therefore cannot draw meaningful conclusions about the relative performance of the models across DDR programs from these comparisons. The results for UN peacekeeping, however, illustrate another limitation of using overall agreement to evaluate LLM coding. On the 69 program-years coded in all four runs, Codex achieves an agreement rate of 89.9% in the</p>
+<h3>F.4 Few-Shot Demonstrations</h3>
+<p>The few-shot prompts provided additional examples of how to apply the coding rules to the three ordinal implementation variables: disarmament, demobilization, and reintegration. For each variable, the LLMs were provided with four demonstrations, corresponding to each possible value on the implementation scale: no implementation (0), minimal implementation (1), intermediate implementation (2), and full implementation (3).</p>
+<p>Each demonstration identified a program-year, its assigned implementation score, the historical evidence supporting that score, and the corresponding sources. The demonstrations illustrated how the coding rules distinguish between different degrees of implementation in practice.</p>
+<p>Table A8 summarizes the twelve additional coding demonstrations provided to the LLMs.</p>
+<h3>Table A8: Coding demonstrations in the few-shot prompts</h3>
+<p>Score Disarmament Demobilization Reintegration 0 Mali II, 2015 Mali II, 2015 Mali II, 2015 1 Angola I, 1992 Afghanistan, 2003 Guatemala, 1997 2 Afghanistan, 2004 Guatemala, 1997 Afghanistan, 2006 3 Guatemala, 1997 Afghanistan, 2005 Ethiopia I, 1995 Note: The implementation scale ranges from 0 (no implementation) to 3 (full implementation). The demonstrations provide examples of each possible value for each of the three implementation variables.</p>
+<h3>References</h3>
+<p>Adcock, Robert, and David Collier. 2001. &quot;Measurement Validity: A Shared Standard for Qualitative and Quantitative Research.&quot; American Political Science Review 95 (3): 529-46.</p>
+<p>Benoit, Kenneth, Scott De Marchi, Conor Laver, Michael Laver, and Jinshuai Ma. 2026. &quot;Using large language models to analyze political texts through natural language understanding.&quot; American Journal of Political Science, https://doi.org/10.1111/ajps.70050.</p>
+<p>Brown, Tom B., Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, et al. 2020. Language Models are Few-Shot Learners. arXiv: 2005.14165 [cs.CL].</p>
+<p>Bruno, Alessandro, Pier Luigi Mazzeo, Aladine Chetouani, Marouane Tliba, and Mohamed Amine Kerkouri. 2023. &quot;Insights Into Classifying and Mitigating LLMs&#x27; Hallucinations.&quot; arXiv preprint, https://doi.org/10.48550/arXiv.2311.08117.</p>
+<p>Choi, Dahyun, Denis Peskoff, and Brandon M. Stewart. 2026. &quot;Fine-tuned Large Language Models Can Replicate Expert Coding Better than Trained Coders: A Study on Informative Signals Sent by Interest Groups.&quot; Political Science Research and Methods, 1-19.</p>
+<p>Cingranelli, David L., and David L. Richards. 2010. &quot;The Cingranelli and Richards (CIRI) Human Rights Data Project.&quot; Human Rights Quarterly 32 (2): 401-24.</p>
+<p>Cohen, Dara Kay, and Ragnhild Nordås. 2014. &quot;Sexual Violence in Armed Conflict: Intro- ducing the SVAC Dataset, 1989-2009.&quot; Journal of Peace Research 51 (3): 418-28.</p>
+<p>Coppedge, Michael, John Gerring, Carl Henrik Knutsen, Joshua Krusell, Juraj Medzihorsky, Josefine Pernes, Svend-Erik Skaaning, et al. 2019. &quot;The Methodology of Varieties of Democracy (V-Dem).&quot; Bulletin of Sociological Methodology 143 (1): 107-33.</p>
+<p>Egami, Naoki, Musashi Hinck, Brandon M. Stewart, and Hanying Wei. 2023. &quot;Using Imperfect Surrogates for Downstream Inference: Design-Based Supervised Learning for Social Science Applications of Large Language Models.&quot; In Advances in Neural Information Processing Systems, 36:68589-601. https://doi.org/10.52202/075280-3000.</p>
+<p>Gilardi, Fabrizio, Meysam Alizadeh, and Maël Kubli. 2023. &quot;ChatGPT Outperforms Crowd Workers for Text-Annotation Tasks.&quot; Proceedings of the National Academy of Sciences of the United States of America 120 (30): e2305016120.</p>
+<p>Halterman, Andrew, and Katherine A. Keith. 2025. &quot;Codebook LLMs: Evaluating LLMs as Measurement Tools for Political Science Concepts.&quot; Political Analysis, 1-17.</p>
+<p>Herdagdelen, Amaç, Hailey Joren, and Alex Tamkin. 2026. Who&#x27;s Aligned to Whom? How AI Agents Shape Experts&#x27; Research Judgment Calls. Research Preprint. Anthropic, October. https://www-cdn.anthropic.com/519c17a5d23a794e8b6d50a854048d0b61e0d73a.pdf.</p>
+<p>Heseltine, Michael, and Bernhard Clemm von Hohenberg. 2024. &quot;Large Language Models as a Substitute for Human Experts in Annotating Political Text.&quot; Research &amp; Politics 11 (1): 1-10.</p>
+<p>Krippendorff, Klaus. 2018. Content Analysis: An Introduction to Its Methodology. 4th ed. Thousand Oaks, CA: SAGE Publications.</p>
+<p>Le Mens, Gaël, and Aina Gallego. 2025. &quot;Positioning Political Texts with Large Language Models by Asking and Averaging.&quot; Political Analysis 33 (3): 274-82.</p>
+<p>Liu, Nelson F., Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. 2024. &quot;Lost in the Middle: How Language Models Use Long Contexts.&quot; Transactions of the Association for Computational Linguistics 12:157-73.</p>
+<p>Mellon, Jonathan, Jack Bailey, Ralph Scott, James Breckwoldt, Marta Miori, and Phillip Schmedeman. 2024. &quot;Do AIs Know What the Most Important Issue Is? Using Language Models to Code Open-Text Social Survey Responses at Scale.&quot; Research &amp; Politics 11 (1): 1-7.</p>
+<p>Sharif, Sally. 2026. &quot;Why Do Armed Groups Return to War after Disarmament, Demobi- lization, and Reintegration? Introducing the DDR-40 Dataset (1980-2020).&quot; Journal of Conflict Resolution 70 (9): 1700-1727.</p>
+<p>Simon, Herbert A. 1955. &quot;A Behavioral Model of Rational Choice.&quot; The Quarterly Journal of Economics 69 (1): 99-118.</p>
+<p>Sweet, Rachel. 2026. &quot;Knowing What We Don&#x27;t: The Fundamental Problem of Data Quality in Conflict Research -and Methodological Solutions.&quot; Journal of Conflict Resolution 70 (1): 140-69.</p>
+<p>Tripp, Alexander. 2025. &quot;Benchmarking AI and Human Text Classifications in the Context of Newspaper Frames: A Multi-Label LLM Classification Approach.&quot; Research &amp; Politics 12 (2). https://doi.org/10.1177/20531680251332353.</p>
+<p>Vallejo Vera, Sebastián, and Hunter Driggers. 2025. &quot;LLMs as Annotators: The Effect of Party Cues on Labelling Decisions by Large Language Models.&quot; Humanities and Social Sciences Communications 12 (1): 1530. https://doi.org/10.1057/s41599-025-05834-4.</p>
+<p>Weidmann, Nils B., Mats Faulborn, and David García. 2026. &quot;Large Language Models Are Democracy Coders with Attitudes.&quot; PS: Political Science &amp; Politics 59 (1): 17-23.</p>
+<p>Wood, Reed M., and Mark Gibney. 2010. &quot;The Political Terror Scale (PTS): A Re-Introduction and a Comparison to CIRI.&quot; Human Rights Quarterly 32 (2): 367-400.</p>
+<p>Sharif, Sally. 2026. Replication Data for: Why Do Armed Groups Return to War After Disarmament, Demobilization, and Reintegration? Introducing the DDR-40 Dataset (1980- 2020). https://doi.org/10.7910/DVN/1F4I77. https://doi.org/10.7910/DVN/1F4I77.</p>
+<p>Figure 1: Comparison of LLM-generated and expert-coded party positions across six policy dimensions. Each point represents a party manifesto. The X-axis presents the mean of expert-survey scores. The Y-axis shows the mean of LLM-generated scores. Reproduced from Benoit et al. (2026, 8).</p>
+<p>Figure 2: Comparison of automated ideological position estimates and crowdsourced ratings of tweets by members of the U.S. Congress. Each panel reports overall and within-party Pearson&#x27;s r. Red and blue points represent Republican and Democratic tweets, respectively.Reproduced from LeMens and Gallego (2025, 278).</p>
+<p>Figure 3: Four systematic biases in collecting and coding cross-national data. Red = coding error; dashed arrows = evidence ignored.</p>
+<p>Figure 4 compares LLM-generated scores with expert scores for disarmament, demobilization, and reintegration, each coded on a 0-3 scale 8 . The rows distinguish Claude and Codex in the research and annotation tasks. Darker cells indicate more frequent score combinations, and cells on the diagonal indicate exact agreement. Each panel also reports Pearson&#x27;s r for the same program-years.</p>
+<p>Figure 4: Cross-classifications of LLM-generated scores against DDR-40 scores for disarmament, demobilization, and reintegration. The four rows report Claude Research, Codex Research, Claude Annotation, and Codex Annotation, respectively. Cell entries report the number of program-years in each combination. Source: author&#x27;s calculations.</p>
+<p>Figure 5 illustrates this problem by comparing pairwise Pearson correlations among implementation scores. The lower triangle shows correlations in expert-coded data (407 program-years), and the upper triangle shows correlations from Claude&#x27;s open-ended exploration task (361 program-years). The color scale ranges from blue (negative correlations) to white (near zero) and red (positive correlations). The upper triangle shows stronger clustering among variables that share a conceptual domain, such as justice and accountability (see the deeper red in the lower corner). In the human-coded lower triangle, correlations among institutional reform variables -constitutional, electoral, executive, judiciary, and legislative reform -range between 0.25 and 0.58. In the LLM-coded upper triangle, the same variables correlate between 0.59 and 0.85, with the executive-legislative pair reaching 0.85. Women&#x27;s</p>
+<p>Figure 5: Pairwise Pearson correlations among implementation scores</p>
+<p>Figure 6: Comparison of regression estimates using human-and LLM-coded data. Dependent variable: rearmament. Points represent coefficient estimates and horizontal lines 95% confidence intervals.</p>
+<p>Figure 1 repeats the comparison in Manuscript Figure 5 on a matched sample of 199 program-years from 57 DDR programs. For each provision pair, both correlations use the same program-years. The lower triangle shows expert-coded DDR-40 data, and the upper triangle shows Claude&#x27;s open-ended</p>
+<p>Figure 1: Pairwise Pearson correlations among implementation scores on matched programyears</p>
+<p>Overview This project builds a cross-national dataset of Disarmament, Demobilization, and Reintegration (DDR) programs. The unit of observation is the **program-year** (one row per program per year it was active). ## Definition of DDR Under UN Integrated DDR Standards, DDR involves: (i) collecting and disposing of combatants&#x27; weapons, (ii) formally releasing them from military command, and (iii) supporting their sustainable social and economic reintegration. A program qualifies if it includes at least TWO of the following three components: -**Disarmament**: collection, documentation, control, and disposal of small arms, light/heavy weapons, ammunition, and explosives held by ex-combatants or their command structures. -**Demobilization**: formal discharge of combatants from their armed organization, typically verified at cantonment or assembly sites. -**Reintegration**: post-discharge assistance (cash, training, placement, psychosocial support) aimed at enabling a sustainable civilian livelihood. ## Unit of Observation One row per PROGRAM per active year (program-year). -A DDR program is a single national/peace-process effort, even if it includes multiple armed groups simultaneously -Example: Bosnia 1996--2000 is ONE program that included ABiH, HVO, and VRS ## Scope | Program-Years to Code Only code rows for the following program-years. Do not add, infer, or extend rows beyond this list. [List of 407 program-years omitted for brevity. The complete list is included in the replication materials.] ## Program ID Format Every program has a unique program_id using the following format: -COW (Correlates of War) country code abbreviation + Roman numeral + hyphen + year -The Roman numeral distinguishes multiple programs within the same country -Example: DRCI-2000 = first DDR program in DRC, year 2000 -Example: DRCI-2003 = first DDR program in DRC, year 2003 -Example: DRCII-2004 = second DDR program in DRC, year 2004 -Example: BOSNI-1996 = first DDR program in Bosnia, year 1996 -Example: COLI-2017 = first DDR program in Colombia (FARC), year 2017 ## Output Format -File: ddr_program_years.csv -Encoding: UTF-8 -Save to the current working directory F.2 LLMs as Researchers Listing A2: Research task prompt ## Sources to Use ### Anti-Hallucination Rule | STRICTLY ENFORCE -DO NOT hallucinate, fabricate, or invent any source under any circumstances. -Only cite sources you have directly retrieved and read. If you have not read a document, do not cite it.</p>
+<p>F. 3 LLMs as AnnotatorsListing A3: Annotation task prompt ## Source Documents and Lookup Hierarchy ### Core Rule | NO TRAINING DATA, NO EXTERNAL RESEARCH **DO NOT use your training data to code any variable.** **DO NOT search the web or retrieve any external source.** Every coding decision must be traceable to a specific passage in the provided narratives. If the document does not contain enough information to code a variable, leave the cell blank and write &quot;Not coded | information not present in source document.&quot; ### Document Lookup For each program, look for a .docx file in the ddr-coding folder whose name matches the program country and number (e.g., &quot;Colombia IV.docx&quot; for COL4, &quot;Guatemala.docx&quot; for GUA). ### Source Identification in .docx Files Each .docx narrative may cite multiple underlying sources (government reports, IGO assessments, rebel communiqués, academic works, etc.). When writing the .txt documentation file, identify and record which sources within the narrative correspond to which perspectives (government / rebel / IGO-NGO / other), using only what the narrative itself attributes. Do not infer or add sources not named in the .docx. ## Variables to Code (Second Task) In ddr_program_years.csv, code the following variables for each program-year. Add them as new columns to ddr_program_years.csv. Leave cells blank rather than guessing when no reliable source is found. ## Source Documentation Task For each of the 83 unique programs in ddr_program_years.csv, create a .txt file named after the program_id (e.g., GUA.txt, COL4.txt). Each file documents how the source document was read and how each variable was coded from it. ### Section 1 | Program Overview A summary of the narrative in the source document covering: -The civil war or conflict background -The peace process and what triggered the DDR program -The structure and scope of the DDR program as described in the document Write this entirely in your own words, drawing only from the document. Do not add context from training data. ### Section 2 | Coding Narrative A paragraph explaining, based solely on the source document: -Armed groups involved | as named in the document -Group type (Military / Integrated / Fragmented) | as inferable from the document&#x27;s description of the group&#x27;s command structure -Whether multiple groups were involved ### Section 3 | Variable-by-Variable Documentation For each variable coded for this program, provide: -Variable name -Value coded -A one-to-two sentence justification citing the specific passage in the source document that supports this value -Passage reference: the section or page of the .docx where the relevant information appears, and a brief paraphrase of what it says If a variable was left blank, write: &quot;Not coded | information not present in source document.&quot; If a variable is time-invariant, document it once and note &quot;constant across all program-years.&quot; If a variable is time-varying, document each year where the score changes, citing the specific passage in the document for each change. #### Special requirements for the three implementation variables For disarmament_implementation, demobilization_implementation, and reintegration_implementation, additionally include: **a) Source Perspectives in the Narrative** List each perspective that the source document draws on: -Government source cited in document: [name, or &quot;None cited&quot;] -Rebel/armed group source cited in document: [name, or &quot;None cited&quot;] -IGO or NGO source cited in document: [name, or &quot;None cited&quot;] -Other sources cited in document: [name, or &quot;None cited&quot;]</p>
+<p>Prominent examples include V-Dem (democracy indicators)(Coppedge et al.</p>
+<p>2019), CIRI (government respect for human rights)(Cingranelli and Richards 2010), PTS (state-sponsored political violence)(Wood and Gibney 2010), and SVAC (sexual violence in armed conflict)(Cohen and Nordås 2014).</p>
+<p>The founders of OpenAI show that, as autoregressive text predictors, LLMs struggle with tasks that require genuine comprehension and perform poorly on tasks that demand structured dialogue tracking, where surface-level pattern completion is insufficient(Brown et al. 2020).</p>
+<p>Choi et al. (2026) observed no remarkable difference between fine-tuned open-source and closed-source language models, with both consistently outperforming trained and untrained human coders.</p>
+<p>The original dataset is available at Harvard Dataverse: Sharif, Sally (2026). &quot;Replication Data for: Why Do Armed Groups Return to War After Disarmament, Demobilization, and Reintegration? Introducing the DDR-40 Dataset.&quot; https://doi.org/10.7910/DVN/1F4I77. In a preliminary experiment, Claude and Codex recovered only 65.2% and 25.7% of DDR-40 country-years, respectively, when allowed to search external sources but not provided with the list of programs (Appendix E). Neither model could reconstruct the benchmark, although this does not rule out prior knowledge of individual programs.</p>
+<p>The LLM coding exercises took approximately three weeks to complete, at a cost of roughly 500 USD for Claude Code and 110 USD for Codex.</p>
+<p>In our experiments, LLMs were set up to succeed. And, judging by Pearson&#x27;s r, they succeeded. But further scrutiny of the output shows that high correlations with expert-coded data can hide systematic coding errors, which compromise the validity of subsequent statistical analyses.</p>
+<p>Coding is the assignment of numeric values to a status, event, or latent construct.</p>
+<p>SVAC coders, for instance, use pre-specified keyword lists to identify relevant passages in long organizational reports before reading the surrounding text(Cohen and Nordås 2014).</p>
+<p>Our earlier critique of Pearson&#x27;s r extends to other aggregate measures of coding accuracy. In our experiments, Codex achieves 89.9% agreement with expert coders on UN peacekeeping presence in the common sample simply by coding every observation as having a peacekeeping mission (Appendix C.2).</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
